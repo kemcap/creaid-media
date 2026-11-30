@@ -9,3 +9,5 @@ A distinct Google Ads analysis image exists in the provided offline WordPress ar
 
 ## Hero alt-text batch
 All 20 previously empty hero alts belong to published-source articles. Compared each actual desktop capture from artifact 15389989556 against its matching full image in the offline WordPress archive; wrote literal visual descriptions (max 125 characters), synchronized postsIndex imageAlt and exact hero img only. No draft sources, image files, URLs, CSS or other metadata changed in this batch. Fresh inventory must confirm zero empty hero alts; rights and full visual quality remain OPEN.
+
+Five additional empty index-only alts were synchronized from the corresponding existing hero alts after checking actual rendered images and exact asset paths. All 62 index entries now have nonempty imageAlt; intentionally decorative card images in custom archives are unchanged. Fresh CI still required.
