@@ -63,3 +63,17 @@ Suchfragen der zehn Artikel am Einstieg präzisiert. Die vorhandenen redaktionel
 ## Geprüfte Referenzen für Google Ads
 
 Die tatsächlichen Chromium-Aufnahmen aus [Lauf 46505624659](https://github.com/kemcap/creaid-media/actions/runs/46505624659), Artefakt 15421361974, bei 390, 768 und 1440 px überprüft. Die Bilder im Archiv sind unterscheidbar. Lesefluss, Bildausschnitt und Kartenraster entsprechen der bestehenden Darstellung. Für den Diagnoseartikel wurden drei zusätzliche exakte Referenzen aufgenommen. Im Archiv wurden nur die zwei durch das neue Kartenmotiv sichtbaren Referenzen aktualisiert. Die mobile Archivaufnahme oberhalb des geänderten Bildes hat weiterhin den bisherigen Hash. Jede andere Referenz, alle Vergleichsgrenzen und alle funktionalen Prüfungen bleiben bestehen. Die Browserabweichungen der vier ungestylten Tabellen in diesem älteren Lauf wurden im Folgecommit `bfff8cc` behoben. Die Freigabe der öffentlichen Vorschau bleibt offen.
+
+## Fünf weitere Inhaltsbilder und erneuter Mobile-Nachweis
+
+| Artikel | Neues 1200 × 800 WebP und redaktionelle Funktion |
+| --- | --- |
+| Branding-Fehler bei Neugründung | Druck- und Prägeprobe für die Prüfung eines Zeichens auf realen Materialien |
+| 360-Grad-Rundgang | Empfang vor der Aufnahme von vertraulichen Unterlagen freiräumen |
+| Onlineshop erstellen lassen | Probebestellung bis zur physischen Packstation prüfen |
+| Website verbessern | Formularbestätigung und tatsächlichen Nachrichteneingang getrennt prüfen |
+| SEO für lokale Sichtbarkeit | Eingang und Orientierungshinweise mit der echten Ankunftssituation abgleichen |
+
+Die fünf generierten Motive sind als Symbolbilder gekennzeichnet. Im lokalen Chromium bei 390, 768 und 1440 px gerendert und einzeln gesichtet. In jedem Beitrag dekodieren jetzt drei unterschiedliche Inhaltsbilder. Die zwei über WordPress importierten Artikel wurden ausschließlich in den Eleventy-Quelldaten für bereits veröffentlichte Beiträge bearbeitet. Lokaler Build und Routentests bestanden. Inventar: mindestens 94 fehlende Inhaltsbilder in 35 Artikeln, davon 57 in den 19 blockierten Entwurfsquellen. Rechte der Altmedien und Live-Abnahme der Vorschau weiterhin offen.
+
+[Lauf 46506748254](https://github.com/kemcap/creaid-media/actions/runs/46506748254) bestätigte über 628 Renderings die Behebung der vier Tabellenüberläufe. In Artefakt 15420314400 wurden Vorher- und Nachher-Aufnahmen der Handwerker- und Google-Maps-Artikel gesichtet. Vier exakte Tablet- und Desktop-Referenzen erfassen die gezielten redaktionellen Änderungen in der ersten Bildschirmansicht. Mobile Vergleiche bleiben gegen die bisherige Basis aktiv. Die verifizierten Google-Ads-Aufnahmen stimmen mit den Hashes aus Lauf 46505624659 überein.

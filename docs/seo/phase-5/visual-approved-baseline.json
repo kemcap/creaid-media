@@ -89,7 +89,11 @@
     "chromium-1440x900-category_google-ads": "29b727f4335eb96f71cfaf78d6ce5a2b1bcd24400d505511a9b86e4a17d1452d",
     "chromium-390x844-google-ads-aber-keine-anfragen": "5ccb47f9c438e1e1199a1c4ced74206f3e4606d089f06eb649fd9e8ec28646b6",
     "chromium-768x1024-google-ads-aber-keine-anfragen": "34687899fa54e4de53a0cdae7ddce0fcbd75f31ab252ca53cdd392a2875e5752",
-    "chromium-1440x900-google-ads-aber-keine-anfragen": "22c3c87a3e8b706e5264ab1849d22fdbbd8145435781f6f1f70dea13a196e2c6"
+    "chromium-1440x900-google-ads-aber-keine-anfragen": "22c3c87a3e8b706e5264ab1849d22fdbbd8145435781f6f1f70dea13a196e2c6",
+    "chromium-768x1024-webdesign-fuer-handwerker": "be8277366519ae48ee9492a75ddba331a53fcdb621084798e5df0800467f1854",
+    "chromium-1440x900-webdesign-fuer-handwerker": "5bdac7a20d9672dce34100a178a7efc200054538b64a74804cd2323ab9a3891d",
+    "chromium-768x1024-google-maps-auffindbarkeit-verbessern": "c858e273ddcb7c62a8a11b9bfb2561e950dedb91fcb4320a17f30e8100bdccc9",
+    "chromium-1440x900-google-maps-auffindbarkeit-verbessern": "715c2fc5e85822f89e141c8bdb95f941099167c8fe42c9a580a7bdc299ec7b39"
   },
   "reviewedUpdates": [
     {
@@ -104,6 +108,19 @@
         "chromium-768x1024-google-ads-aber-keine-anfragen",
         "chromium-1440x900-category_google-ads",
         "chromium-1440x900-google-ads-aber-keine-anfragen"
+      ]
+    },
+    {
+      "sourceCommit": "bfff8cca2fea4dc484677b79f5d5309670449f16",
+      "workflowRunId": 46506748254,
+      "artifactId": 15420314400,
+      "reviewedAt": "2026-11-30",
+      "scope": "Handwerker-Website and Google Maps article introductions and responsive editorial layout, reviewed against immutable PR base",
+      "screenshots": [
+        "chromium-768x1024-webdesign-fuer-handwerker",
+        "chromium-1440x900-webdesign-fuer-handwerker",
+        "chromium-768x1024-google-maps-auffindbarkeit-verbessern",
+        "chromium-1440x900-google-maps-auffindbarkeit-verbessern"
       ]
     }
   ]
