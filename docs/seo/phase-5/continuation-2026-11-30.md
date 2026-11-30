@@ -42,3 +42,24 @@ Ausgangspunkt `5a997e6`. GitHub-Actions: Phasen 1–4 und Phase-5-Inventar erfol
 - `/individuelle-webentwicklung-fuer-unternehmen` beantwortet die Auswahlfrage Standard, Erweiterung oder Eigenentwicklung. Die Vergleichsmatrix (E03), ein konkreter Übergabefehler mit möglicher Lösung (E04) und ein Hinweis auf Wartungs- und Übergaberisiken (E17) führen zu überprüfbaren Entscheidungskriterien. Der bisher generische Alt-Text des Bestandsmotivs mit Website-Skizzen wurde nach Ansicht des Bildes korrigiert. Das neue Symbolbild greift die interne Übergabe einer Anfrage auf.
 - `/kampagne-fuer-lokale-unternehmen` konzentriert sich auf die Planung und Messung im tatsächlichen Einsatzgebiet. Die Kanalmatrix (E03), das Beispiel einer nicht passenden Zielseite (E04) und die Messcheckliste (E05) unterscheiden Kampagnenaufbau, Zielseitenentwurf und die Diagnose ausbleibender Google-Ads-Anfragen. Das neue Bild zeigt anhand einer Aktionskarte, wie ein Laden eine Offline-Reaktion erfassen kann.
 - Je Beitrag ein neues generiertes, in der Bildunterschrift gekennzeichnetes Symbolmotiv als WebP (1200 × 800), zwei vorhandene Inhaltsbilder und ein vorhandenes Titelbild. Die drei neuen Motive und die Tabellen bei 390, 768 und 1440 px lokal geprüft. Build, Struktur-, Qualitäts-, Routing- und Inventarprüfungen bestanden. Bestehende Routen, Anker, Social-Thumbnails und Status unverändert. Rechte der Bestandsmedien und Abnahme der öffentlichen Vorschau ausstehend. Inventar: mindestens 99 fehlende Inhaltsbilder in 40 Artikeln, 29 Artikel unter drei expliziten Editorial-IDs, davon 19 unbestätigte WordPress-Entwurfsquellen. Die fehlenden WebKit-Systembibliotheken verhinderten lokal einen vollständigen Lauf der unveränderten Browser-Matrix. GitHub führt die vollständige Matrix aus.
+
+## Redaktionelle Elemente für zehn weitere veröffentlichte Artikel
+
+| Artikel | Ergänzte Elemente |
+| --- | --- |
+| B2B-Portal | E09 Prioritäten einer ersten Bestellung, E17 Ausfall einer Schnittstelle, E05 Projektabnahme |
+| Logo-Design-Agentur | E03 Angebotsvergleich, E13 Größen- und Anwendungstest, E05 Übergabeprüfung |
+| Produktfilm | E10 Eigenproduktion oder Auftrag, E06 Dreh und Ausspielung, E17 Aufwand und Nutzungsumfang |
+| Webdesign-Agentur für kleine Unternehmen | E01 gemeinsames Briefing, E03 Leistungsumfang vergleichen, E05 Übergabe und Abnahme |
+| Website für lokale Dienstleister | E03 Fragen auf Seitentypen abbilden, E04 Einsatzgebiet verständlich machen, E13 mobiler Kontakttest |
+| Website für Handwerksbetriebe | E09 Modernisierungsprioritäten, E17 Zugänge und Inhalte sichern, E10 gezielte Überarbeitung oder Relaunch |
+| Wirkung von Corporate Design | E13 Test der Wiedererkennung, E04 mobile Lesbarkeit, E05 Prüfung über Kontaktpunkte hinweg |
+| Markenauftritt für kleine Unternehmen | E01 verständliches Angebot, E06 Reihenfolge der Umsetzung, E10 Vorlagen oder Positionierung |
+| Nutzen von Corporate Design | E16 Begriff und Rolle, E13 wiederverwendbare Vorlagen, E19 Grenzen eines Logo-Wechsels |
+| KI-Automatisierung für Unternehmen | E05 Pilot-Checkliste, E09 Eingaben nach Behandlungsweg, E13 geprüfte interne Anfragezuordnung |
+
+Suchfragen der zehn Artikel am Einstieg präzisiert. Die vorhandenen redaktionellen Styles gezielt aktiviert. Lokale Chromium-Prüfung bei 390, 768 und 1440 px sowie 320 px mit 200 % Schriftgröße. Alle zehn Artikel haben drei eindeutige sichtbare Module, stabile Überschriftenanker und responsive Tabellenbereiche. Mobile Aufnahmen der Module auf Lesbarkeit geprüft, lange Tabellenlabels anschließend gekürzt. Damit haben alle 43 Artikel aus veröffentlichten oder bestehenden Nicht-Entwurfsquellen mindestens drei explizite Editorial-IDs. Die 19 Entwurfsquellen bleiben offen. Diese Zählung ersetzt keine gestalterische und redaktionelle Endabnahme.
+
+## Geprüfte Referenzen für Google Ads
+
+Die tatsächlichen Chromium-Aufnahmen aus [Lauf 46505624659](https://github.com/kemcap/creaid-media/actions/runs/46505624659), Artefakt 15421361974, bei 390, 768 und 1440 px überprüft. Die Bilder im Archiv sind unterscheidbar. Lesefluss, Bildausschnitt und Kartenraster entsprechen der bestehenden Darstellung. Für den Diagnoseartikel wurden drei zusätzliche exakte Referenzen aufgenommen. Im Archiv wurden nur die zwei durch das neue Kartenmotiv sichtbaren Referenzen aktualisiert. Die mobile Archivaufnahme oberhalb des geänderten Bildes hat weiterhin den bisherigen Hash. Jede andere Referenz, alle Vergleichsgrenzen und alle funktionalen Prüfungen bleiben bestehen. Die Browserabweichungen der vier ungestylten Tabellen in diesem älteren Lauf wurden im Folgecommit `bfff8cc` behoben. Die Freigabe der öffentlichen Vorschau bleibt offen.

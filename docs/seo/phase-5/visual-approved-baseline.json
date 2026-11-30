@@ -56,7 +56,7 @@
     "chromium-768x1024-category_e-commerce": "043c1e44bced97e1968963247017ca3d7a339f340d6645ee2a7a574ee5f92991",
     "chromium-768x1024-category_online-shop": "c3d3760f685b8b2fc06cee83eefe4c76b63bf3eb6a37aa02d7dae9b4e09016b2",
     "chromium-768x1024-category_digitales-marketing": "a5c78bca43d66c6fc1076c027e6fa8105bf6cf26154be242083d033bc2edc162",
-    "chromium-768x1024-category_google-ads": "d0a1ae29cc3a8f43473b97a61644f16c74b0d50b40d7491f84eba6af2edd643f",
+    "chromium-768x1024-category_google-ads": "58d56d8d659be4623b0cee7db284ff730899c296e5d7ac06184172c309074b9f",
     "chromium-1440x900-corporate-design-erstellen-lassen": "475934e34ea6106e992b7e7d7a6151c33a436e6d6082400829ceba80c3b5c990",
     "chromium-1440x900-deutschsprachige-agentur-in-der-tuerkei-finden": "3fd7463b20f08782147b01b69ae8d0bafc1a8f2925c42ea9bc64774de631261d",
     "chromium-1440x900-firmennamen-entwickeln-lassen": "cb075a795f582e50ca21b0065b6d03052acac0f14b314bcdaae9b6c6dba83976",
@@ -86,6 +86,25 @@
     "chromium-1440x900-category_e-commerce": "d910f9d355fb2e9305495aa763f7572e3e89db16b37945c61d9a06b15099ce7b",
     "chromium-1440x900-category_online-shop": "c7bed37eaaf8610f56fd97066789215a0392b314df340ef04f8236ff86498503",
     "chromium-1440x900-category_digitales-marketing": "681f234900501b5ec463d1e182de135d0dda9b84b8dea71fb316e3d995c27f90",
-    "chromium-1440x900-category_google-ads": "80083b684266ac691081c9ae58af72b4d19a985f8e140b429624a6e1a914a351"
-  }
+    "chromium-1440x900-category_google-ads": "29b727f4335eb96f71cfaf78d6ce5a2b1bcd24400d505511a9b86e4a17d1452d",
+    "chromium-390x844-google-ads-aber-keine-anfragen": "5ccb47f9c438e1e1199a1c4ced74206f3e4606d089f06eb649fd9e8ec28646b6",
+    "chromium-768x1024-google-ads-aber-keine-anfragen": "34687899fa54e4de53a0cdae7ddce0fcbd75f31ab252ca53cdd392a2875e5752",
+    "chromium-1440x900-google-ads-aber-keine-anfragen": "22c3c87a3e8b706e5264ab1849d22fdbbd8145435781f6f1f70dea13a196e2c6"
+  },
+  "reviewedUpdates": [
+    {
+      "sourceCommit": "48955096dcbe52c9f3d9f2e0e18ae4969f30e67c",
+      "workflowRunId": 46505624659,
+      "artifactId": 15421361974,
+      "reviewedAt": "2026-11-30",
+      "scope": "Google Ads diagnosis article and archive card imagery, reviewed at mobile, tablet and desktop widths",
+      "screenshots": [
+        "chromium-390x844-google-ads-aber-keine-anfragen",
+        "chromium-768x1024-category_google-ads",
+        "chromium-768x1024-google-ads-aber-keine-anfragen",
+        "chromium-1440x900-category_google-ads",
+        "chromium-1440x900-google-ads-aber-keine-anfragen"
+      ]
+    }
+  ]
 }
