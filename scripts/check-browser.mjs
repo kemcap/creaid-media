@@ -322,12 +322,21 @@ async function interactionTests(browser){
   await settle(p,base+'/creaid-blog');
   const search=p.locator('#jSearch');await search.fill('ZZZ-QA-NO-MATCH-987654');assert.equal(await p.locator('.j-card[data-cat]:visible').count(),0);await search.fill('');assert.ok(await p.locator('.j-card[data-cat]:visible').count()>0);
   await settle(p,base+'/google-ads-aber-keine-anfragen');
-  const faq=p.locator('.j-prose h3[id]').filter({hasNotText:'QA-NONEXISTENT'});
-  const faqId=await faq.first().getAttribute('id');
-  assert.ok(faqId,'Expected FAQ H3');
-  await faq.first().scrollIntoViewIfNeeded();
-  await p.evaluate(id=>{const h=document.getElementById(id);window.scrollTo(0,window.scrollY+h.getBoundingClientRect().top-innerHeight*.25);},faqId);
-  await p.waitForFunction(id=>[...document.querySelectorAll('.j-toc a,.j-toc-mobile a')].some(a=>a.getAttribute('href')==='#'+id&&a.getAttribute('aria-current')==='location'),faqId);
+  // The FAQ is a top-level article section (H2); test the stable anchor,
+  // not a hard-coded heading level that is unrelated to scrollspy behavior.
+  const faqId='warum-bringen-meine-google-ads-klicks-aber-keine-anrufe-oder-kontaktanfrage';
+  const faq=p.locator('.j-prose :is(h2,h3)[id="'+faqId+'"]');
+  assert.equal(await faq.count(),1,'Expected unique FAQ heading');
+  for(const selector of ['.j-toc','.j-toc-mobile']){
+   assert.equal(await p.locator(selector+' a[href="#'+faqId+'"]').count(),1,'Expected FAQ link in '+selector);
+  }
+  for(const width of [1440,390]){
+   await p.setViewportSize({width,height:900});
+   await faq.scrollIntoViewIfNeeded();
+   await p.evaluate(id=>{const h=document.getElementById(id);window.scrollTo(0,window.scrollY+h.getBoundingClientRect().top-innerHeight*.25);},faqId);
+   await p.waitForFunction(id=>['.j-toc','.j-toc-mobile'].every(selector=>document.querySelector(selector+' a[href="#'+id+'"]')?.getAttribute('aria-current')==='location'),faqId);
+  }
+  await p.setViewportSize({width:1440,height:900});
   await settle(p,base+'/category/seo');
   assert.ok(await p.locator('.j-card:visible').count()>0);
   await settle(p,base+'/wann-lohnt-sich-seo');
