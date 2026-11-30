@@ -68,7 +68,7 @@
     <path d="M738 570 L900 505 L1062 570 L1062 613 L900 678 L738 613 Z" fill="#F5F3EF" stroke="#420915" stroke-width="6" stroke-linejoin="round"/>
     <path d="M738 622 L900 687 L1062 622 L1062 665 L900 730 L738 665 Z" fill="#F5F3EF" stroke="#420915" stroke-width="6" stroke-linejoin="round"/>
     <path d="M738 674 L900 739 L1062 674 L1062 715 L900 780 L738 715 Z" fill="#F5F3EF" stroke="#420915" stroke-width="6" stroke-linejoin="round"/>
-    <path d="M1002 606 L1085 637 L1085 718 C1085 763 1050 789 1002 806 C954 789 919 763 919 718 L919 637 Z" fill="#FA225B" stroke="#F5F3EF" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M1002 606 L1085 637 L1085 718 C1085 756 1050 781 1002 795 C954 781 919 756 919 718 L919 637 Z" fill="#FA225B" stroke="#F5F3EF" stroke-width="8" stroke-linejoin="round"/>
     <path d="M970 702 L993 725 L1039 675" fill="none" stroke="#F5F3EF" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 
