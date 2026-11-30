@@ -93,7 +93,27 @@
     "chromium-768x1024-webdesign-fuer-handwerker": "be8277366519ae48ee9492a75ddba331a53fcdb621084798e5df0800467f1854",
     "chromium-1440x900-webdesign-fuer-handwerker": "5bdac7a20d9672dce34100a178a7efc200054538b64a74804cd2323ab9a3891d",
     "chromium-768x1024-google-maps-auffindbarkeit-verbessern": "c858e273ddcb7c62a8a11b9bfb2561e950dedb91fcb4320a17f30e8100bdccc9",
-    "chromium-1440x900-google-maps-auffindbarkeit-verbessern": "715c2fc5e85822f89e141c8bdb95f941099167c8fe42c9a580a7bdc299ec7b39"
+    "chromium-1440x900-google-maps-auffindbarkeit-verbessern": "715c2fc5e85822f89e141c8bdb95f941099167c8fe42c9a580a7bdc299ec7b39",
+    "chromium-768x1024-b2b-portal-entwickeln-lassen": "5ddc12841922514e59b830fd3df0c4d7b817ef3d3e441d1d423d8fb42935fbfd",
+    "chromium-768x1024-individuelle-webentwicklung-fuer-unternehmen": "a1ca18053394e8abfc44f5840a8c68e7bdf22c7fead727faf5c6984209ab096b",
+    "chromium-768x1024-kampagne-fuer-lokale-unternehmen": "f2e503a9be60994a8ea4e573665502e83fa87bc0b64e9dbaa031f0c123b0c8a6",
+    "chromium-768x1024-logo-design-agentur": "424a49baa3c4f3555b2c629f89553dd3b4de57591728d50ec21d5e091c437f43",
+    "chromium-768x1024-markenauftritt-fuer-kleine-unternehmen": "722ff33a72211c728236550b7e41f49bbbf6fa48f4569a99d41c392a84945d46",
+    "chromium-768x1024-marktplatz-plattform-entwickeln": "518d341d603b6c2ff13d768ec1de7562375e9bc248aa0f2f013b6a76f7a17dac",
+    "chromium-768x1024-produktfim-erstellen-lassen": "ab4f640fa05398312f36b1872ba7ac6e05ce49b4e8ef2110fbc3a593a4969b9e",
+    "chromium-768x1024-professionelle-website-fuer-lokale-dienstleister": "30226bae60eea5f087c39e48ccd84832528c6d866ae95f20e0a569ff489c9486",
+    "chromium-768x1024-warum-corporate-design-wichtig-ist": "3579e1b927ab0698991bb03435adf23dc1de77311c99a55c96637d25256853a7",
+    "chromium-768x1024-webdesign-agentur-fuer-kleine-unternehmen": "bae4a2af1b44bcb5e66272579a56f9c247484c6b9f066f0a4c1c93201803ff44",
+    "chromium-768x1024-wie-wirkt-corporate-design": "beff7d8b38e19fa1f207d45a26b793d5392c026b6ba61ab546ed023c528369ce",
+    "chromium-1440x900-b2b-portal-entwickeln-lassen": "00abd40e7d85ad30a35c7e030fef0c00c6e7d79b9145f1440c947e39ac065312",
+    "chromium-1440x900-individuelle-webentwicklung-fuer-unternehmen": "9dab719e0dd35ab6ede12dc6b2df63375a1e9c519ebaf4d329d4466f4a86d3b0",
+    "chromium-1440x900-kampagne-fuer-lokale-unternehmen": "7be0f32b8d92f695f286b54e07e72714a65215e0f6b9ac80b87aa4380e9c6982",
+    "chromium-1440x900-logo-design-agentur": "d739c17b51e9e279f12684a1303d93b38d239071f4f46d2563997c8b61e45e9c",
+    "chromium-1440x900-markenauftritt-fuer-kleine-unternehmen": "9cfa19bcd59510e7a9cd031b23ffd75a5f74f092a0024399c3a778463c4a59a6",
+    "chromium-1440x900-marktplatz-plattform-entwickeln": "9b5e02125308874527454c708a062853d8cbb54a3565fb765028301dc6513b45",
+    "chromium-1440x900-produktfim-erstellen-lassen": "bbe5a2ed67f5e9e10095dde7491b0f9bb16f983ed227103523a5914f0941827e",
+    "chromium-1440x900-warum-corporate-design-wichtig-ist": "ecd0b918650792c59cf838ba610f0b6ea1fdba996cc801e152f3faf57c3eeae0",
+    "chromium-1440x900-wie-wirkt-corporate-design": "553255bf0acf02cefbca7726545bd234038f71fc220a8bf18405efb0f2a501a4"
   },
   "reviewedUpdates": [
     {
@@ -121,6 +141,35 @@
         "chromium-1440x900-webdesign-fuer-handwerker",
         "chromium-768x1024-google-maps-auffindbarkeit-verbessern",
         "chromium-1440x900-google-maps-auffindbarkeit-verbessern"
+      ]
+    },
+    {
+      "sourceCommit": "37ed0b1bebf823b80a1cbddd19dd92b86111db5e",
+      "workflowRunId": 46508573553,
+      "artifactId": 15422860994,
+      "reviewedAt": "2026-11-30",
+      "scope": "Reviewed tablet and desktop captures for 11 deliberately rewritten article introductions; visible differences were confined to the changed introductory paragraphs",
+      "screenshots": [
+        "chromium-768x1024-b2b-portal-entwickeln-lassen",
+        "chromium-768x1024-individuelle-webentwicklung-fuer-unternehmen",
+        "chromium-768x1024-kampagne-fuer-lokale-unternehmen",
+        "chromium-768x1024-logo-design-agentur",
+        "chromium-768x1024-markenauftritt-fuer-kleine-unternehmen",
+        "chromium-768x1024-marktplatz-plattform-entwickeln",
+        "chromium-768x1024-produktfim-erstellen-lassen",
+        "chromium-768x1024-professionelle-website-fuer-lokale-dienstleister",
+        "chromium-768x1024-warum-corporate-design-wichtig-ist",
+        "chromium-768x1024-webdesign-agentur-fuer-kleine-unternehmen",
+        "chromium-768x1024-wie-wirkt-corporate-design",
+        "chromium-1440x900-b2b-portal-entwickeln-lassen",
+        "chromium-1440x900-individuelle-webentwicklung-fuer-unternehmen",
+        "chromium-1440x900-kampagne-fuer-lokale-unternehmen",
+        "chromium-1440x900-logo-design-agentur",
+        "chromium-1440x900-markenauftritt-fuer-kleine-unternehmen",
+        "chromium-1440x900-marktplatz-plattform-entwickeln",
+        "chromium-1440x900-produktfim-erstellen-lassen",
+        "chromium-1440x900-warum-corporate-design-wichtig-ist",
+        "chromium-1440x900-wie-wirkt-corporate-design"
       ]
     }
   ]
