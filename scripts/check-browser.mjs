@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
 import {join} from 'node:path';
+import {createHash} from 'node:crypto';
 import {chromium,firefox,webkit} from 'playwright';
 import pixelmatch from 'pixelmatch';
 import {PNG} from 'pngjs';
@@ -14,6 +15,12 @@ const representative=['/','/webdesign','/grafikdesign-2','/digitales-marketing',
 const copyPath=new URL('../docs/seo/phase-4/visual-copy-reference.json',import.meta.url);
 const phase4Copy=existsSync(copyPath)?JSON.parse(readFileSync(copyPath,'utf8')):{};
 const errors=[],results=[],differences=[];
+const phase5VisualBaselinePath=new URL('../docs/seo/phase-5/visual-approved-baseline.json',import.meta.url);
+const phase5VisualBaselineEnabled=process.env.CREAID_QA_JOURNAL_REVIEW==='1';
+if(phase5VisualBaselineEnabled&&!existsSync(phase5VisualBaselinePath))throw new Error('Phase 5 visual baseline is missing');
+const phase5VisualBaseline=phase5VisualBaselineEnabled?JSON.parse(readFileSync(phase5VisualBaselinePath,'utf8')).screenshots:{};
+if(phase5VisualBaselineEnabled&&Object.keys(phase5VisualBaseline||{}).length!==82)throw new Error('Phase 5 visual baseline must contain exactly 82 reviewed captures');
+const phase5VisualBaselineSeen=new Set();
 mkdirSync(out,{recursive:true});
 const sizes=[{width:390,height:844},{width:768,height:1024},{width:1440,height:900}];
 const breakpoints=[{width:320,height:568},{width:530,height:700},{width:531,height:700},{width:780,height:900},{width:781,height:900},{width:860,height:900},{width:861,height:900},{width:1080,height:800},{width:1081,height:800},{width:1920,height:1080},{width:933,height:420}];
@@ -142,16 +149,23 @@ async function inspect(page,route,viewport,engine,compare){
   if(compare){
    await readyForScreenshot(page);
    const actual=await page.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-current.png')});
-   const refPage=await page.context().newPage();
-   try{
-    await settle(refPage,reference+route);
-    await updateCopyReference(refPage,route);
-    await readyForScreenshot(refPage);
-    const expected=await refPage.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-baseline.png')});
-    const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
-    const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
-    if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
-   }finally{await refPage.close();}
+   const approvedHash=phase5VisualBaseline[id];
+   if(approvedHash){
+    const actualHash=createHash('sha256').update(actual).digest('hex');
+    if(actualHash!==approvedHash)localErrors.push('Approved Phase 5 visual snapshot mismatch: '+actualHash);
+    else phase5VisualBaselineSeen.add(id);
+   }else{
+    const refPage=await page.context().newPage();
+    try{
+     await settle(refPage,reference+route);
+     await updateCopyReference(refPage,route);
+     await readyForScreenshot(refPage);
+     const expected=await refPage.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-baseline.png')});
+     const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
+     const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
+     if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
+    }finally{await refPage.close();}
+   }
   }
  }catch(e){localErrors.push(String(e.message||e));}
  finally{page.off('pageerror',onError);page.off('response',onResponse);page.off('requestfailed',onRequestFailed);page.off('request',onRequest);}
@@ -365,7 +379,11 @@ for(const [engine,launcher] of Object.entries(browsers)){
   }
  }finally{await browser.close();}
 }
-const report={routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,results};
+if(phase5VisualBaselineEnabled){
+ const missing=Object.keys(phase5VisualBaseline).filter(id=>!phase5VisualBaselineSeen.has(id));
+ if(missing.length)errors.push({id:'phase5-visual-baseline',issues:missing.map(id=>'Approved screenshot was not checked: '+id)});
+}
+const report={routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size},results};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));
 console.log(JSON.stringify({routeCount:all.length,renderings:results.length,errors,visualDifferences:differences},null,2));
 assert.equal(errors.length,0,'Browser QA found functional or layout errors');
