@@ -14,7 +14,7 @@ export function decorateHeading(body){
  return body.replace(new RegExp(trailingClosers,'i'),(_,end)=>'&#8288;'+ball+end);
 }
 // Keep the terminal word and signature together only on the Phase-5 reviewed headings.
-const journalPilotKeys=new Set(['firmennamen-entwickeln-lassen','webdesign-fuer-dachdecker-firma','webdesign-fuer-arztpraxen','seo-grundlagen-lokale-dienstleister']);
+const journalPilotKeys=new Set(['firmennamen-entwickeln-lassen','webdesign-fuer-dachdecker-firma','webdesign-fuer-arztpraxen','seo-grundlagen-lokale-dienstleister','google-maps-auffindbarkeit-verbessern']);
 function journalHeadingTail(body){
  const decorated=decorateHeading(body);
  // These archive/pilot H1 headings are plain text. Leave other markup untouched.

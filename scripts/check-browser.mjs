@@ -181,7 +181,7 @@ const journalReviewRoutes = [
  '/seo-fuer-lokale-sichtbarkeit','/webdesign-agentur-fuer-handwerker',
  '/onlineshop-erfolgreich-aufbauen-anleitung','/corporate-design-erstellen-lassen',
  '/schlechte-website-verbessern','/website-wartung-fuer-firmen',
- '/google-ads-aber-keine-anfragen',
+ '/google-ads-aber-keine-anfragen','/google-maps-auffindbarkeit-verbessern',
  ...all.filter(route=>route.startsWith('/category/'))
 ].filter(route=>all.includes(route));
 async function captureJournalReview(browser){

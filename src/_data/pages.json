@@ -1191,9 +1191,12 @@
     "family": "journal",
     "url": "archiv-corporate-design.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/corporate-design-erstellen-lassen-lohnt-sich-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Corporate Design – Journalarchiv\",\"description\":\"Corporate Design planen und prüfen: Ratgeber zu Gestaltungsregeln, Wiedererkennung, Medien und einem konsistenten Erscheinungsbild für Unternehmen.\",\"url\":\"https://creaid-media.de/category/corporate-design\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Corporate Design – Journalarchiv\",\"description\":\"Corporate Design planen und prüfen: Ratgeber zu Gestaltungsregeln, Wiedererkennung, Medien und einem konsistenten Erscheinungsbild für Unternehmen.\",\"url\":\"https://creaid-media.de/category/corporate-design\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/corporate-design-erstellen-lassen-lohnt-sich-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Person hält einen Logoentwurf über einem Tisch mit Farbmustern, Visitenkarten und Laptop.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-branding": {
     "title": "Branding: Positionierung, Name, Logo und Slogan | CreAid-Media",
@@ -1206,9 +1209,12 @@
     "family": "journal",
     "url": "archiv-branding.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/wp-import/7-branding-fehler-bei-neugruendung-featured.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Branding – Journalarchiv\",\"description\":\"Branding-Ratgeber zu Positionierung, Logo, Firmennamen, Slogan und Corporate Design. Entwickeln Sie einen verständlichen, einheitlichen Markenauftritt.\",\"url\":\"https://creaid-media.de/category/branding\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Branding – Journalarchiv\",\"description\":\"Branding-Ratgeber zu Positionierung, Logo, Firmennamen, Slogan und Corporate Design. Entwickeln Sie einen verständlichen, einheitlichen Markenauftritt.\",\"url\":\"https://creaid-media.de/category/branding\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/wp-import/7-branding-fehler-bei-neugruendung-featured.webp\",\"width\":1536,\"height\":1024}}",
+    "shareImageAlt": "7 Branding-Fehler bei Neugründung",
+    "shareImageWidth": 1536,
+    "shareImageHeight": 1024
   },
   "archiv-seo": {
     "title": "SEO-Ratgeber: Websites und lokale Suche | CreAid-Media",
@@ -1221,9 +1227,12 @@
     "family": "journal",
     "url": "archiv-seo.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/wp-import/website-audit-fuer-unternehmen-richtig-nutzen-featured.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"SEO – Journalarchiv\",\"description\":\"Ratgeber für Suchmaschinenoptimierung: lokale Suchanfragen, Google-Unternehmensprofil, Website-Struktur und konkrete Schritte zur Verbesserung.\",\"url\":\"https://creaid-media.de/category/seo\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"SEO – Journalarchiv\",\"description\":\"Ratgeber für Suchmaschinenoptimierung: lokale Suchanfragen, Google-Unternehmensprofil, Website-Struktur und konkrete Schritte zur Verbesserung.\",\"url\":\"https://creaid-media.de/category/seo\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/wp-import/website-audit-fuer-unternehmen-richtig-nutzen-featured.webp\",\"width\":1536,\"height\":1024}}",
+    "shareImageAlt": "website audit für unternehmen richtig nutzen",
+    "shareImageWidth": 1536,
+    "shareImageHeight": 1024
   },
   "archiv-lokales-marketing": {
     "title": "Lokales Marketing: Sichtbarkeit im Einsatzgebiet | CreAid-Media",
@@ -1236,9 +1245,12 @@
     "family": "journal",
     "url": "archiv-lokales-marketing.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/03/kampagne-fuer-lokale-unternehmen-die-wirkt-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Lokales Marketing – Journalarchiv\",\"description\":\"Lokales Marketing für Betriebe: regionale Kampagnen, Google Maps, Suchmaschinenoptimierung und passende Website-Inhalte für Ihr Einsatzgebiet planen.\",\"url\":\"https://creaid-media.de/category/lokales-marketing\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Lokales Marketing – Journalarchiv\",\"description\":\"Lokales Marketing für Betriebe: regionale Kampagnen, Google Maps, Suchmaschinenoptimierung und passende Website-Inhalte für Ihr Einsatzgebiet planen.\",\"url\":\"https://creaid-media.de/category/lokales-marketing\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/03/kampagne-fuer-lokale-unternehmen-die-wirkt-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Eine Hand setzt farbige Markierungen auf eine Karte neben einem Laptop mit Diagrammen und Werbemotiven.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-kundengewinnung": {
     "title": "Kundengewinnung: Kanäle und Anfragen prüfen | CreAid-Media",
@@ -1251,9 +1263,12 @@
     "family": "journal",
     "url": "archiv-kundengewinnung.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/warum-bringt-meine-website-keine-kunden-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Kundengewinnung – Journalarchiv\",\"description\":\"Kundengewinnung verbessern: Ursachen ausbleibender Website-Anfragen, Google Ads, Landingpages und Social-Media-Betreuung gezielt einordnen.\",\"url\":\"https://creaid-media.de/category/kundengewinnung\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Kundengewinnung – Journalarchiv\",\"description\":\"Kundengewinnung verbessern: Ursachen ausbleibender Website-Anfragen, Google Ads, Landingpages und Social-Media-Betreuung gezielt einordnen.\",\"url\":\"https://creaid-media.de/category/kundengewinnung\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/warum-bringt-meine-website-keine-kunden-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Ein Mann betrachtet nachdenklich seinen Laptop und gestikuliert mit einer Hand.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-lokal": {
     "title": "Website-Ratgeber für lokale Betriebe und Praxen | CreAid-Media",
@@ -1266,9 +1281,12 @@
     "family": "journal",
     "url": "archiv-lokal.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/wp-import/360-grad-rundgang-erstellen-lassen-oder-selbst-featured.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Lokale Unternehmen – Journalarchiv\",\"description\":\"Ratgeber für lokale Unternehmen und Praxen: Leistungen, Standorte, Kontaktwege und lokale Auffindbarkeit verständlich auf der eigenen Website darstellen.\",\"url\":\"https://creaid-media.de/category/lokal\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Lokale Unternehmen – Journalarchiv\",\"description\":\"Ratgeber für lokale Unternehmen und Praxen: Leistungen, Standorte, Kontaktwege und lokale Auffindbarkeit verständlich auf der eigenen Website darstellen.\",\"url\":\"https://creaid-media.de/category/lokal\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/wp-import/360-grad-rundgang-erstellen-lassen-oder-selbst-featured.webp\",\"width\":1536,\"height\":1024}}",
+    "shareImageAlt": "360 Grad Rundgang erstellen lassen oder selbst?",
+    "shareImageWidth": 1536,
+    "shareImageHeight": 1024
   },
   "archiv-marketing": {
     "title": "Marketing planen: Kampagnen, Social Media und Film | CreAid-Media",
@@ -1281,9 +1299,12 @@
     "family": "journal",
     "url": "archiv-marketing.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/social-media-betreuung-fuer-unternehmen-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Marketing – Journalarchiv\",\"description\":\"Marketing-Ratgeber zu Social Media, regionalen Kampagnen, Landingpages, Google Ads und Imagefilmen. Maßnahmen nach Ziel, Aufwand und Nutzen einordnen.\",\"url\":\"https://creaid-media.de/category/marketing\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Marketing – Journalarchiv\",\"description\":\"Marketing-Ratgeber zu Social Media, regionalen Kampagnen, Landingpages, Google Ads und Imagefilmen. Maßnahmen nach Ziel, Aufwand und Nutzen einordnen.\",\"url\":\"https://creaid-media.de/category/marketing\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/social-media-betreuung-fuer-unternehmen-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Person betrachtet Social-Media-Inhalte am Smartphone und Laptop, umgeben von eingeblendeten Reaktionssymbolen.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-webdesign": {
     "title": "Webdesign-Ratgeber: Planung, Relaunch und Betrieb | CreAid-Media",
@@ -1296,9 +1317,12 @@
     "family": "journal",
     "url": "archiv-webdesign.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/07/1-unklare-website-kleiner-handwerksbetrieb-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Webdesign – Journalarchiv\",\"description\":\"Webdesign-Ratgeber für Unternehmen: Website-Inhalte, Relaunch, Agenturauswahl, Wartung, Onlineshops und individuelle Webentwicklung sinnvoll planen.\",\"url\":\"https://creaid-media.de/category/webdesign\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Webdesign – Journalarchiv\",\"description\":\"Webdesign-Ratgeber für Unternehmen: Website-Inhalte, Relaunch, Agenturauswahl, Wartung, Onlineshops und individuelle Webentwicklung sinnvoll planen.\",\"url\":\"https://creaid-media.de/category/webdesign\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/07/1-unklare-website-kleiner-handwerksbetrieb-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Ein Handwerker betrachtet am Werkstatttisch die Website seines Betriebs.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-handwerk": {
     "title": "Handwerk digital: Websites und regionale Anfragen | CreAid-Media",
@@ -1311,9 +1335,12 @@
     "family": "journal",
     "url": "archiv-handwerk.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/webdesign-agentur-fuer-handwerker-finden-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Handwerk – Journalarchiv\",\"description\":\"Digitale Kundengewinnung im Handwerk: Websites für Handwerksbetriebe planen, bestehende Auftritte verbessern, regionale Suchthemen und Agenturen prüfen.\",\"url\":\"https://creaid-media.de/category/handwerk\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Handwerk – Journalarchiv\",\"description\":\"Digitale Kundengewinnung im Handwerk: Websites für Handwerksbetriebe planen, bestehende Auftritte verbessern, regionale Suchthemen und Agenturen prüfen.\",\"url\":\"https://creaid-media.de/category/handwerk\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/webdesign-agentur-fuer-handwerker-finden-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-handwerk-webdesign-handwerk": {
     "title": "Webdesign im Handwerk: Aufbau und Agenturwahl | CreAid-Media",
@@ -1326,9 +1353,12 @@
     "family": "journal",
     "url": "archiv-handwerk-webdesign-handwerk.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/webdesign-fuer-handwerker-das-auftraege-bringt-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Webdesign im Handwerk – Journalarchiv\",\"description\":\"Webdesign im Handwerk: Inhalte für die erste Website, Relaunch-Checklisten, Agenturauswahl und konkrete Anforderungen für Dachdeckerbetriebe.\",\"url\":\"https://creaid-media.de/category/handwerk/webdesign-handwerk\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Webdesign im Handwerk – Journalarchiv\",\"description\":\"Webdesign im Handwerk: Inhalte für die erste Website, Relaunch-Checklisten, Agenturauswahl und konkrete Anforderungen für Dachdeckerbetriebe.\",\"url\":\"https://creaid-media.de/category/handwerk/webdesign-handwerk\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/webdesign-fuer-handwerker-das-auftraege-bringt-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Ein Handwerker betrachtet eine Website mit Projektfotos auf einem Laptop neben seiner Werkzeugtasche.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-handwerk-seo-handwerk": {
     "title": "SEO im Handwerk: In der Region gefunden werden | CreAid-Media",
@@ -1341,9 +1371,12 @@
     "family": "journal",
     "url": "archiv-handwerk-seo-handwerk.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/wp-import/wann-lohnt-sich-seo-wirklich-fuer-handwerker-featured.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"SEO im Handwerk – Journalarchiv\",\"description\":\"SEO im Handwerk: lokale Suchanfragen, Google Maps, Unternehmensprofile und branchengerechte Leistungsseiten für eine verständliche regionale Präsenz.\",\"url\":\"https://creaid-media.de/category/handwerk/seo-handwerk\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"SEO im Handwerk – Journalarchiv\",\"description\":\"SEO im Handwerk: lokale Suchanfragen, Google Maps, Unternehmensprofile und branchengerechte Leistungsseiten für eine verständliche regionale Präsenz.\",\"url\":\"https://creaid-media.de/category/handwerk/seo-handwerk\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/wp-import/wann-lohnt-sich-seo-wirklich-fuer-handwerker-featured.webp\",\"width\":1536,\"height\":1024}}",
+    "shareImageAlt": "Wann lohnt sich SEO wirklich für Handwerker?",
+    "shareImageWidth": 1536,
+    "shareImageHeight": 1024
   },
   "archiv-handwerk-handwerk-handwerk": {
     "title": "Websites im Handwerk: Leistungen klar zeigen | CreAid-Media",
@@ -1356,9 +1389,12 @@
     "family": "journal",
     "url": "archiv-handwerk-handwerk-handwerk.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/03/webdesign-fuer-handwerksbetriebe-das-verkauft-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Handwerksbetriebe digital – Journalarchiv\",\"description\":\"Handwerksbetriebe digital: Ratgeber zu Website-Inhalten, Modernisierung und Leistungsdarstellung. Schaffen Sie klare Wege vom Erstkontakt zur Anfrage.\",\"url\":\"https://creaid-media.de/category/handwerk/handwerk-handwerk\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Handwerksbetriebe digital – Journalarchiv\",\"description\":\"Handwerksbetriebe digital: Ratgeber zu Website-Inhalten, Modernisierung und Leistungsdarstellung. Schaffen Sie klare Wege vom Erstkontakt zur Anfrage.\",\"url\":\"https://creaid-media.de/category/handwerk/handwerk-handwerk\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/03/webdesign-fuer-handwerksbetriebe-das-verkauft-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Laptop und Smartphone zeigen eine Handwerker-Website mit Projektfotos auf einer Werkbank.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-webdesign-conversion": {
     "title": "Webdesign und Conversion: Kontaktwege prüfen | CreAid-Media",
@@ -1371,9 +1407,12 @@
     "family": "journal",
     "url": "archiv-webdesign-conversion.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/07/Handwerker-sitzt-vor-seiner-Webseite-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Webdesign & Conversion – Journalarchiv\",\"description\":\"Webdesign und Conversion: Prüfen Sie Website-Anfragen, Kontaktwege, Landingpages und Google-Ads-Zielseiten auf konkrete Hürden und Verbesserungen.\",\"url\":\"https://creaid-media.de/category/webdesign-conversion\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Webdesign & Conversion – Journalarchiv\",\"description\":\"Webdesign und Conversion: Prüfen Sie Website-Anfragen, Kontaktwege, Landingpages und Google-Ads-Zielseiten auf konkrete Hürden und Verbesserungen.\",\"url\":\"https://creaid-media.de/category/webdesign-conversion\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/07/Handwerker-sitzt-vor-seiner-Webseite-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Handwerker betrachtet auf einem Laptop die Startseite eines Betriebs.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-digitalisierung": {
     "title": "Digitalisierung im Betrieb: Prozesse und Technik | CreAid-Media",
@@ -1386,9 +1425,12 @@
     "family": "journal",
     "url": "archiv-digitalisierung.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/11/ki-automatisierung-unternehmen-menschliche-freigabe.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Digitalisierung – Journalarchiv\",\"description\":\"Digitalisierung im Unternehmen planen: KI-Workflows, B2B-Portale, individuelle Webentwicklung und Website-Wartung anhand konkreter Abläufe einordnen.\",\"url\":\"https://creaid-media.de/category/digitalisierung\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Digitalisierung – Journalarchiv\",\"description\":\"Digitalisierung im Unternehmen planen: KI-Workflows, B2B-Portale, individuelle Webentwicklung und Website-Wartung anhand konkreter Abläufe einordnen.\",\"url\":\"https://creaid-media.de/category/digitalisierung\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/11/ki-automatisierung-unternehmen-menschliche-freigabe.webp\",\"width\":1200,\"height\":800}}",
+    "shareImageAlt": "Auf einem Schreibtisch führen Papierkarten mit Pfeilen zu einer Karte mit einem Freigabehäkchen.",
+    "shareImageWidth": 1200,
+    "shareImageHeight": 800
   },
   "archiv-suchmaschinenoptimierung": {
     "title": "SEO-Grundlagen für lokale Dienstleister | CreAid-Media",
@@ -1401,9 +1443,12 @@
     "family": "journal",
     "url": "archiv-suchmaschinenoptimierung.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/seo-grundlagen-fuer-lokale-dienstleister-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Suchmaschinenoptimierung – Journalarchiv\",\"description\":\"SEO-Grundlagen für lokale Dienstleister: Suchintention, Unternehmensdaten, Google Maps und Website-Inhalte mit konkreten Prüfschritten abstimmen.\",\"url\":\"https://creaid-media.de/category/suchmaschinenoptimierung\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Suchmaschinenoptimierung – Journalarchiv\",\"description\":\"SEO-Grundlagen für lokale Dienstleister: Suchintention, Unternehmensdaten, Google Maps und Website-Inhalte mit konkreten Prüfschritten abstimmen.\",\"url\":\"https://creaid-media.de/category/suchmaschinenoptimierung\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/seo-grundlagen-fuer-lokale-dienstleister-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-plattform-konzeption": {
     "title": "Plattform planen: B2B-Portale und Marktplätze | CreAid-Media",
@@ -1416,9 +1461,12 @@
     "family": "journal",
     "url": "archiv-plattform-konzeption.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/marktplatz-plattform-entwickeln-so-gehts-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Plattform-Konzeption – Journalarchiv\",\"description\":\"Digitale Plattformen konzipieren: Marktplätze, B2B-Portale und individuelle Webentwicklung nach Funktionen, Rollen, Schnittstellen und Aufwand planen.\",\"url\":\"https://creaid-media.de/category/plattform-konzeption\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Plattform-Konzeption – Journalarchiv\",\"description\":\"Digitale Plattformen konzipieren: Marktplätze, B2B-Portale und individuelle Webentwicklung nach Funktionen, Rollen, Schnittstellen und Aufwand planen.\",\"url\":\"https://creaid-media.de/category/plattform-konzeption\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/marktplatz-plattform-entwickeln-so-gehts-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Laptop mit Online-Marktplatz und darüber angeordneten Symbolen für Einkauf, Zahlung und Versand.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-e-commerce": {
     "title": "E-Commerce-Ratgeber: Shop, Portal und Marktplatz | CreAid-Media",
@@ -1431,9 +1479,12 @@
     "family": "journal",
     "url": "archiv-e-commerce.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/shopware-vs-wordpress-shop-im-vergleich-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"E-Commerce – Journalarchiv\",\"description\":\"E-Commerce-Ratgeber: Onlineshop, B2B-Portal und Marktplatz vergleichen. Sortiment, Geschäftsmodell, Shopsystem und technische Voraussetzungen klären.\",\"url\":\"https://creaid-media.de/category/e-commerce\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"E-Commerce – Journalarchiv\",\"description\":\"E-Commerce-Ratgeber: Onlineshop, B2B-Portal und Marktplatz vergleichen. Sortiment, Geschäftsmodell, Shopsystem und technische Voraussetzungen klären.\",\"url\":\"https://creaid-media.de/category/e-commerce\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/shopware-vs-wordpress-shop-im-vergleich-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Zwei Laptops auf einem Tisch zeigen unterschiedliche Produktübersichten für Onlineshops.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-online-shop": {
     "title": "Onlineshop planen: Shopsystem, Aufbau und Start | CreAid-Media",
@@ -1446,9 +1497,12 @@
     "family": "journal",
     "url": "archiv-online-shop.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/05/onlineshop-erstellen-lassen-lohnt-es-sich-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Onlineshop – Journalarchiv\",\"description\":\"Onlineshop planen und starten: Eigenbau oder Agentur vergleichen, ein geeignetes Shopsystem wählen und Produktseiten, Checkout und Pflege vorbereiten.\",\"url\":\"https://creaid-media.de/category/online-shop\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Onlineshop – Journalarchiv\",\"description\":\"Onlineshop planen und starten: Eigenbau oder Agentur vergleichen, ein geeignetes Shopsystem wählen und Produktseiten, Checkout und Pflege vorbereiten.\",\"url\":\"https://creaid-media.de/category/online-shop\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/05/onlineshop-erstellen-lassen-lohnt-es-sich-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Auf einem Tisch steht ein Laptop mit Produktübersicht neben Artikeln für einen Onlineshop.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "archiv-digitales-marketing": {
     "title": "Digitales Marketing: Anzeigen, Social Media und SEO | CreAid-Media",
@@ -1461,9 +1515,12 @@
     "family": "journal",
     "url": "archiv-digitales-marketing.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/04/seo-fuer-lokale-sichtbarkeit-die-kunden-bringt-featured-1080x675.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Digitales Marketing – Journalarchiv\",\"description\":\"Digitales Marketing: Social-Media-Betreuung, Google Ads, Landingpages, lokale Kampagnen und organische Sichtbarkeit auf Ihre Geschäftsziele abstimmen.\",\"url\":\"https://creaid-media.de/category/digitales-marketing\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Digitales Marketing – Journalarchiv\",\"description\":\"Digitales Marketing: Social-Media-Betreuung, Google Ads, Landingpages, lokale Kampagnen und organische Sichtbarkeit auf Ihre Geschäftsziele abstimmen.\",\"url\":\"https://creaid-media.de/category/digitales-marketing\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/04/seo-fuer-lokale-sichtbarkeit-die-kunden-bringt-featured-1080x675.webp\",\"width\":1080,\"height\":675}}",
+    "shareImageAlt": "Hand hält ein Smartphone mit einer Karte und roten Standortmarkierungen neben einem kleinen Ladenmodell.",
+    "shareImageWidth": 1080,
+    "shareImageHeight": 675
   },
   "freelancer-oder-full-service-agentur": {
     "title": "Freelancer oder Full-Service-Agentur? Eine Entscheidungshilfe | CreAid-Media",
@@ -1825,8 +1882,11 @@
     "family": "journal",
     "url": "archiv-google-ads.html",
     "isPost": false,
-    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/11/google-ads-klicks-ohne-anfragen-kampagnenanalyse.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Google Ads – Journalarchiv\",\"description\":\"Google-Ads-Ratgeber für Unternehmen: Warum führen Klicks nicht zu Anfragen? Suchbegriffe, Conversion-Tracking und Landingpages auf Ursachen prüfen.\",\"url\":\"https://creaid-media.de/category/google-ads\",\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"CollectionPage\",\"name\":\"Google Ads – Journalarchiv\",\"description\":\"Google-Ads-Ratgeber für Unternehmen: Warum führen Klicks nicht zu Anfragen? Suchbegriffe, Conversion-Tracking und Landingpages auf Ursachen prüfen.\",\"url\":\"https://creaid-media.de/category/google-ads\",\"inLanguage\":\"de-DE\",\"primaryImageOfPage\":{\"@type\":\"ImageObject\",\"url\":\"https://creaid-media.de/assets/blog/original/2026/11/google-ads-klicks-ohne-anfragen-kampagnenanalyse.webp\",\"width\":1200,\"height\":800}}",
+    "shareImageAlt": "Eine Hand markiert einen Ausdruck mit Kampagnendiagrammen neben einer leeren Ablage.",
+    "shareImageWidth": 1200,
+    "shareImageHeight": 800
   }
 }
