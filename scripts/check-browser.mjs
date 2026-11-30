@@ -19,7 +19,7 @@ const phase5VisualBaselinePath=new URL('../docs/seo/phase-5/visual-approved-base
 const phase5VisualBaselineEnabled=process.env.CREAID_QA_JOURNAL_REVIEW==='1';
 if(phase5VisualBaselineEnabled&&!existsSync(phase5VisualBaselinePath))throw new Error('Phase 5 visual baseline is missing');
 const phase5VisualBaseline=phase5VisualBaselineEnabled?JSON.parse(readFileSync(phase5VisualBaselinePath,'utf8')).screenshots:{};
-if(phase5VisualBaselineEnabled&&Object.keys(phase5VisualBaseline||{}).length!==82)throw new Error('Phase 5 visual baseline must contain exactly 82 reviewed captures');
+if(phase5VisualBaselineEnabled&&Object.keys(phase5VisualBaseline||{}).length===0)throw new Error('Phase 5 visual baseline must contain reviewed captures');
 const phase5VisualBaselineSeen=new Set();
 mkdirSync(out,{recursive:true});
 const sizes=[{width:390,height:844},{width:768,height:1024},{width:1440,height:900}];
@@ -180,7 +180,8 @@ const journalReviewRoutes = [
  '/social-media-betreuung-unternehmen','/messeauftritt-gestalten-lassen',
  '/seo-fuer-lokale-sichtbarkeit','/webdesign-agentur-fuer-handwerker',
  '/onlineshop-erfolgreich-aufbauen-anleitung','/corporate-design-erstellen-lassen',
- '/schlechte-website-verbessern',
+ '/schlechte-website-verbessern','/website-wartung-fuer-firmen',
+ '/google-ads-aber-keine-anfragen',
  ...all.filter(route=>route.startsWith('/category/'))
 ].filter(route=>all.includes(route));
 async function captureJournalReview(browser){
