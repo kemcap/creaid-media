@@ -149,7 +149,7 @@
   },
   "google-ads-aber-keine-anfragen": {
     "title": "Google Ads, aber keine Anfragen? Ursachen prüfen | CreAid-Media",
-    "description": "Google Ads bringen Klicks, aber keine Anfragen? Prüfen Sie Suchbegriffe, Conversion-Tracking und Landingpage, bevor Sie Budget oder Gebote ändern.",
+    "description": "Google Ads bringen Klicks, aber keine Anfragen? Prüfen Sie Suchbegriffe, Anzeigenversprechen, Zielseite und Tracking, bevor Sie das Budget erhöhen.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/google-ads-aber-keine-anfragen",
@@ -158,9 +158,9 @@
     "family": "journal",
     "url": "google-ads-aber-keine-anfragen.html",
     "isPost": true,
-    "shareImage": "https://creaid-media.de/assets/blog/original/2026/07/kampagnen-landingpage-fokus-handwerker-1024x683.webp",
+    "shareImage": "https://creaid-media.de/assets/blog/original/2026/11/google-ads-klicks-ohne-anfragen-kampagnenanalyse.webp",
     "ogType": "article",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Google Ads: Klicks, aber keine Anfragen? Ursachen prüfen\",\"description\":\"Google Ads bringen Klicks, aber keine Anfragen? Prüfen Sie Suchbegriffe, Conversion-Tracking und Landingpage, bevor Sie Budget oder Gebote ändern.\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/google-ads-aber-keine-anfragen\"},\"url\":\"https://creaid-media.de/google-ads-aber-keine-anfragen\",\"image\":\"https://creaid-media.de/assets/blog/original/2026/07/kampagnen-landingpage-fokus-handwerker-1024x683.webp\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/ueber-uns\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"datePublished\":\"2026-04-10\",\"articleSection\":\"Marketing & SEO\",\"dateModified\":\"2026-11-30\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Google Ads: Klicks, aber keine Anfragen? Ursachen prüfen\",\"description\":\"Google Ads bringen Klicks, aber keine Anfragen? Prüfen Sie Suchbegriffe, Anzeigenversprechen, Zielseite und Tracking, bevor Sie das Budget erhöhen.\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/google-ads-aber-keine-anfragen\"},\"url\":\"https://creaid-media.de/google-ads-aber-keine-anfragen\",\"image\":\"https://creaid-media.de/assets/blog/original/2026/11/google-ads-klicks-ohne-anfragen-kampagnenanalyse.webp\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/ueber-uns\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"datePublished\":\"2026-04-10\",\"articleSection\":\"Marketing & SEO\",\"dateModified\":\"2026-11-30\"}"
   },
   "google-ads-social-media": {
     "title": "Google Ads-Agentur & Social-Media-Kampagnen | CreAid-Media",
