@@ -87,3 +87,15 @@ Sieben neu erzeugte Symbolbilder ergänzen die Artikel zur Website für kleine U
 Die bestehende [Search-Console-Abfrage 46469071710](https://github.com/kemcap/creaid-media/actions/runs/46469071710), Artefakt 15402683275, enthält Suchanfragen und Zielseiten für Deutschland (Websuche) bis 27.11.2026. In 28 Tagen gab es 28 Query-/Page-Zeilen für 13 Journalartikel und 142 Impressionen, in 90 Tagen 60 Zeilen für 18 Artikel und 794 Impressionen. Für die 20 Archive wurden in beiden Berichtszeiträumen keine Query-/Page-Zeilen ausgegeben. Der 90-Tage-Bericht enthält für „webdesign agentur für handwerker“ ein Zuordnungssignal mit zehn Impressionen auf dem Auswahlratgeber. Er zeigt keine zwei konkurrierenden URLs. Der Ratgeber verweist jetzt im Fließtext auf die primäre Leistungsseite. Die bestehenden Titel, Canonicals und URL-Zuordnungen bleiben erhalten. Erneute Auswertung nach einem späteren Crawl.
 
 Die Browser-Matrix [46508573553](https://github.com/kemcap/creaid-media/actions/runs/46508573553) lieferte 628 Renderings, keine Funktions- oder Layoutfehler und 85 von 85 exakten Referenztreffern. Ihr Fehlerstatus kam aus sichtbaren Textänderungen gegenüber der unveränderlichen PR-Basis. Die vier Aufnahmen zu Maps und Handwerk wurden in `7c84620` dokumentiert. Aus Artefakt 15422860994 wurden die 20 übrigen abweichenden Tablet-/Desktop-Aufnahmen einzeln mit der Basis verglichen und ihre exakten Prüfsummen gespeichert. Die Differenzen lagen in den bewusst neu geschriebenen Einleitungen. Die Funktions-, Layout- und Schwellenprüfungen bleiben aktiv. Phase-1-Live-QA zu `7c84620` scheiterte zunächst an einem fehlgeschlagenen Abruf einer bestehenden Weiterleitung und bestand bei erneuter Ausführung.
+
+## Bildserien für B2B-Portal, Webdesign-Angebot, KI, Logo und Produktfilm
+
+| Artikel | Bildfunktionen |
+| --- | --- |
+| B2B-Portal | Nachbestellung, Abgleich von Artikelstammdaten, manuelle Klärung einer unterbrochenen Übergabe |
+| Webdesign-Agentur für kleine Unternehmen | vereinbarter Seitenumfang, Bedienelemente auf dem Smartphone, Zuständigkeit bei der Übergabe |
+| KI-Automatisierung | neues Titelmotiv zur menschlichen Freigabe, manuelle Ausnahme, vorhandenes Ablaufdiagramm, Bearbeitungszeit im Pilot |
+| Logo-Design-Agentur | Format und Material im Briefing, Größenvergleich, Vektordatei in der Produktionsprobe |
+| Produktfilm | konkreter Nutzungsschritt, Vorbereitung der Einstellungen, Ausschnitt in Hoch- und Querformat |
+
+Fünf Beiträge mit je drei unterschiedlichen Inhaltsbildern und einem Titelbild. Die neuen 1200 × 800 WebP-Motive entstanden für diesen Auftrag. Bildunterschriften kennzeichnen die generierten Inhaltsmotive als Symbolbilder. Das vorhandene, zuvor doppelt verwendete KI-Diagramm bleibt einmal im Haupttext. Neues KI-Titelbild, Kartenbild, Open Graph und BlogPosting-Bild wurden abgeglichen. Lokale Browserprüfung der fünf Artikel und des Digitalisierungsarchivs bei 390, 768 und 1440 px, einschließlich Bilddekodierung, Seitenbreite und Vorschaumetadaten. Build und Routentests bestanden. Das Inventar weist noch 72 fehlende Inhaltsbilder in 24 Beiträgen aus, davon 57 in den 19 Entwurfsquellen.
