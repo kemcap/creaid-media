@@ -33,8 +33,22 @@ for(const [url,html] of htmlByRoute){
  if(meta.isPost&&!Object.hasOwn(previewDrafts,key)){
   const posts=schemas.filter(schema=>schema?.['@type']==='BlogPosting');
   const post=posts[0];
-  if(posts.length!==1||!post.headline?.trim()||post.description!==meta.description||post.url!==meta.canonical||post.image!==meta.shareImage){
+  if(posts.length!==1||!post.headline?.trim()||post.description!==meta.description||post.url!==meta.canonical||post.image!==meta.shareImage||post.mainEntityOfPage?.['@id']!==meta.canonical){
    issues.push(url+': missing or inconsistent BlogPosting metadata');
+  }
+  const authorUrl=post?.author?.url ? new URL(post.author.url,meta.canonical) : null;
+  if(!post?.author?.name?.trim()||(authorUrl?.host==='creaid-media.de'&&!routes.has(authorUrl.pathname))){
+   issues.push(url+': missing author or unresolved local author page');
+  }
+  const titleImage=html.match(/<div class="j-article-cover">\s*(<img\b[^>]*>)/)?.[1]??'';
+  const imageAttribute=name=>titleImage.match(new RegExp('\\b'+name+'="([^"]*)"'))?.[1];
+  const graphAttribute=name=>html.match(new RegExp('<meta property="og:image:'+name+'" content="([^"]*)"'))?.[1];
+  const coverAlt=imageAttribute('alt');
+  const dimensions=[['width',meta.shareImageWidth],['height',meta.shareImageHeight]];
+  if(!meta.shareImageAlt?.trim()||!coverAlt||graphAttribute('alt')!==coverAlt||
+    dimensions.some(([name,value])=>!Number.isInteger(value)||value<=0||
+     graphAttribute(name)!==String(value)||imageAttribute(name)!==String(value))){
+   issues.push(url+': incomplete or mismatched title image sharing metadata');
   }
  }
  const shareImage=new URL(meta.shareImage,meta.canonical);
