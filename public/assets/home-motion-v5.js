@@ -26,7 +26,7 @@
   const nodes = {
     hero: { heading: $('.hero-heading'), lines: $$('.hero-heading>span'), intro: $('.hero-intro'), actions: $('.hero-actions'), axes: $('.axes'), stamp: $('.hero-stamp') },
     capabilities: { tiles: $$('.service-tile'), art: $$('.service-tile .tile-art'), active: $('.cap-active-index'), activeLabel: $('.cap-active-label'), heading: $('.cap-intro .cm-claim-h2') },
-    method: { cards: $$('.method-card'), line: $('.method-line span'), heading: $('.method-heading .cm-claim-h2') },
+    method: { track: $('#ansatz'), cards: $('.method-card'), visuals: $('.method-visual-image'), line: $('.method-line span'), heading: $('.method-heading .cm-claim-h2') },
     work: { mag: $('.work-mag'), browser: $('.work-browser'), heading: $('.work-titleline .cm-claim-h2') },
     statementContact: { statement: $('.statement-panel'), contact: $('.contact-panel'), edge: $('.statement-mask-edge') }
   };
@@ -48,8 +48,26 @@
     const n=nodes.capabilities;
     translate(n.heading,0,-12*smooth(.1,.7,clamp(p/.9)));
   }
+  // The visual stack uses the existing scroll progress, never its own scroll handler.
+  const methodMotion=window.matchMedia('(min-width:901px) and (min-height:721px) and (prefers-reduced-motion:no-preference)');
+  function syncMethodMode(){
+    nodes.method.track?.classList.toggle('cm-method-animated',methodMotion.matches);
+  }
+  syncMethodMode();
   function updateMethod(p){
     const n=nodes.method,k=clamp(p/.9);
+    if(!methodMotion.matches){
+      n.cards.forEach(el=>{opacity(el,1);translate(el);});
+      if(n.line)n.line.style.width='100%';
+      translate(n.heading);
+      return;
+    }
+    const active=k>=.635?2:k>=.385?1:0;
+    n.visuals.forEach((el,i)=>{
+      const selected=i===active;
+      el.classList.toggle('is-active',selected);
+      el.setAttribute('aria-hidden',String(!selected));
+    });
     n.cards.forEach((el,i)=>{
       const r=show(k,.05+i*.25,.22+i*.25);
       opacity(el,.08+r*.92);translate(el,0,32*(1-r),.97+.03*r);
@@ -145,7 +163,8 @@
   window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{measure();schedule()},80);},{passive:true});
   window.addEventListener('scroll',schedule,{passive:true});
   document.addEventListener('visibilitychange',()=>{if(!document.hidden){measure();schedule()}});
-  reduced.addEventListener('change',()=>{measure();schedule()});
+  reduced.addEventListener('change',()=>{syncMethodMode();measure();schedule()});
+  methodMotion.addEventListener('change',()=>{syncMethodMode();measure();schedule()});
   window.addEventListener('load',()=>{measure();schedule()});
   measure();schedule();
   // Hero Fadenkreuz: sanfte Maus-Nachführung, kurzer Touch-Impuls, niemals Pointer-Blocking.
