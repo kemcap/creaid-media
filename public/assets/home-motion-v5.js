@@ -49,7 +49,7 @@
     translate(n.heading,0,-12*smooth(.1,.7,clamp(p/.9)));
   }
   // The visual stack uses the existing scroll progress, never its own scroll handler.
-  const methodMotion=window.matchMedia('(min-width:901px) and (min-height:721px) and (prefers-reduced-motion:no-preference)');
+  const methodMotion=window.matchMedia('(min-width:901px) and (min-height:721px) and (prefers-reduced-motion:no-preference), (max-width:900px) and (min-height:530px) and (prefers-reduced-motion:no-preference)');
   function syncMethodMode(){
     nodes.method.track?.classList.toggle('cm-method-animated',methodMotion.matches);
   }
@@ -57,7 +57,7 @@
   function updateMethod(p){
     const n=nodes.method,k=clamp(p/.9);
     if(!methodMotion.matches){
-      n.cards.forEach(el=>{opacity(el,1);translate(el);});
+      n.cards.forEach(el=>{opacity(el,1);translate(el);el.style.removeProperty('--method-card-opacity');el.style.removeProperty('--method-card-transform');});
       if(n.line)n.line.style.width='100%';
       translate(n.heading);
       return;
@@ -73,6 +73,8 @@
     n.cards.forEach((el,i)=>{
       const r=show(k,.05+i*.25,.22+i*.25);
       opacity(el,.08+r*.92);translate(el,0,32*(1-r),.97+.03*r);
+      el.style.setProperty('--method-card-opacity',el.style.opacity);
+      el.style.setProperty('--method-card-transform',el.style.transform);
     });
     if(n.line) n.line.style.width=`${100*show(k,0,.86)}%`;
     translate(n.heading,0,-10*show(k,.0,.7));
@@ -143,7 +145,15 @@
     let visibleIndex=0, local=0, easingActive=false;
     tracks.forEach((t,i)=>{
       const conf=state.get(t); if(!conf)return;
-      const target=clamp((window.scrollY-conf.top)/conf.duration);
+      // Approach can change height when switching viewport or motion mode.
+      // Measure this scene against its actual sticky offset, not a stale
+      // document position from before resize / scroll anchoring.
+      let target=clamp((window.scrollY-conf.top)/conf.duration);
+      if(t===nodes.method.track && methodMotion.matches){
+        const stage=t.querySelector('.motion-stage');
+        const top=parseFloat(getComputedStyle(stage).top)||0;
+        target=clamp((top-t.getBoundingClientRect().top)/Math.max(1,t.offsetHeight-stage.offsetHeight));
+      }
       const sample=adaptive ? adaptive.progress(t,target) : {value:target,pending:false};
       const p=sample.value;
       easingActive ||= sample.pending;

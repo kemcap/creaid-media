@@ -5,3 +5,6 @@
 - Mobil, geringe Höhe, deaktivierte Animation und ohne JS: normale Kartenfolge mit Bildern, kein abgeschnittener Inhalt.
 - Separater Browsercheck mit 1440×900, 1024×768 und 390×844; prüft sichtbare frühere Ebenen, Z-Order, tatsächliche Überlappung, umgekehrte Reihenfolge, Original-Dreispaltigkeit, Bildabmessungen und Reduced Motion. Screenshots zur manuellen Prüfung. Bestehende QA-Gates unverändert.
 - Freigabe: Erst nach tatsächlich erfolgreicher gezielter Prüfung und visueller Kontrolle zur Veröffentlichung bereit; ältere SEO-Scope-Abweichungen separat betrachten, nicht durch Lockerung beheben.
+
+## Nachtrag: Mobile Scroll-Dramaturgie
+Normale Hochformat-Handys ab 530px Höhe erhalten dieselbe gepinnte, kumulative Bild- und Textsequenz statt langer Dokumentliste. Bei sehr geringer Höhe oder Reduced Motion bleibt bewusst ein barrierefreier statischer Fallback. Fortschritt bezieht sich auf die aktuelle Track-Geometrie und den tatsächlichen Sticky-Offset. Browsercheck lädt jede Größe separat, setzt Test-Consent auf notwendig, überprüft die tatsächliche Pinning-Position, Bildüberlagerung und Textreihenfolge vorwärts/rückwärts und speichert echte Viewport-Screenshots. Vorheriger Desktop-Test endete mit Timeout; kein positives Ergebnis vorgetäuscht.
