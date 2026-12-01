@@ -18,7 +18,7 @@
     "chromium-390x844-category_handwerk_seo-handwerk": "1c1cbc859d07eebc70f70362effe5b3c6927603c1bfe480637480ed93d274cfa",
     "chromium-390x844-category_handwerk_handwerk-handwerk": "29d2e0b04f7186a5e6bd871482e4c0359842566fcbf4ff119d95b20cc6a18648",
     "chromium-390x844-category_webdesign-conversion": "784c6d6b2341cf2cfd16844f2ad5584db81fe50402f7e16533eda3f0602ead2b",
-    "chromium-390x844-category_digitalisierung": "0de69c444f32655781e4138f2eafb07d93aa6f95b51094eeb1bb1a02628134a1",
+    "chromium-390x844-category_digitalisierung": "2e1c9bd68fad8e032c8288415130c880ce81b7d0daaced81a8df625768fbaf5a",
     "chromium-390x844-category_suchmaschinenoptimierung": "41a9a02b05611646fb6850784a1f815d8abdd46450ca11f86b95220575aa5ecb",
     "chromium-390x844-category_plattform-konzeption": "56565faa7d409d40f562d10d1568bfbaf8a963187c5b4f5b7e6d197f850e9d15",
     "chromium-390x844-category_e-commerce": "dea1bbe448147d04facdf05bdd7967f2a10fddb1b465bfcedac16e261a3a97de",
@@ -50,7 +50,7 @@
     "chromium-768x1024-category_handwerk_seo-handwerk": "6b5700ad47f1008e61f00d9c64f932c1a3b3873c01688fe61c62de0a23fedef7",
     "chromium-768x1024-category_handwerk_handwerk-handwerk": "a53250409d67853c5a09d5c5be07485f70446e4bfd445e0da9b8effa968f017d",
     "chromium-768x1024-category_webdesign-conversion": "d234383a8af5dafec77d34d4ce6562e7229926b57359fc3e2ffb7fc8ce32b97c",
-    "chromium-768x1024-category_digitalisierung": "def94e2ab9d592a135c74cc588e393f3d4da9399d2fe7db216d738114fa0158b",
+    "chromium-768x1024-category_digitalisierung": "d2dc137eba7adab508318ca4898fae701252439a9436d358feede3958e0ae642",
     "chromium-768x1024-category_suchmaschinenoptimierung": "838fee0e106714a5ad943326ffda8acc92b24f789180e596505a416cf79a0581",
     "chromium-768x1024-category_plattform-konzeption": "54730b3e38f9df5aab126fe32d7b5abf5ec813e48c0084419658c31c5e4794ff",
     "chromium-768x1024-category_e-commerce": "043c1e44bced97e1968963247017ca3d7a339f340d6645ee2a7a574ee5f92991",
@@ -80,7 +80,7 @@
     "chromium-1440x900-category_handwerk_seo-handwerk": "2614c7188c08449218d43ca002b9e42df20646e4df553fe5c6befbb97b76db55",
     "chromium-1440x900-category_handwerk_handwerk-handwerk": "07cd2816ee2fe455207c8aad8f0492d38a45d49efae1b6cb82485415ffebdeeb",
     "chromium-1440x900-category_webdesign-conversion": "6ce39d31ee3f0cf6a8c320bb4c61e4c48bbfc3407d8bbff11068bc548e34e14a",
-    "chromium-1440x900-category_digitalisierung": "e07d5fee765fde39e0c8e6c5579e629e72cee9fb7a0daf35273e8b6f7cc61257",
+    "chromium-1440x900-category_digitalisierung": "6578a9405525088cf07c27d9f12a0a661f0b16bf9687268a817efbd6af221f63",
     "chromium-1440x900-category_suchmaschinenoptimierung": "7a5abaf0235650e5edad18c42b086365d9818a3604b6edb8c3a75c2565fa836d",
     "chromium-1440x900-category_plattform-konzeption": "3da75df8ff7f4037dba25e80f885297330ece33e56c6540a1ea3efd3b9c73a35",
     "chromium-1440x900-category_e-commerce": "d910f9d355fb2e9305495aa763f7572e3e89db16b37945c61d9a06b15099ce7b",
@@ -113,7 +113,11 @@
     "chromium-1440x900-marktplatz-plattform-entwickeln": "9b5e02125308874527454c708a062853d8cbb54a3565fb765028301dc6513b45",
     "chromium-1440x900-produktfim-erstellen-lassen": "bbe5a2ed67f5e9e10095dde7491b0f9bb16f983ed227103523a5914f0941827e",
     "chromium-1440x900-warum-corporate-design-wichtig-ist": "ecd0b918650792c59cf838ba610f0b6ea1fdba996cc801e152f3faf57c3eeae0",
-    "chromium-1440x900-wie-wirkt-corporate-design": "553255bf0acf02cefbca7726545bd234038f71fc220a8bf18405efb0f2a501a4"
+    "chromium-1440x900-wie-wirkt-corporate-design": "553255bf0acf02cefbca7726545bd234038f71fc220a8bf18405efb0f2a501a4",
+    "chromium-1440x900-ki-automatisierung-fuer-unternehmen": "0ebdcf3598d596e446db11d7fd77c5d79ae1584672157082bd5fa9964af98ead",
+    "chromium-390x844-google-maps-auffindbarkeit-verbessern": "ba703ed6c06277a61aa519010bc63b133db345149365fc25c8acb1477965d7e0",
+    "chromium-390x844-ki-automatisierung-fuer-unternehmen": "92b733d9180be26f67edabe78ec0e7f35807550da6e582e415aa50b8562a05cf",
+    "chromium-768x1024-ki-automatisierung-fuer-unternehmen": "ff76bc61de4ea2c6fdfbe5d7a293c5c68b0c7aa13fa7215c4f0216e6dfeaa38c"
   },
   "reviewedUpdates": [
     {
@@ -170,6 +174,22 @@
         "chromium-1440x900-produktfim-erstellen-lassen",
         "chromium-1440x900-warum-corporate-design-wichtig-ist",
         "chromium-1440x900-wie-wirkt-corporate-design"
+      ]
+    },
+    {
+      "sourceCommit": "118a59971940138124db88d1955fcb764b30857b",
+      "workflowRunId": 46512953321,
+      "artifactId": 15424201660,
+      "reviewedAt": "2026-12-01",
+      "scope": "KI article cover and Digitalisierungsarchiv card at three widths, plus the Google Maps heading correction at 390px",
+      "screenshots": [
+        "chromium-1440x900-category_digitalisierung",
+        "chromium-1440x900-ki-automatisierung-fuer-unternehmen",
+        "chromium-390x844-category_digitalisierung",
+        "chromium-390x844-google-maps-auffindbarkeit-verbessern",
+        "chromium-390x844-ki-automatisierung-fuer-unternehmen",
+        "chromium-768x1024-category_digitalisierung",
+        "chromium-768x1024-ki-automatisierung-fuer-unternehmen"
       ]
     }
   ]
