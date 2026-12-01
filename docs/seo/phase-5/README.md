@@ -1,6 +1,6 @@
 # Phase 5 — Journal & Content | V2.3
 
-**Aktueller Bearbeitungsstand:** Siehe [Fortsetzung und Prüfnachweise](continuation-2026-11-30.md). 43 Beiträge außerhalb der Entwurfsgruppe haben den strukturellen Mindestumfang, und alle 20 Archive haben individuell geprüfte Metadaten. Die Überprüfung der 19 Entwurfsquellen, Rechte der Bestandsmedien und Live-Abnahme bleiben offen. Die folgenden Bestandszahlen beschreiben den Ausgangsstand.
+**Aktueller Bearbeitungsstand:** Siehe [Fortsetzung und Prüfnachweise](continuation-2026-11-30.md). 43 Beiträge außerhalb der Entwurfsgruppe haben den strukturellen Mindestumfang, und alle 20 Archive haben individuell geprüfte Metadaten. Für alle 19 Entwürfe sind geschützte Arbeitsfassungen aus dem vorhandenen Import erstellt. Der Abgleich mit dem aktuellen WordPress-Stand, Rechte älterer Medien und die Abnahme auf der öffentlichen Vorschau bleiben offen. Die folgenden Bestandszahlen beschreiben den Ausgangsstand.
 
 Basis bf73a1ceac062668d3f652d73b04e298cb0a02dc, production Phase 4 successful. Scope: 62 articles / 20 archives. Blog-Optimizer V2.3 Option 2, mode A, complete inventory before editorial rollout. No new visual DNA assumed approved.
 ## First tranche (not release-ready)
