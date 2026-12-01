@@ -26,7 +26,7 @@
   const nodes = {
     hero: { heading: $('.hero-heading'), lines: $$('.hero-heading>span'), intro: $('.hero-intro'), actions: $('.hero-actions'), axes: $('.axes'), stamp: $('.hero-stamp') },
     capabilities: { tiles: $$('.service-tile'), art: $$('.service-tile .tile-art'), active: $('.cap-active-index'), activeLabel: $('.cap-active-label'), heading: $('.cap-intro .cm-claim-h2') },
-    method: { track: $('#ansatz'), cards: $('.method-card'), visuals: $('.method-visual-image'), line: $('.method-line span'), heading: $('.method-heading .cm-claim-h2') },
+    method: { track: $('#ansatz'), cards: $$('.method-card'), visuals: $$('.method-visual-image'), line: $('.method-line span'), heading: $('.method-heading .cm-claim-h2') },
     work: { mag: $('.work-mag'), browser: $('.work-browser'), heading: $('.work-titleline .cm-claim-h2') },
     statementContact: { statement: $('.statement-panel'), contact: $('.contact-panel'), edge: $('.statement-mask-edge') }
   };

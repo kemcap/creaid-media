@@ -7,6 +7,8 @@ import {chromium} from 'playwright';
 export async function checkHomeApproach(page,base,out='qa-results'){
   mkdirSync(out,{recursive:true});
   await page.context().addInitScript(()=>{try{if(!localStorage.getItem('creaid-consent-v1'))localStorage.setItem('creaid-consent-v1',JSON.stringify({version:1,analytics:false,time:Date.now()}));}catch{}});
+  const pageErrors=[];
+  page.on('pageerror',error=>{pageErrors.push(error.message);console.error('Browser error:',error.message)});
   const section=page.locator('#ansatz');
   const inline=section.locator('.method-inline-image');
   const stack=section.locator('.method-visual-image');
@@ -17,8 +19,11 @@ export async function checkHomeApproach(page,base,out='qa-results'){
     const response=await page.goto(base+'/',{waitUntil:'load'});
     assert.ok(response?.ok(),'Homepage response');
     await page.evaluate(()=>document.fonts.ready);
-    await page.waitForFunction(()=>document.querySelector('#ansatz').classList.contains('cm-method-animated'));
-    await page.waitForFunction(()=>document.querySelector('#ansatz .method-visual-image').style.opacity==='1');
+    try{
+      await page.waitForFunction(()=>document.querySelector('#ansatz').classList.contains('cm-method-animated'));
+      await page.waitForFunction(()=>document.querySelector('#ansatz .method-visual-image').style.opacity==='1');
+    }catch(error){console.error('Approach initialization',width,height,pageErrors);throw error;}
+    assert.deepEqual(pageErrors,[],'No browser runtime errors');
     assert.equal(await cards.count(),3);
     assert.deepEqual(await cards.locator('h3').allTextContents(),['Diagnose.','Konzept.','Umsetzung.']);
     assert.equal(await section.locator('.method-inline-image:visible').count(),0);

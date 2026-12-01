@@ -8,3 +8,6 @@
 
 ## Nachtrag: Mobile Scroll-Dramaturgie
 Normale Hochformat-Handys ab 530px Höhe erhalten dieselbe gepinnte, kumulative Bild- und Textsequenz statt langer Dokumentliste. Bei sehr geringer Höhe oder Reduced Motion bleibt bewusst ein barrierefreier statischer Fallback. Fortschritt bezieht sich auf die aktuelle Track-Geometrie und den tatsächlichen Sticky-Offset. Browsercheck lädt jede Größe separat, setzt Test-Consent auf notwendig, überprüft die tatsächliche Pinning-Position, Bildüberlagerung und Textreihenfolge vorwärts/rückwärts und speichert echte Viewport-Screenshots. Vorheriger Desktop-Test endete mit Timeout; kein positives Ergebnis vorgetäuscht.
+
+### Fehlerbehebung nach QA a0674182
+Der Initialisierungstimeout entstand durch zwei versehentlich als Einzel-Selektoren statt Listen-Selektoren geschriebene Abfragen. Beide korrigiert; der gezielte Test erfasst nun auch JavaScript-Laufzeitfehler explizit. Erneute Prüfung erforderlich.
