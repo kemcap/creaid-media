@@ -199,7 +199,32 @@ async function interactionTests(browser){
    await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    await p.waitForFunction(()=>document.querySelector('#cm-contactbar').getBoundingClientRect().top>=-1);
   }
+  // Homepage approach: static mobile and reduced motion, desktop scroll-linked images.
   await p.setViewportSize({width:390,height:844});
+  const inlineImages=p.locator('#ansatz .method-inline-image');
+  assert.equal(await inlineImages.count(),3);
+  for(const img of await inlineImages.all()){
+    await img.scrollIntoViewIfNeeded();
+    await img.evaluate(e=>e.decode());
+    assert.ok(await img.evaluate(e=>e.naturalWidth===1000 && e.naturalHeight===1000 && e.alt.length>0 && e.getBoundingClientRect().width<=innerWidth),'Approach mobile WebP dimensions/alt');
+  }
+  assert.equal(await p.locator('#ansatz .method-visual').isVisible(),false);
+  await p.setViewportSize({width:1440,height:900});
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await p.waitForFunction(()=>document.querySelector('#ansatz').classList.contains('cm-method-animated'));
+  for(const [progress,index] of [[.10,0],[.45,1],[.78,2]]){
+    await p.evaluate(f=>{const t=document.querySelector('#ansatz'),stage=t.querySelector('.motion-stage');window.scrollTo({top:scrollY+t.getBoundingClientRect().top+f*(t.offsetHeight-stage.offsetHeight),behavior:'instant'});},progress);
+    await p.waitForFunction(i=>document.querySelector('#ansatz .method-visual-image.is-active')?.dataset.methodImage===String(i),index);
+    const active=p.locator('#ansatz .method-visual-image.is-active');
+    assert.equal(await active.count(),1);
+    await active.evaluate(e=>e.decode());
+    assert.ok(await active.evaluate(e=>e.naturalWidth===1000 && Math.abs(e.getBoundingClientRect().width-e.getBoundingClientRect().height)<1),'Desktop square approach visual');
+  }
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.waitForFunction(()=>!document.querySelector('#ansatz').classList.contains('cm-method-animated'));
+  assert.equal(await p.locator('#ansatz .method-inline-image:visible').count(),3);
+  await p.setViewportSize({width:390,height:844});
+  await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const toggle=p.locator('#cm-menu-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.equal(await p.locator('#cm-primary-nav > *').first().evaluate(e=>getComputedStyle(e).animationName),'none','Mobile navigation reduced motion');
   await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await p.evaluate(()=>document.activeElement.id),'cm-menu-toggle');

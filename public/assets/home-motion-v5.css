@@ -203,3 +203,41 @@ html.cm-enhanced .work-gallery.is-revealed .work-browser {
 
 /* Circular Reveal: no blurred edge, no glow. */
 .statement-contact-stage .statement-mask-edge{display:none}
+
+/* Homepage approach — approved square WebP series; static fallback first. */
+#ansatz .method-visual{display:none}
+#ansatz .method-inline-image{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;margin-top:16px;border-radius:4px}
+#ansatz:not(.cm-method-animated){height:auto!important;min-height:0!important}
+#ansatz:not(.cm-method-animated) .motion-stage{position:relative;top:auto;height:auto!important;min-height:0!important;overflow:visible;contain:none}
+#ansatz:not(.cm-method-animated) .method-layout{height:auto;min-height:0;padding:var(--cm-space,48px) 0 76px}
+#ansatz:not(.cm-method-animated) .method-line{margin-top:24px;flex:none}
+#ansatz:not(.cm-method-animated) .method-line span{width:100%}
+#ansatz:not(.cm-method-animated) .method-cards{flex:none;gap:18px}
+#ansatz:not(.cm-method-animated) .method-card{display:block;min-height:0;padding:16px 0!important;border-left:0!important;border-top:1px solid #c9c1c1;opacity:1!important;transform:none!important}
+#ansatz:not(.cm-method-animated) .method-glyph{float:right;min-height:0}
+#ansatz:not(.cm-method-animated) .method-card p{font-size:14px;line-height:1.5}
+#ansatz:not(.cm-method-animated) .method-heading p{display:block}
+@media(max-width:900px){
+ #ansatz:not(.cm-method-animated) .method-cards{grid-template-columns:1fr;gap:20px}
+ #ansatz:not(.cm-method-animated) .method-inline-image{max-width:480px}
+}
+@media(min-width:901px) and (min-height:721px) and (prefers-reduced-motion:no-preference){
+ #ansatz.cm-method-animated .method-layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto 2px minmax(0,1fr);column-gap:clamp(24px,4vw,64px);row-gap:clamp(8px,1.3vh,14px);padding-top:clamp(108px,13vh,140px);padding-bottom:64px;align-content:stretch}
+ #ansatz.cm-method-animated .method-overline{grid-column:1;grid-row:1}
+ #ansatz.cm-method-animated .method-heading{grid-column:1;grid-row:2;display:block;margin:0}
+ #ansatz.cm-method-animated .method-heading :is(h2:not(:where(.cm-semantic-heading)),.cm-claim-h2){font-size:clamp(38px,min(4.4vw,6.7vh),70px);line-height:1.02}
+ #ansatz.cm-method-animated .method-heading p{margin:8px 0 0;max-width:420px;font-size:14px;line-height:1.45}
+ #ansatz.cm-method-animated .method-line{grid-column:1;grid-row:3;margin:0;align-self:start}
+ #ansatz.cm-method-animated .method-cards{grid-column:1;grid-row:4;display:grid;grid-template-columns:1fr;grid-template-rows:repeat(3,minmax(0,1fr));align-items:stretch;min-height:0;gap:0}
+ #ansatz.cm-method-animated .method-card{display:grid;grid-template-columns:minmax(0,1fr) 40px;grid-template-rows:auto auto auto;align-content:center;min-height:0;padding:6px 0;border-left:0}
+ #ansatz.cm-method-animated .method-card+.method-card{border-top:1px solid #c7c0be;padding-left:0}
+ #ansatz.cm-method-animated .method-count{grid-column:1;grid-row:1}
+ #ansatz.cm-method-animated .method-glyph{grid-column:2;grid-row:1 / span 2;min-height:0;align-self:center;font-size:28px}
+ #ansatz.cm-method-animated .method-card h3{grid-column:1;grid-row:2;font-size:clamp(26px,3vw,42px);margin:3px 0}
+ #ansatz.cm-method-animated .method-card p{grid-column:1 / -1;grid-row:3;font-size:13px;line-height:1.4}
+ #ansatz.cm-method-animated .method-card p br{display:none}
+ #ansatz.cm-method-animated .method-inline-image{display:none}
+ #ansatz.cm-method-animated .method-visual{display:block;position:relative;grid-column:2;grid-row:1 / 5;align-self:center;justify-self:end;width:min(100%,calc(100vh - 220px),540px);width:min(100%,calc(100dvh - 220px),540px);aspect-ratio:1;overflow:hidden;background:#420915;border-radius:4px;isolation:isolate}
+ #ansatz.cm-method-animated .method-visual-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateX(12px) scale(1.025);transition:opacity .45s ease,transform .55s var(--ease);pointer-events:none}
+ #ansatz.cm-method-animated .method-visual-image.is-active{opacity:1;transform:none;z-index:1}
+}
