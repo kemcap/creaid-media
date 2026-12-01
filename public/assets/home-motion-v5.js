@@ -62,11 +62,13 @@
       translate(n.heading);
       return;
     }
-    const active=k>=.635?2:k>=.385?1:0;
+    // Each incoming print sits above the earlier prints. The same continuous
+    // progress controls entry AND reversal; earlier pictures never fade out.
     n.visuals.forEach((el,i)=>{
-      const selected=i===active;
-      el.classList.toggle('is-active',selected);
-      el.setAttribute('aria-hidden',String(!selected));
+      const r=i===0?1:show(k,.05+i*.25,.22+i*.25);
+      opacity(el,r);
+      translate(el,(1-r)*34,(1-r)*-18,.96+.04*r,[-7,-1,6][i]);
+      el.setAttribute('aria-hidden',String(r<.05));
     });
     n.cards.forEach((el,i)=>{
       const r=show(k,.05+i*.25,.22+i*.25);
