@@ -37,7 +37,7 @@
     "chromium-768x1024-social-media-betreuung-unternehmen": "e5d3162ec8913acf8c3dd39a8cf6a1e13ad7b8332689b0af29c4b052dc1801b4",
     "chromium-768x1024-webdesign-fuer-arztpraxen": "37d1a962818c01b6aaa8c89c2a46164451386c317f2bfb05025262cf78a229e2",
     "chromium-768x1024-webdesign-outsourcing-deutschland": "d4edcd288ebd01c333935010e120988823cc4bce16c75e602294726364bad839",
-    "chromium-768x1024-category_corporate-design": "62e85aa8998ff04b7cc757c50940be1f85a666c349cb2b83982232445780ae0f",
+    "chromium-768x1024-category_corporate-design": "b6ad6402a6a160fe44b0524e534a3de8c34b8088b7392d73934509d59f10b7d4",
     "chromium-768x1024-category_branding": "0ecf0b570b848d336cf11521c7a92b3a69849b9f112fec3fe5f68786386001eb",
     "chromium-768x1024-category_seo": "ccf8316fc8dd71a24119acafc9850b2ed8b2504d84b05541cc9b889df96f2527",
     "chromium-768x1024-category_lokales-marketing": "8dcaa9cff4303e98dca93fff49ba960d7600350f34812e146d6b931e41dc85a6",
@@ -67,7 +67,7 @@
     "chromium-1440x900-social-media-betreuung-unternehmen": "ec13da2e8b06549839cda47da11dd587fa6ae92f426d270c9d2493d63a60a585",
     "chromium-1440x900-webdesign-fuer-arztpraxen": "6851dfee66a146ca577822a06370ae46c119390daf7f38a65b99de88b97e1e4c",
     "chromium-1440x900-webdesign-outsourcing-deutschland": "e1608dc53a2d81487c8ecf2c3baafec2eeb9fb6898c4505bc47abc877ae15fa8",
-    "chromium-1440x900-category_corporate-design": "c4200b3d0c5622eb70b4f32714095dc40acead8d14b40394521e2f49160f1ace",
+    "chromium-1440x900-category_corporate-design": "2942d095e04dba7dc7598e9c0b4805011071ab50e3da1f5e2e4eb83a2b83ac03",
     "chromium-1440x900-category_branding": "20d550f756129c8ba431f115f6c43c14ed55093d1500f0409a3103bd5add17ed",
     "chromium-1440x900-category_seo": "1976ed17807f173849c33540d5e9ad0b4a2eb4b2640bf970ab2b3eb2021695a3",
     "chromium-1440x900-category_lokales-marketing": "8d7a23e33f5dc8baf8b9cd32409928f216cb1880b3b6ba8fb160dc6af5711226",
@@ -104,7 +104,7 @@
     "chromium-768x1024-professionelle-website-fuer-lokale-dienstleister": "30226bae60eea5f087c39e48ccd84832528c6d866ae95f20e0a569ff489c9486",
     "chromium-768x1024-warum-corporate-design-wichtig-ist": "3579e1b927ab0698991bb03435adf23dc1de77311c99a55c96637d25256853a7",
     "chromium-768x1024-webdesign-agentur-fuer-kleine-unternehmen": "bae4a2af1b44bcb5e66272579a56f9c247484c6b9f066f0a4c1c93201803ff44",
-    "chromium-768x1024-wie-wirkt-corporate-design": "beff7d8b38e19fa1f207d45a26b793d5392c026b6ba61ab546ed023c528369ce",
+    "chromium-768x1024-wie-wirkt-corporate-design": "565464357efd3abaeae206238b25689bf4777eab86cff45229924b581bc04634",
     "chromium-1440x900-b2b-portal-entwickeln-lassen": "00abd40e7d85ad30a35c7e030fef0c00c6e7d79b9145f1440c947e39ac065312",
     "chromium-1440x900-individuelle-webentwicklung-fuer-unternehmen": "9dab719e0dd35ab6ede12dc6b2df63375a1e9c519ebaf4d329d4466f4a86d3b0",
     "chromium-1440x900-kampagne-fuer-lokale-unternehmen": "7be0f32b8d92f695f286b54e07e72714a65215e0f6b9ac80b87aa4380e9c6982",
@@ -113,11 +113,12 @@
     "chromium-1440x900-marktplatz-plattform-entwickeln": "9b5e02125308874527454c708a062853d8cbb54a3565fb765028301dc6513b45",
     "chromium-1440x900-produktfim-erstellen-lassen": "bbe5a2ed67f5e9e10095dde7491b0f9bb16f983ed227103523a5914f0941827e",
     "chromium-1440x900-warum-corporate-design-wichtig-ist": "ecd0b918650792c59cf838ba610f0b6ea1fdba996cc801e152f3faf57c3eeae0",
-    "chromium-1440x900-wie-wirkt-corporate-design": "553255bf0acf02cefbca7726545bd234038f71fc220a8bf18405efb0f2a501a4",
+    "chromium-1440x900-wie-wirkt-corporate-design": "334a377e3231c52e30cfd1178f2cf8ebe48c27461f5dd072988697a096ac1303",
     "chromium-1440x900-ki-automatisierung-fuer-unternehmen": "0ebdcf3598d596e446db11d7fd77c5d79ae1584672157082bd5fa9964af98ead",
     "chromium-390x844-google-maps-auffindbarkeit-verbessern": "ba703ed6c06277a61aa519010bc63b133db345149365fc25c8acb1477965d7e0",
     "chromium-390x844-ki-automatisierung-fuer-unternehmen": "92b733d9180be26f67edabe78ec0e7f35807550da6e582e415aa50b8562a05cf",
-    "chromium-768x1024-ki-automatisierung-fuer-unternehmen": "ff76bc61de4ea2c6fdfbe5d7a293c5c68b0c7aa13fa7215c4f0216e6dfeaa38c"
+    "chromium-768x1024-ki-automatisierung-fuer-unternehmen": "ff76bc61de4ea2c6fdfbe5d7a293c5c68b0c7aa13fa7215c4f0216e6dfeaa38c",
+    "chromium-390x844-wie-wirkt-corporate-design": "798cb74196799bc3abf040b77c1ca74031710477a2c621ebbd700a9aac67e5da"
   },
   "reviewedUpdates": [
     {
@@ -190,6 +191,20 @@
         "chromium-390x844-ki-automatisierung-fuer-unternehmen",
         "chromium-768x1024-category_digitalisierung",
         "chromium-768x1024-ki-automatisierung-fuer-unternehmen"
+      ]
+    },
+    {
+      "sourceCommit": "d940e4391bfca25dad55093661687cece4f80bb3",
+      "workflowRunId": 46603605077,
+      "artifactId": 15464514242,
+      "reviewedAt": "2026-12-01",
+      "scope": "Corporate Design article cover at three widths and its archive card at 768 and 1440 px",
+      "screenshots": [
+        "chromium-390x844-wie-wirkt-corporate-design",
+        "chromium-768x1024-wie-wirkt-corporate-design",
+        "chromium-768x1024-category_corporate-design",
+        "chromium-1440x900-wie-wirkt-corporate-design",
+        "chromium-1440x900-category_corporate-design"
       ]
     }
   ]
