@@ -38,7 +38,7 @@
     if(event.pointerType==='touch') input.touchUntil=now()+400;
   },{passive:true});
 
-  function progress(element,target) {
+  function progress(element,target,profile) {
     target=clamp(Number(target)||0,0,1);
     const t=now();
     let current=positions.get(element);
@@ -47,18 +47,26 @@
       positions.set(element,current);
       return {value:target,pending:false};
     }
-    const dt=clamp(t-current.time,1,64);
+    const elapsed=t-current.time;
+    const dt=clamp(elapsed,1,64);
     current.time=t;
-    const hasWheel=t-input.wheelAt<430;
+    // Homepage pinning: allow a bounded easing tail, not a hard snap at 430ms.
+    // A suspended tab or stale frame must still catch up immediately.
+    const soft=profile==='soft';
+    const wheelAge=t-input.wheelAt;
+    const hasWheel=wheelAge<(soft?1150:430) && (!soft||elapsed<250);
     const native=media.matches || t<input.nativeUntil || t<input.touchUntil || !hasWheel;
     if(native) {
       current.value=target;
       return {value:target,pending:false};
     }
     // Faster response to high-resolution input, gentler easing for discrete wheel steps.
-    const duration=42 + 154*input.discrete;
+    const duration=soft
+      ? 58 + 92*input.discrete
+      : 42 + 154*input.discrete;
     const weight=1-Math.exp(-dt/duration);
     current.value+= (target-current.value)*weight;
+    // Keep the last movement sub-pixel in the pinned scenes, including reverse scroll.
     if(Math.abs(target-current.value)<.0006)current.value=target;
     return {value:current.value,pending:Math.abs(target-current.value)>.0006};
   }
