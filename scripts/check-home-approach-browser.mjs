@@ -13,7 +13,7 @@ export async function checkHomeApproach(page,base,out='qa-results'){
   const inline=section.locator('.method-inline-image');
   const stack=section.locator('.method-visual-image');
   const cards=section.locator('.method-card');
-  for(const [width,height] of [[1440,900],[1024,768],[390,844],[320,568],[768,1024]]){
+  for(const [width,height] of [[1920,1080],[1440,900],[1024,768],[390,844],[320,568],[768,1024]]){
     await page.setViewportSize({width,height});
     await page.emulateMedia({reducedMotion:'no-preference'});
     const response=await page.goto(base+'/',{waitUntil:'load'});
@@ -60,7 +60,13 @@ export async function checkHomeApproach(page,base,out='qa-results'){
         assert.ok(b.z>a.z&&Math.min(a.right,b.right)>Math.max(a.x,b.x)&&Math.min(a.bottom,b.bottom)>Math.max(a.y,b.y),'Prints truly overlap in offset z-order');
         assert.ok(Math.abs(b.x-a.x)+Math.abs(b.y-a.y)>3,'Print edges visibly offset');
       }
-      if(width>900)assert.ok(state.images[0].x>=state.heading.right-1,'Stack stays beside heading');
+      if(width>900){
+        assert.ok(state.images[0].x>=state.heading.right-1,'Stack stays beside heading');
+        const size=await stack.first().evaluate(e=>e.offsetWidth);
+        const minimum=width>=1920?410:width>=1440?330:235;
+        assert.ok(size>=minimum,'Desktop artwork must be visibly larger: '+size+'px at '+width+'×'+height);
+        assert.ok(state.images.slice(0,count).every(i=>i.x>=state.stage.x&&i.right<=state.stage.right&&i.y>=state.stage.y),'Artwork stays within stage');
+      }
       assert.ok(state.cards.every(c=>c.bottom<=state.stage.bottom-10),'Lower card area is not clipped');
       for(const img of (await stack.all()).slice(0,count)){await img.evaluate(e=>e.decode());assert.ok(await img.evaluate(e=>e.naturalWidth===1000&&e.naturalHeight===1000),'Desktop/mobile image decoded');}
       if(progress===.22||progress===.46||progress===.74)await page.screenshot({path:join(out,'approach-'+width+'-'+count+'.png'),animations:'disabled'});
