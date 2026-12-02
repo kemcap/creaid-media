@@ -188,8 +188,13 @@ for(const [key,p] of Object.entries(pageMeta)){
   if(p.isPost){
     assert.ok(postIndex.some(x=>x.slug===key));
     if(Object.hasOwn(previewDrafts,key)){
-      assert.ok(html.includes('WORDPRESS-ENTWURF')&&html.includes('<h2'));
-      assert.equal(p.structuredData,undefined);
+      // Source-import provenance is not publication status. Follow the explicitly
+      // approved status in postsIndex, as the journal template already does.
+      const published=postIndex.find(entry=>entry.slug===key)?.status==='published';
+      assert.ok(html.includes('<h2'),key+' missing editorial headings');
+      assert.equal(html.includes('WORDPRESS-ENTWURF'),!published,key+' draft label differs from publication status');
+      if(published) assert.equal(JSON.parse(p.structuredData)['@type'],'BlogPosting');
+      else assert.equal(p.structuredData,undefined);
     }else assert.equal(JSON.parse(p.structuredData)['@type'],'BlogPosting');
   }
 }

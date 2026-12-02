@@ -7,9 +7,9 @@ import { canonicalPageLinks } from './scripts/canonical-page-links.mjs';
 
 export default function (eleventyConfig) {
   const releaseReview = process.env.CREAID_RELEASE_REVIEW === '1';
-  const draftKeys = releaseReview
-    ? new Set(Object.keys(JSON.parse(readFileSync(new URL('./src/_data/wordpressPreviewDrafts.json', import.meta.url), 'utf8'))))
-    : new Set();
+  const publishedKeys = new Set(JSON.parse(readFileSync(new URL('./src/_data/postsIndex.json', import.meta.url), 'utf8')).filter(post => post.status === 'published').map(post => post.slug));
+  const draftKeys = new Set(Object.keys(JSON.parse(readFileSync(new URL('./src/_data/wordpressPreviewDrafts.json', import.meta.url), 'utf8'))).filter(key => !publishedKeys.has(key)));
+  eleventyConfig.addFilter('isUnreleasedJournalImport', key => draftKeys.has(key));
   eleventyConfig.addGlobalData('releaseReview', releaseReview);
   eleventyConfig.addFilter('releaseJournal', (posts) => releaseReview ? posts.filter((post) => !draftKeys.has(post.slug)) : posts);
   eleventyConfig.addFilter('releaseLinks', (links) => releaseReview && links

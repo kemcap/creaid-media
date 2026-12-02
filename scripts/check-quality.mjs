@@ -4,6 +4,7 @@ import {routeFiles,redirects} from './routes.mjs';
 const read=p=>readFileSync(p,'utf8');
 const data=JSON.parse(read('src/_data/pages.json'));
 const previewDrafts=JSON.parse(read('src/_data/wordpressPreviewDrafts.json'));
+const publishedImports=new Set(JSON.parse(read('src/_data/postsIndex.json')).filter(post=>post.status==='published').map(post=>post.slug));
 const editorialLinks=JSON.parse(read('src/_data/editorialLinks.json'));
 const aliases=new Map(redirects);
 const routes=new Map(Object.entries(routeFiles));
@@ -30,7 +31,7 @@ for(const [url,html] of htmlByRoute){
  const schemas=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(([,value])=>{
   try{return [JSON.parse(value)];}catch{issues.push(url+': invalid JSON-LD');return [];}
  });
- if(meta.isPost&&!Object.hasOwn(previewDrafts,key)){
+ if(meta.isPost&&(!Object.hasOwn(previewDrafts,key)||publishedImports.has(key))){
   const posts=schemas.filter(schema=>schema?.['@type']==='BlogPosting');
   const post=posts[0];
   if(posts.length!==1||!post.headline?.trim()||post.description!==meta.description||post.url!==meta.canonical||post.image!==meta.shareImage||post.mainEntityOfPage?.['@id']!==meta.canonical){

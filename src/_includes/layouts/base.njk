@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/creaid-favicon.png">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   {% if meta.themeColor %}<meta name="theme-color" content="{{ meta.themeColor | escape }}">{% endif %}
   <title>{{ meta.title | escape }}</title>
@@ -16,13 +17,23 @@
   <meta property="og:title" content="{{ meta.title | escape }}">
   <meta property="og:description" content="{{ meta.description | escape }}">
   <meta property="og:url" content="{{ meta.canonical | escape }}">
-  <meta property="og:image" content="{{ meta.shareImage | escape }}">
-  {% if meta.shareImageAlt %}<meta property="og:image:alt" content="{{ meta.shareImageAlt | escape }}">{% endif %}
-  {% if meta.shareImageWidth and meta.shareImageHeight %}
+  {% set brandThumbnail = not meta.isPost and meta.shareImage == 'https://creaid-media.de/assets/creaid-media-logo.webp' %}
+  {% set socialImage = 'https://creaid-media.de/assets/creaid-social-thumbnail.png' if brandThumbnail else meta.shareImage %}
+  <meta property="og:image" content="{{ socialImage | escape }}">
+  {% if brandThumbnail %}
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CreAid-Media – magentafarbenes Kreislogo">
+  {% endif %}
+  {% if not brandThumbnail and meta.shareImageAlt %}<meta property="og:image:alt" content="{{ meta.shareImageAlt | escape }}">{% endif %}
+  {% if not brandThumbnail and meta.shareImageWidth and meta.shareImageHeight %}
   <meta property="og:image:width" content="{{ meta.shareImageWidth | escape }}">
   <meta property="og:image:height" content="{{ meta.shareImageHeight | escape }}">
   {% endif %}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{{ socialImage | escape }}">
+  {% if brandThumbnail %}<meta name="twitter:image:alt" content="CreAid-Media – magentafarbenes Kreislogo">{% endif %}
   <script src="/assets/tracking-engine.js"></script>
   <link rel="stylesheet" href="/assets/fonts.css">
   <script defer src="/assets/adaptive-scroll.js"></script>

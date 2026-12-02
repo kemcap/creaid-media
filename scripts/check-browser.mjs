@@ -6,6 +6,7 @@ import {chromium,firefox,webkit} from 'playwright';
 import pixelmatch from 'pixelmatch';
 import {PNG} from 'pngjs';
 import {routeFiles} from './routes.mjs';
+import {checkHomeApproach} from './check-home-approach-browser.mjs';
 
 const base=process.env.CREAID_QA_URL||'http://127.0.0.1:8080';
 const reference=process.env.CREAID_QA_BASELINE||'';
@@ -277,7 +278,10 @@ async function interactionTests(browser){
    await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
    await p.waitForFunction(()=>document.querySelector('#cm-contactbar').getBoundingClientRect().top>=-1);
   }
+  await checkHomeApproach(p,base,out);
+  await p.emulateMedia({reducedMotion:'reduce'});
   await p.setViewportSize({width:390,height:844});
+  await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   const toggle=p.locator('#cm-menu-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
   assert.equal(await p.locator('#cm-primary-nav > *').first().evaluate(e=>getComputedStyle(e).animationName),'none','Mobile navigation reduced motion');
   await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await p.evaluate(()=>document.activeElement.id),'cm-menu-toggle');
