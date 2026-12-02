@@ -154,7 +154,11 @@
         const top=parseFloat(getComputedStyle(stage).top)||0;
         target=clamp((top-t.getBoundingClientRect().top)/Math.max(1,t.offsetHeight-stage.offsetHeight));
       }
-      const sample=adaptive ? adaptive.progress(t,target) : {value:target,pending:false};
+      const pinnedScene=t===nodes.method.track&&methodMotion.matches
+        || t.classList.contains('track-statement-contact')&&t.offsetHeight>(t.querySelector('.motion-stage')?.offsetHeight||innerHeight)+1;
+      const sample=adaptive
+        ? (pinnedScene ? adaptive.progress(t,target,'soft') : adaptive.progress(t,target))
+        : {value:target,pending:false};
       const p=sample.value;
       easingActive ||= sample.pending;
       const type=t.querySelector('[data-scene]')?.dataset.scene;

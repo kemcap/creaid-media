@@ -223,10 +223,12 @@ html.cm-enhanced .work-gallery.is-revealed .work-browser {
 #ansatz.cm-method-animated .method-visual-image:nth-child(2){--method-x:10%;--method-y:9%;--method-angle:-1deg;--method-z:2}
 #ansatz.cm-method-animated .method-visual-image:nth-child(3){--method-x:17%;--method-y:13%;--method-angle:6deg;--method-z:3}
 @media(min-width:901px) and (min-height:721px) and (prefers-reduced-motion:no-preference){
- #ansatz.cm-method-animated .method-upper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.55fr);align-items:center;column-gap:clamp(20px,3vw,48px);flex:1;min-height:0;margin-top:10px;margin-bottom:10px}
+ #ansatz.cm-method-animated .method-upper{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.72fr);align-items:center;column-gap:clamp(20px,3vw,48px);flex:1;min-height:0;margin-top:10px;margin-bottom:10px}
  #ansatz.cm-method-animated .method-heading{display:block;margin:0}
  #ansatz.cm-method-animated .method-heading p{max-width:440px;margin:14px 0 0}
- #ansatz.cm-method-animated .method-visual{justify-self:end;align-self:center;width:min(100%,32vh,390px);width:min(100%,32dvh,390px)}
+ /* Increase desktop artwork without encroaching on the original card row.
+    The 325px reserve covers the bottom padding, cards, overline and gaps. */
+ #ansatz.cm-method-animated .method-visual{justify-self:end;align-self:center;width:min(100%,calc(100vh - clamp(125px,15vh,160px) - 325px),540px);width:min(100%,calc(100dvh - clamp(125px,15dvh,160px) - 325px),540px)}
 }
 @media(max-width:900px) and (min-height:530px) and (prefers-reduced-motion:no-preference){
  /* Restore pinned motion on portrait mobile rather than stacking full-size
