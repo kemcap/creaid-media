@@ -29,7 +29,8 @@ assert.equal(indexedRoutes.size, locs.length, 'Duplicate sitemap route');
 for (const path of legalPages) assert.ok(!indexedRoutes.has(path), 'Legal page requires individual indexation approval: ' + path);
 
 const allowed = new Set([...indexedRoutes, ...legalPages]);
-const drafts = new Set(Object.keys(readJson('wordpressPreviewDrafts')));
+const publishedKeys = new Set(readJson('postsIndex').filter(post => post.status === 'published').map(post => post.slug));
+const drafts = new Set(Object.keys(readJson('wordpressPreviewDrafts')).filter(key => !publishedKeys.has(key)));
 for (const [path, file] of Object.entries(routeFiles)) {
   if (drafts.has(file.replace(/\.html$/, '')) || path === '/projekt-detail') {
     assert.ok(!allowed.has(path), 'Unreleased page included in production review: ' + path);
