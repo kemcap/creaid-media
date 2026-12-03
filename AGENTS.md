@@ -15,3 +15,10 @@ Aktuellen Branch, offene PRs, betroffene Quellen und Vorschau prüfen. Bestehend
 Freigegebene CSS-Komponenten aus public/assets/brand-motion.css verwenden. Änderungen an der kanonischen CSS-Quelle im HTML-Guide vornehmen, Asset entsprechend synchronisieren und node scripts/check-brand-motion.mjs ausführen. Keine neuen Varianten ohne Freigabe. Bestehende Headline-Signatur bleibt eigenständig. Illustrationsstil ist noch nicht final; keine Serienumstellung von Bildern.
 
 npm run verify; Browser-Matrix im PR ausführen und Änderungen auf Desktop/Mobil prüfen. Keine Produktionsveröffentlichung ohne separate Freigabe. main deployt automatisch zur Vorschau; Merge erst nach Abnahme.
+
+## Deployment-Auswahl (verbindlich)
+- Der Agent entscheidet selbst; der Nutzer muss Quick oder Full nicht vorgeben. Bestehende Produktionsfreigaben bleiben verbindlich.
+- Quick: nur ausdrücklich freigegebene, eigenständige, nicht von Website-Build oder Fingerprinting abhängige Bilder/PDFs in `public/assets/signatur/`, `public/assets/downloads/` oder `public/assets/standalone/`. Neue/ersetzte PNG, JPEG, WebP, GIF oder PDF; maximal 20 Dateien je Push. Commit-Marker `[ionos-quick-assets]` verwenden. Der IONOS-Workflow prüft den gesamten Push-Diff und wählt nur bei reinem Quick-Umfang den Direktupload. GitHub bleibt die Quelle; keine manuellen Server-Sonderstände.
+- Full: alle anderen Änderungen, insbesondere Blogartikel, HTML, CSS (auch kleine Korrekturen), JS, SEO, Routing, referenzierte Website-Assets, Löschungen, gemischte Änderungen und Zweifelsfälle. Ohne Marker oder bei unklarer Änderung läuft automatisch Full. Manueller Workflow-Start bleibt Full.
+- Quick nutzt denselben geschützten IONOS-Zielordner, Host-Key-Pinning und atomaren Upload. Öffentliche HTTP-Antwort, MIME-Typ und Datei-Hash verifizieren. Keine Änderungen an Routing, Cache, SEO oder PHP. Bei Fehlschlag Ursache prüfen und ggf. Full nach Freigabe verwenden; nicht unbemerkt umschalten.
+- Unveränderte GitHub-Pages-/Vorschau-Workflows bleiben separat. Eine Quick-Veröffentlichung auf IONOS ist erst nach erfolgreicher Live-Prüfung abgeschlossen.

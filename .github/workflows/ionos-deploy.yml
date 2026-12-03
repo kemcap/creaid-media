@@ -21,6 +21,7 @@ on:
       - '.github/workflows/ionos-deploy.yml'
       - '.github/scripts/incremental-ionos.py'
       - '.github/scripts/upload-ionos.py'
+      - '.github/scripts/quick-assets.py'
       - '.github/scripts/test-incremental-ionos.py'
       - '.github/scripts/prepare-ionos.mjs'
       - '.github/scripts/prepare-production-indexing.mjs'
@@ -31,9 +32,50 @@ concurrency:
   group: ionos-preview-deployment
   cancel-in-progress: false
 jobs:
-  deploy:
-    # Main is the approved preview branch; verification must pass before SFTP upload.
+  route:
+    runs-on: ubuntu-24.04
     if: github.ref == 'refs/heads/main'
+    outputs:
+      mode: ${{ steps.classify.outputs.mode }}
+      paths: ${{ steps.classify.outputs.paths }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check quick-deployment routing
+        run: python3 .github/scripts/quick-assets.py test
+      - name: Choose deployment
+        id: classify
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        run: python3 .github/scripts/quick-assets.py route
+  quick-assets:
+    needs: route
+    if: needs.route.outputs.mode == 'quick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0 paramiko==3.5.1
+      - name: Upload only allowlisted assets and verify public bytes
+        env:
+          QUICK_PATHS: ${{ needs.route.outputs.paths }}
+          CREAID_IONOS_PRODUCTION: '1'
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python .github/scripts/quick-assets.py apply
+  deploy:
+    needs: route
+    # Main is the approved preview branch; verification must pass before SFTP upload.
+    if: github.ref == 'refs/heads/main' && needs.route.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
