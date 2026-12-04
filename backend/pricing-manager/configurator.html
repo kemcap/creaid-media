@@ -101,12 +101,14 @@ function buildPdf(q,customer={}){
   if(stream)streams.push(stream);
   pageNo++;stream='';
   rect(0,0,W,H,C.bg);
-  rect(0,H-4,W,4,C.pink);
+  text('CM',W-125,210,88,'F1',[.105,.115,.095]);
+  rect(0,0,W,4,C.pink);
   if(pageNo===1){
    text('CreAid · Media',W/2,798,25,'F1',C.white,'center');
    text('Erste Hilfe für Ihre Marke',W/2,778,10,'F2',C.pink,'center');
    line(44,758,W-44,758,C.pink,.8);y=738;
   }else{
+   rect(0,H-4,W,4,C.pink);
    text('CreAid · Media',44,798,16,'F1',C.white);
    text('PROJEKTKALKULATION',W-44,798,8,'F1',C.pink,'right');
    line(44,780,W-44,780,C.pink,.8);y=752;
