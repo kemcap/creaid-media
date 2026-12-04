@@ -122,9 +122,9 @@ function compileCatalog(array $draft): array {
             $features=$p['features']??[];ensure(is_array($features)&&array_is_list($features)&&count($features)<=200,'Ungültiger Leistungsumfang.');
             $item=['id'=>$pid,'name'=>$name,'priceCents'=>$price,'priceMode'=>$mode,'billingMode'=>$billingMode,'showPrice'=>$show,'features'=>array_map(fn($x)=>txt($x),$features),'description'=>txt($r['description']??''),'website'=>$web,'calculator'=>$calc,'recommended'=>($r['recommended']??false)===true,'quantity'=>$quantity];
             if($calc){
-                $item['volumeTier']=$volume?min($volumeTier,2):null;
-                if($volume)$volumeTier++;
                 $role=$r['role']??'base';ensure(in_array($role,['base','addon'],true),'Ungültige Paketrolle.');
+                $item['volumeTier']=$volume&&$role==='base'?min($volumeTier,2):null;
+                if($volume&&$role==='base')$volumeTier++;
                 $item['role']=$role;$item['selectionGroup']=$role==='base'?$sid:null;
                 foreach(['requires','requiresAny','includes','excludes'] as $field)$item[$field]=refs($r[$field]??[]);
             }
