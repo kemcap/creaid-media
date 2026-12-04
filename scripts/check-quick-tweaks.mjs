@@ -30,7 +30,7 @@ assert.ok(!/\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStor
 assert.ok(!/@import\b|url\(\s*['"]?\s*(?:https?:)?\/\//i.test(css),
   'Quick CSS must not import or load remote resources');
 
-if (existsSync('dist')) {
+if (!process.argv.includes('--source-only') && existsSync('dist')) {
   const pages = readdirSync('dist').filter(name => name.endsWith('.html'));
   assert.ok(pages.length > 50, 'Expected the complete generated site');
   for (const name of pages) {
