@@ -36,6 +36,7 @@ HIGH_RISK_ASSET_MARKERS = (
     "modal", "tabs", "slider", "search", "interactive",
 )
 TIERS = {"A": 1, "B": 2, "C": 3}
+QUICK_ASSET_PATTERN = re.compile(r"(?:public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)|public/assets/quick-tweaks\.(?:css|js))\Z")
 
 
 def _flags_for(paths):
@@ -379,9 +380,8 @@ def classify_command():
                 tier, flags, reason = classify_paths(relevant_paths, relevant_changes, source_diffs)
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
-                quick_pattern = re.compile(r"(?:public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)|public/assets/quick-tweaks\.(?:css|js))\Z")
                 quick_assets = bool(relevant_paths) and len(relevant_paths) <= 20 and not force_full and all(
-                    quick_pattern.fullmatch(path) for path in relevant_paths
+                    QUICK_ASSET_PATTERN.fullmatch(path) for path in relevant_paths
                 )
                 deploy_required = requires_static_deploy(relevant_paths, diff_base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
@@ -431,6 +431,14 @@ class ClassifierTests(unittest.TestCase):
         self.assertIn("pricing", flags)
         self.assertIn("journal", flags)
         self.assertIn("seo", flags)
+
+    def test_quick_design_assets_use_the_allowlisted_fast_route(self):
+        for path in ("public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"):
+            self.assertEqual(classify_paths([path], {path: 10})[0], "A")
+            self.assertTrue(requires_static_deploy([path]))
+            self.assertTrue(QUICK_ASSET_PATTERN.fullmatch(path))
+        self.assertFalse(QUICK_ASSET_PATTERN.fullmatch("public/assets/other.css"))
+        self.assertFalse(QUICK_ASSET_PATTERN.fullmatch("public/assets/other.js"))
 
     def test_media_and_small_noncritical_css_js_are_fast(self):
         self.assertEqual(classify_paths(["public/assets/blog/hero.webp"])[0], "A")
