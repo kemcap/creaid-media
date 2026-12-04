@@ -60,6 +60,7 @@ assert.match(config,/src\/assets/);
 assert.doesNotMatch(table,/package\.manager/);
 assert.doesNotMatch(moduleTable,/module\.manager/);
 assert.match(live,/\/intern\/pricing\/catalog\.php/);
+assert.match(live,/localhost.*127\.0\.0\.1.*::1/);
 assert.match(live,/catalog\?\.schemaVersion !== 3/);
 assert.equal(readFileSync('dist/assets/pricing-live.js','utf8'),live,'live pricing asset is copied to the build');
 for(const [page,keys] of Object.entries(pages)){
