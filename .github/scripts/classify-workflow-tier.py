@@ -82,9 +82,49 @@ def _flags_for(paths):
     return flags
 
 
-def classify_paths(paths, line_changes=None):
+STRUCTURE_TOKEN = re.compile(r"<[^>]+>|\{\{.*?\}\}|\{%.*?%\}|\{#.*?#\}", re.DOTALL)
+
+
+def _template_change_is_text_only(diff_text):
+    """Allow A only when changed page-template lines preserve their markup/template structure."""
+    removed = []
+    added = []
+    hunks = []
+    current = None
+    for line in diff_text.splitlines():
+        if line.startswith("@@"):
+            if current is not None:
+                hunks.append(current)
+            current = {"removed": [], "added": []}
+        elif current is not None and line.startswith("--- "):
+            continue
+        elif current is not None and line.startswith("+++ "):
+            continue
+        elif current is not None and line.startswith("-") and not line.startswith("---"):
+            current["removed"].append(line[1:])
+        elif current is not None and line.startswith("+") and not line.startswith("+++"):
+            current["added"].append(line[1:])
+    if current is not None:
+        hunks.append(current)
+    if not hunks:
+        return False
+
+    for hunk in hunks:
+        old_lines, new_lines = hunk["removed"], hunk["added"]
+        # Pure additions/deletions can introduce or remove page structure/content blocks.
+        if len(old_lines) != len(new_lines):
+            return False
+        old_structure = [STRUCTURE_TOKEN.findall(line) for line in old_lines]
+        new_structure = [STRUCTURE_TOKEN.findall(line) for line in new_lines]
+        if old_structure != new_structure:
+            return False
+    return True
+
+
+def classify_paths(paths, line_changes=None, source_diffs=None):
     """Return (tier, flags, reason); unknown changes fail safely to full audit."""
     line_changes = line_changes or {}
+    source_diffs = source_diffs or {}
     paths = sorted(set(p.replace("\\\\", "/") for p in paths))
     flags = _flags_for(paths)
     if not paths:
@@ -110,9 +150,15 @@ def classify_paths(paths, line_changes=None):
             assigned.append("C")
             continue
 
+        if low.startswith("src/pages/") and low != "src/pages/index.njk":
+            if _template_change_is_text_only(source_diffs.get(path, "")):
+                assigned.append("A")
+            else:
+                assigned.append("B")
+            continue
+
         if (
-            low.startswith("src/pages/")
-            or low.startswith("src/_includes/")
+            low.startswith("src/_includes/")
             or low.startswith("src/layouts/")
             or low.startswith("src/components/")
             or low.startswith("public/assets/fonts/")
@@ -320,7 +366,13 @@ def classify_command():
             else:
                 relevant_changes = {path: changes.get(path, 0) for path in relevant_paths}
                 changed_lines = sum(relevant_changes.values())
-                tier, flags, reason = classify_paths(relevant_paths, relevant_changes)
+                source_diffs = {}
+                for path in relevant_paths:
+                    if path.startswith("src/pages/") and path.endswith(".njk"):
+                        source_diffs[path] = _git(
+                            "diff", "--no-ext-diff", "--unified=0", diff_base, head, "--", path
+                        ).decode("utf-8", errors="strict")
+                tier, flags, reason = classify_paths(relevant_paths, relevant_changes, source_diffs)
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
                 quick_pattern = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
@@ -380,6 +432,55 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(classify_paths(["public/assets/blog/hero.webp"])[0], "A")
         self.assertEqual(classify_paths(["public/assets/cards-small.css"], {"public/assets/cards-small.css": 18})[0], "A")
         self.assertEqual(classify_paths(["public/assets/hover-tweak.js"], {"public/assets/hover-tweak.js": 20})[0], "A")
+
+    def test_existing_page_text_edits_are_fast_when_markup_is_unchanged(self):
+        diff = """@@ -10 +10 @@
+-<h1>Alte Überschrift</h1>
++<h1>Neue Überschrift</h1>
+@@ -14 +14 @@
+-<p>Alter Absatz mit Text.</p>
++<p>Neuer Absatz mit Text.</p>
+"""
+        self.assertEqual(
+            classify_paths(["src/pages/website-design.njk"], {"src/pages/website-design.njk": 4},
+                           {"src/pages/website-design.njk": diff})[0],
+            "A",
+        )
+
+    def test_page_template_structure_or_template_logic_remains_extended(self):
+        cases = [
+            """@@ -10 +10,2 @@
+-<p>Alter Text</p>
++<p>Neuer Text</p>
++<p>Zusätzlicher Absatz</p>
+""",
+            """@@ -10 +10 @@
+-<a href="/alt/">Link</a>
++<a href="/neu/" class="button">Link</a>
+""",
+            """@@ -10 +10 @@
+-{% if oldFlag %}
++{% if newFlag %}
+""",
+        ]
+        for diff in cases:
+            self.assertEqual(
+                classify_paths(["src/pages/website-design.njk"], {"src/pages/website-design.njk": 5},
+                               {"src/pages/website-design.njk": diff})[0],
+                "B",
+            )
+
+    def test_homepage_and_shared_templates_never_use_text_only_fast_path(self):
+        text_diff = """@@ -10 +10 @@
+-<h1>Alt</h1>
++<h1>Neu</h1>
+"""
+        self.assertEqual(
+            classify_paths(["src/pages/index.njk"], {"src/pages/index.njk": 2},
+                           {"src/pages/index.njk": text_diff})[0],
+            "B",
+        )
+        self.assertEqual(classify_paths(["src/_includes/header.njk"])[0], "B")
 
     def test_large_css_js_and_interactive_assets_are_extended(self):
         self.assertEqual(classify_paths(["public/assets/cards.css"], {"public/assets/cards.css": 140})[0], "B")
