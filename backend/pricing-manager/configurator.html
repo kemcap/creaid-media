@@ -161,7 +161,7 @@ function showSummary(parent,q){
  appendDiscountRows(parent,q);
  if(discountHint(d))parent.append(el('p','discount-hint',discountHint(d)));
  for(const t of quoteTotals(q))row(parent,t.cycle,t.label,'total');
- if(!q.complete)parent.append(el('p','notice','Weitere Preise müssen individuell abgestimmt werden. Die angezeigten Beträge sind keine vollständige Gesamtsumme.'));
+ if(!q.complete)parent.append(el('p','notice',q.packageBooking?.rate>0?'Weitere Preise werden individuell abgestimmt. Der Paketbuchungsrabatt gilt bereits für bekannte Preise; offene Positionen werden nach Preisfestlegung berücksichtigt.':'Weitere Preise müssen individuell abgestimmt werden. Die angezeigten Beträge sind keine vollständige Gesamtsumme.'));
  else if(q.lowerBound)parent.append(el('p','notice','Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann höher ausfallen.'));
  parent.append(el('p','small muted','Preisversion: '+q.version+' · netto · unverbindlich. Paketbuchungsrabatt auf berechtigte Hauptleistungen; Zusatzmodule ausgenommen.'));
 }
@@ -240,7 +240,7 @@ async function preparePrint(q,customer={}){
   }
   totals.append(box);
  }
- if(!q.complete)totals.append(el('p','print-note','Einige Leistungen werden individuell kalkuliert. Die angezeigten Summen enthalten ausschließlich bereits feststehende Preise und sind daher Zwischenwerte.'));
+ if(!q.complete)totals.append(el('p','print-note',q.packageBooking?.rate>0?'Einige Leistungen werden individuell kalkuliert. Der Paketbuchungsrabatt gilt bereits für bekannte Preise; die Ersparnis auf offenen Positionen wird nach Preisfestlegung ergänzt.':'Einige Leistungen werden individuell kalkuliert. Die angezeigten Summen enthalten ausschließlich bereits feststehende Preise und sind daher Zwischenwerte.'));
  else if(q.lowerBound)totals.append(el('p','print-note','Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann nach individueller Prüfung höher ausfallen.'));
  const legal=el('p','print-legal','Alle Preise verstehen sich netto in Euro. Die konkrete umsatzsteuerliche Behandlung wird im individuellen Angebot ausgewiesen. Diese Projektkalkulation ist unverbindlich und stellt keine Bestellung dar.');
  const footer=el('footer','print-footer');footer.append(el('span','','creaid-media.de'),el('span','','Erste Hilfe für Ihre Marke'));
@@ -319,7 +319,7 @@ function renderSidebar(){
   appendDiscountRows(t,summary);
   if(discountHint(d))t.append(el('p','discount-hint',discountHint(d)));
   for(const a of quoteTotals(summary))row(t,a.cycle,a.label,'total');
-  if(!summary.complete)t.append(el('p','notice','Weitere Preise offen.'));
+  if(!summary.complete)t.append(el('p','notice',summary.packageBooking?.rate>0?'Offene Preise werden nach Preisfestlegung ebenfalls rabattiert.':'Weitere Preise offen.'));
  }else if(selected.size)t.append(el('p','small muted','Gesamtpreis wird live berechnet.'));
  if(selected.size&&!busy)t.append(button('Auswahl zurücksetzen','btn secondary',()=>{if(confirm('Gesamte Auswahl zurücksetzen?')){selected.clear();invalidate();message();step=0;render()}}))
 }
