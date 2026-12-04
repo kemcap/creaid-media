@@ -11,7 +11,7 @@ on:
   workflow_call:
     inputs:
       quick_assets:
-        description: "Run only the validated image/PDF fast-upload path"
+        description: "Run only validated media and reserved quick-design assets"
         required: false
         type: boolean
         default: false
