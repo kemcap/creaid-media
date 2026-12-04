@@ -8,24 +8,13 @@ on:
         options: [normal, enabled, disabled]
         default: normal
         required: true
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - '!scripts/performance/**'
-      - 'eleventy.config.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/ionos-deploy.yml'
-      - '.github/scripts/incremental-ionos.py'
-      - '.github/scripts/upload-ionos.py'
-      - '.github/scripts/quick-assets.py'
-      - '.github/scripts/test-incremental-ionos.py'
-      - '.github/scripts/prepare-ionos.mjs'
-      - '.github/scripts/prepare-production-indexing.mjs'
-      - 'docs/sitemap-kandidat-nach-freigabe.xml'
+  workflow_call:
+    inputs:
+      quick_assets:
+        description: "Run only the validated image/PDF fast-upload path"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -34,7 +23,7 @@ concurrency:
 jobs:
   route:
     runs-on: ubuntu-24.04
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || inputs.quick_assets == true)
     outputs:
       mode: ${{ steps.classify.outputs.mode }}
       paths: ${{ steps.classify.outputs.paths }}
@@ -50,6 +39,11 @@ jobs:
           BEFORE: ${{ github.event.before }}
           HEAD_MESSAGE: ${{ github.event.head_commit.message }}
         run: python3 .github/scripts/quick-assets.py route
+      - name: Refuse any non-asset change in the reusable fast path
+        if: inputs.quick_assets == true
+        env:
+          MODE: ${{ steps.classify.outputs.mode }}
+        run: test "$MODE" = "quick"
   quick-assets:
     needs: route
     if: needs.route.outputs.mode == 'quick'
@@ -62,7 +56,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --disable-pip-version-check Pillow==11.3.0 paramiko==3.5.1
+          cache: pip
+          cache-dependency-path: .github/requirements-deploy.txt
+      - run: python -m pip install --disable-pip-version-check -r .github/requirements-deploy.txt
       - name: Upload only allowlisted assets and verify public bytes
         env:
           QUICK_PATHS: ${{ needs.route.outputs.paths }}
@@ -75,7 +71,7 @@ jobs:
   deploy:
     needs: route
     # Main is the approved preview branch; verification must pass before SFTP upload.
-    if: github.ref == 'refs/heads/main' && needs.route.outputs.mode == 'full'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.route.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -90,10 +86,10 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
-          cache-dependency-path: .github/workflows/ionos-deploy.yml
+          cache-dependency-path: .github/requirements-deploy.txt
       - name: Install cached preview dependencies and test uploader
         run: |
-          python -m pip install --disable-pip-version-check Pillow==11.3.0 paramiko==3.5.1
+          python -m pip install --disable-pip-version-check -r .github/requirements-deploy.txt
           python -m py_compile .github/scripts/incremental-ionos.py .github/scripts/upload-ionos.py
           python .github/scripts/test-incremental-ionos.py
       - name: Apply the same image optimization as GitHub Pages

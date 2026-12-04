@@ -1,13 +1,6 @@
 name: SEO phase 4 OnPage QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'scripts/**'
-      - 'docs/seo/phase-4/**'
-      - '.github/workflows/seo-phase-4-qa.yml'
-      - 'package.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

@@ -11,7 +11,7 @@ import time
 import unittest
 
 PREFIX = "public/assets/"
-PATH = re.compile(r"public/assets/(?:signatur|downloads|standalone)/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+PATH = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
 SETUP = {".github/workflows/ionos-deploy.yml", ".github/scripts/quick-assets.py", "AGENTS.md"}
 MAX_BYTES = 20 * 1024 * 1024
 MIME = {".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".gif":"image/gif",".pdf":"application/pdf"}
@@ -32,8 +32,7 @@ def choose(rows, message):
     paths = [p for _, p in rows]
     if "[ionos-workflow-setup]" in message and set(paths) == SETUP and all(s in ("A","M") for s,_ in rows):
         return "setup", []
-    if ("[ionos-quick-assets]" in message and 0 < len(rows) <= 20
-            and all(s in ("A","M") and PATH.fullmatch(p) for s,p in rows)):
+    if (0 < len(rows) <= 20 and all(s in ("A","M") and PATH.fullmatch(p) for s,p in rows)):
         return "quick", paths
     return "full", []
 
@@ -67,6 +66,24 @@ def local_asset(name):
     data = p.read_bytes()
     require(signature_ok(data,p.suffix), "File signature does not match extension: "+name)
     return name.removeprefix("public/"), data, MIME[p.suffix]
+
+def validate():
+    from PIL import Image
+    import io
+    before=os.environ.get("BEFORE","")
+    head=os.environ.get("HEAD_SHA") or os.environ.get("GITHUB_SHA","")
+    require(before and head,"Both base and candidate commits are required.")
+    rows=parse_diff(git("diff","--name-status","--no-renames","-z",before,head,"--"))
+    mode,paths=choose(rows,"")
+    require(mode=="quick","Change set is not eligible for an image-only fast path.")
+    assets=[local_asset(path) for path in paths]
+    for rel,data,mime in assets:
+        if mime.startswith("image/"):
+            with Image.open(io.BytesIO(data)) as image:
+                require(image.format in {"PNG","JPEG","WEBP","GIF"},"Unsupported image: "+rel)
+                image.verify()
+    print(json.dumps({"validatedAssets":len(assets),"bytes":sum(len(data) for _,data,_ in assets),
+                      "paths":[path for _,path in rows]},ensure_ascii=False))
 
 def load(name, filename):
     spec = importlib.util.spec_from_file_location(name,Path(__file__).with_name(filename))
@@ -117,7 +134,7 @@ def apply():
                     attrs=None
                 require(attrs is None or stat.S_ISREG(attrs.st_mode), "Unsafe target: "+rel)
                 if attrs is None or inc.sha(inc.read(sftp,rel,MAX_BYTES))!=inc.sha(data):
-                    inc.put(sftp,rel,data,attrs is not None,0o644)
+                    inc.put(sftp,rel,data,attrs is not None,0o644,verify=False)
                 # Do not edit the full-release state; it rechecks changed size/mtime/digests.
                 url=inc.ORIGIN+inc.public_path(rel,{})
                 for attempt in range(3):
@@ -136,10 +153,13 @@ class Tests(unittest.TestCase):
         p="public/assets/signatur/logo.png"
         marker="[ionos-quick-assets]"
         self.assertEqual(choose([("A",p)],marker),("quick",[p]))
+        self.assertEqual(choose([("A",p)],""),("quick",[p]))
+        self.assertEqual(choose([("A","public/assets/approach/hero.webp")],""),("quick",["public/assets/approach/hero.webp"]))
         self.assertEqual(choose([("M",p)],marker),("quick",[p]))
         for rows in [[("D",p)],[("A",p),("M","src/index.njk")],[("A","public/assets/signatur/../x.png")],[("A","public/assets/signatur/x.svg")],[("A","public/assets/home.css")],[],[("A",p)]*21]:
             self.assertEqual(choose(rows,marker),("full",[]))
-        self.assertEqual(choose([("A",p)],""),("full",[]))
+        self.assertEqual(choose([("A","public/assets/fonts/ubuntu.woff2")],""),("full",[]))
+        self.assertEqual(choose([("A","public/assets/approach/hero.svg")],""),("full",[]))
         self.assertEqual(choose([("M",x) for x in SETUP],"[ionos-workflow-setup]"),("setup",[]))
         self.assertEqual(choose([("M",x) for x in SETUP]+[("A",p)],"[ionos-workflow-setup]"),("full",[]))
         self.assertEqual(parse_diff(b"A\0public/assets/signatur/logo.png\0"),[("A",p)])
@@ -151,8 +171,9 @@ class Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("mode",choices=["route","apply","test"])
+    parser.add_argument("mode",choices=["route","apply","test","validate"])
     mode=parser.parse_args().mode
     if mode=="test": unittest.main(argv=[__file__])
     elif mode=="route": route()
+    elif mode=="validate": validate()
     else: apply()

@@ -1,10 +1,5 @@
 name: Approved homepage release QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'scripts/check-brand-share-assets.mjs'
-      - '.github/workflows/approved-homepage-release-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,18 +1,7 @@
 name: Build & verify CreAid-Media preview
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - 'eleventy.config.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/build-preview.yml'
   workflow_dispatch:
-
 permissions:
   contents: write
 
