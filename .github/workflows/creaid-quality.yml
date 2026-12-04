@@ -128,8 +128,8 @@ jobs:
       - name: Run targeted media checks
         if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'media')
         run: node scripts/check-brand-share-assets.mjs
-      - name: Run targeted keyword and journal checks
-        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'seo') || contains(needs.classify.outputs.flags, 'journal') || needs.classify.outputs.tier != 'A')
+      - name: Run targeted keyword strategy checks for fast SEO changes
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && (contains(needs.classify.outputs.flags, 'seo') || contains(needs.classify.outputs.flags, 'journal'))
         run: node scripts/check-keyword-strategy.mjs
       - name: Run targeted tracking checks
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && contains(needs.classify.outputs.flags, 'tracking')

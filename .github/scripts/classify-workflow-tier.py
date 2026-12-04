@@ -49,8 +49,6 @@ def _flags_for(paths):
             flags.add("pricing")
         if (
             low.startswith("backend/pricing-manager/")
-            or "pricing-manager-deploy" in low
-            or "pricing-configurator-deploy" in low
             or (low.startswith(".github/scripts/") and ("pricing" in low or "configurator" in low))
         ):
             flags.add("pricing_backend")
@@ -64,7 +62,14 @@ def _flags_for(paths):
             flags.add("tracking")
         if any(word in low for word in ("header", "footer", "navigation", "nav-", "/nav", "menu", "layout")):
             flags.add("shell")
-        if any(word in low for word in ("contact", "kontakt", "agency-pages")) or low == "src/_data/site.json":
+        if (
+            low.startswith(("backend/contact/", "backend/contact-public/"))
+            or (low.startswith(".github/scripts/") and any(word in low for word in ("contact", "turnstile", "hubspot")))
+            or (low.startswith("src/") and any(word in low for word in ("contact", "kontakt", "agency-pages")))
+            or (low.startswith("public/assets/") and "agency-pages" in low)
+            or (low.startswith("scripts/") and "contact" in low)
+            or low == "src/_data/site.json"
+        ):
             flags.add("contact")
         if low == "src/pages/index.njk" or "home-motion" in low or "assets/approach/" in low:
             flags.add("homepage")
@@ -448,6 +453,17 @@ class ClassifierTests(unittest.TestCase):
         self.assertEqual(classify_paths(["src/assets/pricing-live.js"], {"src/assets/pricing-live.js": 10})[0], "B")
         self.assertEqual(classify_paths(["public/assets/responsive.css"], {"public/assets/responsive.css": 12})[0], "B")
         self.assertEqual(classify_paths(["public/assets/form.js"], {"public/assets/form.js": 12})[0], "B")
+
+
+    def test_workflow_only_paths_do_not_trigger_backend_integration_tests(self):
+        workflow_flags = _flags_for([
+            ".github/workflows/contact-production-qa.yml",
+            ".github/workflows/pricing-manager-deploy.yml",
+        ])
+        self.assertNotIn("contact", workflow_flags)
+        self.assertNotIn("pricing_backend", workflow_flags)
+        self.assertIn("contact", _flags_for(["backend/contact/core.php"]))
+        self.assertIn("pricing_backend", _flags_for(["backend/pricing-manager/app.php"]))
 
 
 if __name__ == "__main__":
