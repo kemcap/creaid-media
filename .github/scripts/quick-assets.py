@@ -92,7 +92,7 @@ def validate_code_asset(name, data):
     if name.endswith(".js"):
         forbidden = re.compile(
             r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval)\b"
-            r"|document\s*\.\s*cookie|(?:innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write|window\s*\.\s*open|location\s*\.)"
+            r"|document\s*\.\s*cookie|(?:innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write|window\s*\.\s*open)|\blocation\b|createElement\s*\(\s*['"]script"
             r"|\bimport\s*\(|<script\b|https?://",
             re.IGNORECASE,
         )
@@ -132,7 +132,7 @@ def validate():
     require(before and head,"Both base and candidate commits are required.")
     rows=parse_diff(git("diff","--name-status","--no-renames","-z",before,head,"--"))
     mode,paths=choose(rows,"")
-    require(mode=="quick","Change set is not eligible for an image-only fast path.")
+    require(mode=="quick","Change set is not eligible for the allowlisted quick-asset path.")
     assets=[local_asset(path) for path in paths]
     for name, (rel,data,mime) in zip(paths, assets):
         validate_code_asset(name, data)
@@ -150,7 +150,7 @@ def load(name, filename):
     return mod
 
 def publish_assets(sftp, inc, assets):
-    """Atomically publish a media batch; roll the entire batch back if HTTPS verification fails."""
+    """Atomically publish a media/design batch; roll back if HTTPS verification fails."""
     backups = {}
     applied = []
     dirs = {"."}
