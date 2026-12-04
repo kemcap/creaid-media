@@ -9,6 +9,10 @@
   )];
   if (!nodes.length) return;
 
+  // Static local/browser QA previews do not run the protected PHP endpoint.
+  // Keep the editorial fallback there and sync only on the hosted site.
+  if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) return;
+
   const money = new Intl.NumberFormat('de-DE', {
     style: 'currency',
     currency: 'EUR',
