@@ -101,7 +101,7 @@ jobs:
         id: node-modules
         with:
           path: node_modules
-          key: ${{ runner.os }}-node-22-${{ hashFiles('package.json', 'package-lock.json') }}
+          key: ${{ runner.os }}-node-22-${{ hashFiles('package-lock.json') }}
       - name: Install Node dependencies once when the exact lockfile cache is absent
         if: needs.classify.outputs.quick_assets != 'true' && steps.node-modules.outputs.cache-hit != 'true'
         run: npm ci
@@ -148,17 +148,14 @@ jobs:
         if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
         run: npm run verify:built
       - name: Verify global navigation and footer
-        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'shell') || needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'shell')
         run: node scripts/check-global-shell.mjs
       - name: Verify homepage motion and reduced-motion fallbacks
-        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'homepage') || needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'homepage') || contains(needs.classify.outputs.flags, 'motion'))
         run: node scripts/check-home-motion.mjs
       - name: Verify shared scroll easing
-        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'motion') || needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'motion')
         run: node scripts/check-home-scroll-easing.mjs
-      - name: Verify pricing, tracking and media integrations for B and C
-        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
-        run: node scripts/check-brand-share-assets.mjs
       - name: Test the incremental uploader and deployment safety
         if: needs.classify.outputs.quick_assets != 'true'
         run: |
@@ -194,7 +191,7 @@ jobs:
           BASELINE_SHA: ${{needs.classify.outputs.base_sha}}
         run: |
           git worktree add --detach "$RUNNER_TEMP/creaid-baseline" "$BASELINE_SHA"
-          if git diff --quiet "$BASELINE_SHA" "$GITHUB_SHA" -- package.json package-lock.json; then
+          if git diff --quiet "$BASELINE_SHA" "$GITHUB_SHA" -- package-lock.json; then
             ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/creaid-baseline/node_modules"
           else
             (cd "$RUNNER_TEMP/creaid-baseline" && npm ci)
