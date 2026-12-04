@@ -1,0 +1,242 @@
+<?php
+declare(strict_types=1);
+// V2.4: explicit publication of allowlisted fields from persisted drafts.
+// No public reads of state.php, config.php, history, costs or unapproved prices.
+const ENVELOPE = "<?php http_response_code(404); exit; __halt_compiler(); ?>\n";
+const CYCLES = ['Einmalig','Monatlich','Jährlich'];
+final class CatalogError extends RuntimeException {}
+function ensure(bool $ok,string $message): void {if(!$ok)throw new CatalogError($message);}
+function enc(mixed $v): string {return json_encode($v,JSON_THROW_ON_ERROR|JSON_UNESCAPED_UNICODE|JSON_UNESCAPED_SLASHES|JSON_UNESCAPED_LINE_TERMINATORS);}
+function readProtected(string $path): ?array {
+    if(!is_file($path))return null;
+    $raw=file_get_contents($path);
+    if($raw===false||!str_starts_with($raw,ENVELOPE))throw new RuntimeException('Invalid envelope');
+    $v=json_decode(substr($raw,strlen(ENVELOPE)),true,512,JSON_THROW_ON_ERROR);
+    if(!is_array($v))throw new RuntimeException('Invalid document');
+    return $v;
+}
+function writeProtected(string $path,array $value): void {
+    $tmp=dirname($path).'/.catalog-'.bin2hex(random_bytes(16)).'.php';
+    try {
+        $raw=ENVELOPE.enc($value);
+        if(file_put_contents($tmp,$raw)!==strlen($raw)||!chmod($tmp,0600)||!rename($tmp,$path))throw new RuntimeException('Write failed');
+    } finally {if(is_file($tmp))unlink($tmp);}
+}
+function txt(mixed $v,int $limit=4000): string {
+    ensure(is_string($v)&&strlen($v)<=$limit,'Ungültiges öffentliches Textfeld.');
+    return $v;
+}
+function pair(mixed $v): string {
+    ensure(is_array($v)&&array_is_list($v)&&count($v)===2&&is_string($v[0])&&is_string($v[1])&&strlen($v[0])<=300&&strlen($v[1])<=300&&$v[0]!==''&&$v[1]!=='','Ungültige Paket-ID.');
+    return enc($v);
+}
+function refs(mixed $v): array {
+    ensure(is_array($v)&&array_is_list($v)&&count($v)<=500,'Ungültige Kombinationsregel.');
+    $out=[];
+    foreach($v as $r){ensure(is_string($r),'Ungültige Referenz.');$a=json_decode($r,true);$k=pair($a);$out[$k]=$a;}
+    return array_values($out);
+}
+function cents(mixed $v): int {
+    ensure((is_int($v)||is_float($v))&&is_finite((float)$v)&&$v>=0&&$v<=100000000&&abs($v*100-round($v*100))<0.0001,'Preis muss eine gültige Euro-Zahl mit höchstens zwei Nachkommastellen sein.');
+    return (int)round($v*100);
+}
+function compileCatalog(array $draft): array {
+    $services=$draft['services']??null;
+    ensure(is_array($services)&&count($services)<=1000,'Ungültiger Leistungskatalog.');
+    $out=[];$all=[];$serviceIds=[];
+    foreach($services as $s){
+        ensure(is_array($s),'Ungültige Leistung.');
+        $sid=txt($s['id']??null,300);ensure($sid!==''&&!isset($serviceIds[$sid]),'Doppelte Leistungs-ID.');$serviceIds[$sid]=true;
+        if(($s['status']??null)!=='confirmed')continue;
+        $packages=[];
+        foreach($s['packages']??[] as $p){
+            ensure(is_array($p),'Ungültiges Paket.');
+            $r=$p['release']??[];
+            ensure(is_array($r),'Ungültige Freigabe.');
+            $web=($s['website']??false)===true&&($r['website']??false)===true;
+            $calc=($s['calculator']??false)===true&&($r['calculator']??false)===true;
+            if(!$web&&!$calc)continue;
+            $pid=txt($p['id']??null,300);$key=pair([$sid,$pid]);ensure(!isset($all[$key]),'Doppelte Paket-ID.');
+            $name=txt($p['name']??null,300);ensure(trim($name)!=='','Paketname fehlt.');
+            $mode=$r['mode']??'inherit';
+            if($mode==='inherit')$mode=match($s['type']??''){'Auf Anfrage'=>'request','Mengenpreis'=>'quantity',default=>'fixed'};
+            ensure(in_array($mode,['fixed','from','quantity','request'],true),'Ungültiges Preismodell.');
+            $cycle=$s['cycle']??'';ensure(in_array($cycle,CYCLES,true),'Ungültiger Abrechnungszeitraum.');
+            $show=($r['showPrice']??false)===true&&$mode!=='request';
+            $price=$show?cents($p['price']??null):null;
+            // Do not publish a price below a configured minimum gross margin.
+            if($show&&isset($s['minimumMargin'])){
+                $margin=$s['minimumMargin'];
+                ensure((is_int($margin)||is_float($margin))&&$margin>=0&&$margin<=100,'Ungültige interne Margenvorgabe.');
+                if($margin>0){
+                    $cost=cents($p['cost']??null);
+                    ensure($price>0&&(($price-$cost)*100/$price+0.000001)>=$margin,'Mindestmarge nicht erfüllt oder interne Kosten fehlen: '.$name);
+                }
+            }
+            $quantity=null;
+            if($mode==='quantity'){
+                $min=$r['min']??1;$max=$r['max']??null;$unit=txt($r['unit']??'',120);
+                ensure(trim($unit)!==''&&is_int($min)&&$min>=1&&$min<=100000&&($max===null||(is_int($max)&&$max>=$min&&$max<=100000)),'Ungültiger Mengenbereich: '.$name);
+                $quantity=['unit'=>$unit,'min'=>$min,'max'=>$max];
+            }
+            $features=$p['features']??[];ensure(is_array($features)&&array_is_list($features)&&count($features)<=200,'Ungültiger Leistungsumfang.');
+            $item=['id'=>$pid,'name'=>$name,'priceCents'=>$price,'priceMode'=>$mode,'showPrice'=>$show,'features'=>array_map(fn($x)=>txt($x),$features),'description'=>txt($r['description']??''),'website'=>$web,'calculator'=>$calc,'recommended'=>($r['recommended']??false)===true,'quantity'=>$quantity];
+            if($calc){
+                $role=$r['role']??'base';ensure(in_array($role,['base','addon'],true),'Ungültige Paketrolle.');
+                $item['role']=$role;$item['selectionGroup']=$role==='base'?$sid:null;
+                foreach(['requires','requiresAny','includes','excludes'] as $field)$item[$field]=refs($r[$field]??[]);
+            }
+            $packages[]=$item;$all[$key]=$item+['serviceId'=>$sid,'cycle'=>$cycle];
+        }
+        if($packages)$out[]=['id'=>$sid,'name'=>txt($s['name']??null,300),'category'=>txt($s['category']??null,300),'cycle'=>$s['cycle'],'packages'=>$packages];
+    }
+    foreach($all as $key=>$p){
+        if(!$p['calculator'])continue;
+        foreach(['requires','requiresAny','includes','excludes'] as $field)foreach($p[$field] as $ref){
+            $k=pair($ref);
+            ensure($key!==$k&&isset($all[$k])&&$all[$k]['calculator'],'Ungültige oder nicht freigegebene Paketreferenz.');
+            if($field!=='excludes')ensure(!in_array($ref,$p['excludes'],true)&&!in_array(json_decode($key,true),$all[$k]['excludes'],true),'Widersprüchliche Kombinationsregel.');
+            if($field==='includes')ensure($all[$k]['priceMode']!=='quantity','Mengenpakete benötigen eine eigene Mengenwahl und dürfen nicht pauschal enthalten sein.');
+        }
+        if($p['role']==='addon'){
+            $base=false;foreach(array_merge($p['requires'],$p['requiresAny']) as $ref)if(($all[pair($ref)]['role']??'')==='base')$base=true;
+            ensure($base,'Zusatzmodul benötigt ein Basispaket.');
+        }
+        foreach(array_merge($p['requires'],$p['requiresAny']) as $ref)ensure(!in_array($ref,$p['includes'],true),'Ein Paket kann nicht zugleich Voraussetzung und enthaltenes Modul sein.');
+        $groups=[];if($p['role']==='base')$groups[$p['serviceId']]=true;
+        foreach($p['requires'] as $ref){$target=$all[pair($ref)];if($target['role']==='base'){ensure(!isset($groups[$target['serviceId']]),'Alternative Basispakete sind gleichzeitig erforderlich.');$groups[$target['serviceId']]=true;}}
+    }
+    $done=[];$visiting=[];
+    $walk=function(string $key)use(&$walk,&$done,&$visiting,$all):void{
+        ensure(!isset($visiting[$key]),'Zyklische Paketabhängigkeit.');
+        if(isset($done[$key]))return;
+        $visiting[$key]=true;$p=$all[$key];
+        foreach(array_merge($p['requires'],$p['requiresAny'],$p['includes']) as $r)$walk(pair($r));
+        unset($visiting[$key]);$done[$key]=true;
+    };
+    foreach($all as $k=>$p)if($p['calculator'])$walk($k);
+    return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'services'=>$out,'discountsApplied'=>false];
+}
+function calculate(array $catalog,array $request): array {
+    ensure(($request['version']??null)===($catalog['version']??null)&&!empty($catalog['version']),'Preisliste hat sich geändert. Bitte neu laden.');
+    $rows=$request['items']??null;
+    ensure(is_array($rows)&&array_is_list($rows)&&count($rows)>0&&count($rows)<=100,'Bitte mindestens ein gültiges Paket auswählen.');
+    $all=[];foreach($catalog['services'] as $s)foreach($s['packages'] as $p)if($p['calculator'])$all[pair([$s['id'],$p['id']])]=$p+['cycle'=>$s['cycle'],'serviceId'=>$s['id']];
+    $chosen=[];
+    foreach($rows as $row){
+        ensure(is_array($row)&&array_diff(array_keys($row),['serviceId','packageId','quantity'])===[],'Unzulässige Eingabefelder.');
+        $k=pair([$row['serviceId']??null,$row['packageId']??null]);ensure(isset($all[$k])&&!isset($chosen[$k]),'Paket nicht verfügbar oder doppelt gewählt.');
+        $p=$all[$k];$q=$row['quantity']??1;
+        ensure(is_int($q)&&$q>=1&&$q<=100000,'Ungültige Menge.');
+        if($p['priceMode']==='quantity')ensure($q>=$p['quantity']['min']&&($p['quantity']['max']===null||$q<=$p['quantity']['max']),'Menge außerhalb des zulässigen Bereichs.');
+        else ensure($q===1,'Dieses Paket ist nur einmal auswählbar.');
+        $chosen[$k]=$q;
+    }
+    $included=[];$walk=function(string $k)use(&$walk,&$included,$all):void{
+        foreach($all[$k]['includes'] as $r){$ref=pair($r);if(!isset($included[$ref])){$included[$ref]=1;$walk($ref);}}
+    };
+    foreach($chosen as $k=>$q)$walk($k);
+    $effective=$chosen+$included;$groups=[];
+    foreach($effective as $k=>$q){
+        $p=$all[$k];
+        if($p['role']==='base'){ensure(!isset($groups[$p['serviceId']]),'Nur ein Basispaket je Leistung auswählbar.');$groups[$p['serviceId']]=true;}
+        foreach($p['requires'] as $r)ensure(isset($effective[pair($r)]),'Ein erforderliches Paket fehlt.');
+        if($p['requiresAny']){ $ok=false;foreach($p['requiresAny'] as $r)if(isset($effective[pair($r)]))$ok=true;ensure($ok,'Mindestens ein passendes Basispaket oder Modul fehlt.');}
+        foreach($p['excludes'] as $r)ensure(!isset($effective[pair($r)]),'Diese Pakete sind nicht kombinierbar.');
+    }
+    ensure(count($groups)>0,'Mindestens ein Basispaket erforderlich.');
+    $totals=array_fill_keys(CYCLES,0);$lines=[];$complete=true;$lowerBound=false;
+    foreach($effective as $k=>$q){
+        $p=$all[$k];$inc=isset($included[$k]);
+        $amount=$inc?0:($p['priceCents']===null?null:$p['priceCents']*$q);
+        if($amount===null)$complete=false;else $totals[$p['cycle']]+=$amount;
+        if(!$inc&&$p['priceMode']==='from')$lowerBound=true;
+        $lines[]=['serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],'quantity'=>$q,'cycle'=>$p['cycle'],'included'=>$inc,'priceCents'=>$amount,'priceMode'=>$p['priceMode']];
+    }
+    return ['version'=>$catalog['version'],'currency'=>'EUR','net'=>true,'binding'=>false,'complete'=>$complete,'lowerBound'=>$lowerBound,'knownSubtotalCents'=>$totals,'lines'=>$lines,'discountsApplied'=>false];
+}
+function send(int $code,array $body): never {http_response_code($code);header('Content-Type: application/json; charset=utf-8');echo enc($body);exit;}
+function payload(): array {
+    $raw=file_get_contents('php://input',false,null,0,65537);
+    ensure(is_string($raw)&&strlen($raw)<=65536,'Anfrage zu groß.');
+    $v=json_decode($raw,true);
+    ensure(is_array($v),'Ungültige JSON-Anfrage.');
+    return $v;
+}
+function adminSession(): void {
+    ini_set('session.use_strict_mode','1');ini_set('session.use_only_cookies','1');
+    session_name('creaid_pricing_session');
+    session_set_cookie_params(['lifetime'=>0,'path'=>'/intern/pricing/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+    session_start();
+    if(empty($_SESSION['auth'])||time()-(int)($_SESSION['seen']??0)>3600)send(401,['error'=>'Bitte erneut anmelden.']);
+    if(!isset($_SESSION['csrf'])||!hash_equals($_SESSION['csrf'],(string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))send(403,['error'=>'Anfrage abgelehnt.']);
+    session_write_close();
+}
+function emptyCatalog(): array {return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'version'=>null,'publishedAt'=>null,'services'=>[],'discountsApplied'=>false];}
+function statusOf(?array $current):array {
+    return ['version'=>$current['catalog']['version']??null,'publishedAt'=>$current['catalog']['publishedAt']??null,'revision'=>$current['revision']??null,'active'=>$current['active']??false,'packageCount'=>array_sum(array_map(fn($s)=>count($s['packages']),$current['catalog']['services']??[]))];
+}
+function selfTest(): void {
+    $make=function(string $id,int $price,array $rel=[],string $cycle='Einmalig'):array{return ['id'=>$id,'name'=>$id,'category'=>'Test','status'=>'confirmed','website'=>true,'calculator'=>true,'cycle'=>$cycle,'type'=>'Paketpreis','source'=>'SECRET','notes'=>'SECRET','description'=>'SECRET','minimumMargin'=>null,'packages'=>[['id'=>'p','name'=>$id,'price'=>$price,'cost'=>1,'features'=>['Test'],'release'=>$rel+['website'=>true,'calculator'=>true,'showPrice'=>true]]]];};
+    $base=$make('base',100,['includes'=>['["included","p"]']]);
+    $included=$make('included',30,['role'=>'addon','requires'=>['["base","p"]']]);
+    // Included module can require a different base; use a standalone included base here.
+    $included['packages'][0]['release']['role']='base';unset($included['packages'][0]['release']['requires']);
+    $addon=$make('addon',25,['role'=>'addon','requires'=>['["base","p"]'],'mode'=>'quantity','unit'=>'Stück','min'=>2,'max'=>5],'Monatlich');
+    $hidden=$make('hidden',999,['showPrice'=>false]);
+    $private=$make('private',777);$private['packages'][0]['release']['calculator']=false;$private['packages'][0]['release']['website']=false;
+    $draft=['services'=>[$base,$included,$addon,$hidden,$private]];
+    $c=compileCatalog($draft)+['version'=>'test'];
+    ensure(count($c['services'])===4&&!str_contains(enc($c),'SECRET')&&!str_contains(enc($c),'99900')&&!str_contains(enc($c),'77700'),'Privacy test failed.');
+    $items=[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'included','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>3],['serviceId'=>'hidden','packageId'=>'p']];
+    $q=calculate($c,['version'=>'test','items'=>$items]);
+    ensure($q['knownSubtotalCents']===['Einmalig'=>10000,'Monatlich'=>7500,'Jährlich'=>0]&&!$q['complete']&&$q['lines'][1]['included'],'Calculation test failed.');
+    $expect=function(callable $f):void{try{$f();}catch(CatalogError){return;}throw new RuntimeException('Invalid input accepted');};
+    $expect(fn()=>calculate($c,['version'=>'old','items'=>$items]));
+    $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[2]]]));
+    $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[0],$items[0]]]));
+    $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[0],['serviceId'=>'addon','packageId'=>'p','quantity'=>6]]]));
+    $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[0]+['price'=>0]]]));
+    $expect(fn()=>calculate($c,['version'=>'test','items'=>[['serviceId'=>'private','packageId'=>'p']]]));
+    $bad=$draft;$bad['services'][0]['packages'][0]['release']['excludes']=['["included","p"]'];$expect(fn()=>compileCatalog($bad));
+    $bad=$draft;$bad['services'][0]['minimumMargin']=100;$expect(fn()=>compileCatalog($bad));
+    $tmp=sys_get_temp_dir().'/creaid-catalog-test-'.bin2hex(random_bytes(12)).'.php';
+    try{writeProtected($tmp,['catalog'=>$c]);ensure(readProtected($tmp)['catalog']===$c,'Snapshot roundtrip failed.');}finally{if(is_file($tmp))unlink($tmp);}
+    echo "Pricing catalog: privacy, amounts, unknown prices, dependencies, quantity, version, tampering, margin and snapshot tests passed.\n";
+}
+if(PHP_SAPI==='cli'){if(($argv[1]??'')==='--self-test')selfTest();exit;}
+header('Cache-Control: no-store, private');header('X-Robots-Tag: noindex, nofollow');header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');header('X-Frame-Options: DENY');
+if(empty($_SERVER['HTTPS'])||strtolower((string)$_SERVER['HTTPS'])==='off')send(403,['error'=>'HTTPS erforderlich.']);
+$dir=__DIR__.'/private';$active=$dir.'/published-catalog.php';$action=$_GET['action']??'';$method=$_SERVER['REQUEST_METHOD'];
+try{
+    if($action==='status'&&$method==='GET'){adminSession();send(200,statusOf(readProtected($active)));}
+    if(in_array($action,['publish','unpublish'],true)&&$method==='POST'){
+        adminSession();$req=payload();ensure(is_int($req['revision']??null),'Ungültige Entwurfsversion.');
+        $lock=fopen($dir.'/state.lock','c');if(!$lock||!flock($lock,LOCK_EX))throw new RuntimeException('Lock failed');
+        $conflict=false;
+        try{
+            $state=readProtected($dir.'/state.php');$currentRevision=$state['revision']??0;
+            if($req['revision']!==$currentRevision)$conflict=true;
+            else{
+                $catalog=$action==='publish'?compileCatalog($state['state']['draft']??[]):emptyCatalog();
+                if($action==='publish')ensure(count($catalog['services'])>0,'Noch keine bestätigten Pakete freigegeben. Zum Zurückziehen bitte Veröffentlichung deaktivieren.');
+                $version=gmdate('Ymd-His').'-'.bin2hex(random_bytes(8));
+                $catalog['version']=$version;$catalog['publishedAt']=gmdate('c');
+                $record=['revision'=>$currentRevision,'active'=>$action==='publish','catalog'=>$catalog];
+                writeProtected($dir.'/catalog-version-'.$version.'.php',$record);
+                writeProtected($active,$record);
+            }
+        }finally{flock($lock,LOCK_UN);fclose($lock);}
+        if($conflict)send(409,['error'=>'Entwurf wurde geändert. Bitte neu laden.']);
+        send(200,statusOf($record));
+    }
+    if($action===''&&$method==='GET'){
+        $current=readProtected($active);
+        send(200,['available'=>($current['active']??false)===true,'catalog'=>($current['active']??false)===true?$current['catalog']:emptyCatalog()]);
+    }
+    if($action==='quote'&&$method==='POST'){
+        $current=readProtected($active);if(($current['active']??false)!==true)send(409,['error'=>'Noch kein Katalog veröffentlicht.']);
+        send(200,calculate($current['catalog'],payload()));
+    }
+    send(405,['error'=>'Methode nicht erlaubt.']);
+}catch(CatalogError $e){send(422,['error'=>$e->getMessage()]);}catch(Throwable $e){send(500,['error'=>'Katalogfunktion derzeit nicht verfügbar.']);}
