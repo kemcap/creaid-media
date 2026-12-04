@@ -1,0 +1,44 @@
+name: Pricing Manager - Angebotskonfigurator
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/pricing-manager/configurator.html'
+      - 'backend/pricing-manager/test-configurator.mjs'
+      - '.github/scripts/deploy-configurator.py'
+      - '.github/workflows/pricing-configurator-deploy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Test selection and server calculator
+        run: |
+          node backend/pricing-manager/test-configurator.mjs
+          php backend/pricing-manager/catalog.php --self-test
+          python3 -m py_compile .github/scripts/deploy-configurator.py
+      - name: Install SFTP client
+        run: |
+          if ! /usr/bin/python3 -c 'import paramiko'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-paramiko
+          fi
+      - name: Deploy isolated configurator
+        env:
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/deploy-configurator.py
