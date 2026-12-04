@@ -1,16 +1,6 @@
 name: SEO phase 3 keyword strategy QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'docs/seo/phase-3/**'
-      - 'scripts/check-keyword-strategy.mjs'
-      - '.github/scripts/search_console_performance.py'
-      - '.github/scripts/test-search-console-performance.py'
-      - '.github/scripts/search-console-engine.py'
-      - '.github/workflows/seo-phase-3-qa.yml'
-      - 'src/_data/**'
-      - 'package.json'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

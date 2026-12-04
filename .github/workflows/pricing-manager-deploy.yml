@@ -9,7 +9,6 @@ on:
       - 'backend/pricing-manager/catalog.php'
       - '.github/scripts/install-pricing-catalog.py'
       - '.github/scripts/update-pricing-manager.py'
-      - '.github/workflows/pricing-manager-deploy.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,6 +20,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    environment: production
     steps:
       - uses: actions/checkout@v4
         with:

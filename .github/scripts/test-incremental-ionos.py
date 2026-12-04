@@ -42,4 +42,33 @@ class Tests(unittest.TestCase):
             with patch.object(m,'get',side_effect=[(200,cache_headers,data),(200,cache_headers,b'')]):
                 with self.assertRaisesRegex(RuntimeError,'HTML lost no-store'):
                     m.verify_cache_policy(files)
+class MemoryHandle:
+    def __init__(self,store,path):
+        self.store,self.path=store,path
+        self.store[path]=bytearray()
+    def __enter__(self):return self
+    def __exit__(self,*args):return False
+    def set_pipelined(self,value):pass
+    def write(self,data):self.store[self.path].extend(data)
+    def flush(self):pass
+class MemorySFTP:
+    def __init__(self):self.files={}
+    def open(self,path,mode):return MemoryHandle(self.files,path)
+    def chmod(self,path,mode):pass
+    def posix_rename(self,source,target):self.files[target]=self.files.pop(source)
+    def rename(self,source,target):self.files[target]=self.files.pop(source)
+    def remove(self,path):self.files.pop(path,None)
+class UploadVerificationTests(unittest.TestCase):
+    def test_deferred_verification_writes_atomically_without_sftp_readback(self):
+        sftp=MemorySFTP()
+        with patch.object(m,'read',side_effect=AssertionError('SFTP readback should be deferred to HTTPS verification')):
+            m.put(sftp,'assets/test.webp',b'new-image',False,0o644,verify=False)
+        self.assertEqual(bytes(sftp.files['assets/test.webp']),b'new-image')
+        self.assertFalse(any(name.startswith('.creaid-upload-') for name in sftp.files))
+    def test_default_put_keeps_both_remote_readbacks(self):
+        sftp=MemorySFTP()
+        with patch.object(m,'read',side_effect=[b'new-image',b'new-image']) as remote_read:
+            m.put(sftp,'assets/test.webp',b'new-image',False,0o644)
+        self.assertEqual(remote_read.call_count,2)
+
 if __name__=='__main__':unittest.main()

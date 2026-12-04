@@ -1,0 +1,457 @@
+#!/usr/bin/env python3
+"""Conservative A/B/C change classifier for the CreAid-Media pipeline."""
+from pathlib import Path
+import json
+import os
+import re
+import subprocess
+import sys
+import unittest
+from unittest.mock import patch
+
+IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico", ".pdf", ".mp4", ".webm"}
+SAFE_DATA = {
+    "src/_data/pages.json",
+    "src/_data/postsIndex.json",
+    "src/_data/pricing.json",
+    "src/_data/pricingBindings.json",
+    "src/_data/editorialLinks.json",
+    "src/_data/wordpressPreviewDrafts.json",
+    "src/_data/wordpressPreviewArticles.json",
+    "src/_data/portfolio.json",
+}
+CRITICAL_DATA = {
+    "src/_data/routes.json",
+    "src/_data/aliases.json",
+    "src/_data/headingPlan.json",
+    "src/_data/legacySitemapCoverage.json",
+    "src/_data/site.json",
+}
+HIGH_RISK_ASSET_MARKERS = (
+    "home-motion", "adaptive-scroll", "agency-pages", "specialty-pages", "global-shell",
+    "journal", "scrollstory", "motion-v4", "pricing-live", "header", "footer", "nav",
+    "contact", "pricing", "tracking", "consent", "menu", "hero",
+    "portfolio", "service", "vendor", "global", "cookie", ".min.", "bundle",
+    "responsive", "breakpoint", "grid", "layout", "form", "accordion", "carousel",
+    "modal", "tabs", "slider", "search", "interactive",
+)
+TIERS = {"A": 1, "B": 2, "C": 3}
+
+
+def _flags_for(paths):
+    flags = set()
+    for path in paths:
+        low = path.lower()
+        suffix = Path(low).suffix
+        if low.startswith(("src/", "public/", "backend/")) or low in {"eleventy.config.js", ".htaccess", "public/robots.txt", "docs/sitemap-kandidat-nach-freigabe.xml"}:
+            flags.add("site")
+        if "pricing" in low:
+            flags.add("pricing")
+        if (
+            low.startswith("backend/pricing-manager/")
+            or "pricing-manager-deploy" in low
+            or "pricing-configurator-deploy" in low
+            or (low.startswith(".github/scripts/") and ("pricing" in low or "configurator" in low))
+        ):
+            flags.add("pricing_backend")
+        if suffix in IMAGE_SUFFIXES or "portfolio" in low:
+            flags.add("media")
+        if low.startswith("src/posts/") or "postsindex" in low or "wordpresspreview" in low or "journal" in low:
+            flags.add("journal")
+        if "seo" in low or low in SAFE_DATA and low not in {"src/_data/pricing.json", "src/_data/pricingbindings.json"}:
+            flags.add("seo")
+        if any(word in low for word in ("tracking", "consent", "analytics", "gtm")):
+            flags.add("tracking")
+        if any(word in low for word in ("header", "footer", "navigation", "nav-", "/nav", "menu", "layout")):
+            flags.add("shell")
+        if any(word in low for word in ("contact", "kontakt", "agency-pages")) or low == "src/_data/site.json":
+            flags.add("contact")
+        if low == "src/pages/index.njk" or "home-motion" in low or "assets/approach/" in low:
+            flags.add("homepage")
+        if any(word in low for word in ("performance", "preview-cache", "cache_activation")):
+            flags.add("cache")
+        if suffix in {".js", ".mjs", ".css"} and any(word in low for word in ("motion", "scroll", "approach", "hero", "adaptive")):
+            flags.add("motion")
+        if low == "src/pages/index.njk":
+            flags.add("motion")
+    return flags
+
+
+def classify_paths(paths, line_changes=None):
+    """Return (tier, flags, reason); unknown changes fail safely to full audit."""
+    line_changes = line_changes or {}
+    paths = sorted(set(p.replace("\\\\", "/") for p in paths))
+    flags = _flags_for(paths)
+    if not paths:
+        return "C", flags, "No reliable changed-file list; fail safe."
+    total_lines = sum(max(0, int(line_changes.get(p, 0))) for p in paths)
+    if len(paths) > 30 or total_lines > 1200:
+        return "C", flags, f"Large change set ({len(paths)} files, {total_lines} changed lines)."
+
+    assigned = []
+    for path in paths:
+        low = path.lower()
+        suffix = Path(low).suffix
+
+        if (
+            low.startswith(".github/")
+            or low.startswith("scripts/")
+            or low.startswith("docs/seo/")
+            or low in {"package.json", "package-lock.json", "eleventy.config.js",
+                       "docs/sitemap-kandidat-nach-freigabe.xml", "public/robots.txt",
+                       ".htaccess"}
+            or low in CRITICAL_DATA
+        ):
+            assigned.append("C")
+            continue
+
+        if (
+            low.startswith("src/pages/")
+            or low.startswith("src/_includes/")
+            or low.startswith("src/layouts/")
+            or low.startswith("src/components/")
+            or low.startswith("public/assets/fonts/")
+        ):
+            assigned.append("B")
+            continue
+
+        if low.startswith("src/assets/"):
+            if suffix in {".css", ".js", ".mjs"}:
+                risky = any(marker in low for marker in HIGH_RISK_ASSET_MARKERS)
+                if risky or int(line_changes.get(path, 0)) > 80:
+                    assigned.append("B")
+                else:
+                    assigned.append("A")
+            else:
+                assigned.append("B")
+            continue
+
+        if low.startswith("public/assets/"):
+            name = Path(low).name
+            if suffix in {".css", ".js", ".mjs"}:
+                risky = any(marker in name or marker in low for marker in HIGH_RISK_ASSET_MARKERS)
+                if risky or int(line_changes.get(path, 0)) > 80:
+                    assigned.append("B")
+                else:
+                    assigned.append("A")
+                continue
+            if suffix in IMAGE_SUFFIXES:
+                assigned.append("A")
+                continue
+            assigned.append("C")
+            continue
+
+        if low.startswith("src/posts/") or low in SAFE_DATA or low == "docs/creaid-media-style-guide.html":
+            assigned.append("A")
+            continue
+
+        if low.startswith(("src/", "public/", "docs/")):
+            assigned.append("C")
+            continue
+
+        assigned.append("C")
+
+    tier = max(assigned, key=lambda value: TIERS[value])
+    if tier == "A":
+        reason = "Content, price, metadata, media or small non-critical asset change."
+    elif tier == "B":
+        reason = "Template, component, responsive, navigation or interactive change."
+    else:
+        reason = "Build, dependency, route, SEO architecture, workflow or unclassified change."
+    return tier, flags, reason
+
+
+def _git(*args):
+    return subprocess.check_output(["git", *args], text=False)
+
+
+def _resolve_bases(head):
+    event = os.environ.get("EVENT_NAME", "")
+    base = os.environ.get("BASE_SHA", "").strip()
+    valid = lambda value: bool(re.fullmatch(r"[0-9a-f]{40}", value)) and value != "0" * 40
+    if event == "pull_request":
+        base_ref = os.environ.get("BASE_REF", "main").strip() or "main"
+        current_base = ""
+        try:
+            current_base = _git("rev-parse", f"origin/{base_ref}").decode().strip()
+        except subprocess.CalledProcessError:
+            current_base = base
+        if valid(current_base) and valid(head):
+            try:
+                merge_base = _git("merge-base", current_base, head).decode().strip()
+                return merge_base, current_base
+            except subprocess.CalledProcessError:
+                return "", current_base
+        return "", current_base or base
+    if valid(base):
+        return base, base
+    if event == "workflow_dispatch":
+        try:
+            parent = _git("rev-parse", "HEAD^").decode().strip()
+            return parent, parent
+        except subprocess.CalledProcessError:
+            return "", ""
+    return "", ""
+
+
+def _parse_name_status(raw):
+    fields = raw.decode("utf-8", errors="strict").split("\0")
+    if fields[-1] != "":
+        raise RuntimeError("Unexpected NUL-delimited git diff.")
+    fields = fields[:-1]
+    if len(fields) % 2:
+        raise RuntimeError("Unexpected name-status field count.")
+    rows = list(zip(fields[0::2], fields[1::2]))
+    if any(status not in {"A", "M"} for status, _ in rows):
+        return [path for _, path in rows], True
+    return [path for _, path in rows], False
+
+
+def _parse_numstat(raw):
+    changes = {}
+    for item in raw.decode("utf-8", errors="replace").split("\0"):
+        if not item:
+            continue
+        fields = item.split("\t", 2)
+        if len(fields) != 3:
+            continue
+        added, deleted, path = fields
+        if added.isdigit() and deleted.isdigit():
+            changes[path] = int(added) + int(deleted)
+        else:
+            changes[path] = 0
+    return changes
+
+
+BUILD_AFFECTING_SCRIPTS = {
+    "scripts/canonical-page-links.mjs",
+    "scripts/heading-dot.mjs",
+    "scripts/heading-semantics.mjs",
+    "scripts/journal-editorial.mjs",
+    "scripts/optimize-preview-images.py",
+    "scripts/prepare-pages.mjs",
+    "scripts/routes.mjs",
+    "scripts/performance/prepare-candidate.mjs",
+}
+DEPLOY_PREP_SCRIPTS = {
+    ".github/scripts/prepare-ionos.mjs",
+    ".github/scripts/prepare-preview-cache.mjs",
+    ".github/scripts/prepare-production-indexing.mjs",
+}
+
+
+def _package_requires_static_deploy(base_sha, head_sha):
+    try:
+        before = json.loads(_git("show", f"{base_sha}:package.json"))
+        after = json.loads(_git("show", f"{head_sha}:package.json"))
+        for key in ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies", "engines", "type"):
+            if before.get(key) != after.get(key):
+                return True
+        before_scripts = before.get("scripts", {})
+        after_scripts = after.get("scripts", {})
+        return any(before_scripts.get(key) != after_scripts.get(key) for key in ("build", "prebuild", "postbuild"))
+    except Exception:
+        return True
+
+
+def requires_static_deploy(paths, base_sha="", head_sha=""):
+    """Whether a change affects the generated public site, not a workflow or separate backend."""
+    for path in paths:
+        low = path.lower()
+        if low.startswith(("src/", "public/")):
+            return True
+        if low in {
+            "eleventy.config.js", ".htaccess",
+            "docs/creaid-media-style-guide.html",
+            "docs/sitemap-kandidat-nach-freigabe.xml",
+        }:
+            return True
+        if low == "package-lock.json":
+            return True
+        if low == "package.json" and _package_requires_static_deploy(base_sha, head_sha):
+            return True
+        if path in BUILD_AFFECTING_SCRIPTS or path in DEPLOY_PREP_SCRIPTS:
+            return True
+    return False
+
+
+def is_relevant_path(path):
+    low = path.lower()
+    return (
+        low.startswith(("src/", "public/", "backend/", "scripts/", ".github/scripts/", ".github/workflows/", ".github/requirements-"))
+        or low.startswith("docs/seo/")
+        or low in {
+            "package.json", "package-lock.json", "eleventy.config.js",
+            ".gitignore", ".npmrc", ".nvmrc", ".htaccess",
+            "docs/sitemap-kandidat-nach-freigabe.xml",
+            "docs/creaid-media-style-guide.html",
+        }
+    )
+
+
+def classify_command():
+    head = os.environ.get("HEAD_SHA", "").strip() or _git("rev-parse", "HEAD").decode().strip()
+    diff_base, baseline_base = _resolve_bases(head)
+    flags = set()
+    paths = []
+    relevant_paths = []
+    changed_lines = 0
+    force_full = False
+    quick_assets = False
+    deploy_required = False
+    skip = False
+    if not re.fullmatch(r"[0-9a-f]{40}", diff_base):
+        tier, flags, reason = "C", {"unknown"}, "Diff base unavailable; fail safe."
+    else:
+        try:
+            raw = _git("diff", "--name-status", "--no-renames", "-z", diff_base, head, "--")
+            paths, force_full = _parse_name_status(raw)
+            changes = _parse_numstat(_git("diff", "--numstat", "--no-renames", "-z", diff_base, head, "--"))
+            relevant_paths = [path for path in paths if is_relevant_path(path)]
+            if not relevant_paths:
+                skip = True
+                tier, flags = "A", set()
+                reason = "No website, backend or workflow inputs changed; skip expensive QA."
+            else:
+                relevant_changes = {path: changes.get(path, 0) for path in relevant_paths}
+                changed_lines = sum(relevant_changes.values())
+                tier, flags, reason = classify_paths(relevant_paths, relevant_changes)
+                if force_full:
+                    tier, reason = "C", "Deletion, rename or type change detected; full audit required."
+                quick_pattern = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+                quick_assets = bool(relevant_paths) and len(relevant_paths) <= 20 and not force_full and all(
+                    quick_pattern.fullmatch(path) for path in relevant_paths
+                )
+                deploy_required = requires_static_deploy(relevant_paths, diff_base, head)
+        except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
+            tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
+
+    output = os.environ.get("GITHUB_OUTPUT")
+    if output:
+        with open(output, "a", encoding="utf-8") as handle:
+            print(f"tier={tier}", file=handle)
+            print(f"flags={','.join(sorted(flags)) or 'none'}", file=handle)
+            print(f"base_sha={diff_base}", file=handle)
+            print(f"baseline_sha={baseline_base}", file=handle)
+            print(f"changed_files={len(paths)}", file=handle)
+            print(f"relevant_files={len(relevant_paths)}", file=handle)
+            print(f"changed_lines={changed_lines}", file=handle)
+            print(f"quick_assets={'true' if quick_assets else 'false'}", file=handle)
+            print(f"deploy_required={'true' if deploy_required else 'false'}", file=handle)
+            print(f"skip={'true' if skip else 'false'}", file=handle)
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as handle:
+            handle.write("### CreAid-Media QA routing\n\n")
+            handle.write(f"- **Tier:** {tier}\n- **Reason:** {reason}\n")
+            handle.write(f"- **Diff base:** {diff_base}\n- **Baseline commit:** {baseline_base}\n")
+            handle.write(f"- **Changed files:** {len(paths)}\n- **Relevant files:** {len(relevant_paths)}\n")
+            handle.write(f"- **Flags:** {', '.join(sorted(flags)) or 'none'}\n")
+            handle.write(f"- **Static production deploy:** {'required' if deploy_required else 'not required'}\n")
+            handle.write(f"- **Expensive QA skipped:** {'yes' if skip else 'no'}\n")
+            if paths:
+                handle.write("\nChanged paths:\n")
+                for path in paths[:80]:
+                    handle.write(f"- '{path}'\n")
+    print(json.dumps({"tier": tier, "flags": sorted(flags), "base": diff_base, "baselineBase": baseline_base,
+                      "changedFiles": len(paths), "relevantFiles": len(relevant_paths),
+                      "changedLines": changed_lines, "quickAssets": quick_assets,
+                      "deployRequired": deploy_required, "skip": skip,
+                      "reason": reason, "paths": paths}, ensure_ascii=False, indent=2))
+
+
+class ClassifierTests(unittest.TestCase):
+    def test_content_and_prices_are_fast(self):
+        tier, flags, _ = classify_paths(
+            ["src/posts/seo-handwerk.njk", "src/_data/pricing.json", "src/_data/pages.json"],
+            {"src/posts/seo-handwerk.njk": 120, "src/_data/pricing.json": 12, "src/_data/pages.json": 8},
+        )
+        self.assertEqual(tier, "A")
+        self.assertIn("pricing", flags)
+        self.assertIn("journal", flags)
+        self.assertIn("seo", flags)
+
+    def test_media_and_small_noncritical_css_js_are_fast(self):
+        self.assertEqual(classify_paths(["public/assets/blog/hero.webp"])[0], "A")
+        self.assertEqual(classify_paths(["public/assets/cards-small.css"], {"public/assets/cards-small.css": 18})[0], "A")
+        self.assertEqual(classify_paths(["public/assets/hover-tweak.js"], {"public/assets/hover-tweak.js": 20})[0], "A")
+
+    def test_large_css_js_and_interactive_assets_are_extended(self):
+        self.assertEqual(classify_paths(["public/assets/cards.css"], {"public/assets/cards.css": 140})[0], "B")
+        self.assertEqual(classify_paths(["public/assets/home-motion-v5.js"], {"public/assets/home-motion-v5.js": 12})[0], "B")
+        self.assertEqual(classify_paths(["src/pages/index.njk"])[0], "B")
+        self.assertEqual(classify_paths(["src/_includes/header.njk"])[0], "B")
+
+    def test_build_and_architecture_changes_are_full(self):
+        for path in ("package-lock.json", "eleventy.config.js", ".github/workflows/creaid-quality.yml",
+                     "scripts/routes.mjs", "src/_data/routes.json", "docs/seo/phase-4/reference.json"):
+            self.assertEqual(classify_paths([path])[0], "C", path)
+
+    def test_mixed_changes_use_highest_tier(self):
+        self.assertEqual(classify_paths(["src/posts/a.njk", "src/pages/index.njk"])[0], "B")
+        self.assertEqual(classify_paths(["src/posts/a.njk", "package.json"])[0], "C")
+
+    def test_large_change_set_is_full(self):
+        self.assertEqual(classify_paths([f"src/posts/{i}.njk" for i in range(31)])[0], "C")
+        self.assertEqual(classify_paths(["src/posts/a.njk"], {"src/posts/a.njk": 1300})[0], "C")
+
+    def test_unknown_and_deletions_are_not_fast(self):
+        self.assertEqual(classify_paths(["unknown-file.txt"])[0], "C")
+        paths, force_full = _parse_name_status(b"D\0src/posts/old.njk\0")
+        self.assertEqual(paths, ["src/posts/old.njk"])
+        self.assertTrue(force_full)
+    def test_static_deploy_routing_separates_site_from_workflow_and_backend(self):
+        self.assertTrue(requires_static_deploy(["src/posts/article.njk"]))
+        self.assertTrue(requires_static_deploy(["public/assets/blog/hero.webp"]))
+        self.assertTrue(requires_static_deploy(["scripts/routes.mjs"]))
+        self.assertFalse(requires_static_deploy([".github/workflows/creaid-quality.yml"]))
+        self.assertFalse(requires_static_deploy(["scripts/check-browser.mjs"]))
+        self.assertFalse(requires_static_deploy(["backend/pricing-manager/app.php"]))
+        self.assertFalse(requires_static_deploy(["backend/contact/core.php"]))
+    def test_pull_request_uses_current_remote_base_and_merge_base(self):
+        event_base = "b" * 40
+        current_base = "d" * 40
+        head = "c" * 40
+        merge_base = "a" * 40
+        def fake_git(*args):
+            if args[0] == "rev-parse" and args[1] == "origin/main":
+                return current_base.encode()
+            if args[0] == "merge-base":
+                return merge_base.encode()
+            raise AssertionError(args)
+        with patch.dict(os.environ, {"EVENT_NAME": "pull_request", "BASE_SHA": event_base, "BASE_REF": "main"}):
+            with patch.object(sys.modules[__name__], "_git", side_effect=fake_git):
+                diff_base, baseline_base = _resolve_bases(head)
+        self.assertEqual(diff_base, merge_base)
+        self.assertEqual(baseline_base, current_base)
+
+    def test_push_uses_before_commit_for_diff_and_baseline(self):
+        base = "b" * 40
+        with patch.dict(os.environ, {"EVENT_NAME": "push", "BASE_SHA": base}):
+            diff_base, baseline_base = _resolve_bases("c" * 40)
+        self.assertEqual(diff_base, base)
+        self.assertEqual(baseline_base, base)
+
+    def test_irrelevant_paths_can_skip_expensive_quality_jobs(self):
+        self.assertFalse(is_relevant_path("README.md"))
+        self.assertFalse(is_relevant_path("docs/meeting-notes.md"))
+        self.assertTrue(is_relevant_path(".github/workflows/creaid-quality.yml"))
+        self.assertTrue(is_relevant_path("src/posts/article.njk"))
+        self.assertTrue(is_relevant_path("backend/pricing-manager/app.php"))
+
+    def test_homepage_navigation_and_minified_assets_are_flagged(self):
+        self.assertIn("homepage", classify_paths(["src/pages/index.njk"])[1])
+        self.assertIn("shell", classify_paths(["src/_includes/nav.njk"])[1])
+        self.assertEqual(classify_paths(["public/assets/gsap.min.js"], {"public/assets/gsap.min.js": 1})[0], "B")
+    def test_small_source_css_and_noncritical_js_are_fast_but_responsive_and_forms_are_extended(self):
+        self.assertEqual(classify_paths(["src/assets/card-tweak.css"], {"src/assets/card-tweak.css": 16})[0], "A")
+        self.assertEqual(classify_paths(["src/assets/pricing-live.js"], {"src/assets/pricing-live.js": 10})[0], "B")
+        self.assertEqual(classify_paths(["public/assets/responsive.css"], {"public/assets/responsive.css": 12})[0], "B")
+        self.assertEqual(classify_paths(["public/assets/form.js"], {"public/assets/form.js": 12})[0], "B")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "test":
+        unittest.main(argv=[sys.argv[0]])
+    else:
+        classify_command()

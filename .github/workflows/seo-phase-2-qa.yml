@@ -1,14 +1,6 @@
 name: SEO phase 2 technical QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - 'eleventy.config.js'
-      - '.github/workflows/seo-phase-2-qa.yml'
-      - 'docs/seo/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
