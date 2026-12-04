@@ -150,7 +150,11 @@ def classify_paths(paths, line_changes=None, source_diffs=None):
             assigned.append("C")
             continue
 
-        if low.startswith("src/pages/") and low != "src/pages/index.njk":
+        if low == "src/pages/index.njk":
+            assigned.append("B")
+            continue
+
+        if low.startswith("src/pages/"):
             if _template_change_is_text_only(source_diffs.get(path, "")):
                 assigned.append("A")
             else:
