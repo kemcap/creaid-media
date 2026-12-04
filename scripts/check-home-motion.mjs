@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 const source = readFileSync('src/pages/index.njk','utf8');
 const html = readFileSync('dist/index.html','utf8');
 assert(html.includes('class="cm-header__cta" href="/angebot/" aria-label="Unverbindliche Projektkalkulation öffnen">Projekt kalkulieren <span aria-hidden="true">↗</span></a>'), 'Global navigation must expose the project calculator');
-assert(html.includes('class="button-primary hero-calculator-button" href="/angebot/" aria-label="Projekt unverbindlich kalkulieren">Projekt kalkulieren'), 'Homepage hero must expose the project calculator');
+assert(html.includes('class="button-primary hero-calculator-button" href="/angebot/" title="In wenigen Schritten zum individuellen Projektpreis" aria-label="Projekt unverbindlich kalkulieren">Projekt kalkulieren'), 'Homepage hero must expose the project calculator');
 assert(!html.includes('Arbeiten entdecken ↓') && !html.includes('Leistungen ansehen ↓'), 'Old secondary hero links must be replaced');
 const css = readFileSync('dist/assets/home-motion-v5.css','utf8');
 const js = readFileSync('dist/assets/home-motion-v5.js','utf8');
