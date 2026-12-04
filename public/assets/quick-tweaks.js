@@ -26,11 +26,14 @@
     const angle = reducedMotion.matches
       ? '0deg'
       : `${(window.scrollY * degreesPerPixel).toFixed(2)}deg`;
+    const tickerAngle = reducedMotion.matches
+      ? '0deg'
+      : `${(-window.scrollY * degreesPerPixel).toFixed(2)}deg`;
     pluses.forEach(plus => {
       plus.style.rotate = angle;
     });
     tickerItems.forEach(item => {
-      item.style.setProperty('--cm-ticker-plus-angle', angle);
+      item.style.setProperty('--cm-ticker-plus-angle', tickerAngle);
     });
   };
 
