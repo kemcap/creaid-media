@@ -53,6 +53,7 @@ function compileCatalog(array $draft): array {
             ensure(is_array($p),'Ungültiges Paket.');
             $r=$p['release']??[];
             ensure(is_array($r),'Ungültige Freigabe.');
+            $billing=$p['billing']??[];ensure(is_array($billing),'Ungültige interne Preisgestaltung.');
             $web=($s['website']??false)===true&&($r['website']??false)===true;
             $calc=($s['calculator']??false)===true&&($r['calculator']??false)===true;
             if(!$web&&!$calc)continue;
@@ -75,7 +76,7 @@ function compileCatalog(array $draft): array {
             }
             $quantity=null;
             if($mode==='quantity'){
-                $min=$r['min']??1;$max=$r['max']??null;$unit=trim(txt($r['unit']??'',120));
+                $min=$r['min']??1;$max=$r['max']??null;$releaseUnit=trim(txt($r['unit']??'',120));$unit=$releaseUnit!==''?$releaseUnit:trim(txt($billing['unit']??'',120));
                 ensure(is_int($min)&&$min>=1&&$min<=100000&&($max===null||(is_int($max)&&$max>=$min&&$max<=100000)),'Ungültiger Mengenbereich: '.$name);
                 $quantity=['unit'=>$unit,'min'=>$min,'max'=>$max];
             }
@@ -151,7 +152,7 @@ function calculate(array $catalog,array $request): array {
         $amount=$inc?0:($p['priceCents']===null?null:$p['priceCents']*$q);
         if($amount===null)$complete=false;else $totals[$p['cycle']]+=$amount;
         if(!$inc&&$p['priceMode']==='from')$lowerBound=true;
-        $lines[]=['serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],'quantity'=>$q,'cycle'=>$p['cycle'],'included'=>$inc,'priceCents'=>$amount,'priceMode'=>$p['priceMode']];
+        $lines[]=['serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],'quantity'=>$q,'unit'=>$p['quantity']['unit']??'','cycle'=>$p['cycle'],'included'=>$inc,'priceCents'=>$amount,'priceMode'=>$p['priceMode']];
     }
     return ['version'=>$catalog['version'],'currency'=>'EUR','net'=>true,'binding'=>false,'complete'=>$complete,'lowerBound'=>$lowerBound,'knownSubtotalCents'=>$totals,'lines'=>$lines,'discountsApplied'=>false];
 }
@@ -182,7 +183,7 @@ function selfTest(): void {
     $included=$make('included',30,['role'=>'addon','requires'=>['["base","p"]']]);
     // Included module can require a different base; use a standalone included base here.
     $included['packages'][0]['release']['role']='base';unset($included['packages'][0]['release']['requires']);
-    $addon=$make('addon',25,['role'=>'addon','requires'=>['["base","p"]'],'mode'=>'quantity','unit'=>'Stück','min'=>2,'max'=>5],'Monatlich');
+    $addon=$make('addon',25,['role'=>'addon','requires'=>['["base","p"]'],'mode'=>'quantity','unit'=>'Stück','min'=>2,'max'=>5],'Monatlich');$addon['packages'][0]['billing']=['mode'=>'unit','unit'=>'Artikel','quantity'=>8];
     $hidden=$make('hidden',999,['showPrice'=>false]);
     $private=$make('private',777);$private['packages'][0]['release']['calculator']=false;$private['packages'][0]['release']['website']=false;
     $draft=['services'=>[$base,$included,$addon,$hidden,$private]];
@@ -191,7 +192,7 @@ function selfTest(): void {
     $items=[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'included','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>3],['serviceId'=>'hidden','packageId'=>'p']];
     $q=calculate($c,['version'=>'test','items'=>$items]);
     ensure($q['knownSubtotalCents']===['Einmalig'=>10000,'Monatlich'=>7500,'Jährlich'=>0]&&!$q['complete']&&$q['lines'][1]['included'],'Calculation test failed.');
-    $unitlessDraft=$draft;$unitlessDraft['services'][2]['packages'][0]['release']['unit']='';$unitless=compileCatalog($unitlessDraft);ensure($unitless['services'][2]['packages'][0]['quantity']['unit']==='','Optional quantity unit failed.');
+    $releaseOverride=compileCatalog($draft);ensure($releaseOverride['services'][2]['packages'][0]['quantity']['unit']==='Stück','Release unit override failed.');$unitDraft=$draft;$unitDraft['services'][2]['packages'][0]['release']['unit']='';$withInternalUnit=compileCatalog($unitDraft);ensure($withInternalUnit['services'][2]['packages'][0]['quantity']['unit']==='Artikel','Internal unit fallback failed.');$unitlessDraft=$unitDraft;$unitlessDraft['services'][2]['packages'][0]['billing']['unit']='';$unitless=compileCatalog($unitlessDraft);ensure($unitless['services'][2]['packages'][0]['quantity']['unit']==='','Optional quantity unit failed.');
     $expect=function(callable $f):void{try{$f();}catch(CatalogError){return;}throw new RuntimeException('Invalid input accepted');};
     $expect(fn()=>calculate($c,['version'=>'old','items'=>$items]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[2]]]));
