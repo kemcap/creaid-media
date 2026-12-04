@@ -16,3 +16,14 @@ globalThis.results={length:items.length,valid:validateSelection(sel,idx),include
 const r=JSON.parse(JSON.stringify(ctx.results));
 assert.equal(r.length,3);assert.deepEqual(r.valid,[]);assert.deepEqual(r.included,['["incl","i"]']);assert.ok(r.withoutBase.length>0);assert.ok(r.badQuantity.length>0);assert.equal(r.visible,true);assert.equal(r.hidden,false);assert.deepEqual(r.request,[{serviceId:'base',packageId:'a',quantity:1},{serviceId:'extra',packageId:'x',quantity:3}]);assert.match(r.totals[0].label,/Bekannt: ab.*offen/);assert.match(r.totals[1].label,/75,00/);
 new vm.Script(code);assert.match(page,/noindex,follow/);assert.doesNotMatch(page,/innerHTML\s*=/);console.log('Configurator selection, dependencies, included modules, quantities, hidden packages, price display and JS syntax passed.');
+
+const pdfSource=code.slice(code.indexOf('function buildPdf(q)'),code.indexOf('function downloadPdf(bytes)'));
+const pdfContext=vm.createContext({Uint8Array,quoteText:()=> 'Unverbindliche Kalkulation\nWebdesign (Plus) – 1.490,00 €\nAuf Anfrage'});
+vm.runInContext(pdfSource+'\nglobalThis.pdf=buildPdf({});',pdfContext);
+const pdf=Buffer.from(pdfContext.pdf).toString('latin1');
+assert.ok(pdf.startsWith('%PDF-1.4'));
+assert.ok(pdf.includes('1.490,00'));
+assert.ok(pdf.includes('Auf Anfrage'));
+const start=Number(pdf.match(/startxref\n(\d+)/)[1]);assert.equal(pdf.slice(start,start+4),'xref');
+assert.match(page,/\/api\/contact\.php/);
+console.log('PDF structure and contact submission integration checked.');
