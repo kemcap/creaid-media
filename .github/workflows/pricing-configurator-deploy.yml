@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'backend/pricing-manager/configurator.html'
+      - 'backend/pricing-manager/catalog.php'
       - 'backend/pricing-manager/test-configurator.mjs'
       - '.github/scripts/deploy-configurator.py'
       - '.github/workflows/pricing-configurator-deploy.yml'

@@ -26,9 +26,12 @@ allowed = {
 }
 before = os.getenv("BEFORE", "")
 if before and len(before) == 40 and all(c in "0123456789abcdef" for c in before):
-    previous = subprocess.run(["git", "show", before + ":" + str(source)], capture_output=True)
-    if previous.returncode == 0 and previous.stdout.startswith(prefix):
-        allowed.add(digest(previous.stdout))
+    history = subprocess.run(["git", "rev-list", "--max-count=12", before], capture_output=True, text=True)
+    if history.returncode == 0:
+        for revision in history.stdout.splitlines():
+            previous = subprocess.run(["git", "show", revision + ":" + str(source)], capture_output=True)
+            if previous.returncode == 0 and previous.stdout.startswith(prefix):
+                allowed.add(digest(previous.stdout))
 require(os.environ["SFTP_USERNAME"] == u.EXPECTED_USER and os.environ["SFTP_PORT"] == "22" and os.environ["SFTP_HOST"].strip().endswith(".webspace-data.io") and bool(os.environ["SFTP_PASSWORD"]), "Unexpected SFTP connection.")
 base = "https://creaid-media.de/intern/pricing/"
 target = "intern/pricing/private/app.php"
