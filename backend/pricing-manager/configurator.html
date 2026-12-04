@@ -196,7 +196,7 @@ async function preparePrint(q,customer={}){
    if(line.included)price.append(el('strong','included','Im Paket enthalten'));
    else if(line.priceCents===null)price.append(el('strong','','Auf Anfrage'));
    else{
-    if((line.discountCents||0)>0)price.append(el('del','print-old-price',money(line.grossPriceCents)));
+    if((line.discountCents||0)>0)price.append(el('del','print-old-price',(line.priceMode==='from'?'ab ':'')+money(line.grossPriceCents)));
     price.append(el('strong','', (line.priceMode==='from'?'ab ':'')+money(line.priceCents)));
    }
    head.append(label,price);card.append(head);
