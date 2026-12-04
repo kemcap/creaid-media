@@ -361,7 +361,7 @@ class Tests(unittest.TestCase):
         self.assertFalse(signature_ok(b"<html>",".pdf"))
         self.assertTrue(signature_ok(b":root{--example:1}",".css"))
         self.assertTrue(signature_ok(b"void 0;",".js"))
-        self.assertFalse(signature_ok(b"\\x00", ".js"))
+        self.assertFalse(signature_ok(b"\x00", ".js"))
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
