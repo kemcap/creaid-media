@@ -260,3 +260,8 @@ html.cm-enhanced .work-gallery.is-revealed .work-browser {
  #ansatz.cm-method-animated .method-card h3{font-size:23px}
  #ansatz.cm-method-animated .method-card p{font-size:11px}
 }
+
+
+/* Scroll-linked decorative plus marks: rotate without shifting the layout. */
+.pink-plus,.plusmark,.statement-cross,.contact-graphic>span,.cm-footer__eyebrow>span{display:inline-block;transform-origin:center center;will-change:rotate}
+@media(prefers-reduced-motion:reduce){.pink-plus,.plusmark,.statement-cross,.contact-graphic>span,.cm-footer__eyebrow>span{rotate:0deg!important;will-change:auto}}

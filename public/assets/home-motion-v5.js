@@ -8,7 +8,8 @@
   const show = (p,a,b) => smooth(a,b,p);
   const set = (node, prop, value) => { if (node) node.style[prop] = value; };
   const state = new Map();
-  const tracks = $$('.motion-track');
+  const tracks = $('.motion-track');
+  const plusMarks = $('.pink-plus, .plusmark, .statement-cross, .contact-graphic > span, .cm-footer__eyebrow > span');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const adaptive = window.CreAidAdaptiveScroll;
   const navToggle = $('#navToggle'), nav = $('#siteNav');
@@ -137,6 +138,14 @@
   let scheduled = false;
   function render(){
     scheduled=false;
+    if (reduced.matches) {
+      plusMarks.forEach(mark => { mark.style.rotate = '0deg'; mark.style.willChange = ''; });
+    } else {
+      plusMarks.forEach((mark, index) => {
+        const speed = 0.16 + (index % 3) * 0.035;
+        mark.style.rotate = (window.scrollY * speed).toFixed(1) + 'deg';
+      });
+    }
     if(reduced.matches){
       Object.entries(updaters).forEach(([name,fn])=>fn(1));
       $$('.stage-footer [data-percent]').forEach(e=>e.textContent='100 %');
