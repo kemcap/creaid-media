@@ -1,6 +1,11 @@
 name: SEO phase 4 OnPage QA
 on:
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional immutable baseline commit; defaults to the previous commit"
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -22,8 +27,9 @@ jobs:
       - run: npm run verify
       - name: Build immutable reference and audit all metadata
         env:
-          BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASELINE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || '' }}
         run: |
+          BASELINE_SHA="${BASELINE_SHA:-$(git rev-parse HEAD^)}"
           [[ "$BASELINE_SHA" =~ ^[0-9a-f]{40}$ ]]
           git worktree add --detach "$RUNNER_TEMP/onpage-baseline" "$BASELINE_SHA"
           (cd "$RUNNER_TEMP/onpage-baseline" && npm ci && npm run build)
@@ -33,6 +39,8 @@ jobs:
         env:
           BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
+          BASELINE_SHA="${BASELINE_SHA:-$(git rev-parse HEAD^)}"
+          [[ "$BASELINE_SHA" =~ ^[0-9a-f]{40}$ ]]
           git diff --exit-code "$BASELINE_SHA" -- src/_data/routes.json src/_data/aliases.json src/_data/headingPlan.json src/_data/pricing.json src/_data/postsIndex.json src/_data/wordpressPreviewDrafts.json src/posts/ public/assets/
       - uses: actions/upload-artifact@v4
         if: always()

@@ -1,6 +1,11 @@
 name: SEO phase 2 technical QA
 on:
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional immutable baseline commit; defaults to the previous commit"
+        required: false
+        type: string
 permissions:
   contents: read
 jobs:
@@ -23,8 +28,9 @@ jobs:
       - run: node scripts/test-canonical-page-links.mjs
       - name: Build immutable baseline
         env:
-          BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASELINE_SHA: ${{ inputs.base_sha || github.event.pull_request.base.sha || '' }}
         run: |
+          BASELINE_SHA="${BASELINE_SHA:-$(git rev-parse HEAD^)}"
           [[ "$BASELINE_SHA" =~ ^[0-9a-f]{40}$ ]]
           git worktree add --detach "$RUNNER_TEMP/seo-phase2-baseline" "$BASELINE_SHA"
           (cd "$RUNNER_TEMP/seo-phase2-baseline" && npm ci && npm run build)
