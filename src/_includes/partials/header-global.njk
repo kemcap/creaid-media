@@ -41,7 +41,7 @@
       <a class="cm-header__link" href="/ueber-uns"{% if pageKey == "ueber-uns" %} aria-current="page"{% endif %}>Über uns</a>
       <a class="cm-header__link" href="/creaid-blog"{% if pageKey == "blog" %} aria-current="page"{% elif pages[pageKey].isPost or (pageKey | replace("archiv-", "")) != pageKey %} aria-current="location"{% endif %}>Journal</a>
       <a class="cm-header__link cm-header__contact-link" href="/kontakt"{% if pageKey == "kontakt" %} aria-current="page"{% endif %}>Kontakt</a>
-      <a class="cm-header__cta" href="/angebot/">Projekt kalkulieren <span aria-hidden="true">↗</span></a>
+      <a class="cm-header__cta" href="/angebot/" aria-label="Unverbindliche Projektkalkulation öffnen">Projekt kalkulieren <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
