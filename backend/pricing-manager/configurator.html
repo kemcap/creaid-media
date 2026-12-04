@@ -137,7 +137,6 @@ if(!list.length){content.append(el('p','empty muted',role==='addon'?'Für Ihre A
 const cats=[...new Set(list.map(p=>p.category))];for(const c of cats){content.append(el('div','category',c));const group=list.filter(p=>p.category===c);for(const sid of [...new Set(group.map(p=>p.serviceId))]){const ps=group.filter(p=>p.serviceId===sid),section=el('section','service');section.append(el('h3','',ps[0].serviceName));const cards=el('div','cards');ps.forEach(p=>cards.append(packageCard(p,included)));section.append(cards);content.append(section)}}}
 function discountHint(d){
  if(!d)return '';
- if(d.rate>0&&d.savingsCents>0)return '';
  if(d.nextRate>0&&d.nextCount){const left=Math.max(1,d.nextCount-d.eligibleCount);return left===1?'Noch 1 weitere Hauptleistung auswählen und '+d.nextRate.toLocaleString('de-DE')+' % Paketbuchungsrabatt erhalten.':'Noch '+left+' Hauptleistungen bis zu '+d.nextRate.toLocaleString('de-DE')+' % Paketbuchungsrabatt.'}
  return '';
 }
@@ -151,14 +150,14 @@ function showSummary(parent,q){
   row(parent,label,value);
  }
  const d=q.packageBooking;
- if(d?.rate>0&&d.savingsCents>0)row(parent,'Paketbuchungsrabatt ('+d.rate.toLocaleString('de-DE')+' %)','− '+money(d.savingsCents),'discount');
- else if(discountHint(d))parent.append(el('p','discount-hint',discountHint(d)));
+ if(d?.rate>0)row(parent,'Paketbuchungsrabatt ('+d.rate.toLocaleString('de-DE')+' %)',d.savingsCents>0?'− '+money(d.savingsCents):'auf Preise auf Anfrage','discount');
+ if(discountHint(d))parent.append(el('p','discount-hint',discountHint(d)));
  for(const t of quoteTotals(q))row(parent,t.cycle,t.label,'total');
  if(!q.complete)parent.append(el('p','notice','Weitere Preise müssen individuell abgestimmt werden. Die angezeigten Beträge sind keine vollständige Gesamtsumme.'));
  else if(q.lowerBound)parent.append(el('p','notice','Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann höher ausfallen.'));
  parent.append(el('p','small muted','Preisversion: '+q.version+' · netto · unverbindlich. Paketbuchungsrabatt auf berechtigte Hauptleistungen; Zusatzmodule ausgenommen.'));
 }
-function quoteText(q){return ['Unverbindliche Projektkalkulation – CreAid-Media','Preisversion: '+q.version,'',...q.lines.map(l=>{const p=index.get(key(l.serviceId,l.packageId)),unit=p&&unitMode(p),quantity=unit?' · '+l.quantity+' '+(l.unit||'Einheiten'):'';const value=l.included?'Im Paket enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents)+(l.discountCents>0?' (statt '+money(l.grossPriceCents)+')':'');return (p?p.serviceName+' / ':'')+l.name+quantity+' ('+l.cycle+'): '+value}),...(q.packageBooking?.savingsCents>0?['','Paketbuchungsrabatt ('+q.packageBooking.rate+' %): − '+money(q.packageBooking.savingsCents)]:[]),'',...quoteTotals(q).map(t=>t.cycle+': '+t.label),'','Nettopreise. Unverbindlich, keine Bestellung. Bitte prüfen Sie meine Auswahl und erstellen Sie ein individuelles Angebot.'].join('\n')}
+function quoteText(q){return ['Unverbindliche Projektkalkulation – CreAid-Media','Preisversion: '+q.version,'',...q.lines.map(l=>{const p=index.get(key(l.serviceId,l.packageId)),unit=p&&unitMode(p),quantity=unit?' · '+l.quantity+' '+(l.unit||'Einheiten'):'';const value=l.included?'Im Paket enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents)+(l.discountCents>0?' (statt '+money(l.grossPriceCents)+')':'');return (p?p.serviceName+' / ':'')+l.name+quantity+' ('+l.cycle+'): '+value}),...(q.packageBooking?.rate>0?['','Paketbuchungsrabatt ('+q.packageBooking.rate+' %): '+(q.packageBooking.savingsCents>0?'− '+money(q.packageBooking.savingsCents):'auf Preise auf Anfrage')]:[]),'',...quoteTotals(q).map(t=>t.cycle+': '+t.label),'','Nettopreise. Unverbindlich, keine Bestellung. Bitte prüfen Sie meine Auswahl und erstellen Sie ein individuelles Angebot.'].join('\n')}
 function preparePrint(){const p=$('printSummary');p.replaceChildren(el('h1','','CreAid-Media · Projektkalkulation'),el('p','','Unverbindliche Kalkulation für Geschäftskunden · '+new Date().toLocaleDateString('de-DE')));showSummary(p,quote);p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
 
 // Print-ready offer document. The browser's native PDF export preserves the local Ubuntu font and original CreAid logo.
@@ -210,9 +209,9 @@ async function preparePrint(q,customer={}){
   section.append(group);
  }
  const totals=el('section','print-section print-calculation');totals.append(el('h2','','Kalkulationsübersicht'));
- if(q.packageBooking?.rate>0&&q.packageBooking.savingsCents>0){
+ if(q.packageBooking?.rate>0){
   const saving=el('div','print-discount-banner');
-  saving.append(el('span','','Ihr Paketbuchungsvorteil'),el('strong','',q.packageBooking.rate.toLocaleString('de-DE')+' % · − '+money(q.packageBooking.savingsCents)));
+  saving.append(el('span','','Ihr Paketbuchungsvorteil'),el('strong','',q.packageBooking.rate.toLocaleString('de-DE')+' % · '+(q.packageBooking.savingsCents>0?'− '+money(q.packageBooking.savingsCents):'für Preise auf Anfrage')));
   totals.append(saving);
  }else if(discountHint(q.packageBooking))totals.append(el('p','print-discount-hint',discountHint(q.packageBooking)));
  for(const cycle of CYCLES){
@@ -309,8 +308,8 @@ function renderSidebar(){
  const summary=quote||previewQuote(selected,index,catalog);
  if(summary){
   const d=summary.packageBooking;
-  if(d?.rate>0&&d.savingsCents>0)row(t,'Paketbuchungsrabatt ('+d.rate.toLocaleString('de-DE')+' %)','− '+money(d.savingsCents),'discount');
-  else if(discountHint(d))t.append(el('p','discount-hint',discountHint(d)));
+  if(d?.rate>0)row(t,'Paketbuchungsrabatt ('+d.rate.toLocaleString('de-DE')+' %)',d.savingsCents>0?'− '+money(d.savingsCents):'auf Preise auf Anfrage','discount');
+  if(discountHint(d))t.append(el('p','discount-hint',discountHint(d)));
   for(const a of quoteTotals(summary))row(t,a.cycle,a.label,'total');
   if(!summary.complete)t.append(el('p','notice','Weitere Preise offen.'));
  }else if(selected.size)t.append(el('p','small muted','Gesamtpreis wird live berechnet.'));
