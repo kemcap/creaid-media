@@ -2,20 +2,40 @@ name: CreAid SEO Engine
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ['IONOS - Website hochladen (Produktion)', 'IONOS verified artifact deployment']
+    workflows: ['IONOS - Website hochladen (Produktion)', 'CreAid quality gate']
     types: [completed]
     branches: [main]
   schedule:
     - cron: '23 5 * * *'
 permissions:
+  actions: read
   contents: read
   id-token: write
 concurrency:
   group: creaid-search-console
   cancel-in-progress: false
 jobs:
+  gate:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.name == 'CreAid quality gate' && github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    outputs:
+      deploy: ${{steps.artifacts.outputs.deploy}}
+    steps:
+      - uses: actions/github-script@v7
+        id: artifacts
+        with:
+          script: |
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: context.payload.workflow_run.id
+            });
+            const names = new Set(data.artifacts.filter(a => !a.expired).map(a => a.name));
+            const deploy = names.has('creaid-ions-build');
+            core.setOutput('deploy', String(deploy));
   inspect:
-    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    needs: gate
+    if: always() && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && (github.event.workflow_run.name != 'CreAid quality gate' || needs.gate.outputs.deploy == 'true')))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:

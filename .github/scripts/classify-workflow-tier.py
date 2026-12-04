@@ -44,6 +44,13 @@ def _flags_for(paths):
             flags.add("site")
         if "pricing" in low:
             flags.add("pricing")
+        if (
+            low.startswith("backend/pricing-manager/")
+            or "pricing-manager-deploy" in low
+            or "pricing-configurator-deploy" in low
+            or (low.startswith(".github/scripts/") and ("pricing" in low or "configurator" in low))
+        ):
+            flags.add("pricing_backend")
         if suffix in IMAGE_SUFFIXES or "portfolio" in low:
             flags.add("media")
         if low.startswith("src/posts/") or "postsindex" in low or "wordpresspreview" in low or "journal" in low:
@@ -187,6 +194,58 @@ def _parse_numstat(raw):
     return changes
 
 
+BUILD_AFFECTING_SCRIPTS = {
+    "scripts/canonical-page-links.mjs",
+    "scripts/heading-dot.mjs",
+    "scripts/heading-semantics.mjs",
+    "scripts/journal-editorial.mjs",
+    "scripts/optimize-preview-images.py",
+    "scripts/prepare-pages.mjs",
+    "scripts/routes.mjs",
+    "scripts/performance/prepare-candidate.mjs",
+}
+DEPLOY_PREP_SCRIPTS = {
+    ".github/scripts/prepare-ionos.mjs",
+    ".github/scripts/prepare-preview-cache.mjs",
+    ".github/scripts/prepare-production-indexing.mjs",
+}
+
+
+def _package_requires_static_deploy(base_sha, head_sha):
+    try:
+        before = json.loads(_git("show", f"{base_sha}:package.json"))
+        after = json.loads(_git("show", f"{head_sha}:package.json"))
+        for key in ("dependencies", "devDependencies", "optionalDependencies", "peerDependencies", "engines", "type"):
+            if before.get(key) != after.get(key):
+                return True
+        before_scripts = before.get("scripts", {})
+        after_scripts = after.get("scripts", {})
+        return any(before_scripts.get(key) != after_scripts.get(key) for key in ("build", "prebuild", "postbuild"))
+    except Exception:
+        return True
+
+
+def requires_static_deploy(paths, base_sha="", head_sha=""):
+    """Whether a change affects the generated public site, not a workflow or separate backend."""
+    for path in paths:
+        low = path.lower()
+        if low.startswith(("src/", "public/")):
+            return True
+        if low in {
+            "eleventy.config.js", ".htaccess",
+            "docs/creaid-media-style-guide.html",
+            "docs/sitemap-kandidat-nach-freigabe.xml",
+        }:
+            return True
+        if low == "package-lock.json":
+            return True
+        if low == "package.json" and _package_requires_static_deploy(base_sha, head_sha):
+            return True
+        if path in BUILD_AFFECTING_SCRIPTS or path in DEPLOY_PREP_SCRIPTS:
+            return True
+    return False
+
+
 def classify_command():
     head = os.environ.get("HEAD_SHA", "").strip() or _git("rev-parse", "HEAD").decode().strip()
     base = _resolve_base()
@@ -195,6 +254,7 @@ def classify_command():
     changed_lines = 0
     force_full = False
     quick_assets = False
+    deploy_required = False
     if not re.fullmatch(r"[0-9a-f]{40}", base):
         tier, flags, reason = "C", {"unknown"}, "Base commit unavailable; fail safe."
     else:
@@ -210,6 +270,7 @@ def classify_command():
             )
             if force_full:
                 tier, reason = "C", "Deletion, rename or type change detected; full audit required."
+            deploy_required = requires_static_deploy(paths, base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
 
@@ -222,6 +283,7 @@ def classify_command():
             print(f"changed_files={len(paths)}", file=handle)
             print(f"changed_lines={changed_lines}", file=handle)
             print(f"quick_assets={'true' if quick_assets else 'false'}", file=handle)
+            print(f"deploy_required={'true' if deploy_required else 'false'}", file=handle)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
@@ -229,13 +291,15 @@ def classify_command():
             handle.write(f"- **Tier:** {tier}\n- **Reason:** {reason}\n")
             handle.write(f"- **Changed files:** {len(paths)}\n- **Changed lines:** {changed_lines}\n")
             handle.write(f"- **Flags:** {', '.join(sorted(flags)) or 'none'}\n")
+            handle.write(f"- **Static production deploy:** {'required' if deploy_required else 'not required'}\n")
             if paths:
                 handle.write("\nChanged paths:\n")
                 for path in paths[:80]:
                     handle.write(f"- '{path}'\n")
     print(json.dumps({"tier": tier, "flags": sorted(flags), "base": base,
                       "changedFiles": len(paths), "changedLines": changed_lines,
-                      "quickAssets": quick_assets, "reason": reason, "paths": paths}, ensure_ascii=False, indent=2))
+                      "quickAssets": quick_assets, "deployRequired": deploy_required,
+                      "reason": reason, "paths": paths}, ensure_ascii=False, indent=2))
 
 
 class ClassifierTests(unittest.TestCase):
@@ -278,6 +342,14 @@ class ClassifierTests(unittest.TestCase):
         paths, force_full = _parse_name_status(b"D\0src/posts/old.njk\0")
         self.assertEqual(paths, ["src/posts/old.njk"])
         self.assertTrue(force_full)
+    def test_static_deploy_routing_separates_site_from_workflow_and_backend(self):
+        self.assertTrue(requires_static_deploy(["src/posts/article.njk"]))
+        self.assertTrue(requires_static_deploy(["public/assets/blog/hero.webp"]))
+        self.assertTrue(requires_static_deploy(["scripts/routes.mjs"]))
+        self.assertFalse(requires_static_deploy([".github/workflows/creaid-quality.yml"]))
+        self.assertFalse(requires_static_deploy(["scripts/check-browser.mjs"]))
+        self.assertFalse(requires_static_deploy(["backend/pricing-manager/app.php"]))
+        self.assertFalse(requires_static_deploy(["backend/contact/core.php"]))
 
 
 if __name__ == "__main__":

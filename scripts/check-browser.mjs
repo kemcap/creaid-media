@@ -10,10 +10,10 @@ import {checkHomeApproach} from './check-home-approach-browser.mjs';
 const base=process.env.CREAID_QA_URL||'http://127.0.0.1:8080';
 const reference=process.env.CREAID_QA_BASELINE||'';
 const out=process.env.CREAID_QA_OUTPUT||'qa-results';
-const tier=process.env.CREAID_QA_TIER||(reference?'full':'extended');
+const tier=process.env.CREAID_QA_TIER||'full';
 const full=tier==='full';
 if(!['extended','full'].includes(tier))throw new Error('Unknown CREAID_QA_TIER: '+tier);
-if(full&&!reference)throw new Error('Full browser QA requires an immutable baseline URL.');
+
 const all=Object.keys(routeFiles);
 const representative=['/','/webdesign','/grafikdesign-2','/digitales-marketing','/ki-automatisierung','/leistungen','/online-shop-entwicklung','/webdesign/webdesign-fuer-aerzte','/kontakt','/referenzen','/ueber-uns','/creaid-blog','/google-ads-aber-keine-anfragen','/category/seo','/impressum','/performance-audit-3'].filter(r=>all.includes(r));
 const copyPath=new URL('../docs/seo/phase-4/visual-copy-reference.json',import.meta.url);

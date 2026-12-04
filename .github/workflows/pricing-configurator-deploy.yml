@@ -6,7 +6,6 @@ on:
       - 'backend/pricing-manager/configurator.html'
       - 'backend/pricing-manager/test-configurator.mjs'
       - '.github/scripts/deploy-configurator.py'
-      - '.github/workflows/pricing-configurator-deploy.yml'
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,6 +17,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    environment: production
     steps:
       - uses: actions/checkout@v4
         with:
