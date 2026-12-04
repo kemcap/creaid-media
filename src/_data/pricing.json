@@ -476,7 +476,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Anderes%20Anliegen&paket=Conversion-Kompakt#anfrage"
+          "href": "/kontakt?service=Anderes%20Anliegen&paket=Conversion-Kompakt#anfrage",
+          "manager": {
+            "serviceId": "conversion",
+            "packageId": "conversion:package:0"
+          }
         },
         {
           "name": "Conversion-Plus",
@@ -509,7 +513,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Anderes%20Anliegen&paket=Conversion-Plus#anfrage"
+          "href": "/kontakt?service=Anderes%20Anliegen&paket=Conversion-Plus#anfrage",
+          "manager": {
+            "serviceId": "conversion",
+            "packageId": "conversion:package:1"
+          }
         },
         {
           "name": "Conversion-Premium",
@@ -547,7 +555,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Anderes%20Anliegen&paket=Conversion-Premium#anfrage"
+          "href": "/kontakt?service=Anderes%20Anliegen&paket=Conversion-Premium#anfrage",
+          "manager": {
+            "serviceId": "conversion",
+            "packageId": "conversion:package:2"
+          }
         }
       ],
       "comparison": [
@@ -710,7 +722,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Basis#anfrage"
+          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Basis#anfrage",
+          "manager": {
+            "serviceId": "ads-setup",
+            "packageId": "ads-setup:package:0"
+          }
         },
         {
           "name": "Ads Aktiv",
@@ -743,7 +759,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Aktiv#anfrage"
+          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Aktiv#anfrage",
+          "manager": {
+            "serviceId": "ads-setup",
+            "packageId": "ads-setup:package:1"
+          }
         },
         {
           "name": "Ads Performance",
@@ -781,7 +801,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Performance#anfrage"
+          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Performance#anfrage",
+          "manager": {
+            "serviceId": "ads-setup",
+            "packageId": "ads-setup:package:2"
+          }
         }
       ],
       "comparison": [
@@ -942,7 +966,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Start#anfrage"
+          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Start#anfrage",
+          "manager": {
+            "serviceId": "ads-care",
+            "packageId": "ads-care:package:0"
+          }
         },
         {
           "name": "Ads Wachstum",
@@ -972,7 +1000,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Wachstum#anfrage"
+          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Wachstum#anfrage",
+          "manager": {
+            "serviceId": "ads-care",
+            "packageId": "ads-care:package:1"
+          }
         },
         {
           "name": "Ads Premium",
@@ -1004,7 +1036,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Premium#anfrage"
+          "href": "/kontakt?service=Google%20Ads%20%26%20Social%20Media&paket=Ads%20Premium#anfrage",
+          "manager": {
+            "serviceId": "ads-care",
+            "packageId": "ads-care:package:2"
+          }
         }
       ],
       "comparison": [
@@ -1123,7 +1159,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Kompakt#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Kompakt#anfrage",
+          "manager": {
+            "serviceId": "web",
+            "packageId": "web:package:0"
+          }
         },
         {
           "name": "Plus",
@@ -1160,7 +1200,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Plus#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Plus#anfrage",
+          "manager": {
+            "serviceId": "web",
+            "packageId": "web:package:1"
+          }
         },
         {
           "name": "Premium",
@@ -1197,7 +1241,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Premium#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Premium#anfrage",
+          "manager": {
+            "serviceId": "web",
+            "packageId": "web:package:2"
+          }
         }
       ],
       "comparison": [
@@ -1344,7 +1392,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Anderes%20Anliegen&paket=Einmalige%20Wartung#anfrage"
+          "href": "/kontakt?service=Anderes%20Anliegen&paket=Einmalige%20Wartung#anfrage",
+          "manager": {
+            "serviceId": "maintenance",
+            "packageId": "maintenance:package:0"
+          }
         },
         {
           "name": "Jahreswartung",
@@ -1365,7 +1417,11 @@
               ]
             }
           ],
-          "href": "/kontakt?service=Anderes%20Anliegen&paket=Jahreswartung#anfrage"
+          "href": "/kontakt?service=Anderes%20Anliegen&paket=Jahreswartung#anfrage",
+          "manager": {
+            "serviceId": "maintenance-year",
+            "packageId": "maintenance-year:package:0"
+          }
         }
       ],
       "comparison": []
@@ -1383,7 +1439,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "79 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=WhatsApp-Button%20mit%20Direktverlinkung#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=WhatsApp-Button%20mit%20Direktverlinkung#anfrage",
+          "manager": {
+            "serviceId": "whatsapp",
+            "packageId": "whatsapp:package:0"
+          }
         },
         {
           "category": "Kontakt & Kommunikation",
@@ -1393,7 +1453,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "79 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Hinweis-Popup#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Hinweis-Popup#anfrage",
+          "manager": {
+            "serviceId": "popup",
+            "packageId": "popup:package:0"
+          }
         },
         {
           "category": "Kontakt & Kommunikation",
@@ -1403,7 +1467,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "129 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=%C3%96ffnungszeiten-%2FVerf%C3%BCgbarkeitsmodul#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=%C3%96ffnungszeiten-%2FVerf%C3%BCgbarkeitsmodul#anfrage",
+          "manager": {
+            "serviceId": "hours",
+            "packageId": "hours:package:0"
+          }
         }
       ]
     },
@@ -1418,7 +1486,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "99 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Google%20Maps-Einbindung#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Google%20Maps-Einbindung#anfrage",
+          "manager": {
+            "serviceId": "maps",
+            "packageId": "maps:package:0"
+          }
         },
         {
           "category": "Sichtbarkeit & SEO",
@@ -1428,7 +1500,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "149 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Google%20Business%20Profil-Einrichtung#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Google%20Business%20Profil-Einrichtung#anfrage",
+          "manager": {
+            "serviceId": "gbp",
+            "packageId": "gbp:package:0"
+          }
         }
       ]
     },
@@ -1443,7 +1519,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "99 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=FAQ-Bereich#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=FAQ-Bereich#anfrage",
+          "manager": {
+            "serviceId": "faq",
+            "packageId": "faq:package:0"
+          }
         },
         {
           "category": "Seiten & Inhalte",
@@ -1453,7 +1533,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "149 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Teamseite%20(allgemein)#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Teamseite%20(allgemein)#anfrage",
+          "manager": {
+            "serviceId": "team",
+            "packageId": "team:package:0"
+          }
         },
         {
           "category": "Seiten & Inhalte",
@@ -1463,7 +1547,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "149 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Teamseite-Upgrade%20auf%20Einzelprofile#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Teamseite-Upgrade%20auf%20Einzelprofile#anfrage",
+          "manager": {
+            "serviceId": "team-upgrade",
+            "packageId": "team-upgrade:package:0"
+          }
         },
         {
           "category": "Seiten & Inhalte",
@@ -1473,7 +1561,11 @@
           "currency": "EUR",
           "interval": "einmalig",
           "displayPrice": "199 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Blogbereich#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Blogbereich#anfrage",
+          "manager": {
+            "serviceId": "blog-setup",
+            "packageId": "blog-setup:package:0"
+          }
         },
         {
           "category": "Seiten & Inhalte",
@@ -1483,7 +1575,11 @@
           "currency": "EUR",
           "interval": "pro Artikel",
           "displayPrice": "39 €",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Blog-Erweiterung#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Blog-Erweiterung#anfrage",
+          "manager": {
+            "serviceId": "blog-extra",
+            "packageId": "blog-extra:package:0"
+          }
         },
         {
           "category": "Seiten & Inhalte",
@@ -1493,7 +1589,11 @@
           "currency": "EUR",
           "interval": "auf Anfrage",
           "displayPrice": "Auf Anfrage",
-          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Mehrsprachigkeit#anfrage"
+          "href": "/kontakt?service=Webdesign%20%26%20Entwicklung&paket=Mehrsprachigkeit#anfrage",
+          "manager": {
+            "serviceId": "languages",
+            "packageId": "languages:package:0"
+          }
         }
       ]
     }
