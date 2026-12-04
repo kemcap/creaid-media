@@ -56,6 +56,9 @@ const config=readFileSync('eleventy.config.js','utf8');
 assert.match(table,/data-live-price/);
 assert.match(moduleTable,/data-live-price/);
 assert.match(base,/pricing-live\.js/);
+assert.match(config,/src\\/assets/);
+assert.doesNotMatch(table,/package\.manager/);
+assert.doesNotMatch(moduleTable,/module\.manager/);
 assert.match(live,/\/intern\/pricing\/catalog\.php/);
 assert.match(live,/catalog\?\.schemaVersion !== 3/);
 for(const [page,keys] of Object.entries(pages)){
