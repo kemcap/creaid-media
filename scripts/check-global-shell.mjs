@@ -6,10 +6,10 @@ const file = (path) => readFileSync(path, 'utf8');
 const pages = readdirSync('dist').filter(name => name.endsWith('.html'));
 assert(pages.length >= 50, 'Expected the full CreAid-Media preview site to be generated, found ' + pages.length);
 const expectedLinks = [
-  '/leistungen/webdesign',
-  '/leistungen/marketing',
-  '/leistungen/branding',
-  '/leistungen/ki-automatisierung',
+  '/webdesign',
+  '/digitales-marketing',
+  '/grafikdesign-2',
+  '/ki-automatisierung',
   '/kontakt'
 ];
 const { contact, social } = JSON.parse(file('src/_data/site.json'));
