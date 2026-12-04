@@ -6,7 +6,57 @@
 <title>Projekt konfigurieren · CreAid-Media</title>
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
-:root{--ink:#121315;--pink:#fa225b;--berry:#b3284f;--paper:#f5f3f1;--line:#dfdcd9;--muted:#656368;--white:#fff}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Ubuntu,system-ui,sans-serif}a{color:inherit}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}button{min-height:44px}.shell{width:min(1320px,100% - 64px);margin:auto}.top{background:var(--ink);color:white}.top .shell{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}.brand{font-weight:700;font-size:23px;letter-spacing:-.06em;text-decoration:none}.dot{color:var(--pink)}.back{font-size:13px;text-decoration:none}.hero{background:var(--ink);color:white;padding:25px 0 42px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.eyebrow span{color:var(--pink);margin-right:8px}h1{font-size:clamp(42px,6.4vw,86px);line-height:.98;letter-spacing:-.055em;margin:19px 0 18px;font-weight:700}h1 em{font-family:Georgia,serif;font-weight:400}h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.035em;margin:0 0 10px}p{margin:0 0 14px}.hero p{max-width:660px;color:#d9d9db}.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border-bottom:1px solid var(--line);gap:10px}.step{border:0;background:transparent;text-align:left;padding:10px 0;border-bottom:3px solid transparent;color:var(--muted);font-size:14px}.step[aria-current=step]{border-bottom-color:var(--pink);color:var(--ink);font-weight:700}.step span{font-size:12px;margin-right:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,330px);gap:24px;align-items:start;padding-bottom:48px}.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}.sidebar{position:sticky;top:16px;background:var(--ink);color:white;border-color:var(--ink)}.sidebar h2{font-size:23px}.muted{color:var(--muted)}.sidebar .muted{color:#c8c8ca}.small{font-size:13px}.category{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);font-weight:700;margin:26px 0 10px}.service{border-top:1px solid var(--line);padding:16px 0}.service h3{margin:0 0 10px;font-size:19px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.package{border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px}.package.selected{border:2px solid var(--pink);padding:13px;background:#fff5f8}.package.included{background:#f3f3f3}.package h4{margin:0;font-size:17px;overflow-wrap:anywhere}.package p{margin:0;overflow-wrap:anywhere}.price{font-size:23px;font-weight:700;letter-spacing:-.04em}.tag{font-size:11px;color:var(--berry);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.pkg-select{background:white;border:1px solid var(--ink);border-radius:4px;padding:8px 12px;text-align:center;margin-top:auto;font-size:14px;font-weight:700;color:var(--ink)}.selected .pkg-select{background:var(--ink);color:white}.included .pkg-select{border-color:var(--line)}.features{margin:0;padding-left:17px;font-size:13px;overflow-wrap:anywhere}.features li{margin:3px 0}.features li::marker{color:var(--pink)}details summary{cursor:pointer;font-size:13px;font-weight:500;min-height:30px;padding:4px 0}.qty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.qty input{width:85px;min-height:38px;border:1px solid var(--line);border-radius:4px;padding:6px}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:700;font-size:14px}.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--ink)}.btn.secondary{background:white;color:var(--ink);border-color:var(--line)}.sidebar .btn{width:100%;margin-top:8px}.sidebar .btn.secondary{background:transparent;color:white;border-color:#555}.notice{border-left:3px solid var(--pink);padding:10px 12px;background:#fff3f6;margin:14px 0;font-size:14px;overflow-wrap:anywhere}.sidebar .notice{background:#2b2226}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.sidebar .row{border-color:#3a3b3e}.row span:first-child{min-width:0}.row strong{text-align:right;flex-shrink:0;font-size:14px}.total{font-size:24px!important;color:var(--pink);letter-spacing:-.04em}.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.filters label{font-size:13px}.filters select{max-width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:4px;background:white}.empty{padding:24px 0}.footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(--muted)}.footer .shell{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{margin-right:12px}#printSummary{display:none}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#message:empty{display:none}@media(max-width:850px){.shell{width:calc(100% - 32px)}.layout{grid-template-columns:1fr;gap:14px}.sidebar{position:static}.panel{padding:17px}.hero{padding-bottom:30px}.steps{margin:15px 0}.step{font-size:12px}.step span{display:block}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}@media(max-width:390px){.shell{width:calc(100% - 24px)}.panel{padding:12px}.actions .btn{flex:1}.row strong{font-size:12px}}@media print{body{background:white;color:black}.top,.hero,.steps,.layout,.footer{display:none!important}#printSummary{display:block!important;padding:20px}#printSummary .row{break-inside:avoid}#printSummary h1{font-size:32px}.total{color:black!important}}
+:root{--ink:#121315;--pink:#fa225b;--berry:#b3284f;--paper:#f5f3f1;--line:#dfdcd9;--muted:#656368;--white:#fff}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Ubuntu,system-ui,sans-serif}a{color:inherit}button,input,select{font:inherit}button,a,input,select,summary{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--pink);outline-offset:3px}button{min-height:44px}.shell{width:min(1320px,100% - 64px);margin:auto}.top{background:var(--ink);color:white}.top .shell{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 0}.brand{font-weight:700;font-size:23px;letter-spacing:-.06em;text-decoration:none}.dot{color:var(--pink)}.back{font-size:13px;text-decoration:none}.hero{background:var(--ink);color:white;padding:25px 0 42px}.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:700}.eyebrow span{color:var(--pink);margin-right:8px}h1{font-size:clamp(42px,6.4vw,86px);line-height:.98;letter-spacing:-.055em;margin:19px 0 18px;font-weight:700}h1 em{font-family:Georgia,serif;font-weight:400}h2{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-.035em;margin:0 0 10px}p{margin:0 0 14px}.hero p{max-width:660px;color:#d9d9db}.steps{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0;border-bottom:1px solid var(--line);gap:10px}.step{border:0;background:transparent;text-align:left;padding:10px 0;border-bottom:3px solid transparent;color:var(--muted);font-size:14px}.step[aria-current=step]{border-bottom-color:var(--pink);color:var(--ink);font-weight:700}.step span{font-size:12px;margin-right:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,330px);gap:24px;align-items:start;padding-bottom:48px}.panel{background:white;border:1px solid var(--line);border-radius:8px;padding:24px;min-width:0}.sidebar{position:sticky;top:16px;background:var(--ink);color:white;border-color:var(--ink)}.sidebar h2{font-size:23px}.muted{color:var(--muted)}.sidebar .muted{color:#c8c8ca}.small{font-size:13px}.category{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--berry);font-weight:700;margin:26px 0 10px}.service{border-top:1px solid var(--line);padding:16px 0}.service h3{margin:0 0 10px;font-size:19px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}.package{border:1px solid var(--line);border-radius:6px;padding:14px;min-width:0;display:flex;flex-direction:column;gap:8px}.package.selected{border:2px solid var(--pink);padding:13px;background:#fff5f8}.package.included{background:#f3f3f3}.package h4{margin:0;font-size:17px;overflow-wrap:anywhere}.package p{margin:0;overflow-wrap:anywhere}.price{font-size:23px;font-weight:700;letter-spacing:-.04em}.tag{font-size:11px;color:var(--berry);font-weight:700;text-transform:uppercase;letter-spacing:.05em}.pkg-select{background:white;border:1px solid var(--ink);border-radius:4px;padding:8px 12px;text-align:center;margin-top:auto;font-size:14px;font-weight:700;color:var(--ink)}.selected .pkg-select{background:var(--ink);color:white}.included .pkg-select{border-color:var(--line)}.features{margin:0;padding-left:17px;font-size:13px;overflow-wrap:anywhere}.features li{margin:3px 0}.features li::marker{color:var(--pink)}details summary{cursor:pointer;font-size:13px;font-weight:500;min-height:30px;padding:4px 0}.qty{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}.qty input{width:85px;min-height:38px;border:1px solid var(--line);border-radius:4px;padding:6px}.actions{display:flex;gap:10px;justify-content:space-between;margin-top:24px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:4px;text-decoration:none;font-weight:700;font-size:14px}.btn.primary{background:var(--pink);border-color:var(--pink);color:var(--ink)}.btn.secondary{background:white;color:var(--ink);border-color:var(--line)}.sidebar .btn{width:100%;margin-top:8px}.sidebar .btn.secondary{background:transparent;color:white;border-color:#555}.notice{border-left:3px solid var(--pink);padding:10px 12px;background:#fff3f6;margin:14px 0;font-size:14px;overflow-wrap:anywhere}.sidebar .notice{background:#2b2226}.row{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.sidebar .row{border-color:#3a3b3e}.row span:first-child{min-width:0}.row strong{text-align:right;flex-shrink:0;font-size:14px}.total{font-size:24px!important;color:var(--pink);letter-spacing:-.04em}.discount{color:var(--pink)!important}.discount-hint{font-size:12px;color:var(--berry);background:#fff5f8;border-left:3px solid var(--pink);padding:8px 10px;margin:9px 0}.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:15px 0}.filters label{font-size:13px}.filters select{max-width:100%;min-height:44px;padding:8px;border:1px solid var(--line);border-radius:4px;background:white}.empty{padding:24px 0}.footer{border-top:1px solid var(--line);padding:20px 0;font-size:13px;color:var(--muted)}.footer .shell{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.footer a{margin-right:12px}#printSummary{display:none}[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}#message:empty{display:none}@media(max-width:850px){.shell{width:calc(100% - 32px)}.layout{grid-template-columns:1fr;gap:14px}.sidebar{position:static}.panel{padding:17px}.hero{padding-bottom:30px}.steps{margin:15px 0}.step{font-size:12px}.step span{display:block}.cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}}@media(max-width:390px){.shell{width:calc(100% - 24px)}.panel{padding:12px}.actions .btn{flex:1}.row strong{font-size:12px}}@media print{
+ @page{size:A4;margin:0}
+ html,body{margin:0!important;background:#0d110a!important;color:#fff!important;font-family:Ubuntu,Arial,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.hero,.steps,.layout,.footer{display:none!important}
+ #printSummary{display:block!important;width:210mm;min-height:297mm;margin:0;padding:16mm 15mm 19mm;background:#0d110a!important;color:#f7f7f5!important;font:10pt/1.45 Ubuntu,Arial,sans-serif!important;box-sizing:border-box;position:relative;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printSummary *{box-sizing:border-box;font-family:Ubuntu,Arial,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printSummary .print-watermark{position:fixed;z-index:0;left:8%;top:38%;width:84%;height:auto;opacity:.035;pointer-events:none}
+ #printSummary .print-header,#printSummary .print-title,#printSummary .print-meta,#printSummary .print-section,#printSummary .print-legal{position:relative;z-index:1}
+ #printSummary .print-header{text-align:center;border-bottom:1px solid #fa225b;padding-bottom:5mm;margin-bottom:8mm}
+ #printSummary .print-logo{display:block;width:76mm;max-height:17mm;object-fit:contain;margin:0 auto 2mm}
+ #printSummary .print-tagline{margin:0;color:#fa225b;font-size:10pt;font-weight:500;letter-spacing:.02em}
+ #printSummary .print-title{margin:0 0 7mm}
+ #printSummary .print-eyebrow{margin:0 0 2mm;color:#fa225b;font-size:8pt;font-weight:700;letter-spacing:.12em}
+ #printSummary .print-title h1{font-size:25pt;line-height:1.12;letter-spacing:-.03em;margin:0 0 2mm;color:#fff;font-weight:700}
+ #printSummary .print-subtitle{margin:0;color:#c7c9c2;font-size:10pt}
+ #printSummary .print-meta{display:grid;grid-template-columns:1.35fr 1fr;gap:5mm;margin-bottom:8mm}
+ #printSummary .print-meta-card{min-height:22mm;background:#171b14;border:1px solid #353a31;padding:4mm 5mm}
+ #printSummary .print-label{display:block;color:#fa225b;font-size:7.5pt;font-weight:700;letter-spacing:.12em;margin-bottom:2mm}
+ #printSummary .print-meta-card p{margin:0 0 1mm;color:#fff;font-size:9pt}
+ #printSummary .print-meta-card small{color:#aeb2a9;font-size:8pt}
+ #printSummary .print-section{margin:0 0 7mm}
+ #printSummary .print-section h2{font-size:14pt;line-height:1.2;margin:0 0 4mm;padding-bottom:2mm;border-bottom:1px solid #fa225b;color:#fff}
+ #printSummary .print-service-group{margin:0 0 5mm}
+ #printSummary .print-service-group h3{margin:0 0 2mm;color:#fa225b;font-size:11pt}
+ #printSummary .print-item{background:#171b14;border:1px solid #353a31;border-top:2px solid #fa225b;padding:4mm 5mm;margin:0 0 3mm;break-inside:avoid;page-break-inside:avoid}
+ #printSummary .print-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:5mm}
+ #printSummary .print-item-name{min-width:0}
+ #printSummary .print-item-name h4{margin:0;color:#fff;font-size:10.5pt;line-height:1.25}
+ #printSummary .print-item-price{display:flex;align-items:baseline;justify-content:flex-end;gap:2mm;flex-wrap:wrap;text-align:right;min-width:34mm;font-size:10pt}
+ #printSummary .print-item-price strong{color:#fff;font-size:10pt}
+ #printSummary .print-item-price .included{color:#fa225b;font-size:8pt}
+ #printSummary .print-old-price{color:#9da197;font-size:8pt}
+ #printSummary .print-item-meta{margin:1.5mm 0 0;color:#aeb2a9;font-size:8pt}
+ #printSummary .print-description{margin:2mm 0 0;color:#d7d9d3;font-size:8.5pt}
+ #printSummary .print-features{margin:2mm 0 0;padding-left:5mm;columns:2;column-gap:8mm;color:#f2f2ef;font-size:8pt}
+ #printSummary .print-features li{padding-left:1mm;margin:0 0 1mm;break-inside:avoid}
+ #printSummary .print-features li::marker{color:#fa225b}
+ #printSummary .print-discount-banner{display:flex;justify-content:space-between;gap:5mm;align-items:center;padding:4mm 5mm;margin:0 0 4mm;background:#fa225b;color:#17130f;font-size:10pt;font-weight:700;break-inside:avoid}
+ #printSummary .print-discount-banner strong{font-size:11pt}
+ #printSummary .print-discount-hint{margin:0 0 4mm;color:#fa225b;font-size:9pt}
+ #printSummary .print-total-card{background:#171b14;border:1px solid #353a31;padding:4mm 5mm;margin:0 0 3mm;break-inside:avoid;page-break-inside:avoid}
+ #printSummary .print-total-head{display:flex;justify-content:space-between;align-items:baseline;gap:5mm}
+ #printSummary .print-total-head h3{margin:0;color:#fff;font-size:10pt}
+ #printSummary .print-total-head strong{color:#fff;font-size:11pt}
+ #printSummary .print-total-detail{display:flex;justify-content:space-between;gap:5mm;padding-top:2mm;color:#c8cbc3;font-size:8.5pt}
+ #printSummary .print-total-detail.discount{color:#fa225b}
+ #printSummary .print-total-detail.final{border-top:1px solid #50544b;margin-top:2mm;padding-top:2mm;color:#fff;font-weight:700}
+ #printSummary .print-note{border-left:3px solid #fa225b;background:#1a1e17;color:#d7d9d3;padding:3mm 4mm;margin:4mm 0;font-size:8.5pt;break-inside:avoid}
+ #printSummary .print-legal{margin:5mm 0 0;color:#aeb2a9;font-size:7.5pt}
+ #printSummary .print-footer{position:fixed;z-index:2;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;border-top:1px solid #fa225b;padding-top:2mm;color:#aeb2a9;font-size:7.5pt}
+}
 .request-panel{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.request-fields label{display:grid;gap:4px}.request-fields input{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:4px}@media(max-width:550px){.request-fields{grid-template-columns:1fr}}</style>
 </head>
 <body>
@@ -27,7 +77,7 @@ const CYCLES=['Einmalig','Monatlich','Jährlich'];
 const key=(s,p)=>JSON.stringify([s,p]);
 const refKey=r=>key(r[0],r[1]);
 const money=c=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(c/100);
-function flatten(catalog){return (catalog.services||[]).flatMap(s=>(s.packages||[]).filter(p=>p.calculator===true).map(p=>({...p,serviceId:s.id,serviceName:s.name,category:s.category,cycle:s.cycle,k:key(s.id,p.id)})))}
+function flatten(catalog){return (catalog.services||[]).flatMap(s=>(s.packages||[]).filter(p=>p.calculator===true).map(p=>({...p,serviceId:s.id,serviceName:s.name,category:s.category,cycle:s.cycle,main:s.main===true,combo:s.combo===true,k:key(s.id,p.id)})))}
 function indexOf(items){return new Map(items.map(p=>[p.k,p]))}
 function includedKeys(selected,index){const result=new Set();function visit(k){for(const r of index.get(k)?.includes||[]){const x=refKey(r);if(!result.has(x)){result.add(x);visit(x)}}}for(const k of selected.keys())visit(k);return result}
 function unitMode(p){return p.billingMode==='unit'||(!p.billingMode&&p.priceMode==='quantity')}
@@ -37,6 +87,35 @@ function canShowAddon(p,selected,index){const effective=new Set([...selected.key
 function requestItems(selected,index){return [...selected].map(([k,quantity])=>{const p=index.get(k);return {serviceId:p.serviceId,packageId:p.id,quantity}})}
 function priceLabel(p){if(p.priceCents===null||p.priceMode==='request'||!p.showPrice)return 'Auf Anfrage';const unit=typeof p.quantity?.unit==='string'?p.quantity.unit.trim():'';return (p.priceMode==='from'?'ab ':'')+money(p.priceCents)+(unitMode(p)?' / '+(unit||'Einheit'):'')}
 function quoteTotals(quote){return CYCLES.filter(c=>quote.lines.some(l=>l.cycle===c&&!l.included)).map(c=>{const unknown=quote.lines.some(l=>l.cycle===c&&!l.included&&l.priceCents===null),from=quote.lines.some(l=>l.cycle===c&&!l.included&&l.priceMode==='from'),amount=quote.knownSubtotalCents[c];return {cycle:c,label:unknown?(amount?'Bekannt: '+(from?'ab ':'')+money(amount)+' + offen':'Auf Anfrage'):(from?'ab ':'')+money(amount)}})}
+function previewQuote(selected,index,catalog){
+ if(!selected.size)return null;
+ const included=includedKeys(selected,index),effective=new Map(selected);
+ for(const k of included)if(!effective.has(k))effective.set(k,1);
+ const schedule=catalog?.discounts?.packageBooking?.combination;
+ let eligibleCount=0;
+ for(const k of selected.keys()){const p=index.get(k);if(p&&p.role==='base'&&p.main&&p.combo)eligibleCount++}
+ const rate=Array.isArray(schedule)&&schedule.length?Number(schedule[Math.min(Math.max(eligibleCount,1),schedule.length)-1])||0:0;
+ const totals=Object.fromEntries(CYCLES.map(c=>[c,0]));
+ const grossTotals={...totals},discountTotals={...totals};
+ const lines=[];let complete=true,lowerBound=false,eligibleSubtotalCents=0;
+ for(const [k,quantity] of effective){
+  const p=index.get(k);if(!p)continue;
+  const isIncluded=included.has(k);
+  const grossPriceCents=isIncluded?0:(p.priceCents===null?null:p.priceCents*quantity);
+  const eligible=!isIncluded&&p.role==='base'&&p.main===true&&p.combo===true&&grossPriceCents!==null;
+  const discountCents=eligible?Math.round(grossPriceCents*rate/100):0;
+  const priceCents=grossPriceCents===null?null:grossPriceCents-discountCents;
+  if(priceCents===null)complete=false;else totals[p.cycle]+=priceCents;
+  if(grossPriceCents!==null)grossTotals[p.cycle]+=grossPriceCents;
+  if(eligible){discountTotals[p.cycle]+=discountCents;eligibleSubtotalCents+=grossPriceCents}
+  if(!isIncluded&&p.priceMode==='from')lowerBound=true;
+  lines.push({serviceId:p.serviceId,packageId:p.id,name:p.name,quantity,unit:p.quantity?.unit||'',cycle:p.cycle,included:isIncluded,priceCents,grossPriceCents,discountCents,discountRate:eligible?rate:0,priceMode:p.priceMode});
+ }
+ const savingsCents=Object.values(discountTotals).reduce((a,b)=>a+b,0);
+ const nextCount=Math.max(2,eligibleCount+1);
+ const nextRate=Array.isArray(schedule)&&nextCount<=schedule.length?Number(schedule[nextCount-1])||0:null;
+ return {version:catalog.version||'Vorschau',currency:'EUR',net:true,binding:false,complete,lowerBound,knownSubtotalCents:totals,grossSubtotalCents:grossTotals,discountCents:discountTotals,packageBooking:Array.isArray(schedule)?{eligibleCount,rate,savingsCents,eligibleSubtotalCents,nextCount:nextRate===null?null:nextCount,nextRate}:null,lines,discountsApplied:savingsCents>0};
+}
 // Pure selection helpers above are independently tested in CI.
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
@@ -56,169 +135,125 @@ const b=button(inc?'Bereits enthalten':checked?'Auswahl entfernen':'Auswählen',
 function showPackages(role){const content=$('content'),included=includedKeys(selected,index);let list=items.filter(p=>p.role===role&&(role!=='addon'||canShowAddon(p,selected,index)));if(role==='base'){const cats=[...new Set(list.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,'de'));if(cats.length>1){const f=el('div','filters'),label=el('label','','Leistungsbereich'),sel=el('select');sel.id='category';label.htmlFor=sel.id;for(const c of ['',...cats]){const option=el('option','',c||'Alle Bereiche');option.value=c;sel.append(option)}sel.value=category;sel.addEventListener('change',()=>{category=sel.value;render()});f.append(label,sel);content.append(f)}if(category)list=list.filter(p=>p.category===category)}
 if(!list.length){content.append(el('p','empty muted',role==='addon'?'Für Ihre Auswahl sind keine weiteren Module verfügbar.':'Aktuell sind keine Basispakete freigegeben.'));return}
 const cats=[...new Set(list.map(p=>p.category))];for(const c of cats){content.append(el('div','category',c));const group=list.filter(p=>p.category===c);for(const sid of [...new Set(group.map(p=>p.serviceId))]){const ps=group.filter(p=>p.serviceId===sid),section=el('section','service');section.append(el('h3','',ps[0].serviceName));const cards=el('div','cards');ps.forEach(p=>cards.append(packageCard(p,included)));section.append(cards);content.append(section)}}}
-function showSummary(parent,q){for(const l of q.lines){const p=index.get(key(l.serviceId,l.packageId));row(parent,(p?p.serviceName+' · ':'')+l.name+(l.quantity>0?' × '+l.quantity+(l.unit?' '+l.unit:''):''),l.included?'Enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents))}for(const t of quoteTotals(q))row(parent,t.cycle,t.label,'total');if(!q.complete)parent.append(el('p','notice','Weitere Preise müssen individuell abgestimmt werden. Die angezeigten Beträge sind keine vollständige Gesamtsumme.'));else if(q.lowerBound)parent.append(el('p','notice','Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann höher ausfallen.'));parent.append(el('p','small muted','Preisversion: '+q.version+' · netto · unverbindlich. Individuelle Rabatte sind nicht berücksichtigt.'))}
-function quoteText(q){return ['Unverbindliche Projektkalkulation – CreAid-Media','Preisversion: '+q.version,'',...q.lines.map(l=>{const p=index.get(key(l.serviceId,l.packageId));return (p?p.serviceName+' / ':'')+l.name+' × '+l.quantity+(l.unit?' '+l.unit:'')+' ('+l.cycle+'): '+(l.included?'Enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents))}),'',...quoteTotals(q).map(t=>t.cycle+': '+t.label),'','Nettopreise. Unverbindlich, keine Bestellung. Bitte prüfen Sie meine Auswahl und erstellen Sie ein individuelles Angebot.'].join('\n')}
+function discountHint(d){
+ if(!d)return '';
+ if(d.nextRate>0&&d.nextCount){const left=Math.max(1,d.nextCount-d.eligibleCount);return left===1?'Noch 1 weitere Hauptleistung auswählen und '+d.nextRate.toLocaleString('de-DE')+' % Paketbuchungsrabatt erhalten.':'Noch '+left+' Hauptleistungen bis zu '+d.nextRate.toLocaleString('de-DE')+' % Paketbuchungsrabatt.'}
+ return '';
+}
+function cycleSuffix(c){return c==='Monatlich'?' / Monat':c==='Jährlich'?' / Jahr':''}
+function appendDiscountRows(parent,q){
+ const d=q.packageBooking;if(!d||d.rate<=0)return;
+ const rows=CYCLES.filter(c=>(q.discountCents?.[c]||0)>0);
+ if(rows.length){
+  for(const cycle of rows)row(parent,'Paketbuchungsrabatt · '+cycle+' ('+d.rate.toLocaleString('de-DE')+' %)','− '+money(q.discountCents[cycle])+cycleSuffix(cycle),'discount');
+ }else row(parent,'Paketbuchungsrabatt ('+d.rate.toLocaleString('de-DE')+' %)','Betrag nach Preisfestlegung','discount');
+}
+function showSummary(parent,q){
+ for(const l of q.lines){
+  const p=index.get(key(l.serviceId,l.packageId)),unit=p&&unitMode(p);
+  const quantity=unit?' · '+l.quantity+' '+(l.unit||'Einheiten'):'';
+  const label=(p?p.serviceName+' · ':'')+l.name+quantity;
+  let value=l.included?'Im Paket enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents);
+  if(!l.included&&l.priceCents!==null&&(l.discountCents||0)>0)value=(l.priceMode==='from'?'ab ':'')+money(l.priceCents)+' (statt '+(l.priceMode==='from'?'ab ':'')+money(l.grossPriceCents)+')';
+  row(parent,label,value);
+ }
+ const d=q.packageBooking;
+ appendDiscountRows(parent,q);
+ if(discountHint(d))parent.append(el('p','discount-hint',discountHint(d)));
+ for(const t of quoteTotals(q))row(parent,t.cycle,t.label,'total');
+ if(!q.complete)parent.append(el('p','notice',q.packageBooking?.rate>0?'Weitere Preise werden individuell abgestimmt. Der Paketbuchungsrabatt gilt bereits für bekannte Preise; offene Positionen werden nach Preisfestlegung berücksichtigt.':'Weitere Preise müssen individuell abgestimmt werden. Die angezeigten Beträge sind keine vollständige Gesamtsumme.'));
+ else if(q.lowerBound)parent.append(el('p','notice','Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann höher ausfallen.'));
+ parent.append(el('p','small muted','Preisversion: '+q.version+' · netto · unverbindlich. Paketbuchungsrabatt auf berechtigte Hauptleistungen; Zusatzmodule ausgenommen.'));
+}
+function quoteText(q){return ['Unverbindliche Projektkalkulation – CreAid-Media','Preisversion: '+q.version,'',...q.lines.map(l=>{const p=index.get(key(l.serviceId,l.packageId)),unit=p&&unitMode(p),quantity=unit?' · '+l.quantity+' '+(l.unit||'Einheiten'):'';const value=l.included?'Im Paket enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents)+(l.discountCents>0?' (statt '+money(l.grossPriceCents)+')':'');return (p?p.serviceName+' / ':'')+l.name+quantity+' ('+l.cycle+'): '+value}),...(q.packageBooking?.rate>0?['','Paketbuchungsrabatt ('+q.packageBooking.rate+' %) aktiv',...CYCLES.filter(c=>(q.discountCents?.[c]||0)>0).map(c=>'Paketbuchungsrabatt · '+c+': − '+money(q.discountCents[c])+cycleSuffix(c)),...(q.packageBooking.savingsCents===0?['Rabattbetrag für Preise auf Anfrage wird im individuellen Angebot festgelegt.']:[])]:[]),'',...quoteTotals(q).map(t=>t.cycle+': '+t.label),'','Nettopreise. Unverbindlich, keine Bestellung. Bitte prüfen Sie meine Auswahl und erstellen Sie ein individuelles Angebot.'].join('\n')}
 function preparePrint(){const p=$('printSummary');p.replaceChildren(el('h1','','CreAid-Media · Projektkalkulation'),el('p','','Unverbindliche Kalkulation für Geschäftskunden · '+new Date().toLocaleDateString('de-DE')));showSummary(p,quote);p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
 
-// Local PDF creation from the last successful server quote. Standard PDF fonts,
-// no external library; only the customer's submitted contact details are included, never internal costs or margin data.
-function buildPdf(q,customer={}){
- const W=595,H=842;
- const C={bg:[17/255,20/255,13/255],panel:[27/255,30/255,25/255],pink:[250/255,34/255,91/255],white:[1,1,1],muted:[.72,.73,.70],line:[.29,.30,.27]};
- const special={'€':128,'‚':130,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159,'Ä':196,'Ö':214,'Ü':220,'ä':228,'ö':246,'ü':252,'ß':223,'§':167,'°':176,'·':183};
- const fallback={'İ':'I','ı':'i','Ş':'S','ş':'s','Ğ':'G','ğ':'g'};
- function win(value){return Array.from(String(value??''),ch=>{const n=ch.codePointAt(0);if(n>=32&&n<=126||n>=160&&n<=255)return ch;if(Object.hasOwn(special,ch))return String.fromCharCode(special[ch]);return fallback[ch]||'?'}).join('')}
- function literal(value){return win(value).replace(/([\\()])/g,'\\$1')}
- function rgb(c){return c.map(v=>Number(v).toFixed(3)).join(' ')}
- function measure(value,size,font){return Array.from(value).reduce((n,ch)=>n+(/[ilI.,:;!|]/.test(ch)?.24:/[MW@%]/.test(ch)?.82:/[frt]/.test(ch)?.34:ch===' '? .28:.52),0)*size*(font==='F1'?1.04:1)}
- function text(value,x,y,size,font='F2',color=C.white,align='left'){
-  const t=win(value);let xx=x;const width=measure(t,size,font);
-  if(align==='right')xx-=width;else if(align==='center')xx-=width/2;
-  stream+='q '+rgb(color)+' rg BT /'+font+' '+size+' Tf 1 0 0 1 '+xx.toFixed(2)+' '+y.toFixed(2)+' Tm ('+literal(t)+') Tj ET Q\n';
- }
- function rect(x,y,w,h,fill,stroke=null,lineWidth=.6){
-  stream+='q '+rgb(fill)+' rg '+x+' '+y+' '+w+' '+h+' re f ';
-  if(stroke)stream+=rgb(stroke)+' RG '+lineWidth+' w '+x+' '+y+' '+w+' '+h+' re S ';
-  stream+='Q\n';
- }
- function line(x1,y1,x2,y2,color=C.line,width=.6){stream+='q '+rgb(color)+' RG '+width+' w '+x1+' '+y1+' m '+x2+' '+y2+' l S Q\n'}
- function wrap(value,maxWidth,size,font='F2'){
-  const source=win(value).replace(/\s+/g,' ').trim();if(!source)return [];
-  const words=source.split(' '),out=[];let current='';
-  for(const word of words){
-   const candidate=current?current+' '+word:word;
-   if(measure(candidate,size,font)<=maxWidth){current=candidate;continue}
-   if(current){out.push(current);current=''}
-   if(measure(word,size,font)<=maxWidth){current=word;continue}
-   let piece='';
-   for(const ch of Array.from(word)){if(piece&&measure(piece+ch,size,font)>maxWidth){out.push(piece);piece=ch}else piece+=ch}
-   current=piece;
+// Print-ready offer document. The browser's native PDF export preserves the local Ubuntu font and original CreAid logo.
+async function preparePrint(q,customer={}){
+ const root=$('printSummary');root.replaceChildren();root.className='print-document';root.setAttribute('aria-hidden','false');
+ const watermark=el('img','print-watermark');watermark.src='/assets/creaid-media-logo.webp';watermark.alt='';
+ const header=el('header','print-header');
+ const logo=el('img','print-logo');logo.src='/assets/creaid-media-logo.webp';logo.alt='CreAid-Media';
+ header.append(logo,el('p','print-tagline','Erste Hilfe für Ihre Marke'));
+ const title=el('div','print-title');
+ title.append(el('p','print-eyebrow','PROJEKTPLANER / FÜR UNTERNEHMEN'),el('h1','','Ihre Projektkalkulation'),el('p','print-subtitle','Ihre Auswahl im Überblick · Individuell und unverbindlich'));
+ const meta=el('div','print-meta');
+ const client=el('section','print-meta-card');client.append(el('span','print-label','KUNDE'));
+ for(const value of [customer.company,customer.name,customer.email].filter(Boolean))client.append(el('p','',value));
+ if(!client.querySelector('p'))client.append(el('p','muted','Keine Kundendaten angegeben'));
+ const created=el('section','print-meta-card');created.append(el('span','print-label','KALKULATION'),el('p','',new Date().toLocaleDateString('de-DE')),el('small','','Preisversion '+(q.version||'–')));
+ meta.append(client,created);
+ const section=el('section','print-section');section.append(el('h2','','Ausgewählte Leistungen'));
+ const groups=new Map();
+ for(const line of q.lines||[]){const p=index.get(key(line.serviceId,line.packageId))||{};const name=p.serviceName||'Leistungen';if(!groups.has(name))groups.set(name,[]);groups.get(name).push({line,p})}
+ for(const [name,entries] of groups){
+  const group=el('section','print-service-group');group.append(el('h3','',name));
+  for(const {line,p} of entries){
+   const card=el('article','print-item');
+   const head=el('div','print-item-head'),label=el('div','print-item-name');
+   label.append(el('h4','',line.name||p.name||'Leistung'));
+   const price=el('div','print-item-price');
+   if(line.included)price.append(el('strong','included','Im Paket enthalten'));
+   else if(line.priceCents===null)price.append(el('strong','','Auf Anfrage'));
+   else{
+    if((line.discountCents||0)>0)price.append(el('del','print-old-price',(line.priceMode==='from'?'ab ':'')+money(line.grossPriceCents)));
+    price.append(el('strong','', (line.priceMode==='from'?'ab ':'')+money(line.priceCents)));
+   }
+   head.append(label,price);card.append(head);
+   const metaLine=el('p','print-item-meta');
+   const metaParts=[];
+   if(unitMode(p))metaParts.push(line.quantity+' '+(line.unit||'Einheiten'));
+   metaParts.push(line.cycle);
+   metaLine.textContent=metaParts.join(' · ');card.append(metaLine);
+   if(p.description)card.append(el('p','print-description',p.description));
+   if(Array.isArray(p.features)&&p.features.length){
+    const ul=el('ul','print-features');
+    p.features.slice(0,12).forEach(f=>ul.append(el('li','',f)));
+    if(p.features.length>12)ul.append(el('li','muted','Weitere Leistungsmerkmale im individuellen Angebot.'));
+    card.append(ul);
+   }
+   group.append(card);
   }
-  if(current)out.push(current);return out;
+  section.append(group);
  }
- let streams=[],stream='',pageNo=0,y=0;
- function startPage(){
-  if(stream)streams.push(stream);
-  pageNo++;stream='';
-  rect(0,0,W,H,C.bg);
-  text('CM',W-125,210,88,'F1',[.105,.115,.095]);
-  rect(0,0,W,4,C.pink);
-  if(pageNo===1){
-   text('CreAid · Media',W/2,798,25,'F1',C.white,'center');
-   text('Erste Hilfe für Ihre Marke',W/2,778,10,'F2',C.pink,'center');
-   line(44,758,W-44,758,C.pink,.8);y=738;
-  }else{
-   rect(0,H-4,W,4,C.pink);
-   text('CreAid · Media',44,798,16,'F1',C.white);
-   text('PROJEKTKALKULATION',W-44,798,8,'F1',C.pink,'right');
-   line(44,780,W-44,780,C.pink,.8);y=752;
+ const totals=el('section','print-section print-calculation');totals.append(el('h2','','Kalkulationsübersicht'));
+ if(q.packageBooking?.rate>0){
+  const saving=el('div','print-discount-banner');
+  saving.append(el('span','','Ihr Paketbuchungsvorteil'),el('strong','',q.packageBooking.rate.toLocaleString('de-DE')+' % auf berechtigte Hauptleistungen'));
+  totals.append(saving);
+ }else if(discountHint(q.packageBooking))totals.append(el('p','print-discount-hint',discountHint(q.packageBooking)));
+ for(const cycle of CYCLES){
+  const lines=(q.lines||[]).filter(l=>l.cycle===cycle&&!l.included);
+  if(!lines.length)continue;
+  const gross=q.grossSubtotalCents?.[cycle]??q.knownSubtotalCents[cycle];
+  const saving=q.discountCents?.[cycle]||0;
+  const net=q.knownSubtotalCents[cycle]||0;
+  const unknown=lines.some(l=>l.priceCents===null);
+  const from=lines.some(l=>l.priceMode==='from');
+  const box=el('div','print-total-card'),top=el('div','print-total-head');
+  top.append(el('h3','',cycle),el('strong','',unknown?(net?'Bekannt: '+(from?'ab ':'')+money(net)+' + offen':'Auf Anfrage'):(from?'ab ':'')+money(net)));
+  box.append(top);
+  if(saving>0){
+   const detail=el('div','print-total-detail');detail.append(el('span','','Zwischensumme vor Rabatt'),el('span','',money(gross)));box.append(detail);
+   const discount=el('div','print-total-detail discount');discount.append(el('span','','Paketbuchungsrabatt ('+q.packageBooking.rate.toLocaleString('de-DE')+' %)'),el('span','','− '+money(saving)+cycleSuffix(cycle)));box.append(discount);
+   const final=el('div','print-total-detail final');final.append(el('span','','Summe nach Rabatt'),el('strong','',money(net)));box.append(final);
   }
-  line(44,44,W-44,44,C.pink,.6);
-  text('creaid-media.de',44,28,8,'F2',C.muted);
-  text('Unverbindliche Projektkalkulation',W/2,28,8,'F2',C.muted,'center');
-  text('Seite '+pageNo,W-44,28,8,'F2',C.muted,'right');
+  totals.append(box);
  }
- function sectionHeading(label){
-  if(y-24<68)startPage();
-  text(label.toUpperCase(),44,y,8.5,'F1',C.pink);
-  line(44,y-6,W-44,y-6,C.line,.45);y-=20;
+ if(!q.complete)totals.append(el('p','print-note',q.packageBooking?.rate>0?'Einige Leistungen werden individuell kalkuliert. Der Paketbuchungsrabatt gilt bereits für bekannte Preise; die Ersparnis auf offenen Positionen wird nach Preisfestlegung ergänzt.':'Einige Leistungen werden individuell kalkuliert. Die angezeigten Summen enthalten ausschließlich bereits feststehende Preise und sind daher Zwischenwerte.'));
+ else if(q.lowerBound)totals.append(el('p','print-note','Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann nach individueller Prüfung höher ausfallen.'));
+ const legal=el('p','print-legal','Alle Preise verstehen sich netto in Euro. Die konkrete umsatzsteuerliche Behandlung wird im individuellen Angebot ausgewiesen. Diese Projektkalkulation ist unverbindlich und stellt keine Bestellung dar.');
+ const footer=el('footer','print-footer');footer.append(el('span','','creaid-media.de'),el('span','','Erste Hilfe für Ihre Marke'));
+ root.append(watermark,header,title,meta,section,totals,legal,footer);
+ const oldTitle=document.title;document.title='CreAid-Projektkalkulation';
+ try{
+  if(document.fonts?.ready)await document.fonts.ready;
+  await Promise.all([logo,watermark].map(img=>img.decode?.().catch(()=>Promise.resolve())||Promise.resolve()));
+  await new Promise(resolve=>requestAnimationFrame(()=>resolve()));
+  window.print();
+ }finally{
+  document.title=oldTitle;root.setAttribute('aria-hidden','true');
  }
- function priceText(lineItem){
-  if(lineItem.included)return 'IM PAKET ENTHALTEN';
-  if(lineItem.priceCents===null)return 'AUF ANFRAGE';
-  return (lineItem.priceMode==='from'?'ab ':'')+money(lineItem.priceCents);
- }
- startPage();
- text('IHRE PROJEKTKALKULATION',44,y,8,'F1',C.pink);y-=21;
- text('Ihre Auswahl im Überblick',44,y,20,'F1',C.white);y-=16;
- text('Individuelle, unverbindliche Kalkulation auf Basis Ihrer Auswahl.',44,y,9,'F2',C.muted);y-=23;
- const cardY=y-58;
- rect(44,cardY,246,58,C.panel,C.line,.45);rect(305,cardY,246,58,C.panel,C.line,.45);
- text('KUNDE',56,cardY+43,7,'F1',C.pink);
- const customerLines=[customer.company,customer.name&&customer.company?customer.name:(!customer.company?customer.name:''),customer.email].filter(Boolean);
- let cy=cardY+29;
- for(const v of customerLines.slice(0,3)){const ls=wrap(v,222,8.5,'F1');if(ls.length)text(ls[0],56,cy,8.5,'F1',C.white);cy-=10}
- text('ERSTELLT AM',317,cardY+43,7,'F1',C.pink);
- text(new Date().toLocaleDateString('de-DE'),317,cardY+28,9,'F1',C.white);
- text('PREISVERSION',317,cardY+14,7,'F1',C.pink);
- text(q.version||'–',317,cardY+3,8,'F2',C.muted);
- y=cardY-22;
- sectionHeading('Ausgewählte Leistungen');
- let lastService='';
- for(const item of q.lines||[]){
-  const p=index.get(key(item.serviceId,item.packageId))||{};
-  const serviceName=p.serviceName||'Leistung';
-  const titleLines=wrap(item.name||p.name||'Leistung',335,10.5,'F1').slice(0,2);
-  const descriptionLines=wrap(p.description||'',475,8.2,'F2').slice(0,4);
-  const allFeatures=Array.isArray(p.features)?p.features.filter(v=>typeof v==='string'&&v.trim()):[];
-  const shownFeatures=allFeatures.slice(0,8),featureLines=[];
-  for(const feature of shownFeatures){const parts=wrap(feature,462,8.1,'F2');parts.forEach((v,i)=>featureLines.push({text:v,first:i===0}))}
-  const extraCount=Math.max(0,allFeatures.length-shownFeatures.length);
-  const extraNote=extraCount?'+ '+extraCount+' weitere Leistungsmerkmale im individuellen Angebot.':'';
-  const rowH=14+titleLines.length*12+13+descriptionLines.length*10+featureLines.length*9+(extraNote?10:0)+10;
-  if(serviceName!==lastService){sectionHeading(serviceName);lastService=serviceName}
-  if(y-rowH<68){startPage();sectionHeading(serviceName)}
-  const top=y,bottom=y-rowH;
-  rect(44,bottom,507,rowH,C.panel,C.line,.4);rect(44,top-2,507,2,C.pink);
-  let ty=top-16;
-  titleLines.forEach((v,i)=>{text(v,56,ty,10.5,'F1',C.white);if(i===0)text(priceText(item),539,ty,8.5,'F1',item.included?C.pink:C.white,'right');ty-=12});
-  const meta='Menge: '+item.quantity+(item.unit?' '+item.unit:'')+'  ·  '+item.cycle;
-  text(meta,56,ty-1,7.8,'F2',C.muted);ty-=14;
-  for(const v of descriptionLines){text(v,56,ty,8.2,'F2',C.muted);ty-=10}
-  for(const v of featureLines){if(v.first)text('•',56,ty,8.1,'F1',C.pink);text(v.text,68,ty,8.1,'F2',C.white);ty-=9}
-  if(extraNote){text(extraNote,68,ty,7.5,'F3',C.muted);ty-=9}
-  y=bottom-10;
- }
- const totals=quoteTotals(q);
- const totalHeight=32+totals.length*22+(q.complete?0:30)+(q.lowerBound?18:0)+62;
- if(y-totalHeight<68)startPage();
- sectionHeading('Kalkulationsübersicht');
- const boxHeight=totals.length*23+18;
- rect(44,y-boxHeight,507,boxHeight,C.panel,C.line,.5);
- let totalY=y-17;
- for(const t of totals){
-  text(t.cycle,57,totalY,9,'F1',C.white);
-  text(t.label,538,totalY,9,'F1',C.pink,'right');
-  totalY-=23;
- }
- y-=boxHeight+12;
- if(!q.complete){
-  const noteLines=wrap('Weitere Preise sind noch offen. Die aufgeführten Beträge bilden deshalb keine vollständige Gesamtsumme.',490,8.2,'F2');
-  rect(44,y-12-noteLines.length*11,507,18+noteLines.length*11,C.panel,C.pink,.6);
-  let ny=y-25;for(const v of noteLines){text(v,56,ny,8.2,'F2',C.white);ny-=11}
-  y-=30+noteLines.length*11;
- }
- if(q.lowerBound){
-  const noteLines=wrap('Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann nach individueller Prüfung höher ausfallen.',490,8.2,'F2');
-  for(const v of noteLines){text(v,48,y,8.2,'F2',C.muted);y-=11}
-  y-=5;
- }
- if(y-48<68)startPage();
- const legal='Alle Preise verstehen sich netto in Euro. Die konkrete umsatzsteuerliche Behandlung wird im individuellen Angebot ausgewiesen.';
- const legalLines=wrap(legal,500,7.8,'F2');
- for(const v of legalLines){text(v,44,y,7.8,'F2',C.muted);y-=10}
- y-=5;
- const disclaimer='Diese Projektkalkulation ist unverbindlich und stellt keine Bestellung dar. Ein individuelles Angebot wird nach Prüfung erstellt.';
- const disclaimerLines=wrap(disclaimer,500,7.8,'F2');
- for(const v of disclaimerLines){text(v,44,y,7.8,'F2',C.muted);y-=10}
- streams.push(stream);
- const objects={1:'<< /Type /Catalog /Pages 2 0 R >>',3:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',4:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',5:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>'};
- const kids=[];
- for(const [i,content] of streams.entries()){
-  const page=6+2*i,streamId=page+1;kids.push(page+' 0 R');
-  objects[page]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+streamId+' 0 R >>';
-  objects[streamId]='<< /Length '+content.length+' >>\nstream\n'+content+'endstream';
- }
- objects[2]='<< /Type /Pages /Count '+streams.length+' /Kids ['+kids.join(' ')+'] >>';
- let pdf='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const offsets=[0];
- for(const [id,obj] of Object.entries(objects)){offsets[Number(id)]=pdf.length;pdf+=id+' 0 obj\n'+obj+'\nendobj\n'}
- const start=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n';
- for(const off of offsets.slice(1))pdf+=String(off).padStart(10,'0')+' 00000 n \n';
- pdf+='trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF\n';
- return Uint8Array.from(pdf,ch=>ch.charCodeAt(0));
-}
-function downloadPdf(bytes){
- const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));const a=document.createElement('a');a.href=url;a.download='CreAid-Projektkalkulation.pdf';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 let eventBusy=false,captchaLoader=null,widget=null;
 async function getCaptcha(container){
@@ -239,17 +274,17 @@ function requestMessage(kind,q){
  return Array.from(full).length<=2200?full:Array.from(full).slice(0,2110).join('')+'\n[Auswahl gekürzt; bitte vollständige Projektkalkulation anfordern.]';
 }
 function requestPanel(){
- const panel=el('section','request-panel');panel.append(el('h3','','Projektkalkulation oder Angebot anfordern'),el('p','small muted','Hinterlassen Sie Ihre Kontaktdaten. Bei einer PDF-Anforderung wird CreAid-Media per E-Mail über Ihre Auswahl informiert. Sie können das PDF anschließend direkt herunterladen. Es entsteht keine Bestellung.'),link('Datenschutz','/datenschutz','small'));
+ const panel=el('section','request-panel');panel.append(el('h3','','Projektkalkulation oder Angebot anfordern'),el('p','small muted','Hinterlassen Sie Ihre Kontaktdaten. Bei einer PDF-Anforderung wird CreAid-Media per E-Mail über Ihre Auswahl informiert. Anschließend öffnet sich der Druckdialog, in dem Sie das Dokument als PDF speichern können. Es entsteht keine Bestellung.'),link('Datenschutz','/datenschutz','small'));
  const f=el('form'),fields=el('div','request-fields');
  for(const [id,label,type,max,required] of [['name','Ihr Name','text',100,true],['email','E-Mail-Adresse','email',160,true],['company','Unternehmen (optional)','text',120,false]]){
   const l=el('label','small',label),n=el('input');n.name=id;n.type=type;n.maxLength=max;n.required=required;n.autocomplete=id==='company'?'organization':id;l.append(n);fields.append(l);
  }
  const honeypot=el('input');honeypot.name='website';honeypot.hidden=true;honeypot.tabIndex=-1;honeypot.autocomplete='off';f.append(fields,honeypot);
- const buttons=el('div','actions');for(const [kind,label] of [['pdf','PDF erstellen & herunterladen'],['inquiry','Angebot anfragen']]){const b=el('button',kind==='pdf'?'btn secondary':'btn primary',label);b.type='submit';b.value=kind;buttons.append(b)}
+ const buttons=el('div','actions');for(const [kind,label] of [['pdf','PDF erstellen / speichern'],['inquiry','Angebot anfragen']]){const b=el('button',kind==='pdf'?'btn secondary':'btn primary',label);b.type='submit';b.value=kind;buttons.append(b)}
  const challenge=el('div'),status=el('p','small muted');status.setAttribute('role','status');f.append(buttons,challenge,status);panel.append(f);
  f.addEventListener('submit',async e=>{
   e.preventDefault();if(eventBusy||!quote||!f.reportValidity())return;
-  const kind=e.submitter?.value||'inquiry',snapshot=quote,form=new FormData(f),customer={name:String(form.get('name')||''),email:String(form.get('email')||''),company:String(form.get('company')||'')},pdf=kind==='pdf'?buildPdf(snapshot,customer):null;
+  const kind=e.submitter?.value||'inquiry',snapshot=quote,form=new FormData(f),customer={name:String(form.get('name')||''),email:String(form.get('email')||''),company:String(form.get('company')||'')};
   eventBusy=true;buttons.querySelectorAll('button').forEach(b=>b.disabled=true);status.textContent='Sicherheitsprüfung …';
   // Prevent a different package selection while the request is in flight.
   const navigation=[...document.querySelectorAll('.step,#actions button,#selection button,#totals button')].map(b=>[b,b.disabled]);navigation.forEach(([b])=>b.disabled=true);
@@ -259,7 +294,7 @@ function requestPanel(){
    const body={name:String(form.get('name')||''),email:String(form.get('email')||''),company:String(form.get('company')||''),phone:'',service:'Allgemeine Projektanfrage',message:requestMessage(kind,snapshot),website:String(form.get('website')||''),turnstile_token};
    const r=await fetch('/api/contact.php',{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
    const result=await r.json();if(!r.ok||result.ok!==true||result.status!=='accepted')throw Error('Versand konnte nicht bestätigt werden. Bitte erneut versuchen oder Kontakt aufnehmen.');
-   if(kind==='pdf'){downloadPdf(pdf);status.textContent='PDF erstellt. Der Download wurde gestartet und Ihre Anfrage übermittelt.'}
+   if(kind==='pdf'){await preparePrint(snapshot,customer);status.textContent='Druckdialog geöffnet. Wählen Sie „Als PDF speichern“. Ihre Anfrage wurde übermittelt.'}
    else status.textContent='Vielen Dank! Ihre Angebotsanfrage wurde erfolgreich übermittelt.';
   }catch(err){status.textContent=err.message||'Anfrage nicht bestätigt. Bitte versuchen Sie es erneut.'}
   finally{eventBusy=false;buttons.querySelectorAll('button').forEach(b=>b.disabled=false);navigation.forEach(([b,disabled])=>b.disabled=disabled);if(widget!==null){try{window.turnstile.remove(widget)}catch{}widget=null}}
@@ -267,8 +302,27 @@ function requestPanel(){
  return panel;
 }
 
-function showQuote(){const c=$('content');if(busy){c.append(el('p','muted','Die Auswahl wird serverseitig geprüft und berechnet …'));return}if(!quote){c.append(el('p','muted','Lassen Sie Ihre Auswahl anhand der aktuellen freigegebenen Preisliste berechnen.'));c.append(button('Kalkulation berechnen','btn primary',calculateQuote));return}showSummary(c,quote);c.append(requestPanel());}
-function renderSidebar(){const s=$('selection'),t=$('totals');s.replaceChildren();t.replaceChildren();if(!selected.size)s.append(el('p','muted','Noch keine Pakete ausgewählt.'));for(const [k,q] of selected){const p=index.get(k);if(p)row(s,p.serviceName+' · '+p.name,q>1?'× '+q:'✓')}if(quote){for(const a of quoteTotals(quote))row(t,a.cycle,a.label,'total');if(!quote.complete)t.append(el('p','notice','Weitere Preise offen.'))}else if(selected.size)t.append(el('p','small muted','Gesamtpreis nach serverseitiger Prüfung.'));if(selected.size&&!busy)t.append(button('Auswahl zurücksetzen','btn secondary',()=>{if(confirm('Gesamte Auswahl zurücksetzen?')){selected.clear();invalidate();message();step=0;render()}}))}
+function showQuote(){
+ const c=$('content'),preview=quote||previewQuote(selected,index,catalog);
+ if(preview)showSummary(c,preview);
+ if(busy){c.append(el('p','small muted','Die aktuelle Auswahl wird zusätzlich serverseitig bestätigt …'));return}
+ if(!quote){c.append(el('p','small muted','Die Vorschau aktualisiert sich sofort bei jeder Änderung. Für PDF und Anfrage wird die Auswahl serverseitig bestätigt.'));c.append(button('Kalkulation jetzt prüfen','btn primary',calculateQuote));return}
+ c.append(requestPanel())
+}
+function renderSidebar(){
+ const s=$('selection'),t=$('totals');s.replaceChildren();t.replaceChildren();
+ if(!selected.size)s.append(el('p','muted','Noch keine Pakete ausgewählt.'));
+ for(const [k,q] of selected){const p=index.get(k);if(p)row(s,p.serviceName+' · '+p.name,q>1?'× '+q:'✓')}
+ const summary=quote||previewQuote(selected,index,catalog);
+ if(summary){
+  const d=summary.packageBooking;
+  appendDiscountRows(t,summary);
+  if(discountHint(d))t.append(el('p','discount-hint',discountHint(d)));
+  for(const a of quoteTotals(summary))row(t,a.cycle,a.label,'total');
+  if(!summary.complete)t.append(el('p','notice',summary.packageBooking?.rate>0?'Offene Preise werden nach Preisfestlegung ebenfalls rabattiert.':'Weitere Preise offen.'));
+ }else if(selected.size)t.append(el('p','small muted','Gesamtpreis wird live berechnet.'));
+ if(selected.size&&!busy)t.append(button('Auswahl zurücksetzen','btn secondary',()=>{if(confirm('Gesamte Auswahl zurücksetzen?')){selected.clear();invalidate();message();step=0;render()}}))
+}
 function render(){const ready=!!catalog&&items.some(p=>p.role==='base');document.querySelectorAll('.step').forEach((b,i)=>{b.disabled=!ready||busy||(i>0&&!selected.size);if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('content').replaceChildren();$('actions').replaceChildren();$('sectionTitle').textContent=['Leistungen auswählen','Projekt erweitern','Ihre Kalkulation'][step];$('intro').textContent=['Wählen Sie ein Basispaket je Leistungsbereich. Mehrere Bereiche lassen sich kombinieren.','Ergänzen Sie passende Zusatzmodule. Enthaltene Module werden nicht erneut berechnet.','Prüfen Sie die unverbindliche Kalkulation Ihrer Auswahl.'][step];
 if(!ready){$('sectionTitle').textContent='Persönlich beraten lassen';$('intro').textContent=loadError?'Der Katalog konnte nicht geladen werden.':'Der Online-Katalog ist noch nicht freigegeben.';$('content').append(el('p','','Gerne erstellen wir Ihnen eine individuelle Kalkulation.'),link('Projekt besprechen ↗','/kontakt','btn primary'),button('Erneut laden','btn secondary',load));renderSidebar();return}
 if(step===0)showPackages('base');else if(step===1)showPackages('addon');else showQuote();const a=$('actions');if(step>0)a.append(button('← Zurück','btn secondary',()=>go(step-1)));if(step<2){const b=button(step===0?'Weiter zu Erweiterungen →':'Kalkulation berechnen →','btn primary',()=>go(step+1));b.disabled=!selected.size||busy;a.append(b)}renderSidebar()}
