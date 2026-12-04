@@ -1,0 +1,116 @@
+{
+  "groups": {
+    "Allgemeine Webdesign-Pakete": {
+      "Kompakt": {
+        "serviceId": "web",
+        "packageId": "web:package:0"
+      },
+      "Plus": {
+        "serviceId": "web",
+        "packageId": "web:package:1"
+      },
+      "Premium": {
+        "serviceId": "web",
+        "packageId": "web:package:2"
+      }
+    },
+    "Website-Optimierung / Conversion-Performance": {
+      "Conversion-Kompakt": {
+        "serviceId": "conversion",
+        "packageId": "conversion:package:0"
+      },
+      "Conversion-Plus": {
+        "serviceId": "conversion",
+        "packageId": "conversion:package:1"
+      },
+      "Conversion-Premium": {
+        "serviceId": "conversion",
+        "packageId": "conversion:package:2"
+      }
+    },
+    "Meta/Google Ads + optimierte Zielseite": {
+      "Ads Basis": {
+        "serviceId": "ads-setup",
+        "packageId": "ads-setup:package:0"
+      },
+      "Ads Aktiv": {
+        "serviceId": "ads-setup",
+        "packageId": "ads-setup:package:1"
+      },
+      "Ads Performance": {
+        "serviceId": "ads-setup",
+        "packageId": "ads-setup:package:2"
+      }
+    },
+    "Monatliche Meta/Google-Ads-Betreuung": {
+      "Ads Start": {
+        "serviceId": "ads-care",
+        "packageId": "ads-care:package:0"
+      },
+      "Ads Wachstum": {
+        "serviceId": "ads-care",
+        "packageId": "ads-care:package:1"
+      },
+      "Ads Premium": {
+        "serviceId": "ads-care",
+        "packageId": "ads-care:package:2"
+      }
+    },
+    "Wartungspakete": {
+      "Einmalige Wartung": {
+        "serviceId": "maintenance",
+        "packageId": "maintenance:package:0"
+      },
+      "Jahreswartung": {
+        "serviceId": "maintenance-year",
+        "packageId": "maintenance-year:package:0"
+      }
+    }
+  },
+  "modules": {
+    "WhatsApp-Button mit Direktverlinkung": {
+      "serviceId": "whatsapp",
+      "packageId": "whatsapp:package:0"
+    },
+    "Hinweis-Popup": {
+      "serviceId": "popup",
+      "packageId": "popup:package:0"
+    },
+    "Öffnungszeiten-/Verfügbarkeitsmodul": {
+      "serviceId": "hours",
+      "packageId": "hours:package:0"
+    },
+    "Google Maps-Einbindung": {
+      "serviceId": "maps",
+      "packageId": "maps:package:0"
+    },
+    "Google Business Profil-Einrichtung": {
+      "serviceId": "gbp",
+      "packageId": "gbp:package:0"
+    },
+    "FAQ-Bereich": {
+      "serviceId": "faq",
+      "packageId": "faq:package:0"
+    },
+    "Teamseite (allgemein)": {
+      "serviceId": "team",
+      "packageId": "team:package:0"
+    },
+    "Teamseite-Upgrade auf Einzelprofile": {
+      "serviceId": "team-upgrade",
+      "packageId": "team-upgrade:package:0"
+    },
+    "Blogbereich": {
+      "serviceId": "blog-setup",
+      "packageId": "blog-setup:package:0"
+    },
+    "Blog-Erweiterung": {
+      "serviceId": "blog-extra",
+      "packageId": "blog-extra:package:0"
+    },
+    "Mehrsprachigkeit": {
+      "serviceId": "languages",
+      "packageId": "languages:package:0"
+    }
+  }
+}
