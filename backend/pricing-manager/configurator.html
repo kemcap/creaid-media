@@ -27,7 +27,7 @@ const CYCLES=['Einmalig','Monatlich','Jährlich'];
 const key=(s,p)=>JSON.stringify([s,p]);
 const refKey=r=>key(r[0],r[1]);
 const money=c=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(c/100);
-function flatten(catalog){return (catalog.services||[]).flatMap(s=>(s.packages||[]).filter(p=>p.calculator===true).map(p=>({...p,serviceId:s.id,serviceName:s.name,category:s.category,cycle:s.cycle,k:key(s.id,p.id)})))}
+function flatten(catalog){return (catalog.services||[]).flatMap(s=>(s.packages||[]).filter(p=>p.calculator===true).map(p=>({...p,serviceId:s.id,serviceName:s.name,category:s.category,cycle:s.cycle,main:s.main===true,combo:s.combo===true,k:key(s.id,p.id)})))}
 function indexOf(items){return new Map(items.map(p=>[p.k,p]))}
 function includedKeys(selected,index){const result=new Set();function visit(k){for(const r of index.get(k)?.includes||[]){const x=refKey(r);if(!result.has(x)){result.add(x);visit(x)}}}for(const k of selected.keys())visit(k);return result}
 function unitMode(p){return p.billingMode==='unit'||(!p.billingMode&&p.priceMode==='quantity')}
@@ -37,6 +37,35 @@ function canShowAddon(p,selected,index){const effective=new Set([...selected.key
 function requestItems(selected,index){return [...selected].map(([k,quantity])=>{const p=index.get(k);return {serviceId:p.serviceId,packageId:p.id,quantity}})}
 function priceLabel(p){if(p.priceCents===null||p.priceMode==='request'||!p.showPrice)return 'Auf Anfrage';const unit=typeof p.quantity?.unit==='string'?p.quantity.unit.trim():'';return (p.priceMode==='from'?'ab ':'')+money(p.priceCents)+(unitMode(p)?' / '+(unit||'Einheit'):'')}
 function quoteTotals(quote){return CYCLES.filter(c=>quote.lines.some(l=>l.cycle===c&&!l.included)).map(c=>{const unknown=quote.lines.some(l=>l.cycle===c&&!l.included&&l.priceCents===null),from=quote.lines.some(l=>l.cycle===c&&!l.included&&l.priceMode==='from'),amount=quote.knownSubtotalCents[c];return {cycle:c,label:unknown?(amount?'Bekannt: '+(from?'ab ':'')+money(amount)+' + offen':'Auf Anfrage'):(from?'ab ':'')+money(amount)}})}
+function previewQuote(selected,index,catalog){
+ if(!selected.size)return null;
+ const included=includedKeys(selected,index),effective=new Map(selected);
+ for(const k of included)if(!effective.has(k))effective.set(k,1);
+ const schedule=catalog?.discounts?.packageBooking?.combination;
+ let eligibleCount=0;
+ for(const k of selected.keys()){const p=index.get(k);if(p&&p.role==='base'&&p.main&&p.combo)eligibleCount++}
+ const rate=Array.isArray(schedule)&&schedule.length?Number(schedule[Math.min(Math.max(eligibleCount,1),schedule.length)-1])||0:0;
+ const totals=Object.fromEntries(CYCLES.map(c=>[c,0]));
+ const grossTotals={...totals},discountTotals={...totals};
+ const lines=[];let complete=true,lowerBound=false,eligibleSubtotalCents=0;
+ for(const [k,quantity] of effective){
+  const p=index.get(k);if(!p)continue;
+  const isIncluded=included.has(k);
+  const grossPriceCents=isIncluded?0:(p.priceCents===null?null:p.priceCents*quantity);
+  const eligible=!isIncluded&&p.role==='base'&&p.main===true&&p.combo===true&&grossPriceCents!==null;
+  const discountCents=eligible?Math.round(grossPriceCents*rate/100):0;
+  const priceCents=grossPriceCents===null?null:grossPriceCents-discountCents;
+  if(priceCents===null)complete=false;else totals[p.cycle]+=priceCents;
+  if(grossPriceCents!==null)grossTotals[p.cycle]+=grossPriceCents;
+  if(eligible){discountTotals[p.cycle]+=discountCents;eligibleSubtotalCents+=grossPriceCents}
+  if(!isIncluded&&p.priceMode==='from')lowerBound=true;
+  lines.push({serviceId:p.serviceId,packageId:p.id,name:p.name,quantity,unit:p.quantity?.unit||'',cycle:p.cycle,included:isIncluded,priceCents,grossPriceCents,discountCents,discountRate:eligible?rate:0,priceMode:p.priceMode});
+ }
+ const savingsCents=Object.values(discountTotals).reduce((a,b)=>a+b,0);
+ const nextCount=Math.max(2,eligibleCount+1);
+ const nextRate=Array.isArray(schedule)&&nextCount<=schedule.length?Number(schedule[nextCount-1])||0:null;
+ return {version:catalog.version||'Vorschau',currency:'EUR',net:true,binding:false,complete,lowerBound,knownSubtotalCents:totals,grossSubtotalCents:grossTotals,discountCents:discountTotals,packageBooking:Array.isArray(schedule)?{eligibleCount,rate,savingsCents,eligibleSubtotalCents,nextCount:nextRate===null?null:nextCount,nextRate}:null,lines,discountsApplied:savingsCents>0};
+}
 // Pure selection helpers above are independently tested in CI.
 const $=id=>document.getElementById(id);
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
