@@ -10,7 +10,8 @@ const expectedLinks = [
   '/leistungen/marketing',
   '/leistungen/branding',
   '/leistungen/ki-automatisierung',
-  '/kontakt'
+  '/kontakt',
+  '/angebot/'
 ];
 const { contact, social } = JSON.parse(file('src/_data/site.json'));
 const expectedText = [
@@ -38,6 +39,7 @@ for (const name of pages) {
   assert(bar, name + ': contact strip must precede sticky header');
   assert((html.match(/id="cm-contactbar"/g)||[]).length === 1, name + ': duplicate contact strip');
   for (const href of ['tel:' + contact.phoneHref, 'mailto:' + contact.email, contact.whatsappUrl, social.linkedin]) assert(href && bar.includes('href="' + href + '"'), name + ': missing contact strip link ' + href);
+  assert(html.includes('class="cm-header__cta" href="/angebot/"'), name + ': project calculator CTA missing');
   assert(html.includes('class="cm-header__link cm-header__contact-link" href="/kontakt"'), name + ': plain contact navigation missing');
   const footer = html.match(/<footer\b[^>]*\bid="cm-global-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
   assert(footer, name + ': global footer missing');
