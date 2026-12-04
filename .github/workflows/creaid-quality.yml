@@ -91,6 +91,7 @@ jobs:
           HEAD_SHA: ${{github.sha}}
         run: |
           python .github/scripts/quick-assets.py validate
+          python .github/scripts/test-quick-design-assets.py
           node scripts/check-quick-tweaks.mjs
       - uses: actions/setup-node@v4
         if: needs.classify.outputs.quick_assets != 'true'
@@ -121,6 +122,9 @@ jobs:
       - name: Prepare isolated preview cache package
         if: needs.classify.outputs.quick_assets != 'true'
         run: node .github/scripts/prepare-preview-cache.mjs
+      - name: Test quick-design asset safety validators
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: python .github/scripts/test-quick-design-assets.py
       - name: Verify the stable quick-design assets in the complete build
         if: needs.classify.outputs.quick_assets != 'true'
         run: node scripts/check-quick-tweaks.mjs
