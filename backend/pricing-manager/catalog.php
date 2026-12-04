@@ -348,7 +348,7 @@ function selfTest(): void {
     $withoutDiscount=calculate($unapprovedCatalog,['version'=>'unapproved-test','items'=>$discountItems,'paymentTerm'=>'monthly']);
     ensure($withoutDiscount['totals']['dueNowCents']===30000&&!$withoutDiscount['discountsApplied'],'Unapproved discounts were applied.');
     $expect(fn()=>calculate($unapprovedCatalog,['version'=>'unapproved-test','items'=>$discountItems,'paymentTerm'=>'halfYear']));
-    $badDiscount=$discountDraft;$badDiscount['discounts']['year']=100;$expect(fn()=>compileCatalog($badDiscount));
+    $badDiscount=$discountDraft;$badDiscount['discounts']['combination'][5]=100;$expect(fn()=>compileCatalog($badDiscount));
     echo "Pricing catalog: privacy, amounts, quantities, dependencies, discount approval, combination/volume discounts, monthly/half-year/year payments, version, tampering, margin and snapshot tests passed.\n";
 }
 if(PHP_SAPI==='cli'){if(($argv[1]??'')==='--self-test')selfTest();exit;}
