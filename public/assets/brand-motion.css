@@ -37,6 +37,7 @@
 .cm-header__nav.is-open > :nth-child(4){--cm-menu-item-delay:66ms}
 .cm-header__nav.is-open > :nth-child(5){--cm-menu-item-delay:88ms}
 .cm-header__nav.is-open > :nth-child(6){--cm-menu-item-delay:110ms}
+ .cm-header__nav.is-open > :nth-child(7){--cm-menu-item-delay:132ms}
  .cm-header__nav.is-open > :focus-within{animation:none}
 }
 .cm-menu-motion-preview.is-open > *{animation:cm-mobile-menu-enter 145ms cubic-bezier(.2,.75,.25,1) both;animation-delay:var(--cm-menu-item-delay,0ms)}

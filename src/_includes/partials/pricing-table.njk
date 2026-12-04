@@ -36,7 +36,7 @@
     {% endif %}
     <p class="cm-pricing__note">{{ pricingGroup.note or "Preis und Leistungsumfang werden vor Beauftragung bestätigt." | escape }}</p>
     {% if pricingGroup.review %}<p class="cm-pricing__note">{{ pricing.additionalSource.taxNote | escape }}</p>{% endif %}
-    {% if pricingGroup.service != "SEO & Content-Marketing" and pricingGroup.service != "Webdesign & Entwicklung" %}
+    {% if pricingGroup.service != "SEO & Content-Marketing" and pricingGroup.service != "Webdesign & Entwicklung" and pricingGroup.heading != "Meta/Google Ads + optimierte Zielseite" %}
     <div class="cm-pricing__calculator">
       <div class="cm-pricing__calculator-copy">
         <p class="cm-pricing__calculator-kicker">INDIVIDUELL ZUSAMMENSTELLEN</p>

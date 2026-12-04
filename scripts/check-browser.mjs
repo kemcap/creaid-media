@@ -213,9 +213,9 @@ async function interactionTests(browser){
   assert.equal(await p.locator('#cm-primary-nav > *').first().evaluate(e=>getComputedStyle(e).animationName),'none','Mobile navigation reduced motion');
   await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await p.evaluate(()=>document.activeElement.id),'cm-menu-toggle');
   await p.emulateMedia({reducedMotion:'no-preference'});await toggle.click();
-  const items=p.locator('#cm-primary-nav > *');assert.equal(await items.count(),6);
+  const items=p.locator('#cm-primary-nav > *');assert.equal(await items.count(),7);
   assert.equal(await items.first().evaluate(e=>getComputedStyle(e).animationName),'cm-mobile-menu-enter');
-  assert.equal(await items.last().evaluate(e=>getComputedStyle(e).animationDelay),'0.11s');
+  assert.equal(await items.last().evaluate(e=>getComputedStyle(e).animationDelay),'0.132s');
   const mobileServices=p.locator('.cm-header__services summary');await mobileServices.click();
   const sub=p.locator('.cm-header__dropdown a');assert.ok(await sub.count()>5);
   assert.equal(await sub.first().evaluate(e=>getComputedStyle(e).animationName),'cm-mobile-menu-enter');
