@@ -91,12 +91,13 @@ def validate_code_asset(name, data):
         raise RuntimeError("Quick code asset must be UTF-8: " + name) from error
     if name.endswith(".js"):
         forbidden = re.compile(
-            r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval|Function)\b"
+            r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval)\b"
             r"|document\s*\.\s*cookie|(?:innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write|window\s*\.\s*open|location\s*\.)"
             r"|\bimport\s*\(|<script\b|https?://",
             re.IGNORECASE,
         )
-        require(not forbidden.search(source), "Quick JavaScript uses a forbidden network, dynamic-code or HTML-injection API.")
+        require(not forbidden.search(source) and not re.search(r"\bFunction\s*\(", source),
+                "Quick JavaScript uses a forbidden network, dynamic-code or HTML-injection API.")
         result = subprocess.run(["node", "--check"], input=source, capture_output=True, text=True)
         require(result.returncode == 0, "Invalid quick JavaScript: " + result.stderr[-1200:])
     elif name.endswith(".css"):
@@ -162,7 +163,8 @@ def publish_assets(sftp, inc, assets):
             except FileNotFoundError:
                 attrs = None
             require(attrs is None or stat.S_ISREG(attrs.st_mode), "Unsafe target: " + rel)
-            old_data = inc.read(sftp, rel, MAX_BYTES) if attrs is not None else None
+            read_limit = CODE_MAX_BYTES if rel in {"assets/quick-tweaks.css", "assets/quick-tweaks.js"} else MAX_BYTES
+            old_data = inc.read(sftp, rel, read_limit) if attrs is not None else None
             old_mode = stat.S_IMODE(attrs.st_mode) if attrs is not None else 0o644
             changed = old_data is None or inc.sha(old_data) != inc.sha(data)
             if changed:
@@ -176,7 +178,7 @@ def publish_assets(sftp, inc, assets):
                 accepted_mime = {mime}
                 if mime == "application/javascript":
                     accepted_mime.add("text/javascript")
-                cache_control = headers.get("Cache-Control", "").lower()
+                cache_control = headers.get("Cache-Control", "").lower() if rel in {"assets/quick-tweaks.css", "assets/quick-tweaks.js"} else ""
                 cache_ok = rel not in {"assets/quick-tweaks.css", "assets/quick-tweaks.js"} or any(
                     marker in cache_control for marker in ("no-cache", "no-store", "must-revalidate")
                 )
