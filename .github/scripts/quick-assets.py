@@ -92,7 +92,7 @@ def validate_code_asset(name, data):
     if name.endswith(".js"):
         forbidden = re.compile(
             r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval)\b"
-            r"|document\s*\.\s*cookie|(?:innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write|window\s*\.\s*open)|\blocation\b|createElement\s*\(\s*['"]script"
+            r"|document\s*\.\s*cookie|(?:innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write|window\s*\.\s*open)|\blocation\b|createElement\s*\(\s*['\"]script"
             r"|\bimport\s*\(|<script\b|https?://",
             re.IGNORECASE,
         )
