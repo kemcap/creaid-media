@@ -65,7 +65,7 @@ function preparePrint(){const p=$('printSummary');p.replaceChildren(el('h1','','
 function buildPdf(q,customer={}){
  const W=595,H=842;
  const C={bg:[17/255,20/255,13/255],panel:[27/255,30/255,25/255],pink:[250/255,34/255,91/255],white:[1,1,1],muted:[.72,.73,.70],line:[.29,.30,.27]};
- const special={'€':128,'‚':130,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159,'Ä':196,'Ö':214,'Ü':220,'ä':228,'ö':246,'ü':252,'ß':223,'§':167,'°':176};
+ const special={'€':128,'‚':130,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159,'Ä':196,'Ö':214,'Ü':220,'ä':228,'ö':246,'ü':252,'ß':223,'§':167,'°':176,'·':183};
  const fallback={'İ':'I','ı':'i','Ş':'S','ş':'s','Ğ':'G','ğ':'g'};
  function win(value){return Array.from(String(value??''),ch=>{const n=ch.codePointAt(0);if(n>=32&&n<=126||n>=160&&n<=255)return ch;if(Object.hasOwn(special,ch))return String.fromCharCode(special[ch]);return fallback[ch]||'?'}).join('')}
  function literal(value){return win(value).replace(/([\\()])/g,'\\$1')}
@@ -135,7 +135,7 @@ function buildPdf(q,customer={}){
  text('KUNDE',56,cardY+43,7,'F1',C.pink);
  const customerLines=[customer.company,customer.name&&customer.company?customer.name:(!customer.company?customer.name:''),customer.email].filter(Boolean);
  let cy=cardY+29;
- for(const v of customerLines.slice(0,3)){const ls=wrap(v,222,8.5,'F1');for(const ln of ls.slice(0,2)){text(ln,56,cy,8.5,'F1',C.white);cy-=10}}
+ for(const v of customerLines.slice(0,3)){const ls=wrap(v,222,8.5,'F1');if(ls.length)text(ls[0],56,cy,8.5,'F1',C.white);cy-=10}
  text('ERSTELLT AM',317,cardY+43,7,'F1',C.pink);
  text(new Date().toLocaleDateString('de-DE'),317,cardY+28,9,'F1',C.white);
  text('PREISVERSION',317,cardY+14,7,'F1',C.pink);
