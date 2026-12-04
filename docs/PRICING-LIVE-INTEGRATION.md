@@ -2,7 +2,7 @@
 
 ## Datenfluss
 
-Die öffentlichen Preistafeln behalten ihre redaktionellen Inhalte und statischen Fallback-Werte aus `src/_data/pricing.json`. Für Pakete mit einer expliziten `manager`-Zuordnung liest `/assets/pricing-live.js` nach dem Laden die veröffentlichte öffentliche Schnittstelle `/intern/pricing/catalog.php`.
+Die öffentlichen Preistafeln behalten ihre redaktionellen Inhalte und statischen Fallback-Werte aus `src/_data/pricing.json`. Die festen Zuordnungen liegen separat in `src/_data/pricingBindings.json`. Das Skript `src/assets/pricing-live.js` liest nach dem Laden die veröffentlichte öffentliche Schnittstelle `/intern/pricing/catalog.php`.
 
 Die Synchronisierung ist bewusst auf die öffentliche Freigabe begrenzt:
 
