@@ -259,7 +259,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(choose([("A",p)],""),("quick",[p]))
         self.assertEqual(choose([("A","public/assets/approach/hero.webp")],""),("quick",["public/assets/approach/hero.webp"]))
         self.assertEqual(choose([("M",p)],marker),("quick",[p]))
-        for rows in [[("D",p)],[("A",p),("M","src/index.njk")],[("A","public/assets/signatur/../x.png")],[("A","public/assets/signatur/x.svg")],[("A","public/assets/home.css")],[],[("A",p)]*21]:
+        for code_path in sorted(QUICK_CODE_PATHS):
+            self.assertEqual(choose([("M",code_path)],""),("quick",[code_path]))
+        for rows in [[("D",p)],[("A",p),("M","src/index.njk")],[("A","public/assets/signatur/../x.png")],[("A","public/assets/signatur/x.svg")],[("A","public/assets/home.css")],[("A","public/assets/other.css")],[("M","public/assets/other.js")],[],[("A",p)]*21]:
             self.assertEqual(choose(rows,marker),("full",[]))
         self.assertEqual(choose([("A","public/assets/fonts/ubuntu.woff2")],""),("full",[]))
         self.assertEqual(choose([("A","public/assets/approach/hero.svg")],""),("full",[]))
@@ -355,6 +357,9 @@ class Tests(unittest.TestCase):
         self.assertFalse(signature_ok(b"RIFF1234WEBP",".png"))
         self.assertTrue(signature_ok(b"RIFF1234WEBP",".webp"))
         self.assertFalse(signature_ok(b"<html>",".pdf"))
+        self.assertTrue(signature_ok(b":root{--example:1}",".css"))
+        self.assertTrue(signature_ok(b"void 0;",".js"))
+        self.assertFalse(signature_ok(b"\\x00", ".js"))
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
