@@ -40,7 +40,30 @@ function cents(mixed $v): int {
     ensure((is_int($v)||is_float($v))&&is_finite((float)$v)&&$v>=0&&$v<=100000000&&abs($v*100-round($v*100))<0.0001,'Preis muss eine gültige Euro-Zahl mit höchstens zwei Nachkommastellen sein.');
     return (int)round($v*100);
 }
+function rate(mixed $v): float {
+    ensure((is_int($v)||is_float($v))&&is_finite((float)$v)&&$v>=0&&$v<=100&&abs($v*10-round($v*10))<0.0001,'Ungültiger Rabattsatz.');
+    return round((float)$v,1);
+}
+function discountAmount(int $amount,float $rate): int {
+    return (int)round($amount*$rate/100,0,PHP_ROUND_HALF_UP);
+}
+function compileDiscounts(array $draft): ?array {
+    $d=$draft['discounts']??null;
+    if(!is_array($d)||($d['approved']??false)!==true)return null;
+    $combination=$d['combination']??null;$volume=$d['volume']??null;
+    ensure(is_array($combination)&&array_is_list($combination)&&count($combination)===6,'Ungültige Kombinationsrabatte.');
+    ensure(is_array($volume)&&array_is_list($volume)&&count($volume)===3,'Ungültige Mengenrabatte.');
+    $combination=array_map(fn($v)=>rate($v),$combination);$volume=array_map(fn($v)=>rate($v),$volume);
+    $seoSocial=rate($d['seoSocial']??null);$halfYear=rate($d['halfYear']??null);$year=rate($d['year']??null);
+    ensure($combination[0]===0.0,'Die erste Kombinationsstufe muss 0 % betragen.');
+    for($i=1;$i<count($combination);$i++)ensure($combination[$i]>=$combination[$i-1],'Kombinationsrabatte müssen aufsteigend sein.');
+    for($i=1;$i<count($volume);$i++)ensure($volume[$i]>=$volume[$i-1],'Mengenrabatte müssen aufsteigend sein.');
+    ensure($halfYear<=$year,'Der Jahresrabatt darf nicht kleiner als der Halbjahresrabatt sein.');
+    ensure(max($combination)+$seoSocial+max($volume)<100,'Die kombinierbaren Rabatte müssen unter 100 % bleiben.');
+    return ['combination'=>$combination,'seoSocial'=>$seoSocial,'volume'=>$volume,'halfYear'=>$halfYear,'year'=>$year];
+}
 function compileCatalog(array $draft): array {
+    $discounts=compileDiscounts($draft);
     $services=$draft['services']??null;
     ensure(is_array($services)&&count($services)<=1000,'Ungültiger Leistungskatalog.');
     $out=[];$all=[];$serviceIds=[];
@@ -48,7 +71,7 @@ function compileCatalog(array $draft): array {
         ensure(is_array($s),'Ungültige Leistung.');
         $sid=txt($s['id']??null,300);ensure($sid!==''&&!isset($serviceIds[$sid]),'Doppelte Leistungs-ID.');$serviceIds[$sid]=true;
         if(($s['status']??null)!=='confirmed')continue;
-        $packages=[];
+        $packages=[];$volumeTier=0;
         foreach($s['packages']??[] as $p){
             ensure(is_array($p),'Ungültiges Paket.');
             $r=$p['release']??[];
@@ -70,6 +93,10 @@ function compileCatalog(array $draft): array {
             ensure(in_array($displayMode,['inherit','from','request'],true),'Ungültige Kunden-Preisangabe.');
             $mode=$displayMode==='request'?'request':($displayMode==='from'?'from':($billingMode==='unit'?'quantity':'fixed'));
             $cycle=$s['cycle']??'';ensure(in_array($cycle,CYCLES,true),'Ungültiger Abrechnungszeitraum.');
+            $main=($s['main']??false)===true;
+            $combo=$discounts!==null&&$main&&($s['combo']??false)===true;
+            $volume=$discounts!==null&&($s['volume']??false)===true;
+            $advance=$discounts!==null&&$cycle==='Monatlich'&&($s['advance']??false)===true;
             $show=$mode!=='request';
             $price=$show?cents($p['price']??null):null;
             // Do not publish a price below a configured minimum gross margin.
@@ -95,13 +122,15 @@ function compileCatalog(array $draft): array {
             $features=$p['features']??[];ensure(is_array($features)&&array_is_list($features)&&count($features)<=200,'Ungültiger Leistungsumfang.');
             $item=['id'=>$pid,'name'=>$name,'priceCents'=>$price,'priceMode'=>$mode,'billingMode'=>$billingMode,'showPrice'=>$show,'features'=>array_map(fn($x)=>txt($x),$features),'description'=>txt($r['description']??''),'website'=>$web,'calculator'=>$calc,'recommended'=>($r['recommended']??false)===true,'quantity'=>$quantity];
             if($calc){
+                $item['volumeTier']=$volume?min($volumeTier,2):null;
+                if($volume)$volumeTier++;
                 $role=$r['role']??'base';ensure(in_array($role,['base','addon'],true),'Ungültige Paketrolle.');
                 $item['role']=$role;$item['selectionGroup']=$role==='base'?$sid:null;
                 foreach(['requires','requiresAny','includes','excludes'] as $field)$item[$field]=refs($r[$field]??[]);
             }
             $packages[]=$item;$all[$key]=$item+['serviceId'=>$sid,'cycle'=>$cycle];
         }
-        if($packages)$out[]=['id'=>$sid,'name'=>txt($s['name']??null,300),'category'=>txt($s['category']??null,300),'cycle'=>$s['cycle'],'packages'=>$packages];
+        if($packages)$out[]=['id'=>$sid,'name'=>txt($s['name']??null,300),'category'=>txt($s['category']??null,300),'cycle'=>$s['cycle'],'main'=>$main,'combo'=>$combo,'volume'=>$volume,'advance'=>$advance,'packages'=>$packages];
     }
     foreach($all as $key=>$p){
         if(!$p['calculator'])continue;
@@ -128,13 +157,16 @@ function compileCatalog(array $draft): array {
         unset($visiting[$key]);$done[$key]=true;
     };
     foreach($all as $k=>$p)if($p['calculator'])$walk($k);
-    return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'services'=>$out,'discountsApplied'=>false];
+    return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'services'=>$out,'discounts'=>$discounts,'discountsEnabled'=>$discounts!==null,'discountsApplied'=>false];
 }
 function calculate(array $catalog,array $request): array {
     ensure(($request['version']??null)===($catalog['version']??null)&&!empty($catalog['version']),'Preisliste hat sich geändert. Bitte neu laden.');
+    ensure(array_diff(array_keys($request),['version','items','paymentTerm'])===[],'Unzulässige Eingabefelder.');
+    $paymentTerm=$request['paymentTerm']??'monthly';
+    ensure(in_array($paymentTerm,['monthly','halfYear','year'],true),'Ungültige Zahlungsweise.');
     $rows=$request['items']??null;
     ensure(is_array($rows)&&array_is_list($rows)&&count($rows)>0&&count($rows)<=100,'Bitte mindestens ein gültiges Paket auswählen.');
-    $all=[];foreach($catalog['services'] as $s)foreach($s['packages'] as $p)if($p['calculator'])$all[pair([$s['id'],$p['id']])]=$p+['cycle'=>$s['cycle'],'serviceId'=>$s['id']];
+    $all=[];foreach($catalog['services'] as $s)foreach($s['packages'] as $p)if($p['calculator'])$all[pair([$s['id'],$p['id']])]=$p+['cycle'=>$s['cycle'],'serviceId'=>$s['id'],'main'=>($s['main']??false)===true,'combo'=>($s['combo']??false)===true,'volume'=>($s['volume']??false)===true,'advance'=>($s['advance']??false)===true];
     $chosen=[];
     foreach($rows as $row){
         ensure(is_array($row)&&array_diff(array_keys($row),['serviceId','packageId','quantity'])===[],'Unzulässige Eingabefelder.');
@@ -158,15 +190,83 @@ function calculate(array $catalog,array $request): array {
         foreach($p['excludes'] as $r)ensure(!isset($effective[pair($r)]),'Diese Pakete sind nicht kombinierbar.');
     }
     ensure(count($groups)>0,'Mindestens ein Basispaket erforderlich.');
-    $totals=array_fill_keys(CYCLES,0);$lines=[];$complete=true;$lowerBound=false;
+
+    $chosenServices=[];$mainServices=[];$hasAdvance=false;
+    foreach($chosen as $k=>$q){
+        $p=$all[$k];
+        if($p['role']==='base')$chosenServices[$p['serviceId']]=true;
+        if($p['role']==='base'&&$p['main']&&$p['combo'])$mainServices[$p['serviceId']]=true;
+        if($p['role']==='base'&&$p['cycle']==='Monatlich'&&$p['advance'])$hasAdvance=true;
+    }
+    ensure($paymentTerm==='monthly'||$hasAdvance,'Diese Vorauszahlung ist für die aktuelle Auswahl nicht freigegeben.');
+    $rules=$catalog['discounts']??null;if(!is_array($rules))$rules=null;
+    $mainCount=count($mainServices);
+    $comboRate=$rules!==null&&$mainCount>1?(float)($rules['combination'][min($mainCount,6)-1]??0):0.0;
+    $seoSocialActive=$rules!==null&&isset($chosenServices['seo'],$chosenServices['social']);
+    $paymentMonths=$paymentTerm==='halfYear'?6:($paymentTerm==='year'?12:1);
+    $paymentLabel=$paymentTerm==='halfYear'?'Halbjährlich':($paymentTerm==='year'?'Jährlich':'Monatlich');
+    $prepaymentRate=$rules!==null?($paymentTerm==='halfYear'?(float)$rules['halfYear']:($paymentTerm==='year'?(float)$rules['year']:0.0)):0.0;
+
+    $known=array_fill_keys(CYCLES,0);
+    $totals=['oneTimeCents'=>0,'prepaidCents'=>0,'monthlyRemainderCents'=>0,'yearlyCents'=>0,'dueNowCents'=>0,'savingsCents'=>0,'prepaymentDiscountCents'=>0,'monthlyEquivalentCents'=>0];
+    $lines=[];$complete=true;$lowerBound=false;
     foreach($effective as $k=>$q){
         $p=$all[$k];$inc=isset($included[$k]);
-        $amount=$inc?0:($p['priceCents']===null?null:$p['priceCents']*$q);
-        if($amount===null)$complete=false;else $totals[$p['cycle']]+=$amount;
+        $base=$inc?0:($p['priceCents']===null?null:$p['priceCents']*$q);
+        $parts=[];
+        if(!$inc&&$base!==null&&$rules!==null&&$p['role']==='base'){
+            if($p['main']&&$p['combo']&&$comboRate>0)$parts[]=['type'=>'combination','label'=>'Kombinationsrabatt','rate'=>$comboRate,'perCycleCents'=>discountAmount($base,$comboRate)];
+            if($seoSocialActive&&in_array($p['serviceId'],['seo','social'],true)&&$rules['seoSocial']>0)$parts[]=['type'=>'seoSocial','label'=>'SEO + Social Media','rate'=>(float)$rules['seoSocial'],'perCycleCents'=>discountAmount($base,(float)$rules['seoSocial'])];
+            if($p['volume']&&is_int($p['volumeTier']??null)&&isset($rules['volume'][$p['volumeTier']])&&$rules['volume'][$p['volumeTier']]>0)$parts[]=['type'=>'volume','label'=>'Mengenbonus','rate'=>(float)$rules['volume'][$p['volumeTier']],'perCycleCents'=>discountAmount($base,(float)$rules['volume'][$p['volumeTier']])];
+        }
+        $regularDiscountPerCycle=array_sum(array_column($parts,'perCycleCents'));
+        $afterRegular=$base===null?null:max(0,$base-$regularDiscountPerCycle);
+        $periodMonths=(!$inc&&$p['cycle']==='Monatlich'&&$p['advance']&&$paymentTerm!=='monthly')?$paymentMonths:1;
+        $periodBase=$afterRegular===null?null:$afterRegular*$periodMonths;
+        $prepaymentDiscount=$periodBase===null?null:($periodMonths>1&&$prepaymentRate>0?discountAmount($periodBase,$prepaymentRate):0);
+        $payable=$periodBase===null?null:max(0,$periodBase-$prepaymentDiscount);
+        $regularDiscountTotal=$regularDiscountPerCycle*$periodMonths;
+        $lineSavings=$periodBase===null?null:$regularDiscountTotal+$prepaymentDiscount;
+        $breakdown=[];
+        foreach($parts as $part){$amount=$part['perCycleCents']*$periodMonths;if($amount>0)$breakdown[]=['type'=>$part['type'],'label'=>$part['label'],'rate'=>$part['rate'],'amountCents'=>$amount];}
+        if($prepaymentDiscount!==null&&$prepaymentDiscount>0)$breakdown[]=['type'=>'prepayment','label'=>'Vorauszahlungsrabatt','rate'=>$prepaymentRate,'amountCents'=>$prepaymentDiscount];
+
+        if($base===null){$complete=false;}
+        else{
+            $known[$p['cycle']]+=$afterRegular;
+            $totals['savingsCents']+=$lineSavings;
+            $totals['prepaymentDiscountCents']+=$prepaymentDiscount;
+            if($p['cycle']==='Einmalig')$totals['oneTimeCents']+=$payable;
+            elseif($p['cycle']==='Monatlich'){
+                if($periodMonths>1)$totals['prepaidCents']+=$payable;
+                else $totals['monthlyRemainderCents']+=$payable;
+            }elseif($p['cycle']==='Jährlich')$totals['yearlyCents']+=$payable;
+            $totals['dueNowCents']+=$payable;
+        }
         if(!$inc&&$p['priceMode']==='from')$lowerBound=true;
-        $lines[]=['serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],'quantity'=>$q,'unit'=>$p['quantity']['unit']??'','cycle'=>$p['cycle'],'included'=>$inc,'priceCents'=>$amount,'priceMode'=>$p['priceMode']];
+        $lines[]=[
+            'serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],'quantity'=>$q,
+            'unit'=>$p['quantity']['unit']??'','cycle'=>$p['cycle'],'included'=>$inc,
+            'priceCents'=>$payable,'listPriceCents'=>$base===null?null:$base*$periodMonths,
+            'regularPriceCents'=>$base,'regularDiscountCents'=>$periodBase===null?null:$regularDiscountTotal,
+            'prepaymentDiscountCents'=>$prepaymentDiscount,'discountCents'=>$lineSavings,
+            'discountBreakdown'=>$breakdown,'paymentMonths'=>$periodMonths,
+            'effectiveMonthlyCents'=>$p['cycle']==='Monatlich'&&$payable!==null?(int)round($payable/$periodMonths):null,
+            'priceMode'=>$p['priceMode']
+        ];
     }
-    return ['version'=>$catalog['version'],'currency'=>'EUR','net'=>true,'binding'=>false,'complete'=>$complete,'lowerBound'=>$lowerBound,'knownSubtotalCents'=>$totals,'lines'=>$lines,'discountsApplied'=>false];
+    $totals['monthlyEquivalentCents']=(int)round($totals['prepaidCents']/$paymentMonths)+$totals['monthlyRemainderCents'];
+    $payment=[
+        'term'=>$paymentTerm,'label'=>$paymentLabel,'months'=>$paymentMonths,'prepaymentRate'=>$prepaymentRate,
+        'prepaymentDiscountCents'=>$totals['prepaymentDiscountCents'],'prepaidCents'=>$totals['prepaidCents'],
+        'monthlyRemainderCents'=>$totals['monthlyRemainderCents'],'monthlyEquivalentCents'=>$totals['monthlyEquivalentCents'],
+        'dueNowCents'=>$totals['dueNowCents'],'savingsCents'=>$totals['savingsCents']
+    ];
+    return [
+        'version'=>$catalog['version'],'currency'=>'EUR','net'=>true,'binding'=>false,'complete'=>$complete,'lowerBound'=>$lowerBound,
+        'knownSubtotalCents'=>$known,'totals'=>$totals,'payment'=>$payment,'lines'=>$lines,
+        'discountsEnabled'=>$rules!==null,'discountsApplied'=>$totals['savingsCents']>0
+    ];
 }
 function send(int $code,array $body): never {http_response_code($code);header('Content-Type: application/json; charset=utf-8');echo enc($body);exit;}
 function payload(): array {
@@ -185,7 +285,7 @@ function adminSession(): void {
     if(!isset($_SESSION['csrf'])||!hash_equals($_SESSION['csrf'],(string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))send(403,['error'=>'Anfrage abgelehnt.']);
     session_write_close();
 }
-function emptyCatalog(): array {return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'version'=>null,'publishedAt'=>null,'services'=>[],'discountsApplied'=>false];}
+function emptyCatalog(): array {return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'version'=>null,'publishedAt'=>null,'services'=>[],'discounts'=>null,'discountsEnabled'=>false,'discountsApplied'=>false];}
 function statusOf(?array $current):array {
     return ['version'=>$current['catalog']['version']??null,'publishedAt'=>$current['catalog']['publishedAt']??null,'revision'=>$current['revision']??null,'active'=>$current['active']??false,'packageCount'=>array_sum(array_map(fn($s)=>count($s['packages']),$current['catalog']['services']??[]))];
 }
@@ -224,7 +324,32 @@ function selfTest(): void {
     $bad=$draft;$bad['services'][0]['minimumMargin']=100;$expect(fn()=>compileCatalog($bad));
     $tmp=sys_get_temp_dir().'/creaid-catalog-test-'.bin2hex(random_bytes(12)).'.php';
     try{writeProtected($tmp,['catalog'=>$c]);ensure(readProtected($tmp)['catalog']===$c,'Snapshot roundtrip failed.');}finally{if(is_file($tmp))unlink($tmp);}
-    echo "Pricing catalog: privacy, amounts, internal units, fixed/customer quantities, legacy migration, dependencies, version, tampering, margin and snapshot tests passed.\n";
+    $mkService=function(string $id,string $name,string $cycle,array $prices,bool $volume,bool $advance):array{
+        $packages=[];foreach($prices as $i=>$price)$packages[]=['id'=>'p'.$i,'name'=>'Paket '.$i,'price'=>$price,'features'=>[],'release'=>['website'=>true,'calculator'=>true,'role'=>'base','mode'=>'inherit','requires'=>[],'requiresAny'=>[],'includes'=>[],'excludes'=>[]]];
+        return ['id'=>$id,'name'=>$name,'category'=>'Test','status'=>'confirmed','website'=>true,'calculator'=>true,'cycle'=>$cycle,'type'=>'Paketpreis','main'=>true,'combo'=>true,'volume'=>$volume,'advance'=>$advance,'packages'=>$packages];
+    };
+    $discountDraft=['services'=>[
+        $mkService('web','Webdesign','Einmalig',[100],false,false),
+        $mkService('seo','SEO & GEO','Monatlich',[100,100,100],true,true),
+        $mkService('social','Social Media','Monatlich',[100,100,100],true,true)
+    ],'discounts'=>['combination'=>[0,4,5,6,7,8],'seoSocial'=>4,'volume'=>[0,2,4],'halfYear'=>10,'year'=>20,'approved'=>true]];
+    $discountCatalog=compileCatalog($discountDraft)+['version'=>'discount-test'];
+    ensure($discountCatalog['services'][1]['packages'][2]['volumeTier']===2&&$discountCatalog['services'][2]['packages'][1]['volumeTier']===1,'Volume tier export failed.');
+    $discountItems=[['serviceId'=>'web','packageId'=>'p0'],['serviceId'=>'seo','packageId'=>'p2'],['serviceId'=>'social','packageId'=>'p1']];
+    $monthly=calculate($discountCatalog,['version'=>'discount-test','items'=>$discountItems,'paymentTerm'=>'monthly']);
+    ensure($monthly['totals']['dueNowCents']===27100&&$monthly['totals']['savingsCents']===2900&&$monthly['discountsApplied'],'Combination and package discount calculation failed.');
+    ensure($monthly['lines'][0]['priceCents']===9500&&$monthly['lines'][1]['priceCents']===8700&&$monthly['lines'][2]['priceCents']===8900,'Per-package discounted amounts failed.');
+    $half=calculate($discountCatalog,['version'=>'discount-test','items'=>$discountItems,'paymentTerm'=>'halfYear']);
+    ensure($half['payment']['months']===6&&$half['totals']['prepaidCents']===95040&&$half['totals']['dueNowCents']===104540&&$half['totals']['savingsCents']===25460,'Half-year prepayment calculation failed.');
+    $year=calculate($discountCatalog,['version'=>'discount-test','items'=>$discountItems,'paymentTerm'=>'year']);
+    ensure($year['payment']['months']===12&&$year['totals']['prepaidCents']===168960&&$year['totals']['dueNowCents']===178460&&$year['totals']['savingsCents']===71540,'Annual prepayment calculation failed.');
+    $unapproved=$discountDraft;$unapproved['discounts']['approved']=false;$unapprovedCatalog=compileCatalog($unapproved)+['version'=>'unapproved-test'];
+    ensure($unapprovedCatalog['discounts']===null&&!$unapprovedCatalog['services'][0]['combo']&&!$unapprovedCatalog['services'][1]['advance'],'Unapproved discounts leaked into the public catalog.');
+    $withoutDiscount=calculate($unapprovedCatalog,['version'=>'unapproved-test','items'=>$discountItems,'paymentTerm'=>'monthly']);
+    ensure($withoutDiscount['totals']['dueNowCents']===30000&&!$withoutDiscount['discountsApplied'],'Unapproved discounts were applied.');
+    $expect(fn()=>calculate($unapprovedCatalog,['version'=>'unapproved-test','items'=>$discountItems,'paymentTerm'=>'halfYear']));
+    $badDiscount=$discountDraft;$badDiscount['discounts']['year']=100;$expect(fn()=>compileCatalog($badDiscount));
+    echo "Pricing catalog: privacy, amounts, quantities, dependencies, discount approval, combination/volume discounts, monthly/half-year/year payments, version, tampering, margin and snapshot tests passed.\n";
 }
 if(PHP_SAPI==='cli'){if(($argv[1]??'')==='--self-test')selfTest();exit;}
 header('Cache-Control: no-store, private');header('X-Robots-Tag: noindex, nofollow');header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');header('X-Frame-Options: DENY');
