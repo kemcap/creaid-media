@@ -17,15 +17,14 @@ for(const [key,expected] of Object.entries(amounts))assert.equal(data.groups[key
 assert.equal(data.modules.flatMap(g=>g.items).map(m=>m.price).join(','),'79,79,129,99,149,99,149,149,199,39,');
 
 const bindings={
- webdesign:['web','web:package:0','web:package:1','web:package:2'],
- conversion:['conversion','conversion:package:0','conversion:package:1','conversion:package:2'],
- ads:['ads-setup','ads-setup:package:0','ads-setup:package:1','ads-setup:package:2'],
- monthlyAds:['ads-care','ads-care:package:0','ads-care:package:1','ads-care:package:2'],
- maintenance:['maintenance','maintenance:package:0','maintenance-year','maintenance-year:package:0']
+ webdesign:[['web','web:package:0'],['web','web:package:1'],['web','web:package:2']],
+ conversion:[['conversion','conversion:package:0'],['conversion','conversion:package:1'],['conversion','conversion:package:2']],
+ ads:[['ads-setup','ads-setup:package:0'],['ads-setup','ads-setup:package:1'],['ads-setup','ads-setup:package:2']],
+ monthlyAds:[['ads-care','ads-care:package:0'],['ads-care','ads-care:package:1'],['ads-care','ads-care:package:2']],
+ maintenance:[['maintenance','maintenance:package:0'],['maintenance-year','maintenance-year:package:0']]
 };
 for(const [group,expected] of Object.entries(bindings)){
- const [serviceId,...packageIds]=expected;
- assert.deepEqual(data.groups[group].packages.map(p=>[p.manager?.serviceId,p.manager?.packageId]),packageIds.map(id=>[serviceId,id]),group+' Pricing Manager bindings');
+ assert.deepEqual(data.groups[group].packages.map(p=>[p.manager?.serviceId,p.manager?.packageId]),expected,group+' Pricing Manager bindings');
 }
 const moduleBindings={
  'WhatsApp-Button mit Direktverlinkung':['whatsapp','whatsapp:package:0'],
