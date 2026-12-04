@@ -50,8 +50,15 @@ try:
             require(stat.S_ISREG(s.lstat(target).st_mode),"Unexpected endpoint type")
             with s.open(target,"rb") as f:old=f.read(150001)
             before=os.environ.get("BEFORE","")
-            previous=subprocess.run(["git","show",before+":"+str(source)],capture_output=True) if len(before)==40 and all(c in "0123456789abcdef" for c in before) else None
-            require(old==data or (previous and previous.returncode==0 and old==previous.stdout),"Unexpected existing endpoint")
+            known=[data]
+            if len(before)==40 and all(c in "0123456789abcdef" for c in before):
+                history=subprocess.run(["git","rev-list","--max-count=12",before],capture_output=True,text=True)
+                if history.returncode==0:
+                    for revision in history.stdout.splitlines():
+                        previous=subprocess.run(["git","show",revision+":"+str(source)],capture_output=True)
+                        if previous.returncode==0 and previous.stdout.startswith(b"<?php"):
+                            known.append(previous.stdout)
+            require(old in known,"Existing endpoint differs from the last 12 committed versions; refusing overwrite")
         def install(blob):
             with s.open(temp,"wb") as f:f.write(blob)
             s.chmod(temp,0o644)

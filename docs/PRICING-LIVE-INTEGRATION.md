@@ -8,8 +8,10 @@ Die Synchronisierung ist bewusst auf die öffentliche Freigabe begrenzt:
 
 - Es werden ausschließlich Pakete mit `website: true` verwendet.
 - Ein Paket ohne aktive Veröffentlichung oder ohne Website-Freigabe wird in der zugeordneten Preistafel ausgeblendet.
-- Bei `showPrice: false`, fehlendem Preis oder dem Preismodell `request` erscheint „Auf Anfrage“.
-- `fixed`, `from` und `quantity` werden als Festpreis, „ab“-Preis beziehungsweise Preis je Mengeneinheit formatiert.
+- Die interne Abrechnung wird ausschließlich je Paket über `billing.mode` (`flat` oder `unit`) festgelegt. Sie steuert auch die Mengenberechnung.
+- `priceMode` beschreibt nur die öffentliche Darstellung: `fixed`, `from`, `request` oder `quantity`. `from` und `request` überschreiben nicht die interne Abrechnungsgrundlage.
+- Bei `billing.mode: unit` enthält `quantity` die Einheit, Vorgabemenge sowie `customerSelectable` und den optionalen Kunden-Mengenbereich.
+- Bei `request` oder fehlendem Preis erscheint „Auf Anfrage“; bei `from` erscheint ein „ab“-Preis.
 - Der Endpunkt wird ohne Browser-Cache abgefragt. Wenn er nicht erreichbar ist oder keine aktive Veröffentlichung vorliegt, bleiben die redaktionellen Fallback-Werte sichtbar.
 - Es werden keine internen Kosten, Margen, Entwürfe oder Notizen aus dem Manager geladen.
 

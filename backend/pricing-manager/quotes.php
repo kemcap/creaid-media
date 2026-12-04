@@ -27,7 +27,7 @@ function catalogItems(array $state):array{
  $out=[];foreach($state['state']['draft']['services']??[] as $s)foreach($s['packages']??[] as $p){
  if(!is_string($s['id']??null)||!is_string($p['id']??null))continue;
  $k=jsonOut([$s['id'],$p['id']]);$cycle=in_array($s['cycle']??null,CYCLES,true)?$s['cycle']:'Einmalig';
- $billing=is_array($p['billing']??null)?$p['billing']:[];$billingMode=$billing['mode']??(($s['type']??'')==='Mengenpreis'?'unit':'flat');$unit=$billingMode==='unit'&&is_string($billing['unit']??null)?trim($billing['unit']):'';if($unit===''&&$billingMode==='unit'&&preg_match('/artikel/i',(string)($p['name']??'')))$unit='Artikel';$defaultQuantity=is_int($billing['quantity']??null)&&$billing['quantity']>=1&&$billing['quantity']<=100000?$billing['quantity']:1;
+ $billing=is_array($p['billing']??null)?$p['billing']:[];$billingMode=in_array($billing['mode']??null,['flat','unit'],true)?$billing['mode']:'flat';$unit=$billingMode==='unit'&&is_string($billing['unit']??null)?trim($billing['unit']):'';$defaultQuantity=is_int($billing['quantity']??null)&&$billing['quantity']>=1&&$billing['quantity']<=100000?$billing['quantity']:1;
  $out[$k]=['ref'=>$k,'name'=>($s['name']??'').' – '.($p['name']??''),'description'=>implode("\n",array_filter($p['features']??[],'is_string')),'unit'=>$unit,'defaultQuantity'=>$defaultQuantity,'unitCents'=>euroCents($p['price']??null),'costCents'=>euroCents($p['cost']??null),'minimumMargin'=>is_numeric($s['minimumMargin']??null)?(float)$s['minimumMargin']:null,'cycle'=>$cycle,'confirmed'=>($s['status']??'')==='confirmed'];
  }return $out;
 }
