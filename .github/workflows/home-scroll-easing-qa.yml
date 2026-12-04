@@ -1,11 +1,5 @@
 name: Homepage scroll easing unit QA
 on:
-  pull_request:
-    paths:
-      - 'public/assets/adaptive-scroll.js'
-      - 'public/assets/home-motion-v5.js'
-      - 'scripts/check-home-scroll-easing.mjs'
-      - '.github/workflows/home-scroll-easing-qa.yml'
   workflow_dispatch:
 permissions:
   contents: read

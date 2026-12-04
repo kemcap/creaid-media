@@ -1,15 +1,6 @@
 name: SEO phase 1 release QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - '.github/scripts/**'
-      - '.github/workflows/seo-phase-1-qa.yml'
-      - 'docs/seo/**'
-      - 'docs/sitemap-kandidat-nach-freigabe.xml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

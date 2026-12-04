@@ -9,9 +9,11 @@ import stat
 import subprocess
 import time
 import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
 
 PREFIX = "public/assets/"
-PATH = re.compile(r"public/assets/(?:signatur|downloads|standalone)/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+PATH = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
 SETUP = {".github/workflows/ionos-deploy.yml", ".github/scripts/quick-assets.py", "AGENTS.md"}
 MAX_BYTES = 20 * 1024 * 1024
 MIME = {".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".gif":"image/gif",".pdf":"application/pdf"}
@@ -32,8 +34,7 @@ def choose(rows, message):
     paths = [p for _, p in rows]
     if "[ionos-workflow-setup]" in message and set(paths) == SETUP and all(s in ("A","M") for s,_ in rows):
         return "setup", []
-    if ("[ionos-quick-assets]" in message and 0 < len(rows) <= 20
-            and all(s in ("A","M") and PATH.fullmatch(p) for s,p in rows)):
+    if (0 < len(rows) <= 20 and all(s in ("A","M") and PATH.fullmatch(p) for s,p in rows)):
         return "quick", paths
     return "full", []
 
@@ -68,29 +69,104 @@ def local_asset(name):
     require(signature_ok(data,p.suffix), "File signature does not match extension: "+name)
     return name.removeprefix("public/"), data, MIME[p.suffix]
 
+def validate():
+    from PIL import Image
+    import io
+    before=os.environ.get("BEFORE","")
+    head=os.environ.get("HEAD_SHA") or os.environ.get("GITHUB_SHA","")
+    require(before and head,"Both base and candidate commits are required.")
+    rows=parse_diff(git("diff","--name-status","--no-renames","-z",before,head,"--"))
+    mode,paths=choose(rows,"")
+    require(mode=="quick","Change set is not eligible for an image-only fast path.")
+    assets=[local_asset(path) for path in paths]
+    for rel,data,mime in assets:
+        if mime.startswith("image/"):
+            with Image.open(io.BytesIO(data)) as image:
+                require(image.format in {"PNG","JPEG","WEBP","GIF"},"Unsupported image: "+rel)
+                image.verify()
+    print(json.dumps({"validatedAssets":len(assets),"bytes":sum(len(data) for _,data,_ in assets),
+                      "paths":[path for _,path in rows]},ensure_ascii=False))
+
 def load(name, filename):
     spec = importlib.util.spec_from_file_location(name,Path(__file__).with_name(filename))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
 
+def publish_assets(sftp, inc, assets):
+    """Atomically publish a media batch; roll the entire batch back if HTTPS verification fails."""
+    backups = {}
+    applied = []
+    dirs = {"."}
+    try:
+        for rel, data, mime in assets:
+            inc.safe_path(rel)
+            inc.ensure_dirs(sftp, str(Path(rel).parent), dirs)
+            try:
+                attrs = sftp.lstat(rel)
+            except FileNotFoundError:
+                attrs = None
+            require(attrs is None or stat.S_ISREG(attrs.st_mode), "Unsafe target: " + rel)
+            old_data = inc.read(sftp, rel, MAX_BYTES) if attrs is not None else None
+            old_mode = stat.S_IMODE(attrs.st_mode) if attrs is not None else 0o644
+            changed = old_data is None or inc.sha(old_data) != inc.sha(data)
+            if changed:
+                backups[rel] = (old_data, old_mode)
+                applied.append(rel)
+                inc.put(sftp, rel, data, attrs is not None, old_mode, verify=False)
+            # Do not edit the full-release state; it rechecks changed size/mtime/digests.
+            url = inc.ORIGIN + inc.public_path(rel, {})
+            for attempt in range(3):
+                code, headers, body = inc.get(url + "?v=" + inc.sha(data)[:16])
+                if code == 200 and headers.get_content_type() == mime and inc.sha(body) == inc.sha(data):
+                    break
+                if attempt < 2:
+                    time.sleep(2)
+            else:
+                raise RuntimeError("Public byte/MIME verification failed: " + url)
+            print("Verified: " + url)
+    except Exception as error:
+        rollback_errors = []
+        for rel in reversed(applied):
+            old_data, old_mode = backups[rel]
+            try:
+                if old_data is None:
+                    try:
+                        sftp.remove(rel)
+                    except FileNotFoundError:
+                        pass
+                else:
+                    # Rollback deliberately keeps the default SFTP readback verification.
+                    inc.put(sftp, rel, old_data, True, old_mode)
+            except Exception as rollback_error:
+                rollback_errors.append(rel + ": " + str(rollback_error))
+        if applied and not rollback_errors:
+            print("QUICK_ASSET_ROLLBACK_COMPLETE")
+        if rollback_errors:
+            raise RuntimeError(
+                "Quick asset deployment failed (" + str(error) +
+                "); rollback also failed: " + "; ".join(rollback_errors)
+            ) from error
+        raise
+
+
 def apply():
     import paramiko
     from PIL import Image
     import io
     paths = json.loads(os.environ["QUICK_PATHS"])
-    require(isinstance(paths,list) and 0 < len(paths) <= 20 and len(set(paths)) == len(paths), "Invalid asset selection")
+    require(isinstance(paths, list) and 0 < len(paths) <= 20 and len(set(paths)) == len(paths), "Invalid asset selection")
     assets = [local_asset(p) for p in paths]
-    for rel,data,mime in assets:
+    for rel, data, mime in assets:
         if mime.startswith("image/"):
             with Image.open(io.BytesIO(data)) as image:
-                require(image.format in {"PNG","JPEG","WEBP","GIF"}, "Unsupported image")
+                require(image.format in {"PNG", "JPEG", "WEBP", "GIF"}, "Unsupported image")
                 image.verify()
-    git("fetch","--no-tags","origin","main")
-    require(not git("diff","--name-only",os.environ["GITHUB_SHA"],"FETCH_HEAD","--",*paths), "A newer main changed these assets; refuse stale upload.")
-    uploader = load("ionos_upload","upload-ionos.py")
-    inc = load("ionos_incremental","incremental-ionos.py")
-    require(inc.PRODUCTION,"Quick upload requires explicit production mode.")
+    git("fetch", "--no-tags", "origin", "main")
+    require(not git("diff", "--name-only", os.environ["GITHUB_SHA"], "FETCH_HEAD", "--", *paths), "A newer main changed these assets; refuse stale upload.")
+    uploader = load("ionos_upload", "upload-ionos.py")
+    inc = load("ionos_incremental", "incremental-ionos.py")
+    require(inc.PRODUCTION, "Quick upload requires explicit production mode.")
     host = os.environ["SFTP_HOST"].strip()
     user = os.environ["SFTP_USERNAME"]
     password = os.environ["SFTP_PASSWORD"]
@@ -102,47 +178,115 @@ def apply():
         with client.open_sftp() as sftp:
             sftp.get_channel().settimeout(120)
             uploader.enter_preview(sftp)
-            rules = inc.read(sftp,".htaccess",1024*1024)
+            rules = inc.read(sftp, ".htaccess", 1024 * 1024)
             require(b"CREAID PRODUCTION INDEXING" in rules and b"AuthType" not in rules and b"AuthUserFile" not in rules, "Unexpected production policy")
             inc.cache_enabled(rules)
-            code,_,body = inc.get(inc.ORIGIN+"/")
-            require(code==200 and inc.sha(body)==inc.sha(inc.read(sftp,"index.html")), "Domain does not match the dedicated installation")
-            dirs = {"."}
-            for rel,data,mime in assets:
-                inc.safe_path(rel)
-                inc.ensure_dirs(sftp,str(Path(rel).parent),dirs)
-                try:
-                    attrs=sftp.lstat(rel)
-                except FileNotFoundError:
-                    attrs=None
-                require(attrs is None or stat.S_ISREG(attrs.st_mode), "Unsafe target: "+rel)
-                if attrs is None or inc.sha(inc.read(sftp,rel,MAX_BYTES))!=inc.sha(data):
-                    inc.put(sftp,rel,data,attrs is not None,0o644)
-                # Do not edit the full-release state; it rechecks changed size/mtime/digests.
-                url=inc.ORIGIN+inc.public_path(rel,{})
-                for attempt in range(3):
-                    code,headers,body=inc.get(url+"?v="+inc.sha(data)[:16])
-                    if code==200 and headers.get_content_type()==mime and inc.sha(body)==inc.sha(data):
-                        break
-                    time.sleep(2)
-                else:
-                    raise RuntimeError("Public byte/MIME verification failed: "+url)
-                print("Verified: "+url)
+            code, _, body = inc.get(inc.ORIGIN + "/")
+            require(code == 200 and inc.sha(body) == inc.sha(inc.read(sftp, "index.html")), "Domain does not match the dedicated installation")
+            publish_assets(sftp, inc, assets)
     finally:
         client.close()
+
 
 class Tests(unittest.TestCase):
     def test_route(self):
         p="public/assets/signatur/logo.png"
         marker="[ionos-quick-assets]"
         self.assertEqual(choose([("A",p)],marker),("quick",[p]))
+        self.assertEqual(choose([("A",p)],""),("quick",[p]))
+        self.assertEqual(choose([("A","public/assets/approach/hero.webp")],""),("quick",["public/assets/approach/hero.webp"]))
         self.assertEqual(choose([("M",p)],marker),("quick",[p]))
         for rows in [[("D",p)],[("A",p),("M","src/index.njk")],[("A","public/assets/signatur/../x.png")],[("A","public/assets/signatur/x.svg")],[("A","public/assets/home.css")],[],[("A",p)]*21]:
             self.assertEqual(choose(rows,marker),("full",[]))
-        self.assertEqual(choose([("A",p)],""),("full",[]))
+        self.assertEqual(choose([("A","public/assets/fonts/ubuntu.woff2")],""),("full",[]))
+        self.assertEqual(choose([("A","public/assets/approach/hero.svg")],""),("full",[]))
         self.assertEqual(choose([("M",x) for x in SETUP],"[ionos-workflow-setup]"),("setup",[]))
         self.assertEqual(choose([("M",x) for x in SETUP]+[("A",p)],"[ionos-workflow-setup]"),("full",[]))
         self.assertEqual(parse_diff(b"A\0public/assets/signatur/logo.png\0"),[("A",p)])
+
+    def test_batch_rolls_back_existing_asset_after_https_mismatch(self):
+        class FakeSFTP:
+            def __init__(self):
+                self.files = {"assets/test.webp": b"old-bytes"}
+            def lstat(self, path):
+                if path not in self.files:
+                    raise FileNotFoundError(path)
+                return SimpleNamespace(st_mode=stat.S_IFREG | 0o640)
+            def remove(self, path):
+                self.files.pop(path, None)
+
+        class FakeHeaders:
+            def get_content_type(self):
+                return "image/webp"
+
+        class FakeIncremental:
+            ORIGIN = "https://creaid-media.de"
+            def __init__(self):
+                self.puts = []
+            def safe_path(self, path):
+                return path
+            def ensure_dirs(self, sftp, path, dirs):
+                return None
+            def read(self, sftp, path, limit=None):
+                return sftp.files[path]
+            def sha(self, data):
+                import hashlib
+                return hashlib.sha256(data).hexdigest()
+            def put(self, sftp, path, data, exists, mode=None, verify=True):
+                self.puts.append((path, verify, data, mode))
+                sftp.files[path] = data
+            def public_path(self, path, routes):
+                return "/" + path
+            def get(self, url):
+                return 200, FakeHeaders(), b"wrong-public-bytes"
+
+        sftp = FakeSFTP()
+        inc = FakeIncremental()
+        with patch.object(time, "sleep", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "Public byte/MIME verification failed"):
+                publish_assets(sftp, inc, [("assets/test.webp", b"new-bytes", "image/webp")])
+        self.assertEqual(sftp.files["assets/test.webp"], b"old-bytes")
+        self.assertEqual([row[1] for row in inc.puts], [False, True])
+
+    def test_batch_removes_new_asset_after_https_mismatch(self):
+        class FakeSFTP:
+            def __init__(self):
+                self.files = {}
+            def lstat(self, path):
+                if path not in self.files:
+                    raise FileNotFoundError(path)
+                return SimpleNamespace(st_mode=stat.S_IFREG | 0o644)
+            def remove(self, path):
+                self.files.pop(path, None)
+
+        class FakeHeaders:
+            def get_content_type(self):
+                return "application/pdf"
+
+        class FakeIncremental:
+            ORIGIN = "https://creaid-media.de"
+            def safe_path(self, path):
+                return path
+            def ensure_dirs(self, sftp, path, dirs):
+                return None
+            def read(self, sftp, path, limit=None):
+                return sftp.files[path]
+            def sha(self, data):
+                import hashlib
+                return hashlib.sha256(data).hexdigest()
+            def put(self, sftp, path, data, exists, mode=None, verify=True):
+                sftp.files[path] = data
+            def public_path(self, path, routes):
+                return "/" + path
+            def get(self, url):
+                return 200, FakeHeaders(), b"wrong-public-bytes"
+
+        sftp = FakeSFTP()
+        inc = FakeIncremental()
+        with patch.object(time, "sleep", return_value=None):
+            with self.assertRaisesRegex(RuntimeError, "Public byte/MIME verification failed"):
+                publish_assets(sftp, inc, [("assets/new.pdf", b"new-pdf", "application/pdf")])
+        self.assertNotIn("assets/new.pdf", sftp.files)
     def test_magic(self):
         self.assertTrue(signature_ok(b"\x89PNG\r\n\x1a\n",".png"))
         self.assertFalse(signature_ok(b"RIFF1234WEBP",".png"))
@@ -151,8 +295,9 @@ class Tests(unittest.TestCase):
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()
-    parser.add_argument("mode",choices=["route","apply","test"])
+    parser.add_argument("mode",choices=["route","apply","test","validate"])
     mode=parser.parse_args().mode
     if mode=="test": unittest.main(argv=[__file__])
     elif mode=="route": route()
+    elif mode=="validate": validate()
     else: apply()

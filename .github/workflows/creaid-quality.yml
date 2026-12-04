@@ -1,53 +1,368 @@
 name: CreAid quality gate
 on:
   pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'backend/**'
+      - 'scripts/**'
+      - 'eleventy.config.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/scripts/**'
+      - '.github/workflows/**'
+      - '.github/requirements-*.txt'
+      - 'docs/seo/**'
+      - 'docs/sitemap-kandidat-nach-freigabe.xml'
+      - 'docs/CreAid-Media-Style-Guide.html'
+      # Portfolio publication has its own fully reviewed Pages-to-IONOS release flow.
+      - '!src/_data/portfolio.json'
+      - '!public/assets/portfolio/**'
+      - '!backend/**'
   workflow_dispatch:
+    inputs:
+      base_sha:
+        description: "Optional immutable base commit for the change audit"
+        required: false
+        type: string
 permissions:
   contents: read
+concurrency:
+  group: creaid-quality-${{github.event.pull_request.number || github.ref}}
+  cancel-in-progress: ${{github.event_name == 'pull_request'}}
 jobs:
-  quality:
+  classify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    outputs:
+      tier: ${{steps.route.outputs.tier}}
+      flags: ${{steps.route.outputs.flags}}
+      skip: ${{steps.route.outputs.skip}}
+      base_sha: ${{steps.route.outputs.base_sha}}
+      baseline_sha: ${{steps.route.outputs.baseline_sha}}
+      quick_assets: ${{steps.route.outputs.quick_assets}}
+      deploy_required: ${{steps.route.outputs.deploy_required}}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{github.event.pull_request.head.sha || github.sha}}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test the conservative A/B/C router
+        run: python .github/scripts/classify-workflow-tier.py test
+      - name: Test the allowlisted quick-media routing rules
+        run: python .github/scripts/quick-assets.py test
+      - name: Classify this exact change set
+        id: route
+        env:
+          BASE_SHA: ${{inputs.base_sha || github.event.pull_request.base.sha || github.event.before || ''}}
+          BASE_REF: ${{github.event.pull_request.base.ref || ''}}
+          HEAD_SHA: ${{github.event.pull_request.head.sha || github.sha}}
+          EVENT_NAME: ${{github.event_name}}
+        run: python .github/scripts/classify-workflow-tier.py
+  quality:
+    needs: classify
+    if: needs.classify.outputs.skip != 'true' && (github.event_name != 'push' || needs.classify.outputs.deploy_required == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements-ci.txt
+      - name: Install cached image validation tools
+        run: python -m pip install --disable-pip-version-check -r .github/requirements-ci.txt
+      - name: Validate image-only fast path without rebuilding the website
+        if: needs.classify.outputs.quick_assets == 'true'
+        env:
+          BEFORE: ${{needs.classify.outputs.base_sha}}
+          HEAD_SHA: ${{github.sha}}
+        run: python .github/scripts/quick-assets.py validate
       - uses: actions/setup-node@v4
+        if: needs.classify.outputs.quick_assets != 'true'
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
-      - run: npm run verify
-      - name: Install isolated browser test tools
+      - uses: actions/cache@v4
+        if: needs.classify.outputs.quick_assets != 'true'
+        id: node-modules
+        with:
+          path: node_modules
+          key: ${{ runner.os }}-node-22-${{ hashFiles('package.json', 'package-lock.json') }}
+      - name: Install Node dependencies once when the exact lockfile cache is absent
+        if: needs.classify.outputs.quick_assets != 'true' && steps.node-modules.outputs.cache-hit != 'true'
+        run: npm ci
+      - name: Build the candidate once
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: npm run build
+      - name: Optimize candidate media consistently with production
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: python scripts/optimize-preview-images.py
+      - name: Prepare IONOS routing and protected deployment manifest
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: node .github/scripts/prepare-ionos.mjs
+      - name: Test production candidate preparation
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: node scripts/performance/test-prepare-candidate.mjs
+      - name: Prepare isolated preview cache package
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: node .github/scripts/prepare-preview-cache.mjs
+      - name: Run fast content and metadata checks
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A'
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1 pixelmatch@7.1.0 pngjs@7.0.0
-          npx playwright install --with-deps chromium firefox webkit msedge
-      - name: Start candidate and immutable PR-base reference
+          node scripts/check-quality.mjs
+          find public/assets src/assets -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -r -n1 node --check
+      - name: Run targeted pricing checks
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && contains(needs.classify.outputs.flags, 'pricing')
+        run: |
+          node scripts/check-pricing.mjs
+          node --check src/assets/pricing-live.js
+      - name: Run targeted media checks
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'media')
+        run: node scripts/check-brand-share-assets.mjs
+      - name: Run targeted keyword strategy checks for fast SEO changes
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && (contains(needs.classify.outputs.flags, 'seo') || contains(needs.classify.outputs.flags, 'journal'))
+        run: node scripts/check-keyword-strategy.mjs
+      - name: Run targeted tracking checks
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && contains(needs.classify.outputs.flags, 'tracking')
+        run: node scripts/check-tracking-engine.mjs
+      - name: Run targeted motion checks
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && contains(needs.classify.outputs.flags, 'motion')
+        run: |
+          node scripts/check-brand-motion.mjs
+          node scripts/check-home-scroll-easing.mjs
+      - name: Run complete non-browser verification for B and C
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        run: npm run verify:built
+      - name: Verify global navigation and footer
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'shell')
+        run: node scripts/check-global-shell.mjs
+      - name: Verify homepage motion and reduced-motion fallbacks
+        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'homepage') || contains(needs.classify.outputs.flags, 'motion'))
+        run: node scripts/check-home-motion.mjs
+      - name: Verify shared scroll easing
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'motion')
+        run: node scripts/check-home-scroll-easing.mjs
+      - name: Test the incremental uploader and deployment safety
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: |
+          python -m py_compile .github/scripts/incremental-ionos.py .github/scripts/upload-ionos.py
+          python .github/scripts/test-incremental-ionos.py
+      - name: Install PHP for contact or Pricing Manager changes
+        if: needs.classify.outputs.quick_assets != 'true' && (contains(needs.classify.outputs.flags, 'contact') || contains(needs.classify.outputs.flags, 'pricing_backend'))
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+      - name: Test contact backend, Turnstile and HubSpot without sending mail
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'contact')
+        run: |
+          php -l backend/contact/core.php
+          php -l backend/contact/hubspot.php
+          php -l backend/contact/turnstile.php
+          php -l backend/contact-public/contact.php
+          php backend/contact/test.php
+          php backend/contact/test-turnstile.php
+          php backend/contact/test-hubspot.php
+          python -m pip install --disable-pip-version-check paramiko==3.5.1
+          python .github/scripts/activate-live-contact.py --self-test
+          node scripts/check-contact-cleanup.mjs
+      - name: Test production Pricing Manager endpoints without SFTP
+        if: needs.classify.outputs.quick_assets != 'true' && contains(needs.classify.outputs.flags, 'pricing_backend')
+        run: |
+          php -l backend/pricing-manager/app.php
+          php -l backend/pricing-manager/quotes.php
+          php backend/pricing-manager/quotes.php --self-test
+          php -l backend/pricing-manager/catalog.php
+          php backend/pricing-manager/catalog.php --self-test
+          node backend/pricing-manager/test-configurator.mjs
+          python3 -m py_compile .github/scripts/install-pricing-offers.py .github/scripts/install-pricing-catalog.py .github/scripts/update-pricing-manager.py .github/scripts/deploy-configurator.py
+          python3 - <<'PY'
+          from pathlib import Path
+          quotes=Path('backend/pricing-manager/quotes.php').read_text()
+          Path('/tmp/offers-ui.js').write_text(quotes.rsplit('<script>',1)[1].split('</script>',1)[0].replace('<?=jsonOut('+chr(36)+'csrf)?>','null'))
+          app=Path('backend/pricing-manager/app.php').read_text()
+          Path('/tmp/pricing-ui.js').write_text(app.rsplit('<script>',1)[1].split('</script>',1)[0])
+          PY
+          node --check /tmp/offers-ui.js
+          node --check /tmp/pricing-ui.js
+      - name: Require an immutable baseline for Tier C
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         env:
-          BASELINE_SHA: ${{ github.event.pull_request.base.sha || 'e8c1a30949c2ad635ada007659cc8fb0d4cc470b' }}
+          BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
         run: |
           [[ "$BASELINE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          git cat-file -e "$BASELINE_SHA^{commit}"
+      - name: Build the immutable Tier C baseline once
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        env:
+          BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
+        run: |
           git worktree add --detach "$RUNNER_TEMP/creaid-baseline" "$BASELINE_SHA"
-          (cd "$RUNNER_TEMP/creaid-baseline" && npm ci && npm run build)
+          CANDIDATE_SHA="$(git rev-parse HEAD)"
+          if git diff --quiet "$BASELINE_SHA" "$CANDIDATE_SHA" -- package-lock.json; then
+            ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/creaid-baseline/node_modules"
+          else
+            (cd "$RUNNER_TEMP/creaid-baseline" && npm ci)
+          fi
+          (cd "$RUNNER_TEMP/creaid-baseline" && npm run build)
+          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/optimize-preview-images.py)
+          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-technical-seo.py --baseline --dist dist --output "$GITHUB_WORKSPACE/seo-phase2-report/baseline.json")
+          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-onpage-seo.py --baseline --dist dist --output "$GITHUB_WORKSPACE/seo-phase4-report/baseline.json")
+      - name: Capture current production SEO baseline for Tier C
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        run: |
+          node scripts/check-production-seo.mjs --baseline
+          python scripts/check-technical-seo.py --live --baseline --output seo-phase2-report/live-before.json
+          python scripts/check-onpage-seo.py --live --baseline --output seo-phase4-report/live-before.json
+          node scripts/check-keyword-strategy.mjs --export
+          python -m py_compile .github/scripts/search-console-engine.py .github/scripts/search_console_performance.py
+          python .github/scripts/test-search-console-performance.py
+      - name: Run preview-cache and Apache HTTP regression tests for Tier C
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        run: |
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so || ! test -f /usr/lib/apache2/modules/mod_brotli.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          python .github/scripts/test_preview_cache_activation.py
+          node scripts/performance/test-apache-http.mjs
+      - uses: actions/cache@v4
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{runner.os}}-playwright-1.56.1-${{hashFiles('package.json', 'package-lock.json')}}
+          restore-keys: |
+            ${{runner.os}}-playwright-1.56.1-
+      - name: Install isolated browser test packages
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        run: npm install --no-save --package-lock=false playwright@1.56.1 pixelmatch@7.1.0 pngjs@7.0.0
+      - name: Install Chromium for Tier B
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'B'
+        run: npx playwright install --with-deps chromium
+      - name: Install complete browser matrix for Tier C
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        run: npx playwright install --with-deps chromium firefox webkit msedge
+      - name: Start preview servers and run route, browser and contact tests
+        if: needs.classify.outputs.quick_assets != 'true'
+        env:
+          TIER: ${{needs.classify.outputs.tier}}
+          FLAGS: ${{needs.classify.outputs.flags}}
+        run: |
+          set -euo pipefail
           node scripts/preview.mjs > "$RUNNER_TEMP/creaid-preview.log" 2>&1 &
-          (cd "$RUNNER_TEMP/creaid-baseline" && CREAID_PREVIEW_PORT=8081 node scripts/preview.mjs > "$RUNNER_TEMP/creaid-baseline.log" 2>&1) &
-          for port in 8080 8081; do
+          candidate_pid=$!
+          baseline_pid=""
+          if [ "$TIER" = "C" ]; then
+            (cd "$RUNNER_TEMP/creaid-baseline" && CREAID_PREVIEW_PORT=8081 node scripts/preview.mjs > "$RUNNER_TEMP/creaid-baseline.log" 2>&1) &
+            baseline_pid=$!
+          fi
+          cleanup() {
+            kill "$candidate_pid" 2>/dev/null || true
+            if [ -n "$baseline_pid" ]; then kill "$baseline_pid" 2>/dev/null || true; fi
+          }
+          trap cleanup EXIT
+          for port in 8080; do
             for attempt in {1..30}; do
               if curl -fsS "http://127.0.0.1:$port/" >/dev/null; then break; fi
               sleep 1
             done
             curl -fsS "http://127.0.0.1:$port/" >/dev/null
           done
-      - run: npm run test:routes -- http://127.0.0.1:8080
-      - name: Browser matrix and reference comparison
-        env:
-          CREAID_QA_BASELINE: http://127.0.0.1:8081
-          CREAID_QA_EDGE: '1'
-        run: npm run test:browser
-      - uses: actions/upload-artifact@v4
-        if: always()
+          if [ "$TIER" = "C" ]; then
+            for attempt in {1..30}; do
+              if curl -fsS http://127.0.0.1:8081/ >/dev/null; then break; fi
+              sleep 1
+            done
+            curl -fsS http://127.0.0.1:8081/ >/dev/null
+          fi
+          npm run test:routes -- http://127.0.0.1:8080
+          if [ "$TIER" = "B" ]; then
+            CREAID_QA_TIER=extended node scripts/check-browser.mjs
+          elif [ "$TIER" = "C" ]; then
+            CREAID_QA_TIER=full CREAID_QA_BASELINE=http://127.0.0.1:8081 CREAID_QA_EDGE=1 node scripts/check-browser.mjs
+          fi
+          if [[ "$FLAGS" == *contact* ]]; then
+            node scripts/check-contact-browser.mjs
+            CREAID_CONTACT_TEST_ORIGIN=https://creaid-media.de node scripts/check-contact-browser.mjs
+          fi
+      - name: Apply production indexing and sitemap policy after preview QA
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: node .github/scripts/prepare-production-indexing.mjs
+      - name: Verify the production index policy and canonical routes
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: |
+          node scripts/check-production-seo.mjs
+          node scripts/test-canonical-page-links.mjs
+      - name: Verify candidate technical SEO and internal link graph
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        run: |
+          python scripts/check-technical-seo.py --output seo-phase2-report/candidate.json
+          python scripts/check-technical-seo.py --dist preview-cache-package/site --output seo-phase2-report/cache-candidate.json
+      - name: Verify rendered OnPage SEO
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        run: |
+          python scripts/check-onpage-seo.py --output seo-phase4-report/candidate.json
+          python scripts/check-onpage-seo.py --dist preview-cache-package/site --output seo-phase4-report/cache-candidate.json
+      - name: Verify actual production Apache host rules for Tier C
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        run: python scripts/test-production-hosts.py
+      - name: Upload the exact tested IONOS build for reuse
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'
+        uses: actions/upload-artifact@v4
         with:
-          name: creaid-quality-results
-          path: qa-results/
-          if-no-files-found: warn
-          retention-days: 14
+          name: creaid-ions-build
+          path: |
+            dist/
+            preview-cache-package/
+            ionos-deploy-manifest.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+          include-hidden-files: true
+      - name: Upload compact QA reports
+        if: always() && needs.classify.outputs.quick_assets != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: creaid-qa-report
+          path: |
+            qa-results/report.json
+            seo-phase2-report/
+            seo-phase4-report/
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 1
+      - name: Upload visual diffs from failed Tier C audits
+        if: failure() && needs.classify.outputs.tier == 'C'
+        uses: actions/upload-artifact@v4
+        with:
+          name: creaid-visual-diffs
+          path: |
+            qa-results/*-diff.png
+            qa-results/*-current.png
+            qa-results/*-baseline.png
+          if-no-files-found: ignore
+          retention-days: 7
+  deploy-assets:
+    needs: [classify, quality]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets == 'true'
+    uses: ./.github/workflows/ionos-deploy.yml
+    with:
+      quick_assets: true
+    secrets: inherit
+  deploy-production:
+    needs: [classify, quality]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'
+    uses: ./.github/workflows/ionos-deploy-verified.yml
+    with:
+      commit_message: ${{github.event.head_commit.message || ''}}
+    secrets: inherit
