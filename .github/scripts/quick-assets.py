@@ -14,9 +14,15 @@ from unittest.mock import patch
 
 PREFIX = "public/assets/"
 PATH = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+QUICK_CODE_PATHS = {"public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"}
 SETUP = {".github/workflows/ionos-deploy.yml", ".github/scripts/quick-assets.py", "AGENTS.md"}
 MAX_BYTES = 20 * 1024 * 1024
-MIME = {".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".gif":"image/gif",".pdf":"application/pdf"}
+CODE_MAX_BYTES = 128 * 1024
+MIME = {".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".gif":"image/gif",".pdf":"application/pdf",".css":"text/css",".js":"application/javascript"}
+
+
+def quick_path(name):
+    return bool(PATH.fullmatch(name) or name in QUICK_CODE_PATHS)
 
 def require(ok, message):
     if not ok:
@@ -34,7 +40,7 @@ def choose(rows, message):
     paths = [p for _, p in rows]
     if "[ionos-workflow-setup]" in message and set(paths) == SETUP and all(s in ("A","M") for s,_ in rows):
         return "setup", []
-    if (0 < len(rows) <= 20 and all(s in ("A","M") and PATH.fullmatch(p) for s,p in rows)):
+    if (0 < len(rows) <= 20 and all(s in ("A","M") and quick_path(p) for s,p in rows)):
         return "quick", paths
     return "full", []
 
