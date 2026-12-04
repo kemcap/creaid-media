@@ -194,7 +194,7 @@ function selfTest(): void {
     $base=$make('base',100,['includes'=>['["included","p"]']]);
     $included=$make('included',30,['role'=>'addon','requires'=>['["base","p"]']]);
     $included['packages'][0]['release']['role']='base';unset($included['packages'][0]['release']['requires']);
-    $addon=$make('addon',25,['role'=>'addon','customerQuantity'=>true,'min'=>2,'max'=>5],'Monatlich');
+    $addon=$make('addon',25,['role'=>'addon','requires'=>['["base","p"]'],'customerQuantity'=>true,'min'=>2,'max'=>5],'Monatlich');
     $addon['packages'][0]['billing']=['mode'=>'unit','unit'=>'Artikel','quantity'=>3];
     $hidden=$make('hidden',999,['showPrice'=>false]);
     $private=$make('private',777);$private['packages'][0]['release']['calculator']=false;$private['packages'][0]['release']['website']=false;
