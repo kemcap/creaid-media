@@ -9,7 +9,7 @@
       <article class="cm-pricing__card{% if package.featured %} cm-pricing__card--featured{% endif %}">
         <p class="cm-pricing__index">0{{ loop.index }} / PAKET{% if package.featured %} · {{ pricingGroup.featuredLabel or "EMPFOHLEN" }}{% endif %}</p>
         <h3>{{ package.name | escape }}</h3>
-        <p class="cm-pricing__price">{{ package.displayPrice | escape }}{% if package.interval %}<small>{{ package.interval | escape }}</small>{% endif %}</p>
+        <p class="cm-pricing__price"><span{% if package.manager %} data-live-price data-pricing-service="{{ package.manager.serviceId | escape }}" data-pricing-package="{{ package.manager.packageId | escape }}"{% endif %}>{{ package.displayPrice | escape }}</span>{% if package.interval %}<small>{{ package.interval | escape }}</small>{% endif %}</p>
         {% if package.term %}<p class="cm-pricing__term">{{ package.term | escape }}</p>{% endif %}
         {% if package.lead %}<p class="cm-pricing__lead">{{ package.lead | escape }}</p>{% endif %}
         <ul class="cm-pricing__highlights">{% for item in package.highlights %}<li>{{ item | escape }}</li>{% endfor %}</ul>
@@ -26,7 +26,7 @@
     {% if pricingGroup.comparison and pricingGroup.comparison.length %}
     <details class="cm-pricing__comparison"><summary>Pakete direkt vergleichen</summary>
       <div class="cm-pricing__table-scroll" role="region" tabindex="0" aria-label="Paketvergleich {{ pricingGroup.heading | escape }}">
-        <table><caption>{{ pricingGroup.heading | escape }}</caption><thead><tr><th scope="col">Leistung</th>{% for package in pricingGroup.packages %}<th scope="col">{{ package.name | escape }}<br>{{ package.displayPrice | escape }}</th>{% endfor %}</tr></thead><tbody>
+        <table><caption>{{ pricingGroup.heading | escape }}</caption><thead><tr><th scope="col">Leistung</th>{% for package in pricingGroup.packages %}<th scope="col">{{ package.name | escape }}<br><span{% if package.manager %} data-live-price data-pricing-service="{{ package.manager.serviceId | escape }}" data-pricing-package="{{ package.manager.packageId | escape }}"{% endif %}>{{ package.displayPrice | escape }}</span></th>{% endfor %}</tr></thead><tbody>
           {% for item in pricingGroup.comparison %}<tr><th scope="row">{{ item.label | escape }}</th>{% for value in item.values %}<td{% if value == "Nicht enthalten" %} class="cm-pricing__excluded"{% endif %}>{{ value | escape }}</td>{% endfor %}</tr>{% endfor %}
         </tbody></table>
       </div>
