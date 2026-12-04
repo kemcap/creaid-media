@@ -62,27 +62,152 @@ function preparePrint(){const p=$('printSummary');p.replaceChildren(el('h1','','
 
 // Local PDF creation from the last successful server quote. Standard PDF fonts,
 // no external library, no personal data in the PDF, no binding order.
-function buildPdf(q){
- const special={'€':128,'‚':130,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'˜':152,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159};
- function win(s){return Array.from(s,ch=>{const n=ch.codePointAt(0);return n>=32&&n<=126||n>=160&&n<=255?ch:Object.hasOwn(special,ch)?String.fromCharCode(special[ch]):'?' }).join('')}
- function literal(s){return s.replace(/([\\()])/g,'\\$1')}
- const lines=[];
- for(const raw of quoteText(q).split('\n')){
-  const text=win(raw);if(!text){lines.push('');continue}
-  for(let i=0;i<text.length;i+=75)lines.push(text.slice(i,i+75));
+function buildPdf(q,customer={}){
+ const W=595,H=842;
+ const C={bg:[17/255,20/255,13/255],panel:[27/255,30/255,25/255],pink:[250/255,34/255,91/255],white:[1,1,1],muted:[.72,.73,.70],line:[.29,.30,.27]};
+ const special={'€':128,'‚':130,'„':132,'…':133,'†':134,'‡':135,'ˆ':136,'‰':137,'Š':138,'‹':139,'Œ':140,'Ž':142,'‘':145,'’':146,'“':147,'”':148,'•':149,'–':150,'—':151,'™':153,'š':154,'›':155,'œ':156,'ž':158,'Ÿ':159,'Ä':196,'Ö':214,'Ü':220,'ä':228,'ö':246,'ü':252,'ß':223,'§':167,'°':176};
+ const fallback={'İ':'I','ı':'i','Ş':'S','ş':'s','Ğ':'G','ğ':'g'};
+ function win(value){return Array.from(String(value??''),ch=>{const n=ch.codePointAt(0);if(n>=32&&n<=126||n>=160&&n<=255)return ch;if(Object.hasOwn(special,ch))return String.fromCharCode(special[ch]);return fallback[ch]||'?'}).join('')}
+ function literal(value){return win(value).replace(/([\\()])/g,'\\$1')}
+ function rgb(c){return c.map(v=>Number(v).toFixed(3)).join(' ')}
+ function measure(value,size,font){return Array.from(value).reduce((n,ch)=>n+(/[ilI.,:;!|]/.test(ch)?.24:/[MW@%]/.test(ch)?.82:/[frt]/.test(ch)?.34:ch===' '? .28:.52),0)*size*(font==='F1'?1.04:1)}
+ function text(value,x,y,size,font='F2',color=C.white,align='left'){
+  const t=win(value);let xx=x;const width=measure(t,size,font);
+  if(align==='right')xx-=width;else if(align==='center')xx-=width/2;
+  stream+='q '+rgb(color)+' rg BT /'+font+' '+size+' Tf 1 0 0 1 '+xx.toFixed(2)+' '+y.toFixed(2)+' Tm ('+literal(t)+') Tj ET Q\n';
  }
- const pages=[];for(let i=0;i<lines.length;i+=43)pages.push(lines.slice(i,i+43));
- const objects={1:'<< /Type /Catalog /Pages 2 0 R >>',3:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',4:'<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>'};
+ function rect(x,y,w,h,fill,stroke=null,lineWidth=.6){
+  stream+='q '+rgb(fill)+' rg '+x+' '+y+' '+w+' '+h+' re f ';
+  if(stroke)stream+=rgb(stroke)+' RG '+lineWidth+' w '+x+' '+y+' '+w+' '+h+' re S ';
+  stream+='Q\n';
+ }
+ function line(x1,y1,x2,y2,color=C.line,width=.6){stream+='q '+rgb(color)+' RG '+width+' w '+x1+' '+y1+' m '+x2+' '+y2+' l S Q\n'}
+ function wrap(value,maxWidth,size,font='F2'){
+  const source=win(value).replace(/\s+/g,' ').trim();if(!source)return [];
+  const words=source.split(' '),out=[];let current='';
+  for(const word of words){
+   const candidate=current?current+' '+word:word;
+   if(measure(candidate,size,font)<=maxWidth){current=candidate;continue}
+   if(current){out.push(current);current=''}
+   if(measure(word,size,font)<=maxWidth){current=word;continue}
+   let piece='';
+   for(const ch of Array.from(word)){if(piece&&measure(piece+ch,size,font)>maxWidth){out.push(piece);piece=ch}else piece+=ch}
+   current=piece;
+  }
+  if(current)out.push(current);return out;
+ }
+ let streams=[],stream='',pageNo=0,y=0;
+ function startPage(){
+  if(stream)streams.push(stream);
+  pageNo++;stream='';
+  rect(0,0,W,H,C.bg);
+  rect(0,H-4,W,4,C.pink);
+  if(pageNo===1){
+   text('CreAid · Media',W/2,798,25,'F1',C.white,'center');
+   text('Erste Hilfe für Ihre Marke',W/2,778,10,'F2',C.pink,'center');
+   line(44,758,W-44,758,C.pink,.8);y=738;
+  }else{
+   text('CreAid · Media',44,798,16,'F1',C.white);
+   text('PROJEKTKALKULATION',W-44,798,8,'F1',C.pink,'right');
+   line(44,780,W-44,780,C.pink,.8);y=752;
+  }
+  line(44,44,W-44,44,C.pink,.6);
+  text('creaid-media.de',44,28,8,'F2',C.muted);
+  text('Unverbindliche Projektkalkulation',W/2,28,8,'F2',C.muted,'center');
+  text('Seite '+pageNo,W-44,28,8,'F2',C.muted,'right');
+ }
+ function sectionHeading(label){
+  if(y-24<68)startPage();
+  text(label.toUpperCase(),44,y,8.5,'F1',C.pink);
+  line(44,y-6,W-44,y-6,C.line,.45);y-=20;
+ }
+ function priceText(lineItem){
+  if(lineItem.included)return 'IM PAKET ENTHALTEN';
+  if(lineItem.priceCents===null)return 'AUF ANFRAGE';
+  return (lineItem.priceMode==='from'?'ab ':'')+money(lineItem.priceCents);
+ }
+ startPage();
+ text('IHRE PROJEKTKALKULATION',44,y,8,'F1',C.pink);y-=21;
+ text('Ihre Auswahl im Überblick',44,y,20,'F1',C.white);y-=16;
+ text('Individuelle, unverbindliche Kalkulation auf Basis Ihrer Auswahl.',44,y,9,'F2',C.muted);y-=23;
+ const cardY=y-58;
+ rect(44,cardY,246,58,C.panel,C.line,.45);rect(305,cardY,246,58,C.panel,C.line,.45);
+ text('KUNDE',56,cardY+43,7,'F1',C.pink);
+ const customerLines=[customer.company,customer.name&&customer.company?customer.name:(!customer.company?customer.name:''),customer.email].filter(Boolean);
+ let cy=cardY+29;
+ for(const v of customerLines.slice(0,3)){const ls=wrap(v,222,8.5,'F1');for(const ln of ls.slice(0,2)){text(ln,56,cy,8.5,'F1',C.white);cy-=10}}
+ text('ERSTELLT AM',317,cardY+43,7,'F1',C.pink);
+ text(new Date().toLocaleDateString('de-DE'),317,cardY+28,9,'F1',C.white);
+ text('PREISVERSION',317,cardY+14,7,'F1',C.pink);
+ text(q.version||'–',317,cardY+3,8,'F2',C.muted);
+ y=cardY-22;
+ sectionHeading('Ausgewählte Leistungen');
+ let lastService='';
+ for(const item of q.lines||[]){
+  const p=index.get(key(item.serviceId,item.packageId))||{};
+  const serviceName=p.serviceName||'Leistung';
+  const titleLines=wrap(item.name||p.name||'Leistung',335,10.5,'F1').slice(0,2);
+  const descriptionLines=wrap(p.description||'',475,8.2,'F2').slice(0,4);
+  const allFeatures=Array.isArray(p.features)?p.features.filter(v=>typeof v==='string'&&v.trim()):[];
+  const shownFeatures=allFeatures.slice(0,8),featureLines=[];
+  for(const feature of shownFeatures){const parts=wrap(feature,462,8.1,'F2');parts.forEach((v,i)=>featureLines.push({text:v,first:i===0}))}
+  const extraCount=Math.max(0,allFeatures.length-shownFeatures.length);
+  const extraNote=extraCount?'+ '+extraCount+' weitere Leistungsmerkmale im individuellen Angebot.':'';
+  const rowH=14+titleLines.length*12+13+descriptionLines.length*10+featureLines.length*9+(extraNote?10:0)+10;
+  if(serviceName!==lastService){sectionHeading(serviceName);lastService=serviceName}
+  if(y-rowH<68){startPage();sectionHeading(serviceName)}
+  const top=y,bottom=y-rowH;
+  rect(44,bottom,507,rowH,C.panel,C.line,.4);rect(44,top-2,507,2,C.pink);
+  let ty=top-16;
+  titleLines.forEach((v,i)=>{text(v,56,ty,10.5,'F1',C.white);if(i===0)text(priceText(item),539,ty,8.5,'F1',item.included?C.pink:C.white,'right');ty-=12});
+  const meta='Menge: '+item.quantity+(item.unit?' '+item.unit:'')+'  ·  '+item.cycle;
+  text(meta,56,ty-1,7.8,'F2',C.muted);ty-=14;
+  for(const v of descriptionLines){text(v,56,ty,8.2,'F2',C.muted);ty-=10}
+  for(const v of featureLines){if(v.first)text('•',56,ty,8.1,'F1',C.pink);text(v.text,68,ty,8.1,'F2',C.white);ty-=9}
+  if(extraNote){text(extraNote,68,ty,7.5,'F3',C.muted);ty-=9}
+  y=bottom-10;
+ }
+ const totals=quoteTotals(q);
+ const totalHeight=32+totals.length*22+(q.complete?0:30)+(q.lowerBound?18:0)+62;
+ if(y-totalHeight<68)startPage();
+ sectionHeading('Kalkulationsübersicht');
+ const boxHeight=totals.length*23+18;
+ rect(44,y-boxHeight,507,boxHeight,C.panel,C.line,.5);
+ let totalY=y-17;
+ for(const t of totals){
+  text(t.cycle,57,totalY,9,'F1',C.white);
+  text(t.label,538,totalY,9,'F1',C.pink,'right');
+  totalY-=23;
+ }
+ y-=boxHeight+12;
+ if(!q.complete){
+  const noteLines=wrap('Weitere Preise sind noch offen. Die aufgeführten Beträge bilden deshalb keine vollständige Gesamtsumme.',490,8.2,'F2');
+  rect(44,y-12-noteLines.length*11,507,18+noteLines.length*11,C.panel,C.pink,.6);
+  let ny=y-25;for(const v of noteLines){text(v,56,ny,8.2,'F2',C.white);ny-=11}
+  y-=30+noteLines.length*11;
+ }
+ if(q.lowerBound){
+  const noteLines=wrap('Die Kalkulation enthält Ab-Preise. Der endgültige Betrag kann nach individueller Prüfung höher ausfallen.',490,8.2,'F2');
+  for(const v of noteLines){text(v,48,y,8.2,'F2',C.muted);y-=11}
+  y-=5;
+ }
+ if(y-48<68)startPage();
+ const legal='Alle Preise verstehen sich netto in Euro. Die konkrete umsatzsteuerliche Behandlung wird im individuellen Angebot ausgewiesen.';
+ const legalLines=wrap(legal,500,7.8,'F2');
+ for(const v of legalLines){text(v,44,y,7.8,'F2',C.muted);y-=10}
+ y-=5;
+ const disclaimer='Diese Projektkalkulation ist unverbindlich und stellt keine Bestellung dar. Ein individuelles Angebot wird nach Prüfung erstellt.';
+ const disclaimerLines=wrap(disclaimer,500,7.8,'F2');
+ for(const v of disclaimerLines){text(v,44,y,7.8,'F2',C.muted);y-=10}
+ streams.push(stream);
+ const objects={1:'<< /Type /Catalog /Pages 2 0 R >>',3:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',4:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',5:'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding >>'};
  const kids=[];
- for(const [i,rows] of pages.entries()){
-  const page=5+2*i,streamId=page+1;kids.push(page+' 0 R');
-  let stream='0.07 0.075 0.08 rg 0 744 595 98 re f\n1 1 1 rg BT /F1 23 Tf 42 790 Td (CreAid-Media) Tj ET\n1 0.13 0.36 rg 42 762 511 3 re f\n0.07 0.075 0.08 rg BT /F1 18 Tf 42 716 Td (Projektkalkulation) Tj ET\nBT /F2 10 Tf 14 TL 42 687 Td\n';
-  rows.forEach((s,j)=>{stream+=(j?'T* ':'')+'('+literal(s)+') Tj\n'});
-  stream+='ET\n0.45 0.45 0.45 rg BT /F2 9 Tf 42 30 Td (creaid-media.de | info@creaid-media.de | '+(i+1)+'/'+pages.length+') Tj ET\n';
-  objects[page]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+streamId+' 0 R >>';
-  objects[streamId]='<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream';
+ for(const [i,content] of streams.entries()){
+  const page=6+2*i,streamId=page+1;kids.push(page+' 0 R');
+  objects[page]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents '+streamId+' 0 R >>';
+  objects[streamId]='<< /Length '+content.length+' >>\nstream\n'+content+'endstream';
  }
- objects[2]='<< /Type /Pages /Count '+pages.length+' /Kids ['+kids.join(' ')+'] >>';
+ objects[2]='<< /Type /Pages /Count '+streams.length+' /Kids ['+kids.join(' ')+'] >>';
  let pdf='%PDF-1.4\n%\xe2\xe3\xcf\xd3\n';const offsets=[0];
  for(const [id,obj] of Object.entries(objects)){offsets[Number(id)]=pdf.length;pdf+=id+' 0 obj\n'+obj+'\nendobj\n'}
  const start=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n';
@@ -122,7 +247,7 @@ function requestPanel(){
  const challenge=el('div'),status=el('p','small muted');status.setAttribute('role','status');f.append(buttons,challenge,status);panel.append(f);
  f.addEventListener('submit',async e=>{
   e.preventDefault();if(eventBusy||!quote||!f.reportValidity())return;
-  const kind=e.submitter?.value||'inquiry',snapshot=quote,form=new FormData(f),pdf=kind==='pdf'?buildPdf(snapshot):null;
+  const kind=e.submitter?.value||'inquiry',snapshot=quote,form=new FormData(f),customer={name:String(form.get('name')||''),email:String(form.get('email')||''),company:String(form.get('company')||'')},pdf=kind==='pdf'?buildPdf(snapshot,customer):null;
   eventBusy=true;buttons.querySelectorAll('button').forEach(b=>b.disabled=true);status.textContent='Sicherheitsprüfung …';
   // Prevent a different package selection while the request is in flight.
   const navigation=[...document.querySelectorAll('.step,#actions button,#selection button,#totals button')].map(b=>[b,b.disabled]);navigation.forEach(([b])=>b.disabled=true);
