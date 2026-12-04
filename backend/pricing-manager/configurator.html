@@ -154,7 +154,7 @@ function showSummary(parent,q){
   const quantity=unit?' · '+l.quantity+' '+(l.unit||'Einheiten'):'';
   const label=(p?p.serviceName+' · ':'')+l.name+quantity;
   let value=l.included?'Im Paket enthalten':l.priceCents===null?'Auf Anfrage':(l.priceMode==='from'?'ab ':'')+money(l.priceCents);
-  if(!l.included&&l.priceCents!==null&&(l.discountCents||0)>0)value=money(l.priceCents)+' (statt '+money(l.grossPriceCents)+')';
+  if(!l.included&&l.priceCents!==null&&(l.discountCents||0)>0)value=(l.priceMode==='from'?'ab ':'')+money(l.priceCents)+' (statt '+(l.priceMode==='from'?'ab ':'')+money(l.grossPriceCents)+')';
   row(parent,label,value);
  }
  const d=q.packageBooking;
