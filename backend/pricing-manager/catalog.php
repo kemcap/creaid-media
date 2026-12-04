@@ -75,8 +75,8 @@ function compileCatalog(array $draft): array {
             }
             $quantity=null;
             if($mode==='quantity'){
-                $min=$r['min']??1;$max=$r['max']??null;$unit=txt($r['unit']??'',120);
-                ensure(trim($unit)!==''&&is_int($min)&&$min>=1&&$min<=100000&&($max===null||(is_int($max)&&$max>=$min&&$max<=100000)),'Ungültiger Mengenbereich: '.$name);
+                $min=$r['min']??1;$max=$r['max']??null;$unit=trim(txt($r['unit']??'',120));
+                ensure(is_int($min)&&$min>=1&&$min<=100000&&($max===null||(is_int($max)&&$max>=$min&&$max<=100000)),'Ungültiger Mengenbereich: '.$name);
                 $quantity=['unit'=>$unit,'min'=>$min,'max'=>$max];
             }
             $features=$p['features']??[];ensure(is_array($features)&&array_is_list($features)&&count($features)<=200,'Ungültiger Leistungsumfang.');
@@ -191,6 +191,7 @@ function selfTest(): void {
     $items=[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'included','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>3],['serviceId'=>'hidden','packageId'=>'p']];
     $q=calculate($c,['version'=>'test','items'=>$items]);
     ensure($q['knownSubtotalCents']===['Einmalig'=>10000,'Monatlich'=>7500,'Jährlich'=>0]&&!$q['complete']&&$q['lines'][1]['included'],'Calculation test failed.');
+    $unitlessDraft=$draft;$unitlessDraft['services'][2]['packages'][0]['release']['unit']='';$unitless=compileCatalog($unitlessDraft);ensure($unitless['services'][2]['packages'][0]['quantity']['unit']==='','Optional quantity unit failed.');
     $expect=function(callable $f):void{try{$f();}catch(CatalogError){return;}throw new RuntimeException('Invalid input accepted');};
     $expect(fn()=>calculate($c,['version'=>'old','items'=>$items]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[2]]]));
