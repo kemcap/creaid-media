@@ -16,6 +16,11 @@ assert(html.includes('class="contact-panel"'), 'Dark contact layer not rendered'
 assert(html.includes('class="statement-mask-edge"'), 'Mask edge missing');
 assert(html.includes('id="kontakt"'), 'Contact anchor missing');
 assert(html.indexOf('id="cm-global-footer"') > html.indexOf('</main>'), 'Global footer must be outside the combined scene');
+const quickTweaksCSS = readFileSync('dist/assets/quick-tweaks.css','utf8');
+const quickTweaksJS = readFileSync('dist/assets/quick-tweaks.js','utf8');
+assert(quickTweaksCSS.includes('animation: cm-ticker-wheel-spin 3.2s linear infinite'), 'Ticker plus must rotate continuously');
+assert(quickTweaksCSS.includes('to { transform: rotate(-360deg); }'), 'Ticker plus must rotate counterclockwise');
+assert(!quickTweaksJS.includes('cm-ticker-plus-angle'), 'Ticker rotation must not depend on page scroll');
 assert((html.match(/id="cm-global-footer"/g)||[]).length===1, 'Expected exactly one footer');
 assert(css.includes('.statement-contact-stage .statement-panel') && css.includes('background:var(--pink)'), 'Fuchsia statement background missing');
 assert(css.includes('.statement-contact-stage .contact-panel') && css.includes('background:#17181a'), 'Dark contact background missing');
