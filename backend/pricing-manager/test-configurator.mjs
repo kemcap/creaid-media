@@ -6,7 +6,7 @@ const page=readFileSync('backend/pricing-manager/configurator.html','utf8');
 const code=page.split('<script>')[1].split('</script>')[0];
 const pure=code.split('// Pure selection helpers above')[0];
 const ctx=vm.createContext({Intl,Map,Set,Math,Object});
-vm.runInContext(pure+String.raw\`
+vm.runInContext(pure+String.raw`
 const base={id:'a',name:'Basis',calculator:true,role:'base',priceCents:10000,showPrice:true,priceMode:'fixed',billingMode:'flat',includes:[['incl','i']],requires:[],requiresAny:[],excludes:[]};
 const second={...base,id:'b',name:'Zweite Hauptleistung',priceCents:20000,includes:[]};
 const included={id:'i',name:'Enthalten',calculator:true,role:'base',priceCents:3000,showPrice:true,priceMode:'fixed',billingMode:'flat',includes:[],requires:[],requiresAny:[],excludes:[]};
@@ -40,7 +40,7 @@ globalThis.results={
  totals:quoteTotals({lines:[{cycle:'Einmalig',priceCents:9600,priceMode:'from'},{cycle:'Einmalig',priceCents:null,priceMode:'request'},{cycle:'Monatlich',priceCents:7500,priceMode:'fixed'}],knownSubtotalCents:{Einmalig:9600,Monatlich:7500,Jährlich:0}}),
  preview,one
 };
-\`,ctx);
+`,ctx);
 const r=JSON.parse(JSON.stringify(ctx.results));
 assert.ok(r.priceLabels[0].includes('/ Artikel'));
 assert.ok(r.priceLabels[1].includes('/ Einheit'));
