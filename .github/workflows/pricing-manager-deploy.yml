@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'backend/pricing-manager/app.php'
+      - 'backend/pricing-manager/quotes.php'
+      - '.github/scripts/install-pricing-offers.py'
       - 'backend/pricing-manager/catalog.php'
       - '.github/scripts/install-pricing-catalog.py'
       - '.github/scripts/update-pricing-manager.py'
@@ -27,6 +29,11 @@ jobs:
       - name: Validate PHP and deployment script
         run: |
           php -l backend/pricing-manager/app.php
+          php -l backend/pricing-manager/quotes.php
+          php backend/pricing-manager/quotes.php --self-test
+          python3 -m py_compile .github/scripts/install-pricing-offers.py
+          python3 -c "from pathlib import Path; s=Path('backend/pricing-manager/quotes.php').read_text(); Path('/tmp/offers-ui.js').write_text(s.rsplit('<script>',1)[1].split('</script>',1)[0].replace('<?=jsonOut('+chr(36)+'csrf)?>','null'))"
+          node --check /tmp/offers-ui.js
           php -l backend/pricing-manager/catalog.php
           php backend/pricing-manager/catalog.php --self-test
           python3 -m py_compile .github/scripts/install-pricing-catalog.py
@@ -47,6 +54,14 @@ jobs:
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: /usr/bin/python3 .github/scripts/install-pricing-catalog.py
+      - name: Install protected offer management
+        env:
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/install-pricing-offers.py
       - name: Update protected app only
         env:
           BEFORE: ${{ github.event.before }}
