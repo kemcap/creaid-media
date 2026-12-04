@@ -2,20 +2,6 @@ name: CreAid quality gate
 on:
   pull_request:
     branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'backend/**'
-      - 'scripts/**'
-      - 'eleventy.config.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/scripts/**'
-      - '.github/workflows/**'
-      - '.github/requirements-*.txt'
-      - 'docs/seo/**'
-      - 'docs/sitemap-kandidat-nach-freigabe.xml'
-      - 'docs/CreAid-Media-Style-Guide.html'
   push:
     branches: [main]
     paths:
@@ -53,6 +39,7 @@ jobs:
     outputs:
       tier: ${{steps.route.outputs.tier}}
       flags: ${{steps.route.outputs.flags}}
+      skip: ${{steps.route.outputs.skip}}
       base_sha: ${{steps.route.outputs.base_sha}}
       quick_assets: ${{steps.route.outputs.quick_assets}}
       deploy_required: ${{steps.route.outputs.deploy_required}}
@@ -76,6 +63,7 @@ jobs:
         run: python .github/scripts/classify-workflow-tier.py
   quality:
     needs: classify
+    if: needs.classify.outputs.skip != 'true' && (github.event_name != 'push' || needs.classify.outputs.deploy_required == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     steps:

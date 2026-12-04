@@ -30,7 +30,7 @@ HIGH_RISK_ASSET_MARKERS = (
     "home-motion", "adaptive-scroll", "agency-pages", "specialty-pages", "global-shell",
     "journal", "scrollstory", "motion-v4", "pricing-live", "header", "footer", "nav",
     "contact", "pricing", "tracking", "consent", "menu", "hero",
-    "portfolio", "service", "vendor", "global", "cookie",
+    "portfolio", "service", "vendor", "global", "cookie", ".min.", "bundle",
 )
 TIERS = {"A": 1, "B": 2, "C": 3}
 
@@ -59,7 +59,7 @@ def _flags_for(paths):
             flags.add("seo")
         if any(word in low for word in ("tracking", "consent", "analytics", "gtm")):
             flags.add("tracking")
-        if any(word in low for word in ("header", "footer", "navigation", "nav-", "menu", "layout")):
+        if any(word in low for word in ("header", "footer", "navigation", "nav-", "/nav", "menu", "layout")):
             flags.add("shell")
         if any(word in low for word in ("contact", "kontakt", "agency-pages")) or low == "src/_data/site.json":
             flags.add("contact")
@@ -246,15 +246,31 @@ def requires_static_deploy(paths, base_sha="", head_sha=""):
     return False
 
 
+def is_relevant_path(path):
+    low = path.lower()
+    return (
+        low.startswith(("src/", "public/", "backend/", "scripts/", ".github/scripts/", ".github/workflows/", ".github/requirements-"))
+        or low.startswith("docs/seo/")
+        or low in {
+            "package.json", "package-lock.json", "eleventy.config.js",
+            ".gitignore", ".npmrc", ".nvmrc", ".htaccess",
+            "docs/sitemap-kandidat-nach-freigabe.xml",
+            "docs/creaid-media-style-guide.html",
+        }
+    )
+
+
 def classify_command():
     head = os.environ.get("HEAD_SHA", "").strip() or _git("rev-parse", "HEAD").decode().strip()
     base = _resolve_base()
     flags = set()
     paths = []
+    relevant_paths = []
     changed_lines = 0
     force_full = False
     quick_assets = False
     deploy_required = False
+    skip = False
     if not re.fullmatch(r"[0-9a-f]{40}", base):
         tier, flags, reason = "C", {"unknown"}, "Base commit unavailable; fail safe."
     else:
@@ -262,15 +278,22 @@ def classify_command():
             raw = _git("diff", "--name-status", "--no-renames", "-z", base, head, "--")
             paths, force_full = _parse_name_status(raw)
             changes = _parse_numstat(_git("diff", "--numstat", "--no-renames", "-z", base, head, "--"))
-            changed_lines = sum(changes.values())
-            tier, flags, reason = classify_paths(paths, changes)
-            quick_pattern = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
-            quick_assets = bool(paths) and len(paths) <= 20 and not force_full and all(
-                quick_pattern.fullmatch(p) for p in paths
-            )
-            if force_full:
-                tier, reason = "C", "Deletion, rename or type change detected; full audit required."
-            deploy_required = requires_static_deploy(paths, base, head)
+            relevant_paths = [path for path in paths if is_relevant_path(path)]
+            if not relevant_paths:
+                skip = True
+                tier, flags = "A", set()
+                reason = "No website, backend or workflow inputs changed; skip expensive QA."
+            else:
+                relevant_changes = {path: changes.get(path, 0) for path in relevant_paths}
+                changed_lines = sum(relevant_changes.values())
+                tier, flags, reason = classify_paths(relevant_paths, relevant_changes)
+                if force_full:
+                    tier, reason = "C", "Deletion, rename or type change detected; full audit required."
+                quick_pattern = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+                quick_assets = bool(relevant_paths) and len(relevant_paths) <= 20 and not force_full and all(
+                    quick_pattern.fullmatch(path) for path in relevant_paths
+                )
+                deploy_required = requires_static_deploy(relevant_paths, base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
 
@@ -281,24 +304,28 @@ def classify_command():
             print(f"flags={','.join(sorted(flags)) or 'none'}", file=handle)
             print(f"base_sha={base}", file=handle)
             print(f"changed_files={len(paths)}", file=handle)
+            print(f"relevant_files={len(relevant_paths)}", file=handle)
             print(f"changed_lines={changed_lines}", file=handle)
             print(f"quick_assets={'true' if quick_assets else 'false'}", file=handle)
             print(f"deploy_required={'true' if deploy_required else 'false'}", file=handle)
+            print(f"skip={'true' if skip else 'false'}", file=handle)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write("### CreAid-Media QA routing\n\n")
             handle.write(f"- **Tier:** {tier}\n- **Reason:** {reason}\n")
-            handle.write(f"- **Changed files:** {len(paths)}\n- **Changed lines:** {changed_lines}\n")
+            handle.write(f"- **Changed files:** {len(paths)}\n- **Relevant files:** {len(relevant_paths)}\n")
             handle.write(f"- **Flags:** {', '.join(sorted(flags)) or 'none'}\n")
             handle.write(f"- **Static production deploy:** {'required' if deploy_required else 'not required'}\n")
+            handle.write(f"- **Expensive QA skipped:** {'yes' if skip else 'no'}\n")
             if paths:
                 handle.write("\nChanged paths:\n")
                 for path in paths[:80]:
                     handle.write(f"- '{path}'\n")
     print(json.dumps({"tier": tier, "flags": sorted(flags), "base": base,
-                      "changedFiles": len(paths), "changedLines": changed_lines,
-                      "quickAssets": quick_assets, "deployRequired": deploy_required,
+                      "changedFiles": len(paths), "relevantFiles": len(relevant_paths),
+                      "changedLines": changed_lines, "quickAssets": quick_assets,
+                      "deployRequired": deploy_required, "skip": skip,
                       "reason": reason, "paths": paths}, ensure_ascii=False, indent=2))
 
 
@@ -350,6 +377,17 @@ class ClassifierTests(unittest.TestCase):
         self.assertFalse(requires_static_deploy(["scripts/check-browser.mjs"]))
         self.assertFalse(requires_static_deploy(["backend/pricing-manager/app.php"]))
         self.assertFalse(requires_static_deploy(["backend/contact/core.php"]))
+    def test_irrelevant_paths_can_skip_expensive_quality_jobs(self):
+        self.assertFalse(is_relevant_path("README.md"))
+        self.assertFalse(is_relevant_path("docs/meeting-notes.md"))
+        self.assertTrue(is_relevant_path(".github/workflows/creaid-quality.yml"))
+        self.assertTrue(is_relevant_path("src/posts/article.njk"))
+        self.assertTrue(is_relevant_path("backend/pricing-manager/app.php"))
+
+    def test_homepage_navigation_and_minified_assets_are_flagged(self):
+        self.assertIn("homepage", classify_paths(["src/pages/index.njk"])[1])
+        self.assertIn("shell", classify_paths(["src/_includes/nav.njk"])[1])
+        self.assertEqual(classify_paths(["public/assets/gsap.min.js"], {"public/assets/gsap.min.js": 1})[0], "B")
 
 
 if __name__ == "__main__":
