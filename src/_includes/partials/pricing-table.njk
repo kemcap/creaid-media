@@ -36,5 +36,14 @@
     {% endif %}
     <p class="cm-pricing__note">{{ pricingGroup.note or "Preis und Leistungsumfang werden vor Beauftragung bestätigt." | escape }}</p>
     {% if pricingGroup.review %}<p class="cm-pricing__note">{{ pricing.additionalSource.taxNote | escape }}</p>{% endif %}
+    {% if pricingGroup.service != "SEO & Content-Marketing" and pricingGroup.service != "Webdesign & Entwicklung" %}
+    <div class="cm-pricing__calculator">
+      <div class="cm-pricing__calculator-copy">
+        <p class="cm-pricing__calculator-kicker">INDIVIDUELL ZUSAMMENSTELLEN</p>
+        <p>Sie möchten Leistungen kombinieren oder Ihr Vorhaben genauer planen? Stellen Sie Ihr Projekt selbst zusammen und erhalten Sie eine unverbindliche Kosteneinschätzung.</p>
+      </div>
+      <a class="cm-pricing__calculator-link" href="/angebot/">Projekt kalkulieren <span aria-hidden="true">↗</span></a>
+    </div>
+    {% endif %}
   </div>
 </section>

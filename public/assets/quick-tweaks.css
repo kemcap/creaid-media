@@ -1,20 +1,104 @@
 /* CreAid-Media quick design overrides.
-   This stable, un-fingerprinted file is reserved for small visual adjustments.
+   This stable, un-fingerprinted file is reserved for small, reviewed UI effects.
    Keep external imports and remote resources out of this file. */
 :root {
   --cm-plus-rotation-degrees-per-pixel: 0.18;
 }
 
-/* The ticker's plus follows page scroll and rotates counterclockwise.
-   Spacing and loop geometry remain defined by hero-balance.css. */
+/* The ticker moves from right to left; its magenta separators spin steadily
+   counterclockwise, like small rolling wheels. This is independent of page scroll. */
 .hero-stage .cm-hero-ticker__item::after {
+  display: inline-block;
   transform-origin: 50% 50%;
-  transform: rotate(var(--cm-ticker-plus-angle, 0deg));
-  animation: none;
+  animation: cm-ticker-wheel-spin 3.2s linear infinite;
+  will-change: transform;
+}
+@keyframes cm-ticker-wheel-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
 }
 
+/* The calculator is the secondary action in the homepage hero. */
+.hero-actions .hero-calculator-button {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,.38);
+  color: #fff;
+}
+.hero-actions .hero-calculator-button:hover,
+.hero-actions .hero-calculator-button:focus-visible {
+  background: #b3284f;
+  border-color: #b3284f;
+}
+
+/* Contextual calculator CTA below service pricing. */
+.cm-pricing__calculator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 1.75rem;
+  padding: 22px clamp(18px, 3vw, 28px);
+  background: #f7f4f3;
+  border: 1px solid #e5dcdf;
+  border-left: 3px solid #b3284f;
+}
+.cm-pricing__calculator-copy {
+  display: grid;
+  gap: 6px;
+}
+.cm-pricing__calculator-kicker {
+  margin: 0;
+  color: #b3284f;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.cm-pricing__calculator-copy p:last-child {
+  max-width: 65ch;
+  margin: 0;
+  color: #494549;
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+.cm-pricing__calculator-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 46px;
+  padding: 12px 18px;
+  background: #b3284f;
+  color: #fff !important;
+  text-decoration: none;
+  font-size: .875rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background .2s, transform .2s;
+}
+.cm-pricing__calculator-link:hover,
+.cm-pricing__calculator-link:focus-visible {
+  background: #8e2040;
+  transform: translateY(-2px);
+}
+@media (max-width: 700px) {
+  .cm-pricing__calculator {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cm-pricing__calculator-link {
+    width: 100%;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .hero-stage .cm-hero-ticker__item::after {
+    animation: none;
     transform: none;
+    will-change: auto;
+  }
+  .hero-actions .hero-calculator-button,
+  .cm-pricing__calculator-link {
+    transition: none;
   }
 }
