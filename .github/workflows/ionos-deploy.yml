@@ -11,7 +11,7 @@ on:
   workflow_call:
     inputs:
       quick_assets:
-        description: "Run only the validated image/PDF fast-upload path"
+        description: "Run only validated media and reserved quick-design assets"
         required: false
         type: boolean
         default: false
@@ -54,6 +54,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

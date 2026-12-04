@@ -78,14 +78,21 @@ jobs:
           python-version: '3.12'
           cache: pip
           cache-dependency-path: .github/requirements-ci.txt
-      - name: Install cached image validation tools
+      - name: Install cached quick-asset validation tools
         run: python -m pip install --disable-pip-version-check -r .github/requirements-ci.txt
-      - name: Validate image-only fast path without rebuilding the website
+      - uses: actions/setup-node@v4
+        if: needs.classify.outputs.quick_assets == 'true'
+        with:
+          node-version: '22'
+      - name: Validate allowlisted quick assets without rebuilding the website
         if: needs.classify.outputs.quick_assets == 'true'
         env:
           BEFORE: ${{needs.classify.outputs.base_sha}}
           HEAD_SHA: ${{github.sha}}
-        run: python .github/scripts/quick-assets.py validate
+        run: |
+          python .github/scripts/quick-assets.py validate
+          python .github/scripts/test-quick-design-assets.py
+          node scripts/check-quick-tweaks.mjs
       - uses: actions/setup-node@v4
         if: needs.classify.outputs.quick_assets != 'true'
         with:
@@ -115,6 +122,12 @@ jobs:
       - name: Prepare isolated preview cache package
         if: needs.classify.outputs.quick_assets != 'true'
         run: node .github/scripts/prepare-preview-cache.mjs
+      - name: Test quick-design asset safety validators
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: python .github/scripts/test-quick-design-assets.py
+      - name: Verify the stable quick-design assets in the complete build
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: node scripts/check-quick-tweaks.mjs
       - name: Run fast content and metadata checks
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A'
         run: |

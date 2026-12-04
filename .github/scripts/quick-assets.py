@@ -14,9 +14,15 @@ from unittest.mock import patch
 
 PREFIX = "public/assets/"
 PATH = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+QUICK_CODE_PATHS = {"public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"}
 SETUP = {".github/workflows/ionos-deploy.yml", ".github/scripts/quick-assets.py", "AGENTS.md"}
 MAX_BYTES = 20 * 1024 * 1024
-MIME = {".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".gif":"image/gif",".pdf":"application/pdf"}
+CODE_MAX_BYTES = 128 * 1024
+MIME = {".png":"image/png",".jpg":"image/jpeg",".jpeg":"image/jpeg",".webp":"image/webp",".gif":"image/gif",".pdf":"application/pdf",".css":"text/css",".js":"application/javascript"}
+
+
+def quick_path(name):
+    return bool(PATH.fullmatch(name) or name in QUICK_CODE_PATHS)
 
 def require(ok, message):
     if not ok:
@@ -34,7 +40,7 @@ def choose(rows, message):
     paths = [p for _, p in rows]
     if "[ionos-workflow-setup]" in message and set(paths) == SETUP and all(s in ("A","M") for s,_ in rows):
         return "setup", []
-    if (0 < len(rows) <= 20 and all(s in ("A","M") and PATH.fullmatch(p) for s,p in rows)):
+    if (0 < len(rows) <= 20 and all(s in ("A","M") and quick_path(p) for s,p in rows)):
         return "quick", paths
     return "full", []
 
@@ -58,16 +64,65 @@ def signature_ok(data, ext):
     if ext == ".webp": return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
     if ext == ".gif": return data[:6] in (b"GIF87a",b"GIF89a")
     if ext == ".pdf": return data.startswith(b"%PDF-")
+    if ext in {".css", ".js"}:
+        try:
+            data.decode("utf-8")
+        except UnicodeDecodeError:
+            return False
+        return b"\x00" not in data and bool(data.strip())
     return False
 
 def local_asset(name):
-    require(isinstance(name,str) and PATH.fullmatch(name), "Path outside quick scope")
+    require(isinstance(name,str) and quick_path(name), "Path outside quick scope")
     p = Path(name)
     require(all(not q.is_symlink() for q in (p,*p.parents)), "Local symlink refused")
-    require(p.is_file() and 0 < p.stat().st_size <= MAX_BYTES, "Invalid asset size/type")
+    max_bytes = CODE_MAX_BYTES if name in QUICK_CODE_PATHS else MAX_BYTES
+    require(p.is_file() and 0 < p.stat().st_size <= max_bytes, "Invalid asset size/type")
     data = p.read_bytes()
     require(signature_ok(data,p.suffix), "File signature does not match extension: "+name)
     return name.removeprefix("public/"), data, MIME[p.suffix]
+
+def validate_code_asset(name, data):
+    if name not in QUICK_CODE_PATHS:
+        return
+    try:
+        source = data.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise RuntimeError("Quick code asset must be UTF-8: " + name) from error
+    if name.endswith(".js"):
+        forbidden = re.compile(
+            r"\b(?:fetch|XMLHttpRequest|WebSocket|EventSource|sendBeacon|localStorage|sessionStorage|indexedDB|eval)\b"
+            r"|document\s*\.\s*cookie|(?:innerHTML|outerHTML|insertAdjacentHTML|document\s*\.\s*write|window\s*\.\s*open)|\blocation\b|createElement\s*\(\s*['\"]script"
+            r"|\bimport\s*\(|<script\b|https?://",
+            re.IGNORECASE,
+        )
+        require(not forbidden.search(source) and not re.search(r"\bFunction\s*\(", source),
+                "Quick JavaScript uses a forbidden network, dynamic-code or HTML-injection API.")
+        result = subprocess.run(["node", "--check"], input=source, capture_output=True, text=True)
+        require(result.returncode == 0, "Invalid quick JavaScript: " + result.stderr[-1200:])
+    elif name.endswith(".css"):
+        unsafe = re.compile(r"@import\b|url\(\s*['\"]?\s*(?:https?:)?//|expression\s*\(|-moz-binding\b|behavior\s*:", re.IGNORECASE)
+        require(not unsafe.search(source), "Quick CSS cannot import or load remote resources or use unsafe legacy constructs.")
+        import tinycss2
+
+        def check_declarations(tokens):
+            for token in tokens:
+                require(token.type != "error", "CSS parse error in " + name + ": " + getattr(token, "message", "invalid declaration"))
+
+        def check_rules(tokens):
+            for token in tokens:
+                require(token.type != "error", "CSS parse error in " + name + ": " + getattr(token, "message", "invalid rule"))
+                if token.type == "qualified-rule":
+                    declarations = tinycss2.parse_declaration_list(token.content, skip_comments=True, skip_whitespace=True)
+                    check_declarations(declarations)
+                elif token.type == "at-rule" and token.content is not None:
+                    if token.lower_at_keyword in {"media", "supports", "layer", "container", "document", "scope", "starting-style"} or token.lower_at_keyword.endswith("keyframes"):
+                        check_rules(tinycss2.parse_rule_list(token.content, skip_comments=True, skip_whitespace=True))
+                    else:
+                        declarations = tinycss2.parse_declaration_list(token.content, skip_comments=True, skip_whitespace=True)
+                        check_declarations(declarations)
+
+        check_rules(tinycss2.parse_stylesheet(source, skip_comments=True, skip_whitespace=True))
 
 def validate():
     from PIL import Image
@@ -77,9 +132,10 @@ def validate():
     require(before and head,"Both base and candidate commits are required.")
     rows=parse_diff(git("diff","--name-status","--no-renames","-z",before,head,"--"))
     mode,paths=choose(rows,"")
-    require(mode=="quick","Change set is not eligible for an image-only fast path.")
+    require(mode=="quick","Change set is not eligible for the allowlisted quick-asset path.")
     assets=[local_asset(path) for path in paths]
-    for rel,data,mime in assets:
+    for name, (rel,data,mime) in zip(paths, assets):
+        validate_code_asset(name, data)
         if mime.startswith("image/"):
             with Image.open(io.BytesIO(data)) as image:
                 require(image.format in {"PNG","JPEG","WEBP","GIF"},"Unsupported image: "+rel)
@@ -94,7 +150,7 @@ def load(name, filename):
     return mod
 
 def publish_assets(sftp, inc, assets):
-    """Atomically publish a media batch; roll the entire batch back if HTTPS verification fails."""
+    """Atomically publish a media/design batch; roll back if HTTPS verification fails."""
     backups = {}
     applied = []
     dirs = {"."}
@@ -107,7 +163,8 @@ def publish_assets(sftp, inc, assets):
             except FileNotFoundError:
                 attrs = None
             require(attrs is None or stat.S_ISREG(attrs.st_mode), "Unsafe target: " + rel)
-            old_data = inc.read(sftp, rel, MAX_BYTES) if attrs is not None else None
+            read_limit = CODE_MAX_BYTES if rel in {"assets/quick-tweaks.css", "assets/quick-tweaks.js"} else MAX_BYTES
+            old_data = inc.read(sftp, rel, read_limit) if attrs is not None else None
             old_mode = stat.S_IMODE(attrs.st_mode) if attrs is not None else 0o644
             changed = old_data is None or inc.sha(old_data) != inc.sha(data)
             if changed:
@@ -118,7 +175,14 @@ def publish_assets(sftp, inc, assets):
             url = inc.ORIGIN + inc.public_path(rel, {})
             for attempt in range(3):
                 code, headers, body = inc.get(url + "?v=" + inc.sha(data)[:16])
-                if code == 200 and headers.get_content_type() == mime and inc.sha(body) == inc.sha(data):
+                accepted_mime = {mime}
+                if mime == "application/javascript":
+                    accepted_mime.add("text/javascript")
+                cache_control = headers.get("Cache-Control", "").lower() if rel in {"assets/quick-tweaks.css", "assets/quick-tweaks.js"} else ""
+                cache_ok = rel not in {"assets/quick-tweaks.css", "assets/quick-tweaks.js"} or any(
+                    marker in cache_control for marker in ("no-cache", "no-store", "must-revalidate")
+                )
+                if code == 200 and headers.get_content_type() in accepted_mime and inc.sha(body) == inc.sha(data) and cache_ok:
                     break
                 if attempt < 2:
                     time.sleep(2)
@@ -157,7 +221,8 @@ def apply():
     paths = json.loads(os.environ["QUICK_PATHS"])
     require(isinstance(paths, list) and 0 < len(paths) <= 20 and len(set(paths)) == len(paths), "Invalid asset selection")
     assets = [local_asset(p) for p in paths]
-    for rel, data, mime in assets:
+    for name, (rel, data, mime) in zip(paths, assets):
+        validate_code_asset(name, data)
         if mime.startswith("image/"):
             with Image.open(io.BytesIO(data)) as image:
                 require(image.format in {"PNG", "JPEG", "WEBP", "GIF"}, "Unsupported image")
@@ -196,7 +261,9 @@ class Tests(unittest.TestCase):
         self.assertEqual(choose([("A",p)],""),("quick",[p]))
         self.assertEqual(choose([("A","public/assets/approach/hero.webp")],""),("quick",["public/assets/approach/hero.webp"]))
         self.assertEqual(choose([("M",p)],marker),("quick",[p]))
-        for rows in [[("D",p)],[("A",p),("M","src/index.njk")],[("A","public/assets/signatur/../x.png")],[("A","public/assets/signatur/x.svg")],[("A","public/assets/home.css")],[],[("A",p)]*21]:
+        for code_path in sorted(QUICK_CODE_PATHS):
+            self.assertEqual(choose([("M",code_path)],""),("quick",[code_path]))
+        for rows in [[("D",p)],[("A",p),("M","src/index.njk")],[("A","public/assets/signatur/../x.png")],[("A","public/assets/signatur/x.svg")],[("A","public/assets/home.css")],[("A","public/assets/other.css")],[("M","public/assets/other.js")],[],[("A",p)]*21]:
             self.assertEqual(choose(rows,marker),("full",[]))
         self.assertEqual(choose([("A","public/assets/fonts/ubuntu.woff2")],""),("full",[]))
         self.assertEqual(choose([("A","public/assets/approach/hero.svg")],""),("full",[]))
@@ -292,6 +359,9 @@ class Tests(unittest.TestCase):
         self.assertFalse(signature_ok(b"RIFF1234WEBP",".png"))
         self.assertTrue(signature_ok(b"RIFF1234WEBP",".webp"))
         self.assertFalse(signature_ok(b"<html>",".pdf"))
+        self.assertTrue(signature_ok(b":root{--example:1}",".css"))
+        self.assertTrue(signature_ok(b"void 0;",".js"))
+        self.assertFalse(signature_ok(b"\x00", ".js"))
 
 if __name__ == "__main__":
     parser=argparse.ArgumentParser()

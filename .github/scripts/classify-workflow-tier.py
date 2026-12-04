@@ -36,6 +36,8 @@ HIGH_RISK_ASSET_MARKERS = (
     "modal", "tabs", "slider", "search", "interactive",
 )
 TIERS = {"A": 1, "B": 2, "C": 3}
+QUICK_ASSET_PATTERN = re.compile(r"(?:public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)|public/assets/quick-tweaks\.(?:css|js))\Z")
+QUICK_CODE_ASSETS = {"public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"}
 
 
 def _flags_for(paths):
@@ -330,6 +332,17 @@ def requires_static_deploy(paths, base_sha="", head_sha=""):
     return False
 
 
+def quick_asset_change(paths, changed_lines, force_full=False):
+    """Only tiny allowlisted changes may bypass the full build and browser matrix."""
+    return (
+        bool(paths)
+        and len(paths) <= 20
+        and not force_full
+        and all(QUICK_ASSET_PATTERN.fullmatch(path) for path in paths)
+        and (not (set(paths) & QUICK_CODE_ASSETS) or changed_lines <= 400)
+    )
+
+
 def is_relevant_path(path):
     low = path.lower()
     return (
@@ -379,10 +392,7 @@ def classify_command():
                 tier, flags, reason = classify_paths(relevant_paths, relevant_changes, source_diffs)
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
-                quick_pattern = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
-                quick_assets = bool(relevant_paths) and len(relevant_paths) <= 20 and not force_full and all(
-                    quick_pattern.fullmatch(path) for path in relevant_paths
-                )
+                quick_assets = quick_asset_change(paths, changed_lines, force_full)
                 deploy_required = requires_static_deploy(relevant_paths, diff_base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
@@ -432,6 +442,17 @@ class ClassifierTests(unittest.TestCase):
         self.assertIn("journal", flags)
         self.assertIn("seo", flags)
 
+    def test_quick_design_assets_use_the_allowlisted_fast_route(self):
+        for path in ("public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"):
+            self.assertEqual(classify_paths([path], {path: 10})[0], "A")
+            self.assertTrue(requires_static_deploy([path]))
+            self.assertTrue(QUICK_ASSET_PATTERN.fullmatch(path))
+            self.assertTrue(quick_asset_change([path], 10))
+            self.assertFalse(quick_asset_change([path], 401))
+            self.assertFalse(quick_asset_change([path], 10, True))
+            self.assertFalse(quick_asset_change([path, "README.md"], 10))
+        self.assertFalse(QUICK_ASSET_PATTERN.fullmatch("public/assets/other.css"))
+        self.assertFalse(QUICK_ASSET_PATTERN.fullmatch("public/assets/other.js"))
     def test_media_and_small_noncritical_css_js_are_fast(self):
         self.assertEqual(classify_paths(["public/assets/blog/hero.webp"])[0], "A")
         self.assertEqual(classify_paths(["public/assets/cards-small.css"], {"public/assets/cards-small.css": 18})[0], "A")

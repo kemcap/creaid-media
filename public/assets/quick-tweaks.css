@@ -1,0 +1,6 @@
+/* CreAid-Media quick design overrides.
+   This stable, un-fingerprinted file is reserved for small visual adjustments.
+   Keep external imports and remote resources out of this file. */
+:root {
+  --cm-plus-rotation-degrees-per-pixel: 0.18;
+}
