@@ -1,17 +1,30 @@
 (() => {
   'use strict';
 
-  if (window.__creaidPricingLiveLoaded) return;
+  const revealPrices = () => {
+    document.documentElement.classList.remove('pricing-live-pending');
+  };
+
+  if (window.__creaidPricingLiveLoaded) {
+    revealPrices();
+    return;
+  }
   window.__creaidPricingLiveLoaded = true;
 
   const nodes = [...document.querySelectorAll(
     '[data-live-price][data-pricing-service][data-pricing-package]'
   )];
-  if (!nodes.length) return;
+  if (!nodes.length) {
+    revealPrices();
+    return;
+  }
 
   // Static local/browser QA previews do not run the protected PHP endpoint.
   // Keep the editorial fallback there and sync only on the hosted site.
-  if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) return;
+  if (['localhost', '127.0.0.1', '::1'].includes(window.location.hostname)) {
+    revealPrices();
+    return;
+  }
 
   const money = new Intl.NumberFormat('de-DE', {
     style: 'currency',
@@ -60,10 +73,14 @@
     return amount;
   }
 
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 10000);
+
   fetch('/intern/pricing/catalog.php', {
     method: 'GET',
     credentials: 'same-origin',
     cache: 'no-store',
+    signal: controller.signal,
     headers: { Accept: 'application/json' }
   })
     .then((response) => {
@@ -88,13 +105,13 @@
         });
       });
 
+      // Update every mapped price before revealing any of them, so the page
+      // never paints a mixture of the authored and current manager prices.
       nodes.forEach((node) => {
         const key = node.dataset.pricingService + '\u0000' +
           node.dataset.pricingPackage;
         const pkg = packages.get(key);
 
-        // A mapped package without an explicit website release must not
-        // continue displaying its old static price.
         if (!pkg || pkg.website !== true) {
           hideMappedItem(node);
           return;
@@ -109,6 +126,10 @@
       }
     })
     .catch(() => {
-      // The authored prices remain as a fallback if the endpoint is offline.
+      // If the endpoint is unavailable, reveal the authored fallback prices.
+    })
+    .finally(() => {
+      window.clearTimeout(timeout);
+      revealPrices();
     });
 })();
