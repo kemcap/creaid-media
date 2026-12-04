@@ -5,35 +5,16 @@
   --cm-plus-rotation-degrees-per-pixel: 0.18;
 }
 
-/* Stable override asset: verified through the direct quick-deployment path. */
-/* Direct-upload smoke test after source-only validator fix. */
-
-
-/* Ticker separators follow the same page-scroll rotation as the other plus signs. */
+/* The ticker's plus follows page scroll and rotates counterclockwise.
+   Spacing and loop geometry remain defined by hero-balance.css. */
 .hero-stage .cm-hero-ticker__item::after {
   transform-origin: 50% 50%;
   transform: rotate(var(--cm-ticker-plus-angle, 0deg));
   animation: none;
-  will-change: auto;
-}
-
-/* Each repeated ticker group is at least as wide as the viewport.
-   This keeps the second copy covering the viewport at the loop seam,
-   even on wide screens where the text itself is shorter than the screen. */
-.hero-stage .cm-hero-ticker__group {
-  min-width: 100vw;
-  box-sizing: border-box;
-  justify-content: space-between;
-  gap: clamp(18px, 2.4vw, 36px);
-  padding-right: clamp(18px, 2.4vw, 36px);
-}
-.hero-stage .cm-hero-ticker__item {
-  gap: clamp(12px, 1.8vw, 22px);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-stage .cm-hero-ticker__item::after {
     transform: none;
-    will-change: auto;
   }
 }
