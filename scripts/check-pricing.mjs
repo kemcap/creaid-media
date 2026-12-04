@@ -61,6 +61,7 @@ assert.doesNotMatch(table,/package\.manager/);
 assert.doesNotMatch(moduleTable,/module\.manager/);
 assert.match(live,/\/intern\/pricing\/catalog\.php/);
 assert.match(live,/catalog\?\.schemaVersion !== 3/);
+assert.equal(readFileSync('dist/assets/pricing-live.js','utf8'),live,'live pricing asset is copied to the build');
 for(const [page,keys] of Object.entries(pages)){
  const html=readFileSync('dist/'+page+'.html','utf8');
  if(keys.some(k=>Object.hasOwn(expectedBindings,k)))assert.match(html,/data-pricing-service=/,page+' live binding markup');
