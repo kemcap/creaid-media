@@ -85,10 +85,10 @@ function compileCatalog(array $draft): array {
             if($billingMode==='unit'){
                 $customerSelectable=array_key_exists('customerQuantity',$r)?$r['customerQuantity']===true:($legacyMode==='quantity'||($legacyMode==='inherit'&&($s['type']??'')==='Mengenpreis'));
                 $unit=trim(txt($billing['unit']??'',120));if($unit==='')$unit=trim(txt($r['unit']??'',120));
-                $defaultQuantity=$billing['quantity']??1;
-                ensure(is_int($defaultQuantity)&&$defaultQuantity>=1&&$defaultQuantity<=100000,'Ungültige interne Vorgabemenge: '.$name);
                 $min=$customerSelectable?($r['min']??1):1;$max=$customerSelectable?($r['max']??null):null;
                 ensure(is_int($min)&&$min>=1&&$min<=100000&&($max===null||(is_int($max)&&$max>=$min&&$max<=100000)),'Ungültiger Mengenbereich: '.$name);
+                $storedDefault=$billing['quantity']??null;$defaultQuantity=is_int($storedDefault)?$storedDefault:($customerSelectable?$min:1);
+                ensure($defaultQuantity>=1&&$defaultQuantity<=100000,'Ungültige interne Vorgabemenge: '.$name);
                 if($customerSelectable)ensure($defaultQuantity>=$min&&($max===null||$defaultQuantity<=$max),'Interne Vorgabemenge außerhalb des Kunden-Mengenbereichs: '.$name);
                 $quantity=['unit'=>$unit,'min'=>$min,'max'=>$max,'defaultQuantity'=>$defaultQuantity,'customerSelectable'=>$customerSelectable];
             }
@@ -209,7 +209,7 @@ function selfTest(): void {
     $fixedQuantityDraft=$draft;$fixedQuantityDraft['services'][2]['packages'][0]['release']['customerQuantity']=false;$fixedQuantityDraft['services'][2]['packages'][0]['billing']['quantity']=8;
     $fixedQuantity=compileCatalog($fixedQuantityDraft)+['version'=>'fixed'];
     $fixedQuote=calculate($fixedQuantity,['version'=>'fixed','items'=>[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>8]]]);
-    ensure($fixedQuote['knownSubtotalCents']['Monatlich']===20000&&!$fixedQuote['complete']===false,'Fixed internal quantity calculation failed.');
+    ensure($fixedQuote['knownSubtotalCents']['Monatlich']===20000&&$fixedQuote['complete']===true,'Fixed internal quantity calculation failed.');
     $expect=function(callable $f):void{try{$f();}catch(CatalogError){return;}throw new RuntimeException('Invalid input accepted');};
     $expect(fn()=>calculate($c,['version'=>'old','items'=>$items]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[2]]]));
