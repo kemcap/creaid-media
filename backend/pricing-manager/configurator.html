@@ -61,7 +61,7 @@ function quoteText(q){return ['Unverbindliche Projektkalkulation – CreAid-Medi
 function preparePrint(){const p=$('printSummary');p.replaceChildren(el('h1','','CreAid-Media · Projektkalkulation'),el('p','','Unverbindliche Kalkulation für Geschäftskunden · '+new Date().toLocaleDateString('de-DE')));showSummary(p,quote);p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
 
 // Local PDF creation from the last successful server quote. Standard PDF fonts,
-// no external library, no personal data in the PDF, no binding order.
+// no external library; only the customer's submitted contact details are included, never internal costs or margin data.
 function buildPdf(q,customer={}){
  const W=595,H=842;
  const C={bg:[17/255,20/255,13/255],panel:[27/255,30/255,25/255],pink:[250/255,34/255,91/255],white:[1,1,1],muted:[.72,.73,.70],line:[.29,.30,.27]};
