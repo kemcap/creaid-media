@@ -59,11 +59,18 @@ function compileCatalog(array $draft): array {
             if(!$web&&!$calc)continue;
             $pid=txt($p['id']??null,300);$key=pair([$sid,$pid]);ensure(!isset($all[$key]),'Doppelte Paket-ID.');
             $name=txt($p['name']??null,300);ensure(trim($name)!=='','Paketname fehlt.');
-            $mode=$r['mode']??'inherit';
-            if($mode==='inherit')$mode=match($s['type']??''){'Auf Anfrage'=>'request','Mengenpreis'=>'quantity',default=>'fixed'};
-            ensure(in_array($mode,['fixed','from','quantity','request'],true),'Ungültiges Preismodell.');
+            $legacyMode=$r['mode']??'inherit';
+            $billingMode=$billing['mode']??null;
+            if(!in_array($billingMode,['flat','unit'],true))$billingMode=($legacyMode==='quantity'||($legacyMode==='inherit'&&($s['type']??'')==='Mengenpreis'))?'unit':'flat';
+            if($legacyMode==='quantity')$billingMode='unit';
+            $displayMode=in_array($legacyMode,['from','request'],true)?$legacyMode:'inherit';
+            if(($r['showPrice']??true)===false)$displayMode='request';
+            if($displayMode==='inherit'&&($s['type']??'')==='Auf Anfrage')$displayMode='request';
+            ensure(in_array($billingMode,['flat','unit'],true),'Ungültiges internes Abrechnungsmodell.');
+            ensure(in_array($displayMode,['inherit','from','request'],true),'Ungültige Kunden-Preisangabe.');
+            $mode=$displayMode==='request'?'request':($displayMode==='from'?'from':($billingMode==='unit'?'quantity':'fixed'));
             $cycle=$s['cycle']??'';ensure(in_array($cycle,CYCLES,true),'Ungültiger Abrechnungszeitraum.');
-            $show=($r['showPrice']??false)===true&&$mode!=='request';
+            $show=$mode!=='request';
             $price=$show?cents($p['price']??null):null;
             // Do not publish a price below a configured minimum gross margin.
             if($show&&isset($s['minimumMargin'])){
@@ -75,13 +82,18 @@ function compileCatalog(array $draft): array {
                 }
             }
             $quantity=null;
-            if($mode==='quantity'){
-                $min=$r['min']??1;$max=$r['max']??null;$releaseUnit=trim(txt($r['unit']??'',120));$unit=$releaseUnit!==''?$releaseUnit:trim(txt($billing['unit']??'',120));
+            if($billingMode==='unit'){
+                $customerSelectable=array_key_exists('customerQuantity',$r)?$r['customerQuantity']===true:($legacyMode==='quantity'||($legacyMode==='inherit'&&($s['type']??'')==='Mengenpreis'));
+                $unit=trim(txt($billing['unit']??'',120));if($unit==='')$unit=trim(txt($r['unit']??'',120));
+                $defaultQuantity=$billing['quantity']??1;
+                ensure(is_int($defaultQuantity)&&$defaultQuantity>=1&&$defaultQuantity<=100000,'Ungültige interne Vorgabemenge: '.$name);
+                $min=$customerSelectable?($r['min']??1):1;$max=$customerSelectable?($r['max']??null):null;
                 ensure(is_int($min)&&$min>=1&&$min<=100000&&($max===null||(is_int($max)&&$max>=$min&&$max<=100000)),'Ungültiger Mengenbereich: '.$name);
-                $quantity=['unit'=>$unit,'min'=>$min,'max'=>$max];
+                if($customerSelectable)ensure($defaultQuantity>=$min&&($max===null||$defaultQuantity<=$max),'Interne Vorgabemenge außerhalb des Kunden-Mengenbereichs: '.$name);
+                $quantity=['unit'=>$unit,'min'=>$min,'max'=>$max,'defaultQuantity'=>$defaultQuantity,'customerSelectable'=>$customerSelectable];
             }
             $features=$p['features']??[];ensure(is_array($features)&&array_is_list($features)&&count($features)<=200,'Ungültiger Leistungsumfang.');
-            $item=['id'=>$pid,'name'=>$name,'priceCents'=>$price,'priceMode'=>$mode,'showPrice'=>$show,'features'=>array_map(fn($x)=>txt($x),$features),'description'=>txt($r['description']??''),'website'=>$web,'calculator'=>$calc,'recommended'=>($r['recommended']??false)===true,'quantity'=>$quantity];
+            $item=['id'=>$pid,'name'=>$name,'priceCents'=>$price,'priceMode'=>$mode,'billingMode'=>$billingMode,'showPrice'=>$show,'features'=>array_map(fn($x)=>txt($x),$features),'description'=>txt($r['description']??''),'website'=>$web,'calculator'=>$calc,'recommended'=>($r['recommended']??false)===true,'quantity'=>$quantity];
             if($calc){
                 $role=$r['role']??'base';ensure(in_array($role,['base','addon'],true),'Ungültige Paketrolle.');
                 $item['role']=$role;$item['selectionGroup']=$role==='base'?$sid:null;
@@ -97,7 +109,7 @@ function compileCatalog(array $draft): array {
             $k=pair($ref);
             ensure($key!==$k&&isset($all[$k])&&$all[$k]['calculator'],'Ungültige oder nicht freigegebene Paketreferenz.');
             if($field!=='excludes')ensure(!in_array($ref,$p['excludes'],true)&&!in_array(json_decode($key,true),$all[$k]['excludes'],true),'Widersprüchliche Kombinationsregel.');
-            if($field==='includes')ensure($all[$k]['priceMode']!=='quantity','Mengenpakete benötigen eine eigene Mengenwahl und dürfen nicht pauschal enthalten sein.');
+            if($field==='includes')ensure($all[$k]['billingMode']!=='unit','Mengenpakete benötigen eine eigene Mengenwahl und dürfen nicht pauschal enthalten sein.');
         }
         if($p['role']==='addon'){
             $base=false;foreach(array_merge($p['requires'],$p['requiresAny']) as $ref)if(($all[pair($ref)]['role']??'')==='base')$base=true;
@@ -129,7 +141,7 @@ function calculate(array $catalog,array $request): array {
         $k=pair([$row['serviceId']??null,$row['packageId']??null]);ensure(isset($all[$k])&&!isset($chosen[$k]),'Paket nicht verfügbar oder doppelt gewählt.');
         $p=$all[$k];$q=$row['quantity']??1;
         ensure(is_int($q)&&$q>=1&&$q<=100000,'Ungültige Menge.');
-        if($p['priceMode']==='quantity')ensure($q>=$p['quantity']['min']&&($p['quantity']['max']===null||$q<=$p['quantity']['max']),'Menge außerhalb des zulässigen Bereichs.');
+        if($p['billingMode']==='unit'){if($p['quantity']['customerSelectable'])ensure($q>=$p['quantity']['min']&&($p['quantity']['max']===null||$q<=$p['quantity']['max']),'Menge außerhalb des zulässigen Bereichs.');else ensure($q===$p['quantity']['defaultQuantity'],'Die interne Vorgabemenge darf nicht verändert werden.');}
         else ensure($q===1,'Dieses Paket ist nur einmal auswählbar.');
         $chosen[$k]=$q;
     }
@@ -178,12 +190,12 @@ function statusOf(?array $current):array {
     return ['version'=>$current['catalog']['version']??null,'publishedAt'=>$current['catalog']['publishedAt']??null,'revision'=>$current['revision']??null,'active'=>$current['active']??false,'packageCount'=>array_sum(array_map(fn($s)=>count($s['packages']),$current['catalog']['services']??[]))];
 }
 function selfTest(): void {
-    $make=function(string $id,int $price,array $rel=[],string $cycle='Einmalig'):array{return ['id'=>$id,'name'=>$id,'category'=>'Test','status'=>'confirmed','website'=>true,'calculator'=>true,'cycle'=>$cycle,'type'=>'Paketpreis','source'=>'SECRET','notes'=>'SECRET','description'=>'SECRET','minimumMargin'=>null,'packages'=>[['id'=>'p','name'=>$id,'price'=>$price,'cost'=>1,'features'=>['Test'],'release'=>$rel+['website'=>true,'calculator'=>true,'showPrice'=>true]]]];};
+    $make=function(string $id,int $price,array $rel=[],string $cycle='Einmalig'):array{return ['id'=>$id,'name'=>$id,'category'=>'Test','status'=>'confirmed','website'=>true,'calculator'=>true,'cycle'=>$cycle,'type'=>'Paketpreis','source'=>'SECRET','notes'=>'SECRET','description'=>'SECRET','minimumMargin'=>null,'packages'=>[['id'=>'p','name'=>$id,'price'=>$price,'cost'=>1,'features'=>['Test'],'release'=>$rel+['website'=>true,'calculator'=>true]]]];};
     $base=$make('base',100,['includes'=>['["included","p"]']]);
     $included=$make('included',30,['role'=>'addon','requires'=>['["base","p"]']]);
-    // Included module can require a different base; use a standalone included base here.
     $included['packages'][0]['release']['role']='base';unset($included['packages'][0]['release']['requires']);
-    $addon=$make('addon',25,['role'=>'addon','requires'=>['["base","p"]'],'mode'=>'quantity','unit'=>'Stück','min'=>2,'max'=>5],'Monatlich');$addon['packages'][0]['billing']=['mode'=>'unit','unit'=>'Artikel','quantity'=>8];
+    $addon=$make('addon',25,['role'=>'addon','customerQuantity'=>true,'min'=>2,'max'=>5],'Monatlich');
+    $addon['packages'][0]['billing']=['mode'=>'unit','unit'=>'Artikel','quantity'=>3];
     $hidden=$make('hidden',999,['showPrice'=>false]);
     $private=$make('private',777);$private['packages'][0]['release']['calculator']=false;$private['packages'][0]['release']['website']=false;
     $draft=['services'=>[$base,$included,$addon,$hidden,$private]];
@@ -192,19 +204,27 @@ function selfTest(): void {
     $items=[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'included','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>3],['serviceId'=>'hidden','packageId'=>'p']];
     $q=calculate($c,['version'=>'test','items'=>$items]);
     ensure($q['knownSubtotalCents']===['Einmalig'=>10000,'Monatlich'=>7500,'Jährlich'=>0]&&!$q['complete']&&$q['lines'][1]['included'],'Calculation test failed.');
-    $releaseOverride=compileCatalog($draft);ensure($releaseOverride['services'][2]['packages'][0]['quantity']['unit']==='Stück','Release unit override failed.');$unitDraft=$draft;$unitDraft['services'][2]['packages'][0]['release']['unit']='';$withInternalUnit=compileCatalog($unitDraft);ensure($withInternalUnit['services'][2]['packages'][0]['quantity']['unit']==='Artikel','Internal unit fallback failed.');$unitlessDraft=$unitDraft;$unitlessDraft['services'][2]['packages'][0]['billing']['unit']='';$unitless=compileCatalog($unitlessDraft);ensure($unitless['services'][2]['packages'][0]['quantity']['unit']==='','Optional quantity unit failed.');
+    $addonPublic=$c['services'][2]['packages'][0];
+    ensure($addonPublic['priceMode']==='quantity'&&$addonPublic['billingMode']==='unit'&&$addonPublic['quantity']['unit']==='Artikel'&&$addonPublic['quantity']['defaultQuantity']===3&&$addonPublic['quantity']['customerSelectable']===true,'Internal unit pricing and customer quantity settings failed.');
+    $fixedQuantityDraft=$draft;$fixedQuantityDraft['services'][2]['packages'][0]['release']['customerQuantity']=false;$fixedQuantityDraft['services'][2]['packages'][0]['billing']['quantity']=8;
+    $fixedQuantity=compileCatalog($fixedQuantityDraft)+['version'=>'fixed'];
+    $fixedQuote=calculate($fixedQuantity,['version'=>'fixed','items'=>[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>8]]]);
+    ensure($fixedQuote['knownSubtotalCents']['Monatlich']===20000&&!$fixedQuote['complete']===false,'Fixed internal quantity calculation failed.');
     $expect=function(callable $f):void{try{$f();}catch(CatalogError){return;}throw new RuntimeException('Invalid input accepted');};
     $expect(fn()=>calculate($c,['version'=>'old','items'=>$items]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[2]]]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[0],$items[0]]]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[0],['serviceId'=>'addon','packageId'=>'p','quantity'=>6]]]));
+    $expect(fn()=>calculate($fixedQuantity,['version'=>'fixed','items'=>[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>3]]]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[$items[0]+['price'=>0]]]));
     $expect(fn()=>calculate($c,['version'=>'test','items'=>[['serviceId'=>'private','packageId'=>'p']]]));
+    $legacy=$draft;$legacy['services'][2]['packages'][0]['release']['mode']='quantity';$legacy['services'][2]['packages'][0]['release']['unit']='Stück';unset($legacy['services'][2]['packages'][0]['release']['customerQuantity']);unset($legacy['services'][2]['packages'][0]['billing']);
+    $legacyCatalog=compileCatalog($legacy);ensure($legacyCatalog['services'][2]['packages'][0]['billingMode']==='unit'&&$legacyCatalog['services'][2]['packages'][0]['quantity']['unit']==='Stück'&&$legacyCatalog['services'][2]['packages'][0]['quantity']['customerSelectable'],'Legacy quantity migration failed.');
     $bad=$draft;$bad['services'][0]['packages'][0]['release']['excludes']=['["included","p"]'];$expect(fn()=>compileCatalog($bad));
     $bad=$draft;$bad['services'][0]['minimumMargin']=100;$expect(fn()=>compileCatalog($bad));
     $tmp=sys_get_temp_dir().'/creaid-catalog-test-'.bin2hex(random_bytes(12)).'.php';
     try{writeProtected($tmp,['catalog'=>$c]);ensure(readProtected($tmp)['catalog']===$c,'Snapshot roundtrip failed.');}finally{if(is_file($tmp))unlink($tmp);}
-    echo "Pricing catalog: privacy, amounts, unknown prices, dependencies, quantity, version, tampering, margin and snapshot tests passed.\n";
+    echo "Pricing catalog: privacy, amounts, internal units, fixed/customer quantities, legacy migration, dependencies, version, tampering, margin and snapshot tests passed.\n";
 }
 if(PHP_SAPI==='cli'){if(($argv[1]??'')==='--self-test')selfTest();exit;}
 header('Cache-Control: no-store, private');header('X-Robots-Tag: noindex, nofollow');header('X-Content-Type-Options: nosniff');header('Referrer-Policy: no-referrer');header('X-Frame-Options: DENY');
