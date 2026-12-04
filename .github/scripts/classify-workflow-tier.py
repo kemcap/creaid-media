@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import unittest
+from unittest.mock import patch
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico", ".pdf", ".mp4", ".webm"}
 SAFE_DATA = {
@@ -31,6 +32,8 @@ HIGH_RISK_ASSET_MARKERS = (
     "journal", "scrollstory", "motion-v4", "pricing-live", "header", "footer", "nav",
     "contact", "pricing", "tracking", "consent", "menu", "hero",
     "portfolio", "service", "vendor", "global", "cookie", ".min.", "bundle",
+    "responsive", "breakpoint", "grid", "layout", "form", "accordion", "carousel",
+    "modal", "tabs", "slider", "search", "interactive",
 )
 TIERS = {"A": 1, "B": 2, "C": 3}
 
@@ -107,10 +110,20 @@ def classify_paths(paths, line_changes=None):
             or low.startswith("src/_includes/")
             or low.startswith("src/layouts/")
             or low.startswith("src/components/")
-            or low.startswith("src/assets/")
             or low.startswith("public/assets/fonts/")
         ):
             assigned.append("B")
+            continue
+
+        if low.startswith("src/assets/"):
+            if suffix in {".css", ".js", ".mjs"}:
+                risky = any(marker in low for marker in HIGH_RISK_ASSET_MARKERS)
+                if risky or int(line_changes.get(path, 0)) > 80:
+                    assigned.append("B")
+                else:
+                    assigned.append("A")
+            else:
+                assigned.append("B")
             continue
 
         if low.startswith("public/assets/"):
@@ -152,17 +165,33 @@ def _git(*args):
     return subprocess.check_output(["git", *args], text=False)
 
 
-def _resolve_base():
+def _resolve_bases(head):
     event = os.environ.get("EVENT_NAME", "")
     base = os.environ.get("BASE_SHA", "").strip()
-    if re.fullmatch(r"[0-9a-f]{40}", base) and base != "0" * 40:
-        return base
+    valid = lambda value: bool(re.fullmatch(r"[0-9a-f]{40}", value)) and value != "0" * 40
+    if event == "pull_request":
+        base_ref = os.environ.get("BASE_REF", "main").strip() or "main"
+        current_base = ""
+        try:
+            current_base = _git("rev-parse", f"origin/{base_ref}").decode().strip()
+        except subprocess.CalledProcessError:
+            current_base = base
+        if valid(current_base) and valid(head):
+            try:
+                merge_base = _git("merge-base", current_base, head).decode().strip()
+                return merge_base, current_base
+            except subprocess.CalledProcessError:
+                return "", current_base
+        return "", current_base or base
+    if valid(base):
+        return base, base
     if event == "workflow_dispatch":
         try:
-            return _git("rev-parse", "HEAD^").decode().strip()
+            parent = _git("rev-parse", "HEAD^").decode().strip()
+            return parent, parent
         except subprocess.CalledProcessError:
-            return ""
-    return ""
+            return "", ""
+    return "", ""
 
 
 def _parse_name_status(raw):
@@ -262,7 +291,7 @@ def is_relevant_path(path):
 
 def classify_command():
     head = os.environ.get("HEAD_SHA", "").strip() or _git("rev-parse", "HEAD").decode().strip()
-    base = _resolve_base()
+    diff_base, baseline_base = _resolve_bases(head)
     flags = set()
     paths = []
     relevant_paths = []
@@ -271,13 +300,13 @@ def classify_command():
     quick_assets = False
     deploy_required = False
     skip = False
-    if not re.fullmatch(r"[0-9a-f]{40}", base):
-        tier, flags, reason = "C", {"unknown"}, "Base commit unavailable; fail safe."
+    if not re.fullmatch(r"[0-9a-f]{40}", diff_base):
+        tier, flags, reason = "C", {"unknown"}, "Diff base unavailable; fail safe."
     else:
         try:
-            raw = _git("diff", "--name-status", "--no-renames", "-z", base, head, "--")
+            raw = _git("diff", "--name-status", "--no-renames", "-z", diff_base, head, "--")
             paths, force_full = _parse_name_status(raw)
-            changes = _parse_numstat(_git("diff", "--numstat", "--no-renames", "-z", base, head, "--"))
+            changes = _parse_numstat(_git("diff", "--numstat", "--no-renames", "-z", diff_base, head, "--"))
             relevant_paths = [path for path in paths if is_relevant_path(path)]
             if not relevant_paths:
                 skip = True
@@ -293,7 +322,7 @@ def classify_command():
                 quick_assets = bool(relevant_paths) and len(relevant_paths) <= 20 and not force_full and all(
                     quick_pattern.fullmatch(path) for path in relevant_paths
                 )
-                deploy_required = requires_static_deploy(relevant_paths, base, head)
+                deploy_required = requires_static_deploy(relevant_paths, diff_base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
 
@@ -302,7 +331,8 @@ def classify_command():
         with open(output, "a", encoding="utf-8") as handle:
             print(f"tier={tier}", file=handle)
             print(f"flags={','.join(sorted(flags)) or 'none'}", file=handle)
-            print(f"base_sha={base}", file=handle)
+            print(f"base_sha={diff_base}", file=handle)
+            print(f"baseline_sha={baseline_base}", file=handle)
             print(f"changed_files={len(paths)}", file=handle)
             print(f"relevant_files={len(relevant_paths)}", file=handle)
             print(f"changed_lines={changed_lines}", file=handle)
@@ -314,6 +344,7 @@ def classify_command():
         with open(summary, "a", encoding="utf-8") as handle:
             handle.write("### CreAid-Media QA routing\n\n")
             handle.write(f"- **Tier:** {tier}\n- **Reason:** {reason}\n")
+            handle.write(f"- **Diff base:** {diff_base}\n- **Baseline commit:** {baseline_base}\n")
             handle.write(f"- **Changed files:** {len(paths)}\n- **Relevant files:** {len(relevant_paths)}\n")
             handle.write(f"- **Flags:** {', '.join(sorted(flags)) or 'none'}\n")
             handle.write(f"- **Static production deploy:** {'required' if deploy_required else 'not required'}\n")
@@ -322,7 +353,7 @@ def classify_command():
                 handle.write("\nChanged paths:\n")
                 for path in paths[:80]:
                     handle.write(f"- '{path}'\n")
-    print(json.dumps({"tier": tier, "flags": sorted(flags), "base": base,
+    print(json.dumps({"tier": tier, "flags": sorted(flags), "base": diff_base, "baselineBase": baseline_base,
                       "changedFiles": len(paths), "relevantFiles": len(relevant_paths),
                       "changedLines": changed_lines, "quickAssets": quick_assets,
                       "deployRequired": deploy_required, "skip": skip,
@@ -377,6 +408,30 @@ class ClassifierTests(unittest.TestCase):
         self.assertFalse(requires_static_deploy(["scripts/check-browser.mjs"]))
         self.assertFalse(requires_static_deploy(["backend/pricing-manager/app.php"]))
         self.assertFalse(requires_static_deploy(["backend/contact/core.php"]))
+    def test_pull_request_uses_current_remote_base_and_merge_base(self):
+        event_base = "b" * 40
+        current_base = "d" * 40
+        head = "c" * 40
+        merge_base = "a" * 40
+        def fake_git(*args):
+            if args[0] == "rev-parse" and args[1] == "origin/main":
+                return current_base.encode()
+            if args[0] == "merge-base":
+                return merge_base.encode()
+            raise AssertionError(args)
+        with patch.dict(os.environ, {"EVENT_NAME": "pull_request", "BASE_SHA": event_base, "BASE_REF": "main"}):
+            with patch.object(sys.modules[__name__], "_git", side_effect=fake_git):
+                diff_base, baseline_base = _resolve_bases(head)
+        self.assertEqual(diff_base, merge_base)
+        self.assertEqual(baseline_base, current_base)
+
+    def test_push_uses_before_commit_for_diff_and_baseline(self):
+        base = "b" * 40
+        with patch.dict(os.environ, {"EVENT_NAME": "push", "BASE_SHA": base}):
+            diff_base, baseline_base = _resolve_bases("c" * 40)
+        self.assertEqual(diff_base, base)
+        self.assertEqual(baseline_base, base)
+
     def test_irrelevant_paths_can_skip_expensive_quality_jobs(self):
         self.assertFalse(is_relevant_path("README.md"))
         self.assertFalse(is_relevant_path("docs/meeting-notes.md"))
@@ -388,6 +443,11 @@ class ClassifierTests(unittest.TestCase):
         self.assertIn("homepage", classify_paths(["src/pages/index.njk"])[1])
         self.assertIn("shell", classify_paths(["src/_includes/nav.njk"])[1])
         self.assertEqual(classify_paths(["public/assets/gsap.min.js"], {"public/assets/gsap.min.js": 1})[0], "B")
+    def test_small_source_css_and_noncritical_js_are_fast_but_responsive_and_forms_are_extended(self):
+        self.assertEqual(classify_paths(["src/assets/card-tweak.css"], {"src/assets/card-tweak.css": 16})[0], "A")
+        self.assertEqual(classify_paths(["src/assets/pricing-live.js"], {"src/assets/pricing-live.js": 10})[0], "B")
+        self.assertEqual(classify_paths(["public/assets/responsive.css"], {"public/assets/responsive.css": 12})[0], "B")
+        self.assertEqual(classify_paths(["public/assets/form.js"], {"public/assets/form.js": 12})[0], "B")
 
 
 if __name__ == "__main__":

@@ -41,11 +41,13 @@ jobs:
       flags: ${{steps.route.outputs.flags}}
       skip: ${{steps.route.outputs.skip}}
       base_sha: ${{steps.route.outputs.base_sha}}
+      baseline_sha: ${{steps.route.outputs.baseline_sha}}
       quick_assets: ${{steps.route.outputs.quick_assets}}
       deploy_required: ${{steps.route.outputs.deploy_required}}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{github.event.pull_request.head.sha || github.sha}}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -58,7 +60,8 @@ jobs:
         id: route
         env:
           BASE_SHA: ${{inputs.base_sha || github.event.pull_request.base.sha || github.event.before || ''}}
-          HEAD_SHA: ${{github.sha}}
+          BASE_REF: ${{github.event.pull_request.base.ref || ''}}
+          HEAD_SHA: ${{github.event.pull_request.head.sha || github.sha}}
           EVENT_NAME: ${{github.event_name}}
         run: python .github/scripts/classify-workflow-tier.py
   quality:
@@ -195,17 +198,18 @@ jobs:
       - name: Require an immutable baseline for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         env:
-          BASELINE_SHA: ${{needs.classify.outputs.base_sha}}
+          BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
         run: |
           [[ "$BASELINE_SHA" =~ ^[0-9a-f]{40}$ ]]
           git cat-file -e "$BASELINE_SHA^{commit}"
       - name: Build the immutable Tier C baseline once
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         env:
-          BASELINE_SHA: ${{needs.classify.outputs.base_sha}}
+          BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
         run: |
           git worktree add --detach "$RUNNER_TEMP/creaid-baseline" "$BASELINE_SHA"
-          if git diff --quiet "$BASELINE_SHA" "$GITHUB_SHA" -- package-lock.json; then
+          CANDIDATE_SHA="$(git rev-parse HEAD)"
+          if git diff --quiet "$BASELINE_SHA" "$CANDIDATE_SHA" -- package-lock.json; then
             ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/creaid-baseline/node_modules"
           else
             (cd "$RUNNER_TEMP/creaid-baseline" && npm ci)
