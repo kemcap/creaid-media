@@ -6,7 +6,10 @@
   const pluses = document.querySelectorAll(
     '.pink-plus, .plusmark, .statement-cross, .contact-graphic > span, .cm-footer__eyebrow > span'
   );
-  if (!pluses.length) return;
+  const tickerItems = document.querySelectorAll(
+    '.hero-stage .cm-hero-ticker__item'
+  );
+  if (!pluses.length && !tickerItems.length) return;
 
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const configuredSpeed = Number.parseFloat(
@@ -25,6 +28,9 @@
       : `${(window.scrollY * degreesPerPixel).toFixed(2)}deg`;
     pluses.forEach(plus => {
       plus.style.rotate = angle;
+    });
+    tickerItems.forEach(item => {
+      item.style.setProperty('--cm-ticker-plus-angle', angle);
     });
   };
 
