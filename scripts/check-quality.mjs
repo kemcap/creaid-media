@@ -7,6 +7,8 @@ const previewDrafts=JSON.parse(read('src/_data/wordpressPreviewDrafts.json'));
 const editorialLinks=JSON.parse(read('src/_data/editorialLinks.json'));
 const aliases=new Map(redirects);
 const routes=new Map(Object.entries(routeFiles));
+// Server-backed public tools are deployed separately from the Eleventy page tree.
+const serverRoutes=new Set(['/angebot/']);
 const load=key=>read('dist/'+key);
 const htmlByRoute=new Map([...routes].map(([url,file])=>[url,load(file)]));
 const assets=readdirSync('public/assets').filter(f=>/\.(?:css|js)$/.test(f));
@@ -57,7 +59,7 @@ for(const [url,html] of htmlByRoute){
   const path=aliases.get(target.pathname)||target.pathname;
   linkCount++;
   const dest=htmlByRoute.get(path);
-  if(!dest){issues.push(url+': unresolved internal link '+href);continue;}
+  if(!dest){if(serverRoutes.has(path))continue;issues.push(url+': unresolved internal link '+href);continue;}
   if(target.hash){let id;try{id=decodeURIComponent(target.hash.slice(1));}catch{id=target.hash.slice(1);}
     if(![...dest.matchAll(/\sid="([^"]+)"/g)].some(m=>m[1]===id))issues.push(url+': unresolved anchor '+href);
   }
