@@ -392,7 +392,7 @@ def classify_command():
                 tier, flags, reason = classify_paths(relevant_paths, relevant_changes, source_diffs)
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
-                quick_assets = quick_asset_change(relevant_paths, changed_lines, force_full)
+                quick_assets = quick_asset_change(paths, changed_lines, force_full)
                 deploy_required = requires_static_deploy(relevant_paths, diff_base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
@@ -450,6 +450,7 @@ class ClassifierTests(unittest.TestCase):
             self.assertTrue(quick_asset_change([path], 10))
             self.assertFalse(quick_asset_change([path], 401))
             self.assertFalse(quick_asset_change([path], 10, True))
+            self.assertFalse(quick_asset_change([path, "README.md"], 10))
         self.assertFalse(QUICK_ASSET_PATTERN.fullmatch("public/assets/other.css"))
         self.assertFalse(QUICK_ASSET_PATTERN.fullmatch("public/assets/other.js"))
     def test_media_and_small_noncritical_css_js_are_fast(self):
