@@ -119,7 +119,7 @@ jobs:
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A'
         run: |
           node scripts/check-quality.mjs
-          find public/assets -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -r -n1 node --check
+          find public/assets src/assets -type f \( -name '*.js' -o -name '*.mjs' \) -print0 | xargs -0 -r -n1 node --check
       - name: Run targeted pricing checks
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'A' && contains(needs.classify.outputs.flags, 'pricing')
         run: |
