@@ -267,7 +267,7 @@ function requestMessage(kind,q){
  return Array.from(full).length<=2200?full:Array.from(full).slice(0,2110).join('')+'\n[Auswahl gekürzt; bitte vollständige Projektkalkulation anfordern.]';
 }
 function requestPanel(){
- const panel=el('section','request-panel');panel.append(el('h3','','Projektkalkulation oder Angebot anfordern'),el('p','small muted','Hinterlassen Sie Ihre Kontaktdaten. Bei einer PDF-Anforderung wird CreAid-Media per E-Mail über Ihre Auswahl informiert. Sie können das PDF anschließend direkt herunterladen. Es entsteht keine Bestellung.'),link('Datenschutz','/datenschutz','small'));
+ const panel=el('section','request-panel');panel.append(el('h3','','Projektkalkulation oder Angebot anfordern'),el('p','small muted','Hinterlassen Sie Ihre Kontaktdaten. Bei einer PDF-Anforderung wird CreAid-Media per E-Mail über Ihre Auswahl informiert. Anschließend öffnet sich der Druckdialog, in dem Sie das Dokument als PDF speichern können. Es entsteht keine Bestellung.'),link('Datenschutz','/datenschutz','small'));
  const f=el('form'),fields=el('div','request-fields');
  for(const [id,label,type,max,required] of [['name','Ihr Name','text',100,true],['email','E-Mail-Adresse','email',160,true],['company','Unternehmen (optional)','text',120,false]]){
   const l=el('label','small',label),n=el('input');n.name=id;n.type=type;n.maxLength=max;n.required=required;n.autocomplete=id==='company'?'organization':id;l.append(n);fields.append(l);
