@@ -49,6 +49,7 @@ jobs:
     if: needs.route.outputs.mode == 'quick'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
+    environment: production
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,6 +75,7 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.route.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    environment: production
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
