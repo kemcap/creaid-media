@@ -379,7 +379,7 @@ def classify_command():
                 tier, flags, reason = classify_paths(relevant_paths, relevant_changes, source_diffs)
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
-                quick_pattern = re.compile(r"public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)\Z")
+                quick_pattern = re.compile(r"(?:public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)|public/assets/quick-tweaks\.(?:css|js))\Z")
                 quick_assets = bool(relevant_paths) and len(relevant_paths) <= 20 and not force_full and all(
                     quick_pattern.fullmatch(path) for path in relevant_paths
                 )
