@@ -7,3 +7,20 @@
 
 /* Stable override asset: verified through the direct quick-deployment path. */
 /* Direct-upload smoke test after source-only validator fix. */
+
+/* Rotate the magenta separators inside the moving homepage ticker. */
+.hero-stage .cm-hero-ticker__item::after {
+  transform-origin: 50% 50%;
+  animation: cm-ticker-plus-rotate 4.8s linear infinite;
+  will-change: transform;
+}
+@keyframes cm-ticker-plus-rotate {
+  to { transform: rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stage .cm-hero-ticker__item::after {
+    animation: none;
+    transform: none;
+    will-change: auto;
+  }
+}
