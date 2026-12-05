@@ -14,7 +14,9 @@ function offerEsc(string $value): string {
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 function offerMoney(int $cents): string {
-    return number_format($cents / 100, 2, ',', '.') . ' €';
+    return ($cents % 100 === 0)
+        ? number_format($cents / 100, 0, ',', '.') . ' €'
+        : number_format($cents / 100, 2, ',', '.') . ' €';
 }
 function offerDate(string $value): string {
     $date = new DateTimeImmutable($value);
@@ -94,7 +96,7 @@ function renderOffer(array $record): string {
 const data=JSON.parse(document.getElementById('offer-data').textContent);
 const selected={seo:'Plus',social:'Plus'};
 const enabled={seo:true,social:true};
-const money=cents=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);
+const money=cents=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:cents%100===0?0:2,maximumFractionDigits:2}).format(cents/100);
 const packages=data.packages;
 function updateOffer(){
   document.querySelectorAll('[data-service]').forEach(button=>{
@@ -165,7 +167,7 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
         ]
     ];
     $html = renderOffer($test);
-    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','72,00 €','140,00 €','12345','noindex,nofollow'] as $needle) {
+    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','72 €','140 €','12345','noindex,nofollow'] as $needle) {
         if (!str_contains($html, $needle)) throw new RuntimeException('Public offer self-test failed: ' . $needle);
     }
     echo "Customer offer page self-test passed.\n";
