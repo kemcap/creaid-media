@@ -124,7 +124,7 @@ async function inspect(page,route,viewport,engine,compare){
     const h=document.querySelector('main h1');const nav=performance.getEntriesByType('navigation')[0];
     const r=performance.getEntriesByType('resource');
     return {h1:document.querySelectorAll('h1').length,header:document.querySelectorAll('#cm-global-header').length,footer:document.querySelectorAll('#cm-global-footer').length,h1Visible:!!h&&h.getBoundingClientRect().height>0&&getComputedStyle(h).visibility!=='hidden'&&getComputedStyle(h).display!=='none',
-      width:document.documentElement.scrollWidth,viewport:innerWidth,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,
+      width:document.documentElement.scrollWidth,viewport:innerWidth,calculatorCtaOverflow:(()=>{const a=document.querySelector('.cm-pricing__calculator-link');if(!a)return 0;const r=a.getBoundingClientRect();return Math.max(0,-r.left,r.right-innerWidth);})(),canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,
       badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.currentSrc||i.src),
       transferBytes:r.reduce((n,e)=>n+(e.transferSize||0),0),decodedBytes:r.reduce((n,e)=>n+(e.decodedBodySize||0),0),resources:r.length,
       domContentLoadedMs:nav?.domContentLoadedEventEnd,loadMs:nav?.loadEventEnd,
@@ -133,6 +133,7 @@ async function inspect(page,route,viewport,engine,compare){
   results.push({id,route,engine,viewport,...info});
   if(info.h1!==1||info.header!==1||info.footer!==1||!info.h1Visible)localErrors.push('Invalid shared shell or H1');
   if(info.width>info.viewport+2)localErrors.push('Horizontal overflow '+(info.width-info.viewport)+' px');
+  if(info.calculatorCtaOverflow>2)localErrors.push('Project calculator CTA exceeds viewport by '+Math.ceil(info.calculatorCtaOverflow)+' px');
   if(info.canonical!=='https://creaid-media.de'+route||info.robots!=='noindex,nofollow,noarchive')localErrors.push('SEO metadata mismatch');
   if(info.badImages.length)localErrors.push('Broken images: '+info.badImages.join(', '));
   if(phase4Copy[route]){
