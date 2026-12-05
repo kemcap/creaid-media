@@ -10,20 +10,62 @@ function customerOfferSend(int $status, array $data): never {
     echo customerOfferJson($data);
     exit;
 }
-function customerOfferPackages(): array {
+function customerOfferEuro(int $cents): string {
+    return ($cents % 100 === 0)
+        ? number_format($cents / 100, 0, ',', '.') . ' €'
+        : number_format($cents / 100, 2, ',', '.') . ' €';
+}
+function customerOfferPercent(int $savingCents, int $baselineCents): int {
+    return $baselineCents > 0 ? (int)round($savingCents * 100 / $baselineCents) : 0;
+}
+function customerOfferPackages(array $seoUnitPrices, array $socialPrices): array {
+    $seoCounts = ['Kompakt'=>4,'Plus'=>8,'Premium'=>12];
+    $socialCounts = ['Kompakt'=>8,'Plus'=>16,'Premium'=>24];
     $seoFeatures = ['Themen- und Keyword-Recherche', 'Bildauswahl', 'SEO-/GEO-Aufbereitung', 'Veröffentlichung auf Ihrer Website'];
-    return [
-        'seo' => [
-            'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'39 € pro Artikel','badge'=>'','savingText'=>'','recommended'=>false,'features'=>array_merge(['4 Blogartikel pro Monat'],$seoFeatures)],
-            'Plus' => ['priceCents'=>28000,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'35 € pro Artikel','badge'=>'10 % günstiger','savingText'=>'32 € Ersparnis pro Monat','recommended'=>true,'features'=>array_merge(['8 Blogartikel pro Monat'],$seoFeatures)],
-            'Premium' => ['priceCents'=>36000,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'30 € pro Artikel','badge'=>'23 % günstiger','savingText'=>'108 € Ersparnis pro Monat','recommended'=>false,'features'=>array_merge(['12 Blogartikel pro Monat'],$seoFeatures)]
-        ],
-        'social' => [
-            'Kompakt' => ['priceCents'=>19900,'quantityLabel'=>'4 Posts + 4 Stories pro Monat','unitLabel'=>'Ø 25 € je Inhalt','badge'=>'','savingText'=>'','recommended'=>false,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte']],
-            'Plus' => ['priceCents'=>34900,'quantityLabel'=>'8 Posts + 8 Stories pro Monat','unitLabel'=>'Ø 22 € je Inhalt','badge'=>'12 % günstiger','savingText'=>'49 € Ersparnis pro Monat','recommended'=>true,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte','Reporting']],
-            'Premium' => ['priceCents'=>54900,'quantityLabel'=>'12 Posts + 12 Stories pro Monat','unitLabel'=>'Ø 23 € je Post/Story','badge'=>'8 % günstiger','savingText'=>'48 € Preisvorteil + 2 Reels inklusive','recommended'=>false,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte','Reporting','2 Reels aus bereitgestelltem Material']]
-        ]
-    ];
+    $seo = [];
+    foreach ($seoCounts as $name => $count) {
+        $unit = $seoUnitPrices[$name];
+        $price = $unit * $count;
+        $baseline = $seoUnitPrices['Kompakt'] * $count;
+        $saving = max(0, $baseline - $price);
+        $percent = customerOfferPercent($saving, $baseline);
+        $seo[$name] = [
+            'priceCents'=>$price,
+            'quantityLabel'=>$count . ' Blogartikel pro Monat',
+            'unitLabel'=>customerOfferEuro($unit) . ' pro Artikel',
+            'badge'=>$percent > 0 ? $percent . ' % günstiger' : '',
+            'savingText'=>$saving > 0 ? customerOfferEuro($saving) . ' Ersparnis pro Monat' : '',
+            'recommended'=>$name === 'Plus',
+            'features'=>array_merge([$count . ' Blogartikel pro Monat'], $seoFeatures)
+        ];
+    }
+    $social = [];
+    foreach ($socialCounts as $name => $count) {
+        $price = $socialPrices[$name];
+        $baseline = (int)round($socialPrices['Kompakt'] * $count / $socialCounts['Kompakt']);
+        $saving = max(0, $baseline - $price);
+        $percent = customerOfferPercent($saving, $baseline);
+        $averageEuro = (int)round($price / $count / 100);
+        $savingText = '';
+        if ($saving > 0) {
+            $savingText = $name === 'Premium'
+                ? customerOfferEuro($saving) . ' Preisvorteil + 2 Reels inklusive'
+                : customerOfferEuro($saving) . ' Ersparnis pro Monat';
+        }
+        $features = ['Instagram & Facebook', 'Redaktionsplanung', 'Grafiken und Texte'];
+        if ($name !== 'Kompakt') $features[] = 'Reporting';
+        if ($name === 'Premium') $features[] = '2 Reels aus bereitgestelltem Material';
+        $social[$name] = [
+            'priceCents'=>$price,
+            'quantityLabel'=>($count / 2) . ' Posts + ' . ($count / 2) . ' Stories pro Monat',
+            'unitLabel'=>'Ø ' . $averageEuro . ' € je Inhalt',
+            'badge'=>$percent > 0 ? $percent . ' % günstiger' : '',
+            'savingText'=>$savingText,
+            'recommended'=>$name === 'Plus',
+            'features'=>$features
+        ];
+    }
+    return ['seo'=>$seo,'social'=>$social];
 }
 function customerOfferRead(string $file): ?array {
     if (!is_file($file) || is_link($file)) return null;
@@ -56,14 +98,18 @@ function customerOfferPurgeExpired(string $directory): int {
     return $removed;
 }
 function customerOfferSelfTest(): void {
-    $p = customerOfferPackages();
-    if ($p['seo']['Kompakt']['priceCents'] !== 15600 || $p['seo']['Plus']['priceCents'] !== 28000 || $p['seo']['Premium']['priceCents'] !== 36000) throw new RuntimeException('SEO price snapshot failed.');
-    if ($p['social']['Kompakt']['priceCents'] !== 19900 || $p['social']['Plus']['priceCents'] !== 34900 || $p['social']['Premium']['priceCents'] !== 54900) throw new RuntimeException('Social price snapshot failed.');
+    $p = customerOfferPackages(
+        ['Kompakt'=>1000,'Plus'=>900,'Premium'=>800],
+        ['Kompakt'=>8000,'Plus'=>14000,'Premium'=>18000]
+    );
+    if ($p['seo']['Kompakt']['priceCents'] !== 4000 || $p['seo']['Plus']['priceCents'] !== 7200 || $p['seo']['Premium']['priceCents'] !== 9600) throw new RuntimeException('SEO price calculation failed.');
+    if ($p['social']['Kompakt']['priceCents'] !== 8000 || $p['social']['Plus']['priceCents'] !== 14000 || $p['social']['Premium']['priceCents'] !== 18000) throw new RuntimeException('Social price snapshot failed.');
+    if ($p['seo']['Plus']['badge'] !== '10 % günstiger' || $p['seo']['Premium']['badge'] !== '20 % günstiger') throw new RuntimeException('SEO savings percentage failed.');
+    if ($p['social']['Plus']['savingText'] !== '20 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '60 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
     if ($p['seo']['Plus']['recommended'] !== true || $p['social']['Plus']['recommended'] !== true) throw new RuntimeException('Recommended package flags failed.');
-    if ($p['seo']['Plus']['savingText'] !== '32 € Ersparnis pro Monat' || $p['seo']['Premium']['savingText'] !== '108 € Ersparnis pro Monat') throw new RuntimeException('SEO savings labels failed.');
-    if ($p['social']['Plus']['savingText'] !== '49 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '48 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
     $subtotal = $p['seo']['Plus']['priceCents'] + $p['social']['Plus']['priceCents'];
-    if ((int)round($subtotal * 5 / 100) !== 3145 || $subtotal - 3145 !== 59755) throw new RuntimeException('Combined discount calculation failed.');
+    $combo = (int)round($subtotal * 5 / 100);
+    if ($combo !== 1060 || $subtotal - $combo !== 20140) throw new RuntimeException('Combined discount calculation failed.');
     echo "Customer offer admin self-test passed.\n";
 }
 if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
@@ -128,8 +174,16 @@ if ($action !== '') {
             if (!is_array($input)) customerOfferSend(422, ['error'=>'Ungültige Anfrage.']);
             $displayName = trim((string)($input['displayName'] ?? ''));
             $validDays = $input['validDays'] ?? 30;
+            $setupFeeCents = $input['setupFeeCents'] ?? 0;
+            $seoUnitPrices = $input['seoUnitPrices'] ?? null;
+            $socialPrices = $input['socialPrices'] ?? null;
             if ($displayName === '' || strlen($displayName) > 120) customerOfferSend(422, ['error'=>'Bitte einen gültigen Kundennamen eingeben.']);
             if (!is_int($validDays) || $validDays < 7 || $validDays > 60) customerOfferSend(422, ['error'=>'Die Gültigkeit muss zwischen 7 und 60 Tagen liegen.']);
+            if (!is_int($setupFeeCents) || $setupFeeCents < 0 || $setupFeeCents > 10000000) customerOfferSend(422, ['error'=>'Bitte eine gültige einmalige SEO-Einrichtungsgebühr eingeben.']);
+            foreach (['Kompakt','Plus','Premium'] as $packageName) {
+                if (!is_array($seoUnitPrices) || !is_int($seoUnitPrices[$packageName] ?? null) || $seoUnitPrices[$packageName] < 1 || $seoUnitPrices[$packageName] > 10000000) customerOfferSend(422, ['error'=>'Bitte alle drei SEO-Stückpreise korrekt eingeben.']);
+                if (!is_array($socialPrices) || !is_int($socialPrices[$packageName] ?? null) || $socialPrices[$packageName] < 1 || $socialPrices[$packageName] > 100000000) customerOfferSend(422, ['error'=>'Bitte alle drei Social-Media-Monatspreise korrekt eingeben.']);
+            }
             $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
             $expires = $now->modify('+' . $validDays . ' days');
             $record = [
@@ -138,9 +192,10 @@ if ($action !== '') {
                 'createdAt'=>$now->format(DateTimeInterface::ATOM),
                 'expiresAt'=>$expires->format(DateTimeInterface::ATOM),
                 'comboDiscountPercent'=>5,
+                'setupFeeCents'=>$setupFeeCents,
                 'currency'=>'EUR',
                 'net'=>true,
-                'packages'=>customerOfferPackages()
+                'packages'=>customerOfferPackages($seoUnitPrices, $socialPrices)
             ];
             $token = bin2hex(random_bytes(32));
             $hash = hash('sha256', $token);
@@ -176,7 +231,7 @@ $csrfJson = customerOfferJson($csrf);
 <meta name="robots" content="noindex,nofollow,noarchive"><title>CreAid-Media · Kundenangebotsseiten</title>
 <link rel="stylesheet" href="/assets/fonts.css">
 <style>
-:root{--pink:#fa225b;--ink:#121315;--paper:#f4f2ee;--line:#ded9d5;--muted:#777078;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#202023;font:14px/1.55 Ubuntu,Arial,sans-serif}.top{background:var(--ink);color:#fff;padding:19px max(20px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{font-size:21px;font-weight:800;letter-spacing:-.06em}.brand span{color:var(--pink)}.top a{color:#fff;text-decoration:none;font-size:12px;border-bottom:1px solid #777;padding-bottom:4px}main{width:min(1120px,calc(100% - 36px));margin:42px auto 70px}.kicker{color:#9a1d43;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.intro h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.075em;line-height:.98;margin:10px 0}.intro p{max-width:430px;color:#625b60;line-height:1.7;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.7fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);padding:24px;min-width:0}.panel h2{font-size:20px;letter-spacing:-.04em;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;margin:0 0 18px}.field{display:grid;gap:6px;margin:14px 0;font-weight:700;font-size:12px}.field input,.field select{font:inherit;padding:12px;border:1px solid #d5ced0;background:#fff;border-radius:3px;min-width:0}.field input:focus,.field select:focus{outline:2px solid var(--pink);outline-offset:2px}.button{border:0;background:var(--pink);color:#fff;padding:14px 18px;font:700 12px Ubuntu,Arial,sans-serif;cursor:pointer;min-height:46px}.button:disabled{opacity:.5;cursor:wait}.result{display:none;margin-top:18px;padding:15px;background:#fff0f4;border-left:3px solid var(--pink);overflow-wrap:anywhere}.result.is-visible{display:block}.result a{color:#8e2040;word-break:break-all}.result button{margin-top:10px;border:1px solid #b3284f;background:transparent;color:#8e2040;padding:8px 12px;font-weight:700;cursor:pointer}.status{min-height:20px;margin-top:12px;color:#8e2040;font-size:12px}.list{display:grid;gap:10px}.entry{border:1px solid var(--line);padding:13px;display:grid;gap:6px}.entry strong{font-size:14px}.entry small{color:var(--muted);font-size:11px}.entry button{justify-self:start;background:transparent;border:1px solid #b3284f;color:#8e2040;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}.pill{display:inline-flex;border-radius:100px;background:#fbe7ed;color:#9a1d43;padding:4px 9px;font-size:10px;font-weight:800;justify-self:start}.pill.expired{background:#eee;color:#666}.foot{margin-top:20px;color:#777078;font-size:11px;line-height:1.6}@media(max-width:760px){.intro{display:block}.intro p{margin-top:12px}.layout{grid-template-columns:1fr}main{margin-top:26px}.panel{padding:19px}}
+:root{--pink:#fa225b;--ink:#121315;--paper:#f4f2ee;--line:#ded9d5;--muted:#777078;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#202023;font:14px/1.55 Ubuntu,Arial,sans-serif}.top{background:var(--ink);color:#fff;padding:19px max(20px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{font-size:21px;font-weight:800;letter-spacing:-.06em}.brand span{color:var(--pink)}.top a{color:#fff;text-decoration:none;font-size:12px;border-bottom:1px solid #777;padding-bottom:4px}main{width:min(1120px,calc(100% - 36px));margin:42px auto 70px}.kicker{color:#9a1d43;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.intro h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.075em;line-height:.98;margin:10px 0}.intro p{max-width:430px;color:#625b60;line-height:1.7;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.7fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);padding:24px;min-width:0}.panel h2{font-size:20px;letter-spacing:-.04em;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;margin:0 0 18px}.field{display:grid;gap:6px;margin:14px 0;font-weight:700;font-size:12px}.field input,.field select{font:inherit;padding:12px;border:1px solid #d5ced0;background:#fff;border-radius:3px;min-width:0}.panel h3{font-size:13px;margin:20px 0 4px;color:#8e2040}.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.price-grid .field{margin:8px 0}.field input:focus,.field select:focus{outline:2px solid var(--pink);outline-offset:2px}.button{border:0;background:var(--pink);color:#fff;padding:14px 18px;font:700 12px Ubuntu,Arial,sans-serif;cursor:pointer;min-height:46px}.button:disabled{opacity:.5;cursor:wait}.result{display:none;margin-top:18px;padding:15px;background:#fff0f4;border-left:3px solid var(--pink);overflow-wrap:anywhere}.result.is-visible{display:block}.result a{color:#8e2040;word-break:break-all}.result button{margin-top:10px;border:1px solid #b3284f;background:transparent;color:#8e2040;padding:8px 12px;font-weight:700;cursor:pointer}.status{min-height:20px;margin-top:12px;color:#8e2040;font-size:12px}.list{display:grid;gap:10px}.entry{border:1px solid var(--line);padding:13px;display:grid;gap:6px}.entry strong{font-size:14px}.entry small{color:var(--muted);font-size:11px}.entry button{justify-self:start;background:transparent;border:1px solid #b3284f;color:#8e2040;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}.pill{display:inline-flex;border-radius:100px;background:#fbe7ed;color:#9a1d43;padding:4px 9px;font-size:10px;font-weight:800;justify-self:start}.pill.expired{background:#eee;color:#666}.foot{margin-top:20px;color:#777078;font-size:11px;line-height:1.6}@media(max-width:760px){.intro{display:block}.intro p{margin-top:12px}.layout{grid-template-columns:1fr}main{margin-top:26px}.panel{padding:19px}}@media(max-width:440px){.price-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -184,9 +239,20 @@ $csrfJson = customerOfferJson($csrf);
 <main>
 <div class="intro"><div><div class="kicker">Geschützter Arbeitsbereich</div><h1>Persönliche Angebotslinks.</h1></div><p>Erstellen Sie eine individuell adressierte Angebotsseite mit interaktiver Paketauswahl. Der Link läuft automatisch ab; abgelaufene Angebotsdaten werden täglich bereinigt.</p></div>
 <div class="layout">
-<section class="panel"><h2>Neuen Kundenlink erstellen</h2><p class="muted">Die Pakete und Preisstaffeln sind als geprüfter Angebotsstand hinterlegt. Es wird keine E-Mail automatisch versendet.</p>
-<label class="field">Kunde / Ansprechpartner<input id="displayName" maxlength="120" value="Ismetabi" autocomplete="off"></label>
+<section class="panel"><h2>Neuen Kundenlink erstellen</h2><p class="muted">Kundenname und Preiswerte werden nur im geschützten Angebotsdatensatz auf dem Server gespeichert. SEO: Stückpreis je Artikel. Social Media: monatlicher Paketpreis aus dem Preiskalkulator. Es wird keine E-Mail automatisch versendet.</p>
+<label class="field">Kunde / Ansprechpartner<input id="displayName" maxlength="120" autocomplete="off" placeholder="Kundenname eingeben"></label>
+<h3>SEO & GEO · Preis je Artikel</h3><div class="price-grid">
+<label class="field">Kompakt<input id="seoCompact" type="number" min="0.01" step="0.01" required placeholder="EUR"></label>
+<label class="field">Plus<input id="seoPlus" type="number" min="0.01" step="0.01" required placeholder="EUR"></label>
+<label class="field">Premium<input id="seoPremium" type="number" min="0.01" step="0.01" required placeholder="EUR"></label>
+</div>
+<h3>Social Media · Monatspreis</h3><div class="price-grid">
+<label class="field">Kompakt<input id="socialCompact" type="number" min="0.01" step="0.01" required placeholder="EUR"></label>
+<label class="field">Plus<input id="socialPlus" type="number" min="0.01" step="0.01" required placeholder="EUR"></label>
+<label class="field">Premium<input id="socialPremium" type="number" min="0.01" step="0.01" required placeholder="EUR"></label>
+</div>
 <label class="field">Link gültig für<select id="validDays"><option value="30" selected>30 Tage (empfohlen)</option><option value="14">14 Tage</option><option value="45">45 Tage</option><option value="60">60 Tage</option></select></label>
+<label class="field">SEO-Einrichtungsgebühr einmalig (optional, €)<input id="setupFee" type="number" min="0" max="100000" step="0.01" placeholder="Leer lassen = keine Einrichtungsgebühr"></label>
 <button class="button" id="create">Angebotslink erstellen ↗</button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="result" id="result"><strong>Ihr persönlicher Angebotslink</strong><p><a id="url" href="#" target="_blank" rel="noopener noreferrer"></a></p><small id="expiry"></small><br><button type="button" id="copy">Link kopieren</button></div>
@@ -225,7 +291,11 @@ async function load(){
 $('create').addEventListener('click',async()=>{
   const button=$('create');button.disabled=true;$('status').textContent='Angebotslink wird erstellt …';$('result').classList.remove('is-visible');
   try{
-    const data=await request('create',{displayName:$('displayName').value.trim(),validDays:Number($('validDays').value)});
+    const cents=id=>Math.round(Number($(id).value)*100);
+    const setupFeeCents=Math.round(Math.max(0,Number($('setupFee').value||0))*100);
+    const seoUnitPrices={Kompakt:cents('seoCompact'),Plus:cents('seoPlus'),Premium:cents('seoPremium')};
+    const socialPrices={Kompakt:cents('socialCompact'),Plus:cents('socialPlus'),Premium:cents('socialPremium')};
+    const data=await request('create',{displayName:$('displayName').value.trim(),validDays:Number($('validDays').value),setupFeeCents,seoUnitPrices,socialPrices});
     $('url').href=data.url;$('url').textContent=data.url;$('expiry').textContent='Gültig bis: '+date(data.expiresAt);$('result').classList.add('is-visible');$('status').textContent='Angebotslink erfolgreich erstellt.';await load();
   }catch(e){$('status').textContent=e.message}
   finally{button.disabled=false}
