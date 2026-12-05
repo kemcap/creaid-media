@@ -105,7 +105,7 @@ function customerOfferSelfTest(): void {
     if ($p['seo']['Kompakt']['priceCents'] !== 4000 || $p['seo']['Plus']['priceCents'] !== 7200 || $p['seo']['Premium']['priceCents'] !== 9600) throw new RuntimeException('SEO price calculation failed.');
     if ($p['social']['Kompakt']['priceCents'] !== 8000 || $p['social']['Plus']['priceCents'] !== 14000 || $p['social']['Premium']['priceCents'] !== 18000) throw new RuntimeException('Social price snapshot failed.');
     if ($p['seo']['Plus']['badge'] !== '10 % günstiger' || $p['seo']['Premium']['badge'] !== '20 % günstiger') throw new RuntimeException('SEO savings percentage failed.');
-    if ($p['social']['Plus']['savingText'] !== '2.000 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '6.000 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
+    if ($p['social']['Plus']['savingText'] !== '20 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '60 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
     if ($p['seo']['Plus']['recommended'] !== true || $p['social']['Plus']['recommended'] !== true) throw new RuntimeException('Recommended package flags failed.');
     $subtotal = $p['seo']['Plus']['priceCents'] + $p['social']['Plus']['priceCents'];
     $combo = (int)round($subtotal * 5 / 100);
