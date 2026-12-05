@@ -23,6 +23,17 @@ const items=flatten(catalog),idx=indexOf(items);
 const selected=new Map([[key('base','a'),1],[key('base2','b'),1],[key('extra','x'),3]]);
 const preview=previewQuote(selected,idx,catalog);
 const one=previewQuote(new Map([[key('base','a'),1]]),idx,catalog);
+const recurring={...base,includes:[],priceCents:20000,volumeTier:2};
+const extended={...catalog,discounts:{...catalog.discounts,additional:{volume:[0,2,4],seoSocial:4,halfYear:10,year:20}},services:[
+ ...catalog.services,
+ {id:'seo',name:'SEO',cycle:'Monatlich',advance:true,packages:[recurring]},
+ {id:'social',name:'Social',cycle:'Monatlich',advance:false,packages:[{...recurring,priceCents:10000,volumeTier:1}]}
+]};
+const extIndex=indexOf(flatten(extended));
+const extItems=new Map([...selected,[key('seo','a'),1],[key('social','a'),1]]);
+const half=previewQuote(extItems,extIndex,extended,'halfYear');
+const annual=previewQuote(extItems,extIndex,extended,'year');
+const monthly=previewQuote(extItems,extIndex,extended);
 globalThis.results={
  priceLabels:[
   priceLabel({priceCents:9500,priceMode:'quantity',billingMode:'unit',showPrice:true,quantity:{unit:'Artikel'}}),
@@ -38,7 +49,9 @@ globalThis.results={
  lockedInvalid:validateSelection(new Map([[key('base','a'),1],[key('locked','locked'),3]]),idx),
  defaultLocked:defaultPackageQuantity(items.find(p=>p.id==='locked')),
  totals:quoteTotals({lines:[{cycle:'Einmalig',priceCents:9600,priceMode:'from'},{cycle:'Einmalig',priceCents:null,priceMode:'request'},{cycle:'Monatlich',priceCents:7500,priceMode:'fixed'}],knownSubtotalCents:{Einmalig:9600,Monatlich:7500,Jährlich:0}}),
- preview,one
+ preview,one,monthly,half,annual,halfTotals:quoteTotals(half),
+ canPrepay:canPrepay(extItems,extIndex,extended),
+ unavailablePrepay:canPrepay(extItems,extIndex,{...extended,discounts:null})
 };
 `,ctx);
 const r=JSON.parse(JSON.stringify(ctx.results));
@@ -69,6 +82,18 @@ assert.equal(r.preview.lines.find(x=>x.serviceId==='extra').discountCents,0);
 assert.equal(r.one.packageBooking.rate,0);
 assert.equal(r.one.packageBooking.nextRate,4);
 assert.equal(r.one.discountsApplied,false);
+assert.equal(r.monthly.knownSubtotalCents.Monatlich,35300);
+assert.equal(r.half.knownSubtotalCents.Einmalig,28800);
+assert.equal(r.half.knownSubtotalCents.Monatlich,16900);
+assert.deepEqual(r.half.lines.find(l=>l.serviceId==='seo').discountParts.map(d=>[d.type,d.amountCents]),[
+ ['volume',4800],['seoSocial',4800],['prepayment',11040]
+]);
+assert.equal(r.half.lines.find(l=>l.serviceId==='seo').priceCents,99360);
+assert.equal(r.annual.lines.find(l=>l.serviceId==='seo').priceCents,176640);
+assert.equal(r.half.packageBooking.savingsCents,1200);
+assert.equal(r.halfTotals.find(t=>t.cycle==='Halbjährliche Vorauszahlung')?.label,moneyForTest(99360));
+assert.equal(r.canPrepay,true);
+assert.equal(r.unavailablePrepay,false);
 new vm.Script(code);
 assert.match(page,/noindex,follow/);
 assert.doesNotMatch(page,/innerHTML\s*=/);
@@ -84,4 +109,5 @@ assert.match(page,/PDF erstellen \/ speichern/);
 assert.doesNotMatch(page,/function buildPdf/);
 assert.doesNotMatch(page,/function downloadPdf/);
 assert.match(page,/unitMode\(p\)\)metaParts\.push/);
-console.log('Configurator dependencies, quantities, instant live totals, package booking discount tiers, exclusions, Ubuntu logo print layout and JavaScript syntax passed.');
+console.log('Configurator dependencies, quantities, instant totals, approved discounts, payment intervals, Ubuntu print layout and JavaScript syntax passed.');
+function moneyForTest(cents){return new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);}
