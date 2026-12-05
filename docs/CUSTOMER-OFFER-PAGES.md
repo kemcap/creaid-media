@@ -32,7 +32,7 @@ Die Vorlage speichert Preis-Snapshots beim Erstellen des Links. Änderungen an s
 - Social-Vorteile: Plus 49 € / Monat; Premium 48 € Preisvorteil plus zwei Reels aus bereitgestelltem Material.
 - Zusätzlicher Kombi-Rabatt: 5 % auf die ausgewählten Monatsleistungen, wenn beide Leistungsbereiche aktiviert sind.
 - Plus wird in beiden Leistungsbereichen als Unsere Empfehlung hervorgehoben.
-- Preise sind netto. Die einmalige SEO-Einrichtung ist in diesem Angebotsstand nicht enthalten.
+- Preise sind netto. Eine einmalige SEO-Einrichtungsgebühr kann beim Erstellen des Kundenlinks optional ergänzt werden; sie wird separat und nicht als Teil des monatlichen Kombi-Rabatts ausgewiesen.
 
 ## Betrieb
 
