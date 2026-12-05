@@ -5,9 +5,9 @@ Der Originaltext vom 27.11.2026 konnte in der Git-Historie, den verfügbaren Pro
 | Phase | Prüfstand und offene Punkte |
 | --- | --- |
 | 1–4 · Relaunch, Technik, Keyword-Zuordnung und OnPage | Der zuletzt veröffentlichte Stand umfasst 122 kanonische Seiten und 118 Sitemap-URLs. [CI für den Hauptbranch](https://github.com/kemcap/creaid-media/actions/runs/47540636347) · [IONOS-Veröffentlichung](https://github.com/kemcap/creaid-media/actions/runs/47539843210) |
-| 5 · Journal und Content | 62 Artikel und 20 Archive technisch geprüft. Die visuelle Freigabe und 115 Nutzungsnachweise für Bestandsmedien sind offen. Die öffentliche Vorschau antwortete mit HTTP 403. [Journal-Sichtprüfung](../phase-5/sichtpruefung-2026-12-05.md) |
-| 6 · Bild-SEO, UX und Conversion | Die 34 individuellen Freigabebilder für Social Sharing sind in den Kandidaten integriert. Alle 122 Seiten bestanden den Metadatencheck. Bildvorschauen in den externen Plattformen und die produktiven Conversion-Ereignisse stehen zur Live-Abnahme aus. [Phase 6](../phase-6/bild-ux-conversion.md) |
-| 7 · OffPage, GEO und AEO | Die Markenidentität ist im strukturierten Datenmodell verbunden. Die öffentliche Profilstichprobe ist dokumentiert. Die Backlink- und KI-Sichtbarkeitsdaten erfordern den verknüpften Ubersuggest-Zugang. [Phase 7](../phase-7/offpage-geo-aeo.md) |
+| 5 · Journal und Content | 62 Artikel und 20 Archive technisch geprüft. 141 Ansichten visuell abgeglichen. Der bestätigende CI-Lauf und 115 Nutzungsnachweise für Bestandsmedien sind offen. Die öffentliche Vorschau antwortete mit HTTP 403. [Journal-Sichtprüfung](../phase-5/sichtpruefung-2026-12-05.md) |
+| 6 · Bild-SEO, UX und Conversion | Die 34 individuellen Vorschaubilder für Social Sharing sind in den Kandidaten integriert. Alle 122 Seiten bestanden den Metadatencheck. Bildvorschauen in den externen Plattformen und die produktiven Conversion-Ereignisse stehen zur Live-Abnahme aus. [Phase 6](../phase-6/bild-ux-conversion.md) |
+| 7 · OffPage, GEO und AEO | Die Markenidentität ist im strukturierten Datenmodell verbunden. Die öffentliche Profilstichprobe und die projektbezogene Ubersuggest-Ausgangsmessung liegen vor. [Phase 7](../phase-7/offpage-geo-aeo.md) |
 | 8 · Endabnahme und Automatisierung | Die bestehende Search-Console-Automation meldet jetzt die Gründe für die Prüfwarteschlange und weist fehlende Leistungsdaten in der Zusammenfassung aus. Die Endabnahme folgt nach dem grünen Browserlauf und den dokumentierten Freigaben. |
 
 ## Nachweis aus Search Console
