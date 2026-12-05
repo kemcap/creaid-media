@@ -1,3 +1,5 @@
-# Lokale Vorschau. Die HTML-Seiten liefern noindex, nofollow.
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /intern/
+
+Sitemap: https://creaid-media.de/sitemap.xml

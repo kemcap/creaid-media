@@ -27,6 +27,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'public/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'public/robots.txt': 'robots.txt' });
+  eleventyConfig.addPassthroughCopy({ 'public/sitemap.xml': 'sitemap.xml' });
   if (!releaseReview) {
     eleventyConfig.addPassthroughCopy({ 'docs/CreAid-Media-Style-Guide.html': 'assets/demos/creaid-style-guide.html' });
   }

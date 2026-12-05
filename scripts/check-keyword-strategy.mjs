@@ -50,7 +50,18 @@ for(const row of scoring){
  approx(row.advancedScore,money===null?null:money*row.intentWeight);
  approx(row.businessScore,money===null?null:money*row.intentWeight*row.fit);
 }
-console.log('PASS: '+scoring.length+' keyword records, '+pageMap.length+' route owners, unique editorial focus, all four SEO formulas, intentional gaps and unchanged indexing policy.');
+const pageMeta=read('src/_data/pages.json');
+const ownerByKey=new Map(pageMap.map(page=>[page.pageKey,page]));
+for(const [key,page] of Object.entries(pageMeta)){
+ const owner=ownerByKey.get(key);
+ assert.ok(owner,'Missing SEO ownership for '+key);
+ assert.equal(page.robots,owner.role==='excluded'?'noindex,nofollow,noarchive':'index,follow,max-image-preview:large','Robots policy for '+key);
+}
+assert.equal(readFileSync('public/sitemap.xml','utf8'),sitemap,'Published sitemap must match reviewed candidate');
+assert.equal(readFileSync('dist/sitemap.xml','utf8'),sitemap,'Built sitemap must be available at site root');
+const robotsTxt=readFileSync('public/robots.txt','utf8');
+assert.ok(robotsTxt.includes('User-agent: *')&&robotsTxt.includes('Allow: /')&&robotsTxt.includes('Sitemap: https://creaid-media.de/sitemap.xml'));
+console.log('PASS: '+scoring.length+' keyword records, '+pageMap.length+' route owners, unique editorial focus, all four SEO formulas, intentional gaps and SEO ownership, robots policy and published sitemap.');
 if(process.argv.includes('--export')){
  mkdirSync('seo-phase3-report',{recursive:true});
  const csv=(rows,columns)=>'\uFEFF'+columns.join(';')+'\n'+rows.map(r=>columns.map(k=>'"'+String(r[k]??'').replaceAll('"','""')+'"').join(';')).join('\n')+'\n';
