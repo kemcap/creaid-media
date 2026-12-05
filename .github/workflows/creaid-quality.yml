@@ -305,7 +305,7 @@ jobs:
           if [ "$TIER" = "B" ]; then
             CREAID_QA_TIER=extended node scripts/check-browser.mjs
           elif [ "$TIER" = "C" ]; then
-            CREAID_QA_TIER=full CREAID_QA_BASELINE=http://127.0.0.1:8081 CREAID_QA_EDGE=1 node scripts/check-browser.mjs
+            CREAID_QA_TIER=full CREAID_QA_BASELINE=http://127.0.0.1:8081 CREAID_QA_BASELINE_ROUTES="$RUNNER_TEMP/creaid-baseline/src/_data/routes.json" CREAID_QA_EDGE=1 node scripts/check-browser.mjs
           fi
           if [[ "$FLAGS" == *contact* ]]; then
             node scripts/check-contact-browser.mjs
@@ -390,6 +390,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
           compression-level: 1
+      - name: Upload first screenshots of new canonical routes
+        if: always() && needs.classify.outputs.tier == 'C'
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: creaid-new-route-screenshots
+          path: qa-results/*-new.png
+          if-no-files-found: ignore
+          retention-days: 7
+          compression-level: 6
       - name: Upload visual diffs from failed Tier C audits
         if: failure() && needs.classify.outputs.tier == 'C'
         continue-on-error: true
