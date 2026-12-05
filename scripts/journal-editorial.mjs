@@ -1,7 +1,7 @@
 const headingPattern = /<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/gi;
 const firstParagraph = /^\s*(<p\b[^>]*>([\s\S]*?)<\/p>)/i;
 
-export function editorialArticle(html) {
+export function editorialArticle(html, withClosingLabel = false) {
   const first = html.match(firstParagraph);
   const firstText = first?.[2].replace(/<[^>]*>/g, '') ?? '';
   const meta = /^\s*Lesezeit:/.test(firstText) && /Themen:/.test(firstText) ? first[1] : '';
@@ -19,8 +19,12 @@ export function editorialArticle(html) {
       ids.add(id);
       attributes += ' id="' + id + '"';
     }
-    toc.push({ id, label, level: Number(level) });
-    return '<h' + level + attributes + '>' + content + '</h' + level + '>';
+    const isClosing = withClosingLabel && level === '2' && (
+      label === 'Das Wichtigste auf einen Blick' || label === 'Prüfung vor Druck und Website-Start'
+    );
+    const headingLabel = isClosing ? 'Der springende Punkt' : label;
+    toc.push({ id, label: headingLabel, level: Number(level) });
+    return '<h' + level + attributes + '>' + (isClosing ? headingLabel : content) + '</h' + level + '>';
   });
   return { body, meta, toc };
 }

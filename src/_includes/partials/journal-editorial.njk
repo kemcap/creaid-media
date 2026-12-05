@@ -1,5 +1,5 @@
 {% set layoutInfo = journalEditorial[pageKey] %}
-{% set editorial = sourceHtml | previewArticleLinks | editorialArticle %}
+{% set editorial = sourceHtml | previewArticleLinks | editorialArticle(not isDraft) %}
 <a class="j-skip" href="#hauptinhalt">Zum Inhalt springen</a>
 {% include "partials/header-journal.njk" %}
 <div class="j-readbar" aria-hidden="true"><i></i></div>
