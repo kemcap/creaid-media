@@ -37,7 +37,7 @@ try:
         require("angebot.html" not in root,"Existing offer route; refusing overwrite")
         require("assets" in root and stat.S_ISDIR(s.lstat("assets").st_mode),"Assets directory missing or unsafe")
         logo_dir_created=False
-        if logo_dir not in s.listdir("assets"):
+        if "signatur" not in s.listdir("assets"):
             s.mkdir(logo_dir);logo_dir_created=True
         require(stat.S_ISDIR(s.lstat(logo_dir).st_mode),"Unsafe logo directory")
         old_logo=None
