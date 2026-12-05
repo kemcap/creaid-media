@@ -105,7 +105,7 @@ def prepare_update(state_record,published_record):
     version=now.strftime("%Y%m%d-%H%M%S")+"-"+uuid.uuid4().hex[:16]
     new_catalog["version"]=version
     new_catalog["publishedAt"]=now.isoformat(timespec="seconds").replace("+00:00","Z")
-    updated["revision"]=state_record.get("revision",published_record.get("revision",0))
+    updated["revision"]=published_record.get("revision",0)  # Keep the draft-vs-live indicator accurate.
     updated["active"]=True
     return updated,{"version":version,"packages":package_count(new_catalog),"services":len(new_catalog["services"]),"eligible_services":eligible_services,"rates":rates}
 
