@@ -16,6 +16,16 @@ const full=tier==='full';
 if(!['extended','full'].includes(tier))throw new Error('Unknown CREAID_QA_TIER: '+tier);
 
 const all=Object.keys(routeFiles);
+const referenceManifest=process.env.CREAID_QA_BASELINE_ROUTES;
+const referenceRoutes=full&&reference&&referenceManifest
+  ? new Set(Object.values(JSON.parse(readFileSync(referenceManifest,'utf8'))))
+  : null;
+if(referenceRoutes&&(!referenceRoutes.size||[...referenceRoutes].some(route=>typeof route!=='string'||!route.startsWith('/')))){
+ throw new Error('Invalid reference route inventory');
+}
+const newRoutes=referenceRoutes?all.filter(route=>!referenceRoutes.has(route)):[];
+const removedRoutes=referenceRoutes?[...referenceRoutes].filter(route=>!Object.hasOwn(routeFiles,route)):[];
+const newRouteCaptures=[];
 const representative=['/','/webdesign','/grafikdesign-2','/digitales-marketing','/ki-automatisierung','/leistungen','/online-shop-entwicklung','/webdesign/webdesign-fuer-aerzte','/kontakt','/referenzen','/ueber-uns','/creaid-blog','/google-ads-aber-keine-anfragen','/category/seo','/impressum','/performance-audit-3'].filter(r=>all.includes(r));
 const copyPath=new URL('../docs/seo/phase-4/visual-copy-reference.json',import.meta.url);
 const phase4Copy=existsSync(copyPath)?JSON.parse(readFileSync(copyPath,'utf8')):{};
@@ -154,24 +164,30 @@ async function inspect(page,route,viewport,engine,compare){
   }
   if(compare){
    await readyForScreenshot(page);
-   const actual=await page.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-current.png')});
-   const approvedHash=phase5VisualBaseline[id];
-   if(approvedHash){
-    const actualHash=createHash('sha256').update(actual).digest('hex');
-    if(actualHash!==approvedHash)localErrors.push('Approved Phase 5 visual snapshot mismatch: '+actualHash);
-    else phase5VisualBaselineSeen.add(id);
+   if(referenceRoutes&&!referenceRoutes.has(route)){
+    const screenshot=id+'-new.png';
+    await page.screenshot({animations:'disabled',caret:'hide',path:join(out,screenshot)});
+    newRouteCaptures.push({route,viewport,screenshot});
    }else{
-    const refPage=await page.context().newPage();
-    try{
-     await settle(refPage,reference+route);
-     await updateCopyReference(refPage,route);
-     await readyForScreenshot(refPage);
-     const expected=await refPage.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-baseline.png')});
-     const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
-     const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
-     if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
-     else{rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
-    }finally{await refPage.close();}
+    const actual=await page.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-current.png')});
+    const approvedHash=phase5VisualBaseline[id];
+    if(approvedHash){
+     const actualHash=createHash('sha256').update(actual).digest('hex');
+     if(actualHash!==approvedHash)localErrors.push('Approved Phase 5 visual snapshot mismatch: '+actualHash);
+     else phase5VisualBaselineSeen.add(id);
+    }else{
+     const refPage=await page.context().newPage();
+     try{
+      await settle(refPage,reference+route);
+      await updateCopyReference(refPage,route);
+      await readyForScreenshot(refPage);
+      const expected=await refPage.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-baseline.png')});
+      const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
+      const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
+      if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
+      else{rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
+     }finally{await refPage.close();}
+    }
    }
   }
  }catch(e){localErrors.push(String(e.message||e));}
@@ -406,8 +422,13 @@ if(phase5VisualBaselineEnabled){
  const missing=Object.keys(phase5VisualBaseline).filter(id=>!phase5VisualBaselineSeen.has(id));
  if(missing.length)errors.push({id:'phase5-visual-baseline',issues:missing.map(id=>'Approved screenshot was not checked: '+id)});
 }
-const report={tier,routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size},results};
+const referenceCoverage=referenceRoutes?{sharedRoutes:all.length-newRoutes.length,newRoutes,removedRoutes,newRouteCaptures}:null;
+const report={tier,routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,referenceCoverage,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size},results};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));
-console.log(JSON.stringify({tier,routeCount:all.length,renderings:results.length,errors,visualDifferences:differences},null,2));
+console.log(JSON.stringify({tier,routeCount:all.length,renderings:results.length,errors,visualDifferences:differences,referenceCoverage},null,2));
 assert.equal(errors.length,0,'Browser QA found functional or layout errors');
 assert.equal(differences.length,0,'Visual differences require review; see screenshots');
+if(referenceRoutes){
+ assert.equal(removedRoutes.length,0,'Removed canonical routes require separate review');
+ assert.equal(newRouteCaptures.length,newRoutes.length*sizes.length,'Missing screenshots for new routes');
+}
