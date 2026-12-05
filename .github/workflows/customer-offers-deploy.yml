@@ -16,7 +16,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: customer-offer-deployment
+  group: ionos-preview-deployment
   cancel-in-progress: false
 jobs:
   quality:
