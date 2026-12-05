@@ -128,8 +128,10 @@ if ($action !== '') {
             if (!is_array($input)) customerOfferSend(422, ['error'=>'Ungültige Anfrage.']);
             $displayName = trim((string)($input['displayName'] ?? ''));
             $validDays = $input['validDays'] ?? 30;
+            $setupFeeCents = $input['setupFeeCents'] ?? 0;
             if ($displayName === '' || strlen($displayName) > 120) customerOfferSend(422, ['error'=>'Bitte einen gültigen Kundennamen eingeben.']);
             if (!is_int($validDays) || $validDays < 7 || $validDays > 60) customerOfferSend(422, ['error'=>'Die Gültigkeit muss zwischen 7 und 60 Tagen liegen.']);
+            if (!is_int($setupFeeCents) || $setupFeeCents < 0 || $setupFeeCents > 10000000) customerOfferSend(422, ['error'=>'Bitte eine gültige einmalige SEO-Einrichtungsgebühr eingeben.']);
             $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
             $expires = $now->modify('+' . $validDays . ' days');
             $record = [
@@ -138,6 +140,7 @@ if ($action !== '') {
                 'createdAt'=>$now->format(DateTimeInterface::ATOM),
                 'expiresAt'=>$expires->format(DateTimeInterface::ATOM),
                 'comboDiscountPercent'=>5,
+                'setupFeeCents'=>$setupFeeCents,
                 'currency'=>'EUR',
                 'net'=>true,
                 'packages'=>customerOfferPackages()
@@ -187,6 +190,7 @@ $csrfJson = customerOfferJson($csrf);
 <section class="panel"><h2>Neuen Kundenlink erstellen</h2><p class="muted">Aktueller Preisstand: individuelle SEO-Sonderkonditionen für Ismetabi (39 / 35 / 30 € je Artikel), Social Media gemäß Preiskalkulator. Für andere Kunden bitte zuerst den Preisstand anpassen. Es wird keine E-Mail automatisch versendet.</p>
 <label class="field">Kunde / Ansprechpartner<input id="displayName" maxlength="120" value="Ismetabi" autocomplete="off"></label>
 <label class="field">Link gültig für<select id="validDays"><option value="30" selected>30 Tage (empfohlen)</option><option value="14">14 Tage</option><option value="45">45 Tage</option><option value="60">60 Tage</option></select></label>
+<label class="field">SEO-Einrichtungsgebühr einmalig (optional, €)<input id="setupFee" type="number" min="0" max="100000" step="0.01" placeholder="Leer lassen = keine Einrichtungsgebühr"></label>
 <button class="button" id="create">Angebotslink erstellen ↗</button>
 <div class="status" id="status" role="status" aria-live="polite"></div>
 <div class="result" id="result"><strong>Ihr persönlicher Angebotslink</strong><p><a id="url" href="#" target="_blank" rel="noopener noreferrer"></a></p><small id="expiry"></small><br><button type="button" id="copy">Link kopieren</button></div>
@@ -225,7 +229,8 @@ async function load(){
 $('create').addEventListener('click',async()=>{
   const button=$('create');button.disabled=true;$('status').textContent='Angebotslink wird erstellt …';$('result').classList.remove('is-visible');
   try{
-    const data=await request('create',{displayName:$('displayName').value.trim(),validDays:Number($('validDays').value)});
+    const setupFeeCents=Math.round(Math.max(0,Number($('setupFee').value||0))*100);
+    const data=await request('create',{displayName:$('displayName').value.trim(),validDays:Number($('validDays').value),setupFeeCents});
     $('url').href=data.url;$('url').textContent=data.url;$('expiry').textContent='Gültig bis: '+date(data.expiresAt);$('result').classList.add('is-visible');$('status').textContent='Angebotslink erfolgreich erstellt.';await load();
   }catch(e){$('status').textContent=e.message}
   finally{button.disabled=false}
