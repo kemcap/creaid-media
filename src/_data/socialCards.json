@@ -1,0 +1,138 @@
+{
+  "addon-theme-entwicklung": {
+    "file": "/assets/social/addon-theme-entwicklung.png",
+    "alt": "CreAid-Media · Add-ons & Themes"
+  },
+  "animation": {
+    "file": "/assets/social/animation.png",
+    "alt": "CreAid-Media · Animation & Motion Design"
+  },
+  "b2b-portal-entwicklung": {
+    "file": "/assets/social/b2b-portal-entwicklung.png",
+    "alt": "CreAid-Media · B2B-Portal entwickeln"
+  },
+  "blog": {
+    "file": "/assets/social/creaid-blog.png",
+    "alt": "CreAid-Media · CreAid-Media Journal"
+  },
+  "branding": {
+    "file": "/assets/social/grafikdesign-2.png",
+    "alt": "CreAid-Media · Branding & Grafikdesign"
+  },
+  "cloud-hosting-3": {
+    "file": "/assets/social/cloud-hosting-3.png",
+    "alt": "CreAid-Media · Cloud-Hosting"
+  },
+  "code-ueberpruefung": {
+    "file": "/assets/social/code-ueberpruefung.png",
+    "alt": "CreAid-Media · Code-Überprüfung"
+  },
+  "cs-cart-konfiguration-einrichtung": {
+    "file": "/assets/social/cs-cart-konfiguration-einrichtung.png",
+    "alt": "CreAid-Media · CS-Cart-Einrichtung"
+  },
+  "cs-cart-lizenz-reseller": {
+    "file": "/assets/social/cs-cart-lizenz-reseller.png",
+    "alt": "CreAid-Media · CS-Cart-Lizenzen"
+  },
+  "e-commerce": {
+    "file": "/assets/social/e-commerce.png",
+    "alt": "CreAid-Media · E-Commerce für Unternehmen"
+  },
+  "google-ads-social-media": {
+    "file": "/assets/social/google-ads-social-media.png",
+    "alt": "CreAid-Media · Google Ads & Social Media"
+  },
+  "ki-automatisierung": {
+    "file": "/assets/social/ki-automatisierung.png",
+    "alt": "CreAid-Media · KI & Automatisierung"
+  },
+  "ki-workflows-crm": {
+    "file": "/assets/social/ki-workflows-crm.png",
+    "alt": "CreAid-Media · KI-Workflows & CRM"
+  },
+  "kundenspezifische-entwicklung": {
+    "file": "/assets/social/kundenspezifische-entwicklung.png",
+    "alt": "CreAid-Media · Individuelle Webentwicklung"
+  },
+  "leistungen": {
+    "file": "/assets/social/leistungen.png",
+    "alt": "CreAid-Media · Unsere Leistungen"
+  },
+  "load-testing-3": {
+    "file": "/assets/social/load-testing-3.png",
+    "alt": "CreAid-Media · Lasttests für Websites"
+  },
+  "marketing": {
+    "file": "/assets/social/digitales-marketing.png",
+    "alt": "CreAid-Media · Digitales Marketing"
+  },
+  "marktplatz-entwicklung": {
+    "file": "/assets/social/marktplatz-entwicklung.png",
+    "alt": "CreAid-Media · Marktplatz entwickeln"
+  },
+  "onlineshops-ecommerce": {
+    "file": "/assets/social/online-shop-entwicklung.png",
+    "alt": "CreAid-Media · Onlineshops & E-Commerce"
+  },
+  "performance-audit-3": {
+    "file": "/assets/social/performance-audit-3.png",
+    "alt": "CreAid-Media · Performance-Audit für Websites"
+  },
+  "performance-optimization-3": {
+    "file": "/assets/social/performance-optimization-3.png",
+    "alt": "CreAid-Media · Website-Performance optimieren"
+  },
+  "printdesign-editorial": {
+    "file": "/assets/social/print-design.png",
+    "alt": "CreAid-Media · Printdesign & Editorial"
+  },
+  "referenzen": {
+    "file": "/assets/social/referenzen.png",
+    "alt": "CreAid-Media · Referenzen & Arbeitsproben"
+  },
+  "seo-content-marketing": {
+    "file": "/assets/social/seo-3.png",
+    "alt": "CreAid-Media · SEO & Content-Marketing"
+  },
+  "server-wartung": {
+    "file": "/assets/social/server-wartung.png",
+    "alt": "CreAid-Media · Server-Wartung"
+  },
+  "store-builder-standardlizenzen": {
+    "file": "/assets/social/store-builder-standardlizenzen.png",
+    "alt": "CreAid-Media · Store Builder-Lizenzen"
+  },
+  "systemintegration": {
+    "file": "/assets/social/systemintegration.png",
+    "alt": "CreAid-Media · Systemintegration"
+  },
+  "ueber-uns": {
+    "file": "/assets/social/ueber-uns.png",
+    "alt": "CreAid-Media · Über CreAid-Media"
+  },
+  "ui-ux-entwicklung": {
+    "file": "/assets/social/ui-ux-entwicklung.png",
+    "alt": "CreAid-Media · UI- & UX-Entwicklung"
+  },
+  "upgrades-wartung": {
+    "file": "/assets/social/upgrades-wartung.png",
+    "alt": "CreAid-Media · Website-Wartung & Upgrades"
+  },
+  "webdesign": {
+    "file": "/assets/social/webdesign.png",
+    "alt": "CreAid-Media · Webdesign & Entwicklung"
+  },
+  "webdesign-aerzte": {
+    "file": "/assets/social/webdesign-webdesign-fuer-aerzte.png",
+    "alt": "CreAid-Media · Webdesign für Arztpraxen"
+  },
+  "webdesign-handwerker": {
+    "file": "/assets/social/webdesign-webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen.png",
+    "alt": "CreAid-Media · Webdesign für Handwerker"
+  },
+  "webdesign-immobilienmakler": {
+    "file": "/assets/social/webdesign-fuer-immobilienmakler-moderne-immobilien-websites.png",
+    "alt": "CreAid-Media · Webdesign für Immobilienmakler"
+  }
+}

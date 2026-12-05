@@ -273,6 +273,7 @@ jobs:
         env:
           TIER: ${{needs.classify.outputs.tier}}
           FLAGS: ${{needs.classify.outputs.flags}}
+          CREAID_QA_JOURNAL_REVIEW: ${{ startsWith(github.head_ref || github.ref_name, 'seo/phase-5-') && '1' || '0' }}
         run: |
           set -euo pipefail
           node scripts/preview.mjs > "$RUNNER_TEMP/creaid-preview.log" 2>&1 &
