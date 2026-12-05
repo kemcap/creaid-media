@@ -67,9 +67,9 @@ jobs:
         run: python3 -m pip install --disable-pip-version-check paramiko
       - name: Install and verify customer offer routes
         env:
-          BEFORE: \${{ github.event.before }}
-          SFTP_HOST: \${{ secrets.SFTP_HOST }}
-          SFTP_PORT: \${{ secrets.SFTP_PORT }}
-          SFTP_USERNAME: \${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: \${{ secrets.SFTP_PASSWORD }}
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: python3 .github/scripts/install-customer-offers.py
