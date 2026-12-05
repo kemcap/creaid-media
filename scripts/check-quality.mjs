@@ -34,6 +34,12 @@ for(const [url,html] of htmlByRoute){
   try{return [JSON.parse(value)];}catch{issues.push(url+': invalid JSON-LD');return [];}
  });
  if(meta.isPost&&(!Object.hasOwn(previewDrafts,key)||publishedImports.has(key))){
+  const closings=[...html.matchAll(/<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)].filter(([, , , text])=>
+   /^Der springende Punkt[\s\u2060.]*$/.test(text.replace(/<[^>]*>/g,'').replace(/&#8288;/g,'')));
+  const closingId=closings[0]?.[2].match(/\bid="([^"]+)"/)?.[1];
+  if(closings.length!==1||!closingId||html.split('href="#'+closingId+'"').length<3){
+   issues.push(url+': missing or ambiguous closing section and journal navigation');
+  }
   const posts=schemas.filter(schema=>schema?.['@type']==='BlogPosting');
   const post=posts[0];
   if(posts.length!==1||!post.headline?.trim()||post.description!==meta.description||post.url!==meta.canonical||post.image!==meta.shareImage||post.mainEntityOfPage?.['@id']!==meta.canonical){

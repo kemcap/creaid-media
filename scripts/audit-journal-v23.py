@@ -95,7 +95,7 @@ def inventory(dist,source_root=ROOT):
         if not re.search(r"Lesezeit",metadata,re.I):findings.append("Lesezeit fehlt")
         if not 140<=len(p["description"])<=155:findings.append("Description außerhalb V2.3-Richtwert")
         if len(p["title"])>70:findings.append("Langer SEO-Titel")
-        if k in drafts:findings.append("WordPress-Entwurfsquelle: Freigabe OFFEN")
+        if k in drafts and x.get("status") != "published":findings.append("Unveröffentlichte WordPress-Entwurfsquelle: Freigabe offen")
         if not any(s.get("@type")=="BlogPosting" for s in a.schemas):findings.append("BlogPosting-Schema offen; Status und Autor/Daten prüfen")
         if p["shareImage"]!=ORIGIN+x["image"]:findings.append("ShareImage-Abgleich offen")
         if any(not i["alt"] for i in a.hero):findings.append("Titelbild-Alttext im tatsächlichen HTML prüfen")
