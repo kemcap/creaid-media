@@ -69,9 +69,12 @@ jobs:
           for x,y in zip(a['articles'],b['articles'],strict=True):
               assert x['key']==y['key'] and x['url']==y['url']
               assert x['draftLabelRendered']==y['draftLabelRendered'] and x['source']==y['source']
+              if baseline_index[y['key']].get('status')=='published':
+                  assert len(y['hero'])==1 and y['hero'][0]['alt'].strip(), y['key']
+                  assert not y['missingOrExternalImages'], y['key']
+                  assert y['minimumImageDeficit']==0 and len(y['candidateEIds'])>=3, y['key']
               if y['key'] in new_sources and baseline_index[y['key']].get('status')=='published':
                   assert 'BlogPosting' in y['schemaTypes'] and not y['draftLabelRendered'], y['key']
-                  assert y['minimumImageDeficit']==0 and len(y['candidateEIds'])>=3, y['key']
               else:
                   assert x['schemaTypes']==y['schemaTypes'], y['key']
           archive_plan=json.loads(Path('docs/seo/phase-5/archive-card-plan.json').read_text())

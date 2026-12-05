@@ -36,6 +36,7 @@ if(phase5VisualBaselineEnabled&&!existsSync(phase5VisualBaselinePath))throw new 
 const phase5VisualBaseline=phase5VisualBaselineEnabled?JSON.parse(readFileSync(phase5VisualBaselinePath,'utf8')).screenshots:{};
 if(phase5VisualBaselineEnabled&&Object.keys(phase5VisualBaseline||{}).length===0)throw new Error('Phase 5 visual baseline must contain reviewed captures');
 const phase5VisualBaselineSeen=new Set();
+const phase5VisualBaselineMismatches=[];
 mkdirSync(out,{recursive:true});
 const sizes=[{width:390,height:844},{width:768,height:1024},{width:1440,height:900}];
 const breakpoints=[{width:320,height:568},{width:530,height:700},{width:531,height:700},{width:780,height:900},{width:781,height:900},{width:860,height:900},{width:861,height:900},{width:1080,height:800},{width:1081,height:800},{width:1920,height:1080},{width:933,height:420}];
@@ -171,11 +172,12 @@ async function inspect(page,route,viewport,engine,compare){
    }else{
     const actual=await page.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-current.png')});
     const approvedHash=phase5VisualBaseline[id];
-    if(approvedHash){
-     const actualHash=createHash('sha256').update(actual).digest('hex');
-     if(actualHash!==approvedHash)localErrors.push('Approved Phase 5 visual snapshot mismatch: '+actualHash);
-     else phase5VisualBaselineSeen.add(id);
-    }else{
+    const actualHash=approvedHash&&createHash('sha256').update(actual).digest('hex');
+    if(approvedHash)phase5VisualBaselineSeen.add(id);
+    if(approvedHash&&actualHash!==approvedHash){
+     phase5VisualBaselineMismatches.push({id,expectedHash:approvedHash,actualHash});
+    }
+    if(!approvedHash||actualHash!==approvedHash){
      const refPage=await page.context().newPage();
      try{
       await settle(refPage,reference+route);
@@ -185,7 +187,7 @@ async function inspect(page,route,viewport,engine,compare){
       const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
       const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
       if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
-      else{rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
+      else if(!approvedHash){rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
      }finally{await refPage.close();}
     }
    }
@@ -423,10 +425,11 @@ if(phase5VisualBaselineEnabled){
  if(missing.length)errors.push({id:'phase5-visual-baseline',issues:missing.map(id=>'Approved screenshot was not checked: '+id)});
 }
 const referenceCoverage=referenceRoutes?{sharedRoutes:all.length-newRoutes.length,newRoutes,removedRoutes,newRouteCaptures}:null;
-const report={tier,routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,referenceCoverage,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size},results};
+const report={tier,routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,referenceCoverage,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size-phase5VisualBaselineMismatches.length,mismatches:phase5VisualBaselineMismatches},results};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));
-console.log(JSON.stringify({tier,routeCount:all.length,renderings:results.length,errors,visualDifferences:differences,referenceCoverage},null,2));
+console.log(JSON.stringify({tier,routeCount:all.length,renderings:results.length,errors,visualDifferences:differences,referenceCoverage,approvedVisualSnapshots:report.approvedVisualSnapshots},null,2));
 assert.equal(errors.length,0,'Browser QA found functional or layout errors');
+assert.equal(phase5VisualBaselineMismatches.length,0,'Phase 5 snapshots differ from the approved checksums; see the report and screenshots');
 assert.equal(differences.length,0,'Visual differences require review; see screenshots');
 if(referenceRoutes){
  assert.equal(removedRoutes.length,0,'Removed canonical routes require separate review');
