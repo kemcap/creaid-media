@@ -54,7 +54,8 @@ function renderOffer(array $record): string {
     $json = json_encode([
         'customer' => (string)($record['customer']['displayName'] ?? ''),
         'packages' => $record['packages'],
-        'comboDiscountPercent' => (int)$record['comboDiscountPercent']
+        'comboDiscountPercent' => (int)$record['comboDiscountPercent'],
+        'setupFeeCents' => (int)($record['setupFeeCents'] ?? 0)
     ], JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
     return <<<HTML
 <!doctype html>
@@ -84,7 +85,7 @@ function renderOffer(array $record): string {
 <section class="cm-offer__hero"><div class="cm-offer__shell cm-offer__hero-grid"><div><p class="cm-offer__micro">Ihre Marke / Ihr nächster Schritt</p><h1>Mehr Sichtbarkeit.<em>Mehr Wachstum.</em></h1><p class="cm-offer__lead">Ein persönlicher Vorschlag für Ihren digitalen Markenauftritt – mit professioneller Suchmaschinenoptimierung und kontinuierlicher Social-Media-Betreuung.</p></div><aside class="cm-offer__hero-aside"><small>Persönliches Angebot für</small><strong>{$customer}</strong><small>Dieses Angebot ist gültig bis</small><span>{$expires}</span></aside></div><div class="cm-offer__hero-bottom"><div class="cm-offer__shell"><span>CreAid-Media · Strategie & Umsetzung</span><span>SEO / GEO · Social Media</span></div></div></section>
 <section class="cm-offer__section" id="seo"><div class="cm-offer__shell"><div class="cm-offer__section-head"><div><span class="cm-offer__section-index">01 / Sichtbarkeit & Content</span><h2>SEO & GEO</h2></div><p>Strategisch geplante Blogbeiträge stärken Ihre Auffindbarkeit in Suchmaschinen und KI-gestützten Suchsystemen – Monat für Monat.</p></div><label class="cm-offer__service-toggle"><input type="checkbox" data-service-toggle="seo" checked> SEO & GEO in die Auswahl aufnehmen</label><div class="cm-offer__grid">{$seoCards}</div><p class="cm-offer__fineprint">Die ausgewiesenen SEO-Mengenrabatte werden gegenüber dem Kompakt-Stückpreis von 39 € pro Artikel berechnet.</p><p class="cm-offer__disabled-note">SEO & GEO ist aktuell nicht in Ihrer Auswahl enthalten.</p></div></section>
 <section class="cm-offer__section cm-offer__section--social" id="social"><div class="cm-offer__shell"><div class="cm-offer__section-head"><div><span class="cm-offer__section-index">02 / Markenauftritt & Kommunikation</span><h2>Social Media</h2></div><p>Ein konsistenter Auftritt auf Instagram und Facebook – mit durchdachter Redaktionsplanung, passenden Grafiken und professionellen Texten.</p></div><label class="cm-offer__service-toggle"><input type="checkbox" data-service-toggle="social" checked> Social Media in die Auswahl aufnehmen</label><div class="cm-offer__grid">{$socialCards}</div><p class="cm-offer__fineprint">Social-Media-Preisvorteile werden gegenüber dem durchschnittlichen Stückpreis des Kompakt-Pakets berechnet. Premium enthält zusätzlich zwei Reels aus bereitgestelltem Material.</p><p class="cm-offer__disabled-note">Social Media ist aktuell nicht in Ihrer Auswahl enthalten.</p></div></section>
-<section class="cm-offer__combo"><div class="cm-offer__shell cm-offer__combo-grid"><div><span class="cm-offer__combo-pill">ZUSÄTZLICHER KOMBINATIONSVORTEIL</span><h2>Beides zusammen.<br><span>5 % günstiger.</span></h2><p class="cm-offer__combo-copy">Wenn Sie SEO & GEO und Social Media gemeinsam beauftragen, erhalten Sie zusätzlich 5 % Kombi-Rabatt auf die ausgewählten monatlichen Paketpreise. Der SEO-Mengenrabatt ist bereits in den Paketpreisen berücksichtigt.</p><p class="cm-offer__combo-inactive" id="combo-inactive">Der Kombi-Rabatt wird aktiviert, sobald beide Leistungsbereiche ausgewählt sind.</p></div><div class="cm-offer__summary"><span class="cm-offer__summary-kicker">Ihre persönliche Auswahl</span><div class="cm-offer__summary-row"><span id="seo-summary-label">SEO & GEO · Plus</span><strong id="seo-summary-price">280,00 €</strong></div><div class="cm-offer__summary-row"><span id="social-summary-label">Social Media · Plus</span><strong id="social-summary-price">349,00 €</strong></div><div class="cm-offer__summary-row"><span>Zwischensumme</span><strong id="subtotal">629,00 €</strong></div><div class="cm-offer__summary-row cm-offer__summary-row--discount" id="combo-row"><span>5 % Kombi-Rabatt</span><strong id="combo-saving">−31,45 €</strong></div><div class="cm-offer__summary-total"><small>Ihr monatlicher Gesamtpreis · netto</small><strong id="total">597,55 €</strong></div><p class="cm-offer__summary-note">Alle Preise verstehen sich netto in EUR, gegebenenfalls zuzüglich gesetzlich anfallender Steuern. Die Auswahl ist unverbindlich und dient der gemeinsamen Abstimmung.</p><div class="cm-offer__summary-actions"><a class="cm-offer__cta" id="contact-cta" href="mailto:info@creaid-media.de">Angebot besprechen <span>↗</span></a></div></div></div></section>
+<section class="cm-offer__combo"><div class="cm-offer__shell cm-offer__combo-grid"><div><span class="cm-offer__combo-pill">ZUSÄTZLICHER KOMBINATIONSVORTEIL</span><h2>Beides zusammen.<br><span>5 % günstiger.</span></h2><p class="cm-offer__combo-copy">Wenn Sie SEO & GEO und Social Media gemeinsam beauftragen, erhalten Sie zusätzlich 5 % Kombi-Rabatt auf die ausgewählten monatlichen Paketpreise. Der SEO-Mengenrabatt ist bereits in den Paketpreisen berücksichtigt.</p><p class="cm-offer__combo-inactive" id="combo-inactive">Der Kombi-Rabatt wird aktiviert, sobald beide Leistungsbereiche ausgewählt sind.</p></div><div class="cm-offer__summary"><span class="cm-offer__summary-kicker">Ihre persönliche Auswahl</span><div class="cm-offer__summary-row"><span id="seo-summary-label">SEO & GEO · Plus</span><strong id="seo-summary-price">280,00 €</strong></div><div class="cm-offer__summary-row"><span id="social-summary-label">Social Media · Plus</span><strong id="social-summary-price">349,00 €</strong></div><div class="cm-offer__summary-row"><span>Zwischensumme</span><strong id="subtotal">629,00 €</strong></div><div class="cm-offer__summary-row cm-offer__summary-row--discount" id="combo-row"><span>5 % Kombi-Rabatt</span><strong id="combo-saving">−31,45 €</strong></div><div class="cm-offer__summary-total"><small>Ihr monatlicher Gesamtpreis · netto</small><strong id="total">597,55 €</strong></div><div class="cm-offer__summary-row" id="setup-row" hidden><span>SEO-Einrichtung · einmalig</span><strong id="setup-fee">—</strong></div><p class="cm-offer__summary-note">Alle Preise verstehen sich netto in EUR, gegebenenfalls zuzüglich gesetzlich anfallender Steuern. Eine vereinbarte SEO-Einrichtung wird separat einmalig ausgewiesen. Die Auswahl ist unverbindlich.</p><div class="cm-offer__summary-actions"><a class="cm-offer__cta" id="contact-cta" href="mailto:info@creaid-media.de">Angebot besprechen <span>↗</span></a></div></div></div></section>
 </main>
 <footer class="cm-offer__footer"><div class="cm-offer__shell cm-offer__footer-inner"><span><strong>CreAid-Media</strong> · Erste Hilfe für Ihre Marke</span><span>Dieses Angebot ist persönlich adressiert und nicht öffentlich indexiert.</span><span>Gültig bis {$expires}</span></div></footer>
 <script type="application/json" id="offer-data">{$json}</script>
@@ -122,8 +123,11 @@ function updateOffer(){
   document.getElementById('combo-saving').textContent='−'+money(combo);
   document.getElementById('combo-inactive').style.display=seo&&social?'none':'block';
   document.getElementById('total').textContent=money(total);
+  const setup=Number(data.setupFeeCents||0);
+  document.getElementById('setup-row').hidden=setup<=0;
+  document.getElementById('setup-fee').textContent=setup>0?money(setup):'—';
   const subject='Persönliches Marketingangebot für '+data.customer;
-  const body='Guten Tag,\\n\\nich möchte mein persönliches Marketingangebot besprechen.\\n\\nAuswahl: '+(seo?'SEO & GEO '+selected.seo:'kein SEO-Paket')+' / '+(social?'Social Media '+selected.social:'kein Social-Media-Paket')+'\\nMonatlicher Gesamtpreis netto: '+money(total)+'\\n\\nViele Grüße';
+  const body='Guten Tag,\\n\\nich möchte mein persönliches Marketingangebot besprechen.\\n\\nAuswahl: '+(seo?'SEO & GEO '+selected.seo:'kein SEO-Paket')+' / '+(social?'Social Media '+selected.social:'kein Social-Media-Paket')+'\\nMonatlicher Gesamtpreis netto: '+money(total)+'\\nEinmalige SEO-Einrichtung: '+(setup>0?money(setup):'nicht vereinbart')+'\\n\\nViele Grüße';
   document.getElementById('contact-cta').href='mailto:info@creaid-media.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
 }
 document.querySelectorAll('[data-service]').forEach(button=>button.addEventListener('click',()=>{
@@ -146,6 +150,7 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
         'customer' => ['displayName' => 'Testkunde'],
         'expiresAt' => '2027-01-04T00:00:00+00:00',
         'comboDiscountPercent' => 5,
+        'setupFeeCents' => 14900,
         'packages' => [
             'seo' => [
                 'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'39 € pro Artikel','features'=>['4 Blogartikel pro Monat']],
@@ -160,7 +165,7 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
         ]
     ];
     $html = renderOffer($test);
-    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','280,00 €','349,00 €','noindex,nofollow'] as $needle) {
+    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','280,00 €','349,00 €','14900','noindex,nofollow'] as $needle) {
         if (!str_contains($html, $needle)) throw new RuntimeException('Public offer self-test failed: ' . $needle);
     }
     echo "Customer offer page self-test passed.\n";
