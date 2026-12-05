@@ -8,6 +8,8 @@ import { pathToFileURL } from 'node:url';
 
 const types = new Set(['.css','.js','.mjs','.webp','.avif','.png','.jpg','.jpeg','.gif','.svg','.woff2','.woff','.ico']);
 const compressible = new Set(['.html','.css','.js','.mjs','.svg','.json']);
+// These two deliberately stable URLs are the isolated quick-design deployment surface.
+const QUICK_STABLE_ASSETS = new Set(['/assets/quick-tweaks.css','/assets/quick-tweaks.js']);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const posix = value => value.split(sep).join('/');
 const inside = (parent, child) => { const r=relative(parent,child);return r===''||(!r.startsWith('..'+sep)&&r!=='..'&&!r.startsWith(sep)); };
@@ -46,6 +48,7 @@ export function prepareCandidate({source,output}) {
     if(!m||m[1].split('/').some(part=>part==='..'||part==='.')||!types.has(extname(m[1])))return url;
     const p=resolve(source,'.'+m[1]);
     if(!inside(join(source,'assets'),p)||!existsSync(p)||!lstatSync(p).isFile())throw Error('Missing asset: '+url);
+    if(QUICK_STABLE_ASSETS.has(m[1]))return url; // Keep these assets unversioned for verified direct updates.
     if(!manifest.has(m[1])){
       const bytes=readFileSync(p),sha=digest(bytes),name=hashedName(m[1],sha),dest=resolve(staged,'.'+name);
       if(!inside(join(staged,'assets'),dest))throw Error('Unsafe destination');

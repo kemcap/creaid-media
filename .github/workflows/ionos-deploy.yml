@@ -1,25 +1,84 @@
-name: IONOS - Website hochladen (Vorschau)
+name: IONOS - Website hochladen (Produktion)
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - 'eleventy.config.js'
-      - 'package.json'
-      - 'package-lock.json'
+    inputs:
+      preview_cache:
+        description: "Normaler Upload / Vorschau-Cache aktivieren / deaktivieren"
+        type: choice
+        options: [normal, enabled, disabled]
+        default: normal
+        required: true
+  workflow_call:
+    inputs:
+      quick_assets:
+        description: "Run only validated media and reserved quick-design assets"
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
   group: ionos-preview-deployment
   cancel-in-progress: false
 jobs:
+  route:
+    runs-on: ubuntu-24.04
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || inputs.quick_assets == true)
+    outputs:
+      mode: ${{ steps.classify.outputs.mode }}
+      paths: ${{ steps.classify.outputs.paths }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check quick-deployment routing
+        run: python3 .github/scripts/quick-assets.py test
+      - name: Choose deployment
+        id: classify
+        env:
+          BEFORE: ${{ github.event.before }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+        run: python3 .github/scripts/quick-assets.py route
+      - name: Refuse any non-asset change in the reusable fast path
+        if: inputs.quick_assets == true
+        env:
+          MODE: ${{ steps.classify.outputs.mode }}
+        run: test "$MODE" = "quick"
+  quick-assets:
+    needs: route
+    if: needs.route.outputs.mode == 'quick'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements-deploy.txt
+      - run: python -m pip install --disable-pip-version-check -r .github/requirements-deploy.txt
+      - name: Upload only allowlisted assets and verify public bytes
+        env:
+          QUICK_PATHS: ${{ needs.route.outputs.paths }}
+          CREAID_IONOS_PRODUCTION: '1'
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python .github/scripts/quick-assets.py apply
   deploy:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.IONOS_AUTO_DEPLOY == 'true')
+    needs: route
+    # Main is the approved preview branch; verification must pass before SFTP upload.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.route.outputs.mode == 'full'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    environment: production
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,10 +90,15 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Apply the same image optimization as GitHub Pages
+          cache: pip
+          cache-dependency-path: .github/requirements-deploy.txt
+      - name: Install cached preview dependencies and test uploader
         run: |
-          python -m pip install --disable-pip-version-check Pillow==11.3.0
-          python scripts/optimize-preview-images.py
+          python -m pip install --disable-pip-version-check -r .github/requirements-deploy.txt
+          python -m py_compile .github/scripts/incremental-ionos.py .github/scripts/upload-ionos.py
+          python .github/scripts/test-incremental-ionos.py
+      - name: Apply the same image optimization as GitHub Pages
+        run: python scripts/optimize-preview-images.py
       - name: Check canonical routes
         run: |
           node scripts/preview.mjs > "$RUNNER_TEMP/preview.log" 2>&1 &
@@ -47,16 +111,106 @@ jobs:
           npm run test:routes -- http://127.0.0.1:8080
       - name: Prepare protected preview and Apache routing
         run: node .github/scripts/prepare-ionos.mjs
-      - name: Install SFTP client
+      - name: Prepare isolated candidate to preserve the active preview cache mode
         run: |
-          if ! /usr/bin/python3 -c 'import paramiko'; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends python3-paramiko
-          fi
-      - name: Upload only to dedicated IONOS preview directory
+          node scripts/performance/test-prepare-candidate.mjs
+          node .github/scripts/prepare-preview-cache.mjs
+      - name: Set production index policy and sitemap (IONOS only)
+        run: node .github/scripts/prepare-production-indexing.mjs
+      - name: Verify production index policy and historical routes before upload
+        run: node scripts/check-production-seo.mjs
+      - name: Verify internal link graph before upload
+        run: |
+          node scripts/test-canonical-page-links.mjs
+          python scripts/check-technical-seo.py --output seo-phase2-report/candidate.json
+      - name: Verify rendered OnPage SEO before upload
+        run: |
+          python scripts/check-onpage-seo.py --output seo-phase4-report/candidate.json
+          python scripts/check-onpage-seo.py --dist preview-cache-package/site --output seo-phase4-report/cache-candidate.json
+      - name: Confirm main has the same preview sources
+        run: |
+          git fetch --no-tags origin main
+          git diff --exit-code "$GITHUB_SHA" FETCH_HEAD -- . ':(exclude)dist'
+      - name: Install PHP for the private contact update
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ionos-preview-contact-core]')
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+      - name: Verify the private contact update without delivery
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ionos-preview-contact-core]')
+        run: |
+          php -l backend/contact/core.php
+          php backend/contact/test.php
+          php backend/contact/test-turnstile.php
+          php backend/contact/test-hubspot.php
+          python -m py_compile .github/scripts/update-preview-contact-core.py
+      - name: Validate and activate protected production contact origin
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ionos-live-contact]')
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+      - name: Test and migrate the private production contact configuration
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ionos-live-contact]')
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: /usr/bin/python3 .github/scripts/upload-ionos.py
+        run: |
+          php -l backend/contact/core.php
+          php backend/contact/test.php
+          php backend/contact/test-turnstile.php
+          php backend/contact/test-hubspot.php
+          python .github/scripts/activate-live-contact.py --self-test
+          python .github/scripts/activate-live-contact.py
+      - name: Incremental deployment to dedicated IONOS production directory
+        id: static_preview
+        env:
+          CREAID_IONOS_PRODUCTION: '1'
+          CREAID_PREVIEW_CACHE_MODE: ${{ inputs.preview_cache || 'normal' }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python .github/scripts/upload-ionos.py
+      - name: Verify deployed production index policy and historical routes
+        run: node scripts/check-production-seo.mjs --live
+      - name: Verify live internal link graph
+        run: python scripts/check-technical-seo.py --live --output seo-phase2-report/live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-phase2-production-report
+          path: seo-phase2-report/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Verify deployed OnPage SEO
+        run: python scripts/check-onpage-seo.py --live --output seo-phase4-report/live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seo-phase4-production-report
+          path: seo-phase4-report/
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Update the private contact core on IONOS preview
+        if: github.event_name == 'push' && contains(github.event.head_commit.message, '[ionos-preview-contact-core]')
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python .github/scripts/update-preview-contact-core.py
+      - name: Activate and verify cache on IONOS preview
+        if: ${{ false }}
+        env:
+          CREAID_PREVIEW_CACHE_MODE: enabled
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python .github/scripts/upload-ionos.py

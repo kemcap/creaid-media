@@ -31,12 +31,13 @@ def main():
     manifest=json.loads(Path("ionos-deploy-manifest.json").read_text())
     pages=set(manifest["pages"])
     require("index.html" in pages and all(re.fullmatch(r"[a-z0-9-]+\.html",p) for p in pages),"Invalid page manifest.")
+    require(b'data-sitekey="0x4AAAAAAGUfI4b2efonPTdb"' in (dist/"kontakt.html").read_bytes() and b"turnstile_token" in (dist/"assets/agency-pages.js").read_bytes(),"Build would remove Turnstile.")
     top=pages|{"robots.txt","assets"}
     files=[]
     for p in (dist/"assets").rglob("*"):
         require(not p.is_symlink(),"Local symlink refused.")
         if p.is_dir():continue
-        require(p.is_file() and p.suffix.lower() in u.ASSET_SUFFIXES,"Unexpected asset.")
+        require(p.is_file() and u.allowed_asset(p.relative_to(dist)),"Unexpected asset.")
         files.append(p)
     files.extend(dist/name for name in sorted(pages|{"robots.txt",".htaccess"}))
     for p in files:require(p.is_file() and not p.is_symlink(),"Missing local file.")
@@ -49,8 +50,7 @@ def main():
         client.connect(host,port=22,username=user,password=password,look_for_keys=False,allow_agent=False,timeout=20,banner_timeout=20,auth_timeout=20)
         with client.open_sftp() as s:
             s.get_channel().settimeout(120)
-            root=s.normalize(".")
-            require(root=="/" or root.rstrip("/").endswith("/creaid-v11"),"Wrong SFTP directory.")
+            u.enter_preview(s)
             initial={a.filename:a for a in s.listdir_attr(".")}
             require(not any(n in initial for n in ("wp-admin","wp-content","wp-includes","wp-config.php")),"WordPress detected. No changes.")
             require(u.OWNER_FILE in initial and stat.S_ISREG(initial[u.OWNER_FILE].st_mode),"Existing preview ownership marker required.")
@@ -59,8 +59,23 @@ def main():
             old=[]
             for name,a in initial.items():
                 if name in (u.OWNER_FILE,".htaccess"):continue
+                if name==".creaid-deploy-state.json":
+                    require(stat.S_ISREG(a.st_mode),"Unsafe deployment state.")
+                    old.append(name)
+                    continue
+                # Contact endpoint has its own restricted deployment lifecycle.
+                if name=="api":
+                    require(stat.S_ISDIR(a.st_mode),"Unsafe contact API directory.")
+                    api_entries=s.listdir_attr("api")
+                    require(len(api_entries)==1 and api_entries[0].filename=="contact.php" and stat.S_ISREG(api_entries[0].st_mode),"Unknown API files; stop.")
+                    continue
                 if re.fullmatch(r"\.creaid-(?:stage|backup)-[a-f0-9]{32}",name) and stat.S_ISDIR(a.st_mode):
                     with s.open(name+"/.htaccess","rb") as f:require(f.read(len(DENY)+1)==DENY,"Unprotected prior backup. Stop.")
+                    continue
+                if re.fullmatch(r"\.creaid-upload-[a-f0-9]{32}",name):
+                    require(stat.S_ISREG(a.st_mode),"Unsafe interrupted root upload.")
+                    print("Recognized interrupted root upload; will quarantine: "+name,flush=True)
+                    old.append(name)
                     continue
                 require(name in top or re.fullmatch(r"[a-z0-9-]+\.html",name),"Unknown root file; refusing to touch: "+name)
                 require(stat.S_ISDIR(a.st_mode) if name=="assets" else stat.S_ISREG(a.st_mode),"Unsafe existing path: "+name)
@@ -70,13 +85,18 @@ def main():
                     require(a.filename not in (".","..") and "/" not in a.filename,"Unsafe asset entry.")
                     p=path+"/"+a.filename
                     if stat.S_ISDIR(a.st_mode):audit_assets(p)
-                    else:require(stat.S_ISREG(a.st_mode) and Path(a.filename).suffix.lower() in u.ASSET_SUFFIXES,"Unrecognized existing asset: "+p)
+                    elif stat.S_ISREG(a.st_mode) and re.fullmatch(r"\.creaid-upload-[a-f0-9]{32}",a.filename):
+                        # Interrupted atomic uploads leave this exact generated filename.
+                        # Keep it in the old assets tree, which is moved to the denied backup.
+                        print("Recognized interrupted upload; will quarantine: "+p,flush=True)
+                    else:require(stat.S_ISREG(a.st_mode) and u.allowed_asset(p),"Unrecognized existing asset: "+p)
             if "assets" in old:audit_assets("assets")
             # Both private folders are protected before any files enter them.
             for d in (stage,backup):
                 s.mkdir(d)
                 with s.open(d+"/.htaccess","wb") as f:f.write(DENY)
             with s.open(".htaccess","rb") as f:old_config=f.read()
+            require(b"BEGIN CREAID PERFORMANCE ENGINE" not in old_config and b"BEGIN CREAID PREVIEW HOST CACHE" not in old_config,"Active cache policy; clean release refused.")
             with s.open(backup+"/previous-root-config","wb") as f:f.write(old_config)
             dirs={stage}
             def ensure_dir(p):

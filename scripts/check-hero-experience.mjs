@@ -188,8 +188,12 @@ for(const [key,p] of Object.entries(pageMeta)){
   if(p.isPost){
     assert.ok(postIndex.some(x=>x.slug===key));
     if(Object.hasOwn(previewDrafts,key)){
-      assert.ok(html.includes('WORDPRESS-ENTWURF')&&html.includes('<h2'));
-      assert.equal(p.structuredData,undefined);
+      // Source-import provenance is not publication status. Follow the explicitly
+      // approved status in postsIndex, as the journal template already does.
+      const published=postIndex.find(entry=>entry.slug===key)?.status==='published';
+      assert.ok(html.includes('<h2'),key+' missing editorial headings');
+      assert.equal(html.includes('WORDPRESS-ENTWURF'),!published,key+' draft label differs from publication status');
+      assert.equal(p.structuredData,undefined); // Existing imported-source schema policy remains unchanged.
     }else assert.equal(JSON.parse(p.structuredData)['@type'],'BlogPosting');
   }
 }
@@ -199,9 +203,17 @@ console.log('PASS: Phase 3 content scope on 12 services, all journal cards, uniq
 const privacy=load('dist/datenschutz.html'), imprint=load('dist/impressum.html'), cookies=load('dist/cookie-einstellungen.html'), legalJs=load('dist/assets/legal-pages.js');
 assert.ok(!privacy.includes('{placeholder('),'Unrendered legal placeholders');
 assert.ok(privacy.includes('GitHub Pages')&&privacy.includes('GitHub-Datenschutzerklärung'));
-assert.ok(privacy.includes('keine neue Cookie-Präferenz')&&privacy.includes('direkte HubSpot-Übermittlung ist nicht eingerichtet'));
-assert.ok(imprint.includes('ENTWURF')&&imprint.includes('amtliche Geschäftsanschrift'));
-assert.ok(!cookies.includes('id="lSaveConsent"')&&!legalJs.includes('localStorage.setItem'));
+assert.ok(privacy.includes('Die Datenschutzauswahl wird lokal für höchstens 180 Tage gespeichert')&&privacy.includes('direkte HubSpot-Übermittlung ist nicht eingerichtet'));
+assert.ok(imprint.includes('ENTWURF')&&imprint.includes('Geschäftsanschrift laut türkischer Steuerbescheinigung')&&imprint.includes('Muratpaşa / Antalya'));
+const company=JSON.parse(load('src/_data/site.json'));
+for(const [name,html] of [['impressum',imprint],['datenschutz',privacy],['kontakt',contact]]){
+ for(const line of company.contact.addressLines)assert.ok(html.includes(line),name+' missing registered address: '+line);
+ assert.ok(html.includes(company.business.owner),name+' missing legal owner');
+ assert.ok(!html.includes('Yeniköy Mahallesi'),name+' contains old contact address');
+}
+for(const name of files)assert.ok(!load('dist/'+name).includes('Yeniköy Mahallesi, 71. Sokak No: 19'),name+' contains outdated address');
+assert.ok(imprint.includes(company.business.taxNumber)&&imprint.includes(company.business.taxOffice)&&imprint.includes(company.business.startDate),'Incomplete tax details');
+assert.ok(cookies.includes('data-creaid-consent-open')&&cookies.includes('data-creaid-consent-status')&&!legalJs.includes('localStorage.setItem'));
 assert.ok(legalJs.includes("localStorage.removeItem('creaid-prototype-consent-v1')"));
 for(const name of files){
  const html=load('dist/'+name);
@@ -213,7 +225,7 @@ for(const name of files){
   if(/\brel=["'](?:stylesheet|preload|preconnect|prefetch|dns-prefetch)["']/i.test(match[0]))assert.ok(!/\bhref=["'](?:https?:)?\/\//i.test(match[0]),'Unexpected external link resource '+name);
  }
 }
-console.log('PASS: Phase 4 legal draft integrity, no automatic external HTML resources and no new preference storage.');
+console.log('PASS: Phase 4 legal draft integrity, no automatic external HTML resources and consent controls and no automatic external HTML resources.');
 
 // Phase 5: original sitemap coverage, no accidental URL loss.
 const legacyCoverage=JSON.parse(load('src/_data/legacySitemapCoverage.json'));
@@ -228,7 +240,7 @@ console.log('PASS: 87 original sitemap URLs mapped, 99 content pages, 20 archive
 // Phase 6: full page-specific semantic outline, rendered in HTML before JS.
 const headingPlan=JSON.parse(load('src/_data/headingPlan.json'));
 assert.equal(Object.keys(headingPlan).length,99);
-const decode=t=>t.replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+const decode=t=>t.replace(/(?:&#8288;|\u2060)?<span class="cm-heading-dot" aria-hidden="true">(\.?)<\/span>/g,'$1').replace(/<[^>]*>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
 const uniqueH1=new Set();
 for(const [key,plan] of Object.entries(headingPlan)){
  const html=load('dist/'+key+'.html'),main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/)?.[0];

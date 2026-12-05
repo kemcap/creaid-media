@@ -1,0 +1,42 @@
+name: SEO phase 1 release QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run verify
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow==11.3.0
+      - run: python scripts/optimize-preview-images.py
+      - run: node .github/scripts/prepare-ionos.mjs
+      - run: node .github/scripts/prepare-preview-cache.mjs
+      - run: node .github/scripts/prepare-production-indexing.mjs
+      - run: node scripts/check-production-seo.mjs
+      - name: Test actual production host rules on isolated Apache HTTP and TLS
+        run: |
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          python scripts/test-production-hosts.py
+  live-baseline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/check-production-seo.mjs --baseline

@@ -1,0 +1,16 @@
+name: Homepage scroll easing unit QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  easing:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/assets/home-motion-v5.js
+      - run: node --check public/assets/adaptive-scroll.js
+      - run: node scripts/check-home-scroll-easing.mjs

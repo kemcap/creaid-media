@@ -38,22 +38,22 @@
   "footerServices": [
     {
       "label": "Webdesign und Entwicklung",
-      "href": "/leistungen/webdesign",
+      "href": "/webdesign",
       "pageKey": "webdesign"
     },
     {
       "label": "Digitales Marketing",
-      "href": "/leistungen/marketing",
+      "href": "/digitales-marketing",
       "pageKey": "marketing"
     },
     {
       "label": "Branding und Grafikdesign",
-      "href": "/leistungen/branding",
+      "href": "/grafikdesign-2",
       "pageKey": "branding"
     },
     {
       "label": "KI und Automatisierung",
-      "href": "/leistungen/ki-automatisierung",
+      "href": "/ki-automatisierung",
       "pageKey": "ki-automatisierung"
     },
     {
@@ -62,18 +62,20 @@
     }
   ],
   "contact": {
-    "phoneDisplay": "+49 1567 8451152",
-    "phoneHref": "+4915678451152",
+    "phoneDisplay": "+49 221 292 560 11",
+    "phoneHref": "+4922129256011",
     "email": "info@creaid-media.de",
+    "whatsappUrl": "https://wa.me/4915678451152",
     "addressLines": [
-      "Yeniköy Mahallesi, 71. Sokak No: 19",
-      "07190 Döşemealtı / Antalya",
-      "Türkei"
+      "Çağlayan Mah. 2043 Sk.",
+      "Doruk Apt. No: 1, İç Kapı No: 6",
+      "Muratpaşa / Antalya",
+      "Türkiye"
     ]
   },
   "social": {
-    "facebook": "",
-    "instagram": "",
+    "facebook": "https://www.facebook.com/p/CreAid-Media-61585200856940/",
+    "instagram": "https://www.instagram.com/creaid.media/",
     "linkedin": "https://www.linkedin.com/company/creaid-media"
   },
   "legal": {
@@ -126,5 +128,17 @@
       "href": "/webdesign-fuer-immobilienmakler-moderne-immobilien-websites",
       "pageKey": "webdesign-immobilienmakler"
     }
-  ]
+  ],
+  "business": {
+    "contractName": "Kemal Çapacı – CreAid-Media",
+    "owner": "Kemal Çapacı",
+    "legalForm": "Einzelunternehmen (Şahıs Şirketi)",
+    "taxNumber": "2290804297",
+    "taxOffice": "Kalekapı Vergi Dairesi, Antalya",
+    "nace": "621000",
+    "activity": "Computerprogrammierung, Webentwicklung und kundenspezifische Softwareentwicklung einschließlich Desktop- und mobiler Anwendungen",
+    "startDate": "01.12.2025",
+    "location": "Muratpaşa / Antalya",
+    "country": "Türkiye"
+  }
 }

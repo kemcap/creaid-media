@@ -1,16 +1,23 @@
 import assert from 'node:assert/strict';
-import {mkdirSync,writeFileSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {chromium,firefox,webkit} from 'playwright';
 import pixelmatch from 'pixelmatch';
 import {PNG} from 'pngjs';
 import {routeFiles} from './routes.mjs';
+import {checkHomeApproach} from './check-home-approach-browser.mjs';
 
 const base=process.env.CREAID_QA_URL||'http://127.0.0.1:8080';
 const reference=process.env.CREAID_QA_BASELINE||'';
 const out=process.env.CREAID_QA_OUTPUT||'qa-results';
+const tier=process.env.CREAID_QA_TIER||'full';
+const full=tier==='full';
+if(!['extended','full'].includes(tier))throw new Error('Unknown CREAID_QA_TIER: '+tier);
+
 const all=Object.keys(routeFiles);
 const representative=['/','/webdesign','/grafikdesign-2','/digitales-marketing','/ki-automatisierung','/leistungen','/online-shop-entwicklung','/webdesign/webdesign-fuer-aerzte','/kontakt','/referenzen','/ueber-uns','/creaid-blog','/google-ads-aber-keine-anfragen','/category/seo','/impressum','/performance-audit-3'].filter(r=>all.includes(r));
+const copyPath=new URL('../docs/seo/phase-4/visual-copy-reference.json',import.meta.url);
+const phase4Copy=existsSync(copyPath)?JSON.parse(readFileSync(copyPath,'utf8')):{};
 const errors=[],results=[],differences=[];
 mkdirSync(out,{recursive:true});
 const sizes=[{width:390,height:844},{width:768,height:1024},{width:1440,height:900}];
@@ -35,6 +42,74 @@ async function readyForScreenshot(page){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
  });
 }
+// Replay reviewed copy edits in the older reference so the whole layout is still compared.
+async function updateCopyReference(page,route){
+ // Only replay explicitly enumerated, exact old/new paragraphs. No masks,
+ // skipped routes, changed pixel threshold, or candidate-derived reference.
+ if(phase4Copy[route]){
+  await page.evaluate(entries=>{
+   for(const {selector,before,after} of entries){
+    const nodes=document.querySelectorAll(selector);
+    if(nodes.length!==1)throw Error('Unexpected reference selector '+selector);
+    const p=nodes[0];
+    if(p.childElementCount!==0)throw Error('Reference paragraph contains markup '+selector);
+    if(p.textContent===before)p.textContent=after;
+    else if(p.textContent!==after)throw Error('Unexpected reference copy '+selector);
+   }
+  },phase4Copy[route]);
+ }
+ if(route==='/cookie-einstellungen'){
+  await page.evaluate(()=>{
+   if(!document.getElementById('lResetConsent'))return;
+   document.querySelector('.l-hero-bottom p').textContent='Sie entscheiden über die optionale Statistik. Ihre Auswahl können Sie jederzeit ändern oder widerrufen.';
+   document.querySelector('#status .l-intro').textContent='In der Vorschau wird die Auswahl nur lokal getestet. Google Analytics ist ausschließlich für die Hauptdomain und nach Einwilligung vorgesehen.';
+   const [necessary,analytics]=document.querySelectorAll('#status .l-status-list > div');
+   necessary.querySelector('p').textContent='Die Auswahl für Statistik wird lokal für höchstens 180 Tage gespeichert.';
+   analytics.querySelector('p').textContent='Google Analytics wird auf der Hauptdomain nur mit Ihrer Statistik-Einwilligung geladen. Auf der Vorschau werden keine Google-Tags geladen.';
+   analytics.querySelector('.l-status').textContent='EINWILLIGUNGSABHÄNGIG';
+  });
+ }
+ if(route==='/wann-lohnt-sich-seo'){
+  await page.evaluate(()=>{
+   const meta=document.querySelector('.j-editorial-meta p');
+   if(meta?.textContent==='Lesezeit: ca. 6 Min.'){
+    meta.classList.add('creaid-editorial-v21-meta');
+    const label=document.createElement('strong');label.textContent='Themen:';
+    meta.append(' | ',label,' Lokale Suche, Handwerk, Google Ads, SEO-Budget');
+   }
+   const corrections=new Map([
+    ['wann lohnt sich seo für handwerksbetriebe?','Wann lohnt sich SEO für Handwerksbetriebe?'],
+    ['woran sie erkennen, ob sich seo für ihren betrieb rechnet','Woran Sie erkennen, ob sich SEO für Ihren Betrieb rechnet'],
+    ["wann sich seo eher nicht lohnt","Wann sich SEO eher nicht lohnt"],
+    ["was SEO im Handwerk wirklich bringt","Was SEO im Handwerk wirklich bringt"],
+    ["was vor SEO stimmen muss","Was vor SEO stimmen muss"],
+    ["häufige fragen","Häufige Fragen"],
+    ["wie lange dauert es, bis seo sich lohnt?","Wie lange dauert es, bis SEO sich lohnt?"],
+    ["lohnt sich seo auch ohne großen marketingetat?","Lohnt sich SEO auch ohne großen Marketingetat?"],
+    ["seo oder google ads – was ist besser?","SEO oder Google Ads – was ist besser?"],
+    ["das wichtigste auf einen blick","Das Wichtigste auf einen Blick"],
+   ]);
+   for(const node of document.querySelectorAll('.j-prose h2,.j-prose h3,.j-toc a,.j-toc-mobile a')){
+    const updated=corrections.get(node.textContent.trim());
+    if(updated)node.textContent=updated;
+   }
+  });
+ }
+ if(route==='/webdesign-agentur-fuer-handwerker'){
+  await page.evaluate(()=>{
+   const heading=document.getElementById('beitrag-als-podcast-anhoren');
+   if(heading?.textContent!=='Beitrag als Podcast anhören:')return;
+   const previous=heading.previousElementSibling;
+   if(previous?.textContent.trim()==='🕐 Lesezeit: ca. 7 Min.')previous.remove();
+   heading.textContent='Wie Kunden heute Handwerksbetriebe finden';
+   for(const link of document.querySelectorAll('a[href="#beitrag-als-podcast-anhoren"]')){
+    for(const child of link.childNodes){
+     if(child.nodeType===Node.TEXT_NODE&&child.textContent.trim()==='Beitrag als Podcast anhören:')child.textContent=heading.textContent;
+    }
+   }
+  });
+ }
+}
 async function inspect(page,route,viewport,engine,compare){
  const localErrors=[];
  const onError=e=>localErrors.push('JS: '+e.message);
@@ -49,7 +124,7 @@ async function inspect(page,route,viewport,engine,compare){
     const h=document.querySelector('main h1');const nav=performance.getEntriesByType('navigation')[0];
     const r=performance.getEntriesByType('resource');
     return {h1:document.querySelectorAll('h1').length,header:document.querySelectorAll('#cm-global-header').length,footer:document.querySelectorAll('#cm-global-footer').length,h1Visible:!!h&&h.getBoundingClientRect().height>0&&getComputedStyle(h).visibility!=='hidden'&&getComputedStyle(h).display!=='none',
-      width:document.documentElement.scrollWidth,viewport:innerWidth,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,
+      width:document.documentElement.scrollWidth,viewport:innerWidth,calculatorCtaOverflow:(()=>{const a=document.querySelector('.cm-pricing__calculator-link');if(!a)return 0;const r=a.getBoundingClientRect();return Math.max(0,-r.left,r.right-innerWidth);})(),canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,
       badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.currentSrc||i.src),
       transferBytes:r.reduce((n,e)=>n+(e.transferSize||0),0),decodedBytes:r.reduce((n,e)=>n+(e.decodedBodySize||0),0),resources:r.length,
       domContentLoadedMs:nav?.domContentLoadedEventEnd,loadMs:nav?.loadEventEnd,
@@ -58,34 +133,112 @@ async function inspect(page,route,viewport,engine,compare){
   results.push({id,route,engine,viewport,...info});
   if(info.h1!==1||info.header!==1||info.footer!==1||!info.h1Visible)localErrors.push('Invalid shared shell or H1');
   if(info.width>info.viewport+2)localErrors.push('Horizontal overflow '+(info.width-info.viewport)+' px');
+  if(info.calculatorCtaOverflow>2)localErrors.push('Project calculator CTA exceeds viewport by '+Math.ceil(info.calculatorCtaOverflow)+' px');
   if(info.canonical!=='https://creaid-media.de'+route||info.robots!=='noindex,nofollow,noarchive')localErrors.push('SEO metadata mismatch');
   if(info.badImages.length)localErrors.push('Broken images: '+info.badImages.join(', '));
+  if(phase4Copy[route]){
+   const copyCheck=await page.evaluate(entries=>entries.map(({selector,after})=>{
+    const nodes=document.querySelectorAll(selector),p=nodes[0];
+    if(nodes.length!==1||p.textContent!==after||p.childElementCount!==0)return 'Unexpected candidate copy '+selector;
+    if(p.scrollWidth>p.clientWidth+2||p.scrollHeight>p.clientHeight+2)return 'Clipped or overflowing copy '+selector;
+    return null;
+   }).filter(Boolean),phase4Copy[route]);
+   localErrors.push(...copyCheck);
+  }
   if(compare){
    await readyForScreenshot(page);
    const actual=await page.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-current.png')});
    const refPage=await page.context().newPage();
    try{
     await settle(refPage,reference+route);
+    await updateCopyReference(refPage,route);
     await readyForScreenshot(refPage);
     const expected=await refPage.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-baseline.png')});
     const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
     const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
     if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
+    else{rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
    }finally{await refPage.close();}
   }
  }catch(e){localErrors.push(String(e.message||e));}
  finally{page.off('pageerror',onError);page.off('response',onResponse);page.off('requestfailed',onRequestFailed);page.off('request',onRequest);}
  if(localErrors.length)errors.push({id,issues:[...new Set(localErrors)]});
 }
+async function seedConsent(context){
+ await context.addInitScript(()=>{try{if(!localStorage.getItem('creaid-consent-v1'))localStorage.setItem('creaid-consent-v1',JSON.stringify({version:1,analytics:false,time:Date.now()}));}catch{}});
+}
+async function consentTests(browser){
+ const context=await browser.newContext({viewport:{width:390,height:844}});
+ const page=await context.newPage();const external=[];
+ await context.route('**/*',async route=>{if(/google-analytics|googletagmanager|doubleclick/.test(route.request().url())){external.push(route.request().url());await route.abort();}else await route.continue();});
+ try{
+  await settle(page,base+'/');const panel=page.locator('#creaid-consent-host #panel');
+  await panel.waitFor({state:'visible'});
+  await panel.getByRole('button',{name:'Akzeptieren und weiter'}).click();await panel.waitFor({state:'hidden'});
+  assert.deepEqual(await page.evaluate(()=>window.CreAidTracking.getConsent()),{analytics:true,decided:true,live:false});
+  await page.reload();await panel.waitFor({state:'hidden'});
+  await settle(page,base+'/cookie-einstellungen');await page.locator('[data-creaid-consent-open]').click();
+  await panel.getByRole('button',{name:'Nur notwendige',exact:true}).click();await panel.waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(()=>window.CreAidTracking.getConsent().analytics),false);
+  assert.equal(external.length,0,'Preview must never contact Google tracking services');
+ }catch(e){errors.push({id:'consent',issues:[String(e.message||e)]});}finally{await context.close();}
+}
 async function interactionTests(browser){
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await seedConsent(context);
  const p=await context.newPage();
  try{
   await settle(p,base+'/');
-  const toggle=p.locator('#cm-menu-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await p.evaluate(()=>document.activeElement.id),'cm-menu-toggle');
+  for(const width of [320,390,1440]){
+   await p.setViewportSize({width,height:844});
+   await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   const strip=p.locator('#cm-contactbar');
+   assert.equal(await strip.locator('a').count(),6,'Six direct contact links required');
+   const initial=await strip.boundingBox();
+   assert.ok(initial && initial.height>=28 && initial.height<=36 && initial.y>=-1,'Slim contact strip at page top');
+   assert.ok(await strip.evaluate(e=>[...e.querySelectorAll('a')].every(a=>{const r=a.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})),'Contact links overflow');
+   assert.ok(await strip.evaluate(e=>{const a=[...e.querySelectorAll('a')];return a[0].href.includes('linkedin')&&a[1].href==='https://www.instagram.com/creaid.media/'&&a[2].href==='https://www.facebook.com/p/CreAid-Media-61585200856940/'&&a[3].href.startsWith('mailto:')&&a[4].getAttribute('aria-label').includes('WhatsApp')&&a[5].href.startsWith('tel:');}),'Contact order');
+   assert.deepEqual(await p.locator('.cm-footer__social a').evaluateAll(a=>a.map(x=>x.href)),['https://www.linkedin.com/company/creaid-media','https://www.instagram.com/creaid.media/','https://www.facebook.com/p/CreAid-Media-61585200856940/'],'Footer social order and destinations');
+   const ticker=await p.locator('.cm-hero-ticker').boundingBox();
+   assert.ok(ticker && Math.abs(ticker.y+ticker.height-844)<=2,'Ticker must end at viewport bottom on standard viewport');
+   await p.evaluate(()=>window.scrollTo({top:200,behavior:'instant'}));
+   await p.waitForFunction(()=>{const bar=document.querySelector('#cm-contactbar').getBoundingClientRect();const header=document.querySelector('#cm-global-header').getBoundingClientRect();return bar.bottom<=1&&Math.abs(header.top)<=2;});
+   await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   await p.waitForFunction(()=>document.querySelector('#cm-contactbar').getBoundingClientRect().top>=-1);
+  }
+  await checkHomeApproach(p,base,out);
+  await p.emulateMedia({reducedMotion:'reduce'});
+  await p.setViewportSize({width:390,height:844});
+  await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+  const toggle=p.locator('#cm-menu-toggle');await toggle.click();assert.equal(await toggle.getAttribute('aria-expanded'),'true');
+  assert.equal(await p.locator('#cm-primary-nav > *').first().evaluate(e=>getComputedStyle(e).animationName),'none','Mobile navigation reduced motion');
+  await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await p.evaluate(()=>document.activeElement.id),'cm-menu-toggle');
+  await p.emulateMedia({reducedMotion:'no-preference'});await toggle.click();
+  const items=p.locator('#cm-primary-nav > *');assert.equal(await items.count(),7);
+  assert.equal(await items.first().evaluate(e=>getComputedStyle(e).animationName),'cm-mobile-menu-enter');
+  assert.equal(await items.last().evaluate(e=>getComputedStyle(e).animationDelay),'0.132s');
+  const mobileServices=p.locator('.cm-header__services summary');await mobileServices.click();
+  const sub=p.locator('.cm-header__dropdown a');assert.ok(await sub.count()>5);
+  assert.equal(await sub.first().evaluate(e=>getComputedStyle(e).animationName),'cm-mobile-menu-enter');
+  assert.equal(await sub.last().evaluate(e=>getComputedStyle(e).animationDelay),'0.11s');
+  await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await sub.first().evaluate(e=>getComputedStyle(e).animationName),'none');
+  await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  await p.emulateMedia({reducedMotion:'reduce'});
   await p.setViewportSize({width:1440,height:900});const summary=p.locator('.cm-header__services summary');await summary.click();assert.equal(await p.locator('.cm-header__services').getAttribute('open'),'');await p.keyboard.press('Escape');assert.equal(await p.locator('.cm-header__services').getAttribute('open'),null);assert.ok(await summary.evaluate(e=>document.activeElement===e));
   await settle(p,base+'/kontakt?service=Webdesign%20%26%20Entwicklung');assert.equal(await p.locator('#agencyEnquiry [name=service]').inputValue(),'Webdesign & Entwicklung');
   assert.ok(await p.locator('#agencyEnquiry').isVisible()); // do not submit any enquiry
+  // Signature dot shares the homepage timing; reduced-motion disables it.
+  for(const route of ['/', '/webdesign','/webdesign/webdesign-fuer-aerzte','/creaid-blog','/kontakt','/google-ads-aber-keine-anfragen']){
+   await settle(p,base+route);
+   const dot=p.locator('main .hero-heading .pink-dot, main .cm-claim-h1 .cm-heading-dot, main h1 .cm-heading-dot').first();
+   assert.ok(await dot.count(),route+' missing signature dot');
+   assert.equal(await dot.evaluate(e=>getComputedStyle(e).animationName),'none',route+' reduced motion');
+   assert.equal(await dot.getAttribute('aria-hidden'),'true');
+  }
+  await p.emulateMedia({reducedMotion:'no-preference'});
+  await settle(p,base+'/webdesign');
+  assert.equal(await p.locator('main .cm-claim-h1 .cm-heading-dot').first().evaluate(e=>getComputedStyle(e).animationName),'cm-hero-ball-hop');
+  await p.emulateMedia({reducedMotion:'reduce'});
   await settle(p,base+'/creaid-blog');
   const search=p.locator('#jSearch');await search.fill('ZZZ-QA-NO-MATCH-987654');assert.equal(await p.locator('.j-card[data-cat]:visible').count(),0);await search.fill('');assert.ok(await p.locator('.j-card[data-cat]:visible').count()>0);
   await settle(p,base+'/google-ads-aber-keine-anfragen');
@@ -97,38 +250,60 @@ async function interactionTests(browser){
   await p.waitForFunction(id=>[...document.querySelectorAll('.j-toc a,.j-toc-mobile a')].some(a=>a.getAttribute('href')==='#'+id&&a.getAttribute('aria-current')==='location'),faqId);
   await settle(p,base+'/category/seo');
   assert.ok(await p.locator('.j-card:visible').count()>0);
+  await settle(p,base+'/wann-lohnt-sich-seo');
+  assert.match(await p.locator('.j-editorial-meta').innerText(),/Lesezeit:.*Themen:.*SEO-Budget/s);
+  await settle(p,base+'/webdesign-agentur-fuer-handwerker');
+  assert.equal(await p.locator('#beitrag-als-podcast-anhoren').innerText(),'Wie Kunden heute Handwerksbetriebe finden');
+  assert.equal(await p.getByText('Lesezeit:',{exact:true}).count(),1);
   await p.setViewportSize({width:390,height:600});
   await settle(p,base+'/online-shop-entwicklung');
   assert.equal(await p.locator('.sp-story .sp-art-panel:visible').count(),3);
   await p.screenshot({animations:'disabled',path:join(out,'mobile-story.png'),fullPage:true});
  }catch(e){errors.push({id:'interactions',issues:[String(e.message||e)]});}finally{await context.close();}
 }
-for(const [engine,launcher] of Object.entries({chromium,firefox,webkit})){
- const browser=await launcher.launch({headless:true});
+const browsers=full?{chromium,firefox,webkit}:{chromium};
+if(full&&process.env.CREAID_QA_EDGE==='1')browsers.edge=chromium;
+for(const [engine,launcher] of Object.entries(browsers)){
+ const options=engine==='edge'?{headless:true,channel:'msedge'}:{headless:true};
+ const browser=await launcher.launch(options);
  try{
-  const widths=engine==='chromium'?sizes:[sizes[0],sizes[2]];
+  const widths=full?(engine==='chromium'?sizes:[sizes[0],sizes[2]]):[sizes[0],sizes[2]];
   for(const viewport of widths){
    const context=await browser.newContext({viewport,reducedMotion:'reduce',deviceScaleFactor:1});
+   await seedConsent(context);
    await context.addInitScript(()=>{
     window.__qaMetrics={lcp:null,cls:0};try{new PerformanceObserver(l=>{const e=l.getEntries().at(-1);if(e)window.__qaMetrics.lcp=e.startTime;}).observe({type:'largest-contentful-paint',buffered:true});}catch{}
     try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__qaMetrics.cls+=e.value;}).observe({type:'layout-shift',buffered:true});}catch{}
    });
    const page=await context.newPage();
-   for(const route of engine==='chromium'?all:representative)await inspect(page,route,viewport,engine,engine==='chromium'&&!!reference);
+   const routes=full&&engine==='chromium'?all:representative;
+   for(const route of routes)await inspect(page,route,viewport,engine,full&&engine==='chromium'&&!!reference);
    await context.close();
   }
-  if(engine==='chromium'){
+  if(full&&engine==='chromium'){
    for(const viewport of breakpoints){
-    const c=await browser.newContext({viewport,reducedMotion:'no-preference',deviceScaleFactor:1});const p=await c.newPage();
+    const c=await browser.newContext({viewport,reducedMotion:'no-preference',deviceScaleFactor:1});await seedConsent(c);const p=await c.newPage();
     for(const route of ['/', '/webdesign','/creaid-blog','/online-shop-entwicklung'])await inspect(p,route,viewport,engine,false);
     await c.close();
    }
+   const viewport = {width: 320, height: 800};
+   const enlargedText = await browser.newContext({viewport, reducedMotion: 'reduce'});
+   await seedConsent(enlargedText);
+   await enlargedText.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '200%'; });
+   });
+   const page = await enlargedText.newPage();
+   for (const route of all) await inspect(page, route, viewport, 'chromium-enlarged-text', false);
+   await enlargedText.close();
+  }
+  if(engine==='chromium'){
    await interactionTests(browser);
+   await consentTests(browser);
   }
  }finally{await browser.close();}
 }
-const report={routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,results};
+const report={tier,routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,results};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));
-console.log(JSON.stringify({routeCount:all.length,renderings:results.length,errors,visualDifferences:differences},null,2));
+console.log(JSON.stringify({tier,routeCount:all.length,renderings:results.length,errors,visualDifferences:differences},null,2));
 assert.equal(errors.length,0,'Browser QA found functional or layout errors');
 assert.equal(differences.length,0,'Visual differences require review; see screenshots');

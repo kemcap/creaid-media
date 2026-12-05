@@ -1,8 +1,20 @@
+import { readFileSync } from 'node:fs';
 import { editorialArticle } from './scripts/journal-editorial.mjs';
 import { redirect, routeFiles } from './scripts/routes.mjs';
 import { transformHeadings } from './scripts/heading-semantics.mjs';
+import { decoratePageHeadings } from './scripts/heading-dot.mjs';
+import { canonicalPageLinks } from './scripts/canonical-page-links.mjs';
 
 export default function (eleventyConfig) {
+  const releaseReview = process.env.CREAID_RELEASE_REVIEW === '1';
+  const publishedKeys = new Set(JSON.parse(readFileSync(new URL('./src/_data/postsIndex.json', import.meta.url), 'utf8')).filter(post => post.status === 'published').map(post => post.slug));
+  const draftKeys = new Set(Object.keys(JSON.parse(readFileSync(new URL('./src/_data/wordpressPreviewDrafts.json', import.meta.url), 'utf8'))).filter(key => !publishedKeys.has(key)));
+  eleventyConfig.addFilter('isUnreleasedJournalImport', key => draftKeys.has(key));
+  eleventyConfig.addGlobalData('releaseReview', releaseReview);
+  eleventyConfig.addFilter('releaseJournal', (posts) => releaseReview ? posts.filter((post) => !draftKeys.has(post.slug)) : posts);
+  eleventyConfig.addFilter('releaseLinks', (links) => releaseReview && links
+    ? links.filter((link) => !draftKeys.has(link.target) && link.target !== 'projekt-detail')
+    : links);
   eleventyConfig.addFilter('editorialArticle', editorialArticle);
   eleventyConfig.addFilter('previewArticleLinks', (html) => html.replace(
     /(<a\b[^>]*?\shref=["'])https:\/\/creaid-media\.de(\/[^"']*)(?=["'])/gi,
@@ -13,7 +25,11 @@ export default function (eleventyConfig) {
     }
   ));
   eleventyConfig.addPassthroughCopy({ 'public/assets': 'assets' });
+  eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'public/robots.txt': 'robots.txt' });
+  if (!releaseReview) {
+    eleventyConfig.addPassthroughCopy({ 'docs/CreAid-Media-Style-Guide.html': 'assets/demos/creaid-style-guide.html' });
+  }
   for (const subset of ['latin', 'latin-ext']) {
     for (const weight of [300, 400, 500, 700]) {
       const file = `ubuntu-${subset}-${weight}-normal.woff2`;
@@ -41,7 +57,10 @@ export default function (eleventyConfig) {
     }
   });
 
-  eleventyConfig.addTransform('semantic-headings',function(content){return transformHeadings(content,this.page.outputPath);});
+  eleventyConfig.addTransform('semantic-headings',function(content){return decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);});
+  eleventyConfig.addTransform('canonical-page-links', function(content){
+    return this.page.outputPath?.endsWith('.html') ? canonicalPageLinks(content) : content;
+  });
   eleventyConfig.addWatchTarget('src/_data/');
   return {
     dir: { input: 'src', includes: '_includes', data: '_data', output: 'dist' },
