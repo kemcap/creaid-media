@@ -67,13 +67,20 @@ def prepare_update(state_record,published_record):
     catalog=published_record.get("catalog")
     require(isinstance(catalog,dict) and catalog.get("schemaVersion")==3,"Unexpected live catalog schema.")
     current_discounts=catalog.get("discounts") or {}
-    if isinstance(current_discounts,dict) and isinstance(current_discounts.get("packageBooking"),dict):
-        raise SkipMigration("A package booking discount schedule is already published; no live data changed.")
+    require(isinstance(current_discounts,dict),"Published discount metadata is malformed.")
+    current_package_booking=current_discounts.get("packageBooking")
+    if isinstance(current_package_booking,dict):
+        current_schedule=current_package_booking.get("combination")
+        if current_schedule!=schedule:
+            raise SkipMigration("A different package booking schedule is already published; no live data changed.")
+    else:
+        current_schedule=None
     require(isinstance(catalog.get("services"),list) and catalog["services"],"The live catalog has no services.")
     draft_by_id={s.get("id"):s for s in draft["services"] if isinstance(s,dict) and isinstance(s.get("id"),str)}
     updated=copy.deepcopy(published_record)
     new_catalog=updated["catalog"]
     eligible_services=0
+    flags_changed=False
     for service in new_catalog["services"]:
         source=draft_by_id.get(service.get("id"))
         require(source is not None,"A live service is missing from the saved draft; refusing partial migration.")
@@ -91,11 +98,17 @@ def prepare_update(state_record,published_record):
                 if role=="base": has_eligible_base=True
             if package.get("website") is True:
                 require(source.get("website") is True and release.get("website") is True,"A live website package is no longer approved; refusing migration.")
-        service["main"]=source.get("main") is True
-        service["combo"]=source.get("combo") is True
+        next_main=source.get("main") is True
+        next_combo=source.get("combo") is True
+        if service.get("main") is not next_main or service.get("combo") is not next_combo:
+            flags_changed=True
+        service["main"]=next_main
+        service["combo"]=next_combo
         if service["main"] and service["combo"] and has_eligible_base:
             eligible_services+=1
     require(eligible_services>=2,"Fewer than two currently published main services qualify for the package discount.")
+    if current_schedule==schedule and not flags_changed:
+        raise SkipMigration("The published package booking discount and eligibility flags are already current; no live data changed.")
     old_packages=[[(p.get("id"),p.get("priceCents"),p.get("priceMode"),p.get("name")) for p in s.get("packages",[])] for s in catalog["services"]]
     new_packages=[[(p.get("id"),p.get("priceCents"),p.get("priceMode"),p.get("name")) for p in s.get("packages",[])] for s in new_catalog["services"]]
     require(old_packages==new_packages,"Package or price data changed unexpectedly.")
