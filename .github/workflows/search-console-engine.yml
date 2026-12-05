@@ -25,13 +25,15 @@ jobs:
         id: artifacts
         with:
           script: |
-            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
+            const jobs = await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
               owner: context.repo.owner,
               repo: context.repo.repo,
-              run_id: context.payload.workflow_run.id
+              run_id: context.payload.workflow_run.id,
+              filter: 'latest',
+              per_page: 100
             });
-            const names = new Set(data.artifacts.filter(a => !a.expired).map(a => a.name));
-            const deploy = names.has('creaid-ions-build');
+            const deploy = jobs.some(job => job.name === 'deploy-production / deploy' &&
+              job.status === 'completed' && job.conclusion === 'success');
             core.setOutput('deploy', String(deploy));
   inspect:
     needs: gate
@@ -63,6 +65,7 @@ jobs:
         run: python .github/scripts/search-console-engine.py
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: creaid-search-console-report
           path: seo-report/
