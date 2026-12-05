@@ -51,7 +51,7 @@ function customerOfferSelfTest(): void {
     if ($p['seo']['Plus']['savingText'] !== '32 € Ersparnis pro Monat' || $p['seo']['Premium']['savingText'] !== '108 € Ersparnis pro Monat') throw new RuntimeException('SEO savings labels failed.');
     if ($p['social']['Plus']['savingText'] !== '49 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '48 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
     $subtotal = $p['seo']['Plus']['priceCents'] + $p['social']['Plus']['priceCents'];
-    if (round($subtotal * 5 / 100) !== 3145 || $subtotal - 3145 !== 59755) throw new RuntimeException('Combined discount calculation failed.');
+    if ((int)round($subtotal * 5 / 100) !== 3145 || $subtotal - 3145 !== 59755) throw new RuntimeException('Combined discount calculation failed.');
     echo "Customer offer admin self-test passed.\n";
 }
 if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
