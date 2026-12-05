@@ -34,6 +34,23 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ socialImage | escape }}">
   {% if brandThumbnail %}<meta name="twitter:image:alt" content="CreAid-Media – magentafarbenes Kreislogo">{% endif %}
+  {% if pageKey in ["webdesign", "webdesign-handwerker", "webdesign-aerzte", "webdesign-immobilienmakler", "google-ads-social-media", "performance-optimization-3", "upgrades-wartung"] %}
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('pricing-live-pending');
+      window.setTimeout(function () {
+        root.classList.remove('pricing-live-pending');
+      }, 12000);
+    })();
+  </script>
+  <style>
+    .pricing-live-pending .cm-pricing__price,
+    .pricing-live-pending [data-live-price] {
+      visibility: hidden !important;
+    }
+  </style>
+  {% endif %}
   <script src="/assets/tracking-engine.js"></script>
   <link rel="stylesheet" href="/assets/fonts.css">
   <script defer src="/assets/adaptive-scroll.js"></script>
@@ -47,13 +64,18 @@
   <link rel="stylesheet" href="/assets/qa-phase4.css">
   <link rel="stylesheet" href="/assets/heading-semantics.css">
   <link rel="stylesheet" href="/assets/brand-motion.css">
-  {% if pageKey in ["webdesign", "webdesign-handwerker", "webdesign-aerzte", "webdesign-immobilienmakler", "google-ads-social-media", "performance-optimization-3", "upgrades-wartung"] %}<link rel="stylesheet" href="/assets/pricing.css">{% endif %}
+  {% if pageKey in ["webdesign", "webdesign-handwerker", "webdesign-aerzte", "webdesign-immobilienmakler", "google-ads-social-media", "performance-optimization-3", "upgrades-wartung"] %}
+  <link rel="stylesheet" href="/assets/pricing.css">
+  <script defer src="/assets/pricing-live.js?v=20261204-1"></script>
+  {% endif %}
   {% if pageKey in ["index","referenzen"] %}<link rel="stylesheet" href="/assets/portfolio.css">{% endif %}
   {% if pageKey == "referenzen" %}<script defer src="/assets/portfolio.js"></script>{% endif %}
+  <link rel="stylesheet" href="/assets/quick-tweaks.css">
   <script defer src="/assets/audit-navigation.js"></script>
   <script defer src="/assets/global-shell.js"></script>
   <script defer src="/assets/service-crosshair.js"></script>
   <script defer src="/assets/ux-phase1.js"></script>
+  <script defer src="/assets/quick-tweaks.js"></script>
   <noscript><link rel="stylesheet" href="/assets/no-script.css"></noscript>
 </head>
 <body{{ meta.bodyAttrs | safe }}>

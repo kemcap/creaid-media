@@ -6,6 +6,8 @@ const data=JSON.parse(read('src/_data/pages.json'));
 const previewDrafts=JSON.parse(read('src/_data/wordpressPreviewDrafts.json'));
 const publishedImports=new Set(JSON.parse(read('src/_data/postsIndex.json')).filter(post=>post.status==='published').map(post=>post.slug));
 const editorialLinks=JSON.parse(read('src/_data/editorialLinks.json'));
+const standaloneConfigurator=read('backend/pricing-manager/configurator.html');
+assert.ok(standaloneConfigurator.includes('<meta name="robots" content="noindex,follow">') && standaloneConfigurator.includes('<title>Projekt konfigurieren · CreAid-Media</title>'), 'Standalone project configurator source missing or not marked noindex');
 const aliases=new Map(redirects);
 const routes=new Map(Object.entries(routeFiles));
 const load=key=>read('dist/'+key);
@@ -67,6 +69,12 @@ for(const [url,html] of htmlByRoute){
   const target=new URL(href,'https://creaid-media.de'+url);
   if(target.pathname.startsWith('/assets/')){
    if(!existsSync('dist'+target.pathname))issues.push(url+': unresolved linked asset '+href);
+   continue;
+  }
+  // The public project configurator is deployed separately to IONOS by
+  // pricing-configurator-deploy.yml, not generated into the Eleventy dist folder.
+  if (target.pathname === '/angebot/' || target.pathname === '/angebot') {
+   linkCount++;
    continue;
   }
   const path=aliases.get(target.pathname)||target.pathname;

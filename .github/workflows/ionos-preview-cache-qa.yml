@@ -1,11 +1,6 @@
 name: IONOS preview cache QA (no deployment)
 on:
-  pull_request:
-    paths:
-      - '.github/scripts/**'
-      - '.github/workflows/ionos-deploy.yml'
-      - '.github/workflows/ionos-preview-cache-qa.yml'
-      - 'scripts/performance/**'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

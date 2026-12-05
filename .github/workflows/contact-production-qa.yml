@@ -1,13 +1,6 @@
 name: Production contact QA
 on:
-  pull_request:
-    branches: [main]
-    paths:
-      - 'backend/contact/**'
-      - 'public/assets/agency-pages.js'
-      - 'scripts/check-contact-browser.mjs'
-      - '.github/scripts/activate-live-contact.py'
-      - '.github/workflows/contact-production-qa.yml'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

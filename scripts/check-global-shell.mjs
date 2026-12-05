@@ -6,10 +6,10 @@ const file = (path) => readFileSync(path, 'utf8');
 const pages = readdirSync('dist').filter(name => name.endsWith('.html'));
 assert(pages.length >= 50, 'Expected the full CreAid-Media preview site to be generated, found ' + pages.length);
 const expectedLinks = [
-  '/leistungen/webdesign',
-  '/leistungen/marketing',
-  '/leistungen/branding',
-  '/leistungen/ki-automatisierung',
+  '/webdesign',
+  '/digitales-marketing',
+  '/grafikdesign-2',
+  '/ki-automatisierung',
   '/kontakt'
 ];
 const { contact, social } = JSON.parse(file('src/_data/site.json'));
@@ -39,6 +39,7 @@ for (const name of pages) {
   assert((html.match(/id="cm-contactbar"/g)||[]).length === 1, name + ': duplicate contact strip');
   for (const href of ['tel:' + contact.phoneHref, 'mailto:' + contact.email, contact.whatsappUrl, social.linkedin]) assert(href && bar.includes('href="' + href + '"'), name + ': missing contact strip link ' + href);
   assert(html.includes('class="cm-header__link cm-header__contact-link" href="/kontakt"'), name + ': plain contact navigation missing');
+  assert(html.includes('class="cm-header__cta" href="/angebot/" title="Preiskalkulator öffnen" aria-label="Preiskalkulator öffnen – Projekt unverbindlich kalkulieren">Projekt kalkulieren <span aria-hidden="true">↗</span></a>'), name + ': project calculator CTA missing from global navigation');
   const footer = html.match(/<footer\b[^>]*\bid="cm-global-footer"[^>]*>[\s\S]*?<\/footer>/)?.[0];
   assert(footer, name + ': global footer missing');
   for (const phrase of expectedText) assert(footer.includes(phrase), name + ': missing footer text ' + phrase);

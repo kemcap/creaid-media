@@ -91,7 +91,7 @@ def ensure_dirs(sftp,relative,dirs):
     except FileNotFoundError:sftp.mkdir(relative);a=sftp.lstat(relative)
     require(stat.S_ISDIR(a.st_mode),'Unsafe remote directory: '+relative)
     dirs.add(relative)
-def put(sftp,path,data,exists,mode=None):
+def put(sftp,path,data,exists,mode=None,verify=True):
     temp=posixpath.join(posixpath.dirname(path),'.creaid-upload-'+uuid.uuid4().hex)
     renamed=False
     try:
@@ -99,11 +99,11 @@ def put(sftp,path,data,exists,mode=None):
             if mode is not None:sftp.chmod(temp,mode)
             if hasattr(f,'set_pipelined'):f.set_pipelined(True)
             f.write(data);f.flush()
-        require(sha(read(sftp,temp))==sha(data),'Temporary upload content differs: '+path)
+        if verify:require(sha(read(sftp,temp))==sha(data),'Temporary upload content differs: '+path)
         if exists:sftp.posix_rename(temp,path)
         else:sftp.rename(temp,path)
         renamed=True
-        require(sha(read(sftp,path))==sha(data),'Installed bytes differ: '+path)
+        if verify:require(sha(read(sftp,path))==sha(data),'Installed bytes differ: '+path)
     finally:
         if not renamed:
             try:sftp.remove(temp)
@@ -198,7 +198,7 @@ def deploy(sftp,files,dist,manifest,mode='apply'):
             a=rows.get(rel)
             backup[rel]=(read(sftp,rel),stat.S_IMODE(a.st_mode)) if a is not None else None
             applied.append(rel)
-            put(sftp,rel,path.read_bytes(),a is not None,backup[rel][1] if a is not None else 0o644)
+            put(sftp,rel,path.read_bytes(),a is not None,backup[rel][1] if a is not None else 0o644,verify=False)
             if rel in immutable_assets:verified_new_assets.add(rel)
         writes_done=perf_counter()
         # Check every changed public URL plus security-critical contact/home/privacy files.

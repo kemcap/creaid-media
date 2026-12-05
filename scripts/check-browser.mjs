@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {mkdirSync,writeFileSync,readFileSync,existsSync} from 'node:fs';
+import {mkdirSync,writeFileSync,readFileSync,existsSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
 import {chromium,firefox,webkit} from 'playwright';
@@ -11,6 +11,10 @@ import {checkHomeApproach} from './check-home-approach-browser.mjs';
 const base=process.env.CREAID_QA_URL||'http://127.0.0.1:8080';
 const reference=process.env.CREAID_QA_BASELINE||'';
 const out=process.env.CREAID_QA_OUTPUT||'qa-results';
+const tier=process.env.CREAID_QA_TIER||'full';
+const full=tier==='full';
+if(!['extended','full'].includes(tier))throw new Error('Unknown CREAID_QA_TIER: '+tier);
+
 const all=Object.keys(routeFiles);
 const representative=['/','/webdesign','/grafikdesign-2','/digitales-marketing','/ki-automatisierung','/leistungen','/online-shop-entwicklung','/webdesign/webdesign-fuer-aerzte','/kontakt','/referenzen','/ueber-uns','/creaid-blog','/google-ads-aber-keine-anfragen','/category/seo','/impressum','/performance-audit-3'].filter(r=>all.includes(r));
 const copyPath=new URL('../docs/seo/phase-4/visual-copy-reference.json',import.meta.url);
@@ -127,7 +131,7 @@ async function inspect(page,route,viewport,engine,compare){
     const h=document.querySelector('main h1');const nav=performance.getEntriesByType('navigation')[0];
     const r=performance.getEntriesByType('resource');
     return {h1:document.querySelectorAll('h1').length,header:document.querySelectorAll('#cm-global-header').length,footer:document.querySelectorAll('#cm-global-footer').length,h1Visible:!!h&&h.getBoundingClientRect().height>0&&getComputedStyle(h).visibility!=='hidden'&&getComputedStyle(h).display!=='none',
-      width:document.documentElement.scrollWidth,viewport:innerWidth,canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,
+      width:document.documentElement.scrollWidth,viewport:innerWidth,calculatorCtaOverflow:(()=>{const a=document.querySelector('.cm-pricing__calculator-link');if(!a)return 0;const r=a.getBoundingClientRect();return Math.max(0,-r.left,r.right-innerWidth);})(),canonical:document.querySelector('link[rel=canonical]')?.href,robots:document.querySelector('meta[name=robots]')?.content,
       badImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth).map(i=>i.currentSrc||i.src),
       transferBytes:r.reduce((n,e)=>n+(e.transferSize||0),0),decodedBytes:r.reduce((n,e)=>n+(e.decodedBodySize||0),0),resources:r.length,
       domContentLoadedMs:nav?.domContentLoadedEventEnd,loadMs:nav?.loadEventEnd,
@@ -136,6 +140,7 @@ async function inspect(page,route,viewport,engine,compare){
   results.push({id,route,engine,viewport,...info});
   if(info.h1!==1||info.header!==1||info.footer!==1||!info.h1Visible)localErrors.push('Invalid shared shell or H1');
   if(info.width>info.viewport+2)localErrors.push('Horizontal overflow '+(info.width-info.viewport)+' px');
+  if(info.calculatorCtaOverflow>2)localErrors.push('Project calculator CTA exceeds viewport by '+Math.ceil(info.calculatorCtaOverflow)+' px');
   if(info.canonical!=='https://creaid-media.de'+route||info.robots!=='noindex,nofollow,noarchive')localErrors.push('SEO metadata mismatch');
   if(info.badImages.length)localErrors.push('Broken images: '+info.badImages.join(', '));
   if(phase4Copy[route]){
@@ -165,6 +170,7 @@ async function inspect(page,route,viewport,engine,compare){
      const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
      const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
      if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
+     else{rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
     }finally{await refPage.close();}
    }
   }
@@ -286,9 +292,9 @@ async function interactionTests(browser){
   assert.equal(await p.locator('#cm-primary-nav > *').first().evaluate(e=>getComputedStyle(e).animationName),'none','Mobile navigation reduced motion');
   await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');assert.equal(await p.evaluate(()=>document.activeElement.id),'cm-menu-toggle');
   await p.emulateMedia({reducedMotion:'no-preference'});await toggle.click();
-  const items=p.locator('#cm-primary-nav > *');assert.equal(await items.count(),6);
+  const items=p.locator('#cm-primary-nav > *');assert.equal(await items.count(),7);
   assert.equal(await items.first().evaluate(e=>getComputedStyle(e).animationName),'cm-mobile-menu-enter');
-  assert.equal(await items.last().evaluate(e=>getComputedStyle(e).animationDelay),'0.11s');
+  assert.equal(await items.last().evaluate(e=>getComputedStyle(e).animationDelay),'0.132s');
   const mobileServices=p.locator('.cm-header__services summary');await mobileServices.click();
   const sub=p.locator('.cm-header__dropdown a');assert.ok(await sub.count()>5);
   assert.equal(await sub.first().evaluate(e=>getComputedStyle(e).animationName),'cm-mobile-menu-enter');
@@ -354,13 +360,13 @@ async function interactionTests(browser){
   await p.screenshot({animations:'disabled',path:join(out,'mobile-story.png'),fullPage:true});
  }catch(e){errors.push({id:'interactions',issues:[String(e.message||e)]});}finally{await context.close();}
 }
-const browsers={chromium,firefox,webkit};
-if(process.env.CREAID_QA_EDGE==='1')browsers.edge=chromium;
+const browsers=full?{chromium,firefox,webkit}:{chromium};
+if(full&&process.env.CREAID_QA_EDGE==='1')browsers.edge=chromium;
 for(const [engine,launcher] of Object.entries(browsers)){
  const options=engine==='edge'?{headless:true,channel:'msedge'}:{headless:true};
  const browser=await launcher.launch(options);
  try{
-  const widths=engine==='chromium'?sizes:[sizes[0],sizes[2]];
+  const widths=full?(engine==='chromium'?sizes:[sizes[0],sizes[2]]):[sizes[0],sizes[2]];
   for(const viewport of widths){
    const context=await browser.newContext({viewport,reducedMotion:'reduce',deviceScaleFactor:1});
    await seedConsent(context);
@@ -369,10 +375,11 @@ for(const [engine,launcher] of Object.entries(browsers)){
     try{new PerformanceObserver(l=>{for(const e of l.getEntries())if(!e.hadRecentInput)window.__qaMetrics.cls+=e.value;}).observe({type:'layout-shift',buffered:true});}catch{}
    });
    const page=await context.newPage();
-   for(const route of engine==='chromium'?all:representative)await inspect(page,route,viewport,engine,engine==='chromium'&&!!reference);
+   const routes=full&&engine==='chromium'?all:representative;
+   for(const route of routes)await inspect(page,route,viewport,engine,full&&engine==='chromium'&&!!reference);
    await context.close();
   }
-  if(engine==='chromium'){
+  if(full&&engine==='chromium'){
    for(const viewport of breakpoints){
     const c=await browser.newContext({viewport,reducedMotion:'no-preference',deviceScaleFactor:1});await seedConsent(c);const p=await c.newPage();
     for(const route of ['/', '/webdesign','/creaid-blog','/online-shop-entwicklung'])await inspect(p,route,viewport,engine,false);
@@ -387,6 +394,8 @@ for(const [engine,launcher] of Object.entries(browsers)){
    const page = await enlargedText.newPage();
    for (const route of all) await inspect(page, route, viewport, 'chromium-enlarged-text', false);
    await enlargedText.close();
+  }
+  if(engine==='chromium'){
    await interactionTests(browser);
    await consentTests(browser);
    if(process.env.CREAID_QA_JOURNAL_REVIEW==='1')await captureJournalReview(browser);
@@ -397,8 +406,8 @@ if(phase5VisualBaselineEnabled){
  const missing=Object.keys(phase5VisualBaseline).filter(id=>!phase5VisualBaselineSeen.has(id));
  if(missing.length)errors.push({id:'phase5-visual-baseline',issues:missing.map(id=>'Approved screenshot was not checked: '+id)});
 }
-const report={routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size},results};
+const report={tier,routeCount:all.length,representativeCount:representative.length,renderings:results.length,errors,visualDifferences:differences,approvedVisualSnapshots:{expected:Object.keys(phase5VisualBaseline).length,matched:phase5VisualBaselineSeen.size},results};
 writeFileSync(join(out,'report.json'),JSON.stringify(report,null,2));
-console.log(JSON.stringify({routeCount:all.length,renderings:results.length,errors,visualDifferences:differences},null,2));
+console.log(JSON.stringify({tier,routeCount:all.length,renderings:results.length,errors,visualDifferences:differences},null,2));
 assert.equal(errors.length,0,'Browser QA found functional or layout errors');
 assert.equal(differences.length,0,'Visual differences require review; see screenshots');
