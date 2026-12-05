@@ -360,7 +360,7 @@
     "isPost": false,
     "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"ContactPage\",\"@id\":\"https://creaid-media.de/kontakt#webpage\",\"url\":\"https://creaid-media.de/kontakt\",\"name\":\"Kontakt & Projektanfrage | CreAid-Media\",\"description\":\"Besprechen Sie Ihr Website-, Design-, Marketing- oder KI-Projekt mit CreAid-Media. Senden Sie Ihre Anfrage direkt über das Kontaktformular.\",\"publisher\":{\"@id\":\"https://creaid-media.de/#organization\"},\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"ContactPage\",\"@id\":\"https://creaid-media.de/kontakt#webpage\",\"url\":\"https://creaid-media.de/kontakt\",\"name\":\"Kontakt & Projektanfrage | CreAid-Media\",\"description\":\"Besprechen Sie Ihr Website-, Design-, Marketing- oder KI-Projekt mit CreAid-Media. Senden Sie Ihre Anfrage direkt über das Kontaktformular.\",\"publisher\":{\"@id\":\"https://creaid-media.de/#organization\"},\"inLanguage\":\"de-DE\",\"about\":{\"@id\":\"https://creaid-media.de/#organization\"}}"
   },
   "leistungen": {
     "title": "Leistungen: Webdesign, SEO, Design & KI | CreAid-Media",
@@ -731,7 +731,7 @@
     "isPost": false,
     "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"AboutPage\",\"@id\":\"https://creaid-media.de/ueber-uns#webpage\",\"url\":\"https://creaid-media.de/ueber-uns\",\"name\":\"Über uns: Agentur & Arbeitsweise | CreAid-Media\",\"description\":\"Lernen Sie CreAid-Media und unsere Arbeitsweise kennen: von der Projektabstimmung über Gestaltung und technische Umsetzung bis zur Übergabe.\",\"publisher\":{\"@id\":\"https://creaid-media.de/#organization\"},\"inLanguage\":\"de-DE\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"AboutPage\",\"@id\":\"https://creaid-media.de/ueber-uns#webpage\",\"url\":\"https://creaid-media.de/ueber-uns\",\"name\":\"Über uns: Agentur & Arbeitsweise | CreAid-Media\",\"description\":\"Lernen Sie CreAid-Media und unsere Arbeitsweise kennen: von der Projektabstimmung über Gestaltung und technische Umsetzung bis zur Übergabe.\",\"publisher\":{\"@id\":\"https://creaid-media.de/#organization\"},\"inLanguage\":\"de-DE\",\"mainEntity\":{\"@id\":\"https://creaid-media.de/#organization\"}}"
   },
   "warum-bringt-meine-website-keine-kunden": {
     "title": "Website bringt keine Anfragen: Ursachen finden | CreAid-Media",
