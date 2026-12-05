@@ -1,0 +1,76 @@
+name: Customer offer pages
+on:
+  pull_request:
+    paths:
+      - 'backend/customer-offers/**'
+      - '.github/scripts/install-customer-offers.py'
+      - '.github/workflows/customer-offers-deploy.yml'
+      - '.github/workflows/customer-offers-cleanup.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'backend/customer-offers/**'
+      - '.github/scripts/install-customer-offers.py'
+      - '.github/workflows/customer-offers-deploy.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate PHP and offer price rules
+        run: |
+          php -l backend/customer-offers/public.php
+          php -l backend/customer-offers/admin.php
+          php backend/customer-offers/public.php --self-test
+          php backend/customer-offers/admin.php --self-test
+      - name: Validate embedded JavaScript
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          public=Path("backend/customer-offers/public.php").read_text()
+          admin=Path("backend/customer-offers/admin.php").read_text()
+          Path("/tmp/customer-offer-public.js").write_text(public.rsplit("<script>",1)[1].split("</script>",1)[0])
+          Path("/tmp/customer-offer-admin.js").write_text(admin.rsplit("<script>",1)[1].split("</script>",1)[0].replace("<?=$csrfJson?>","null"))
+          PY
+          node --check /tmp/customer-offer-public.js
+          node --check /tmp/customer-offer-admin.js
+      - name: Validate deployment and cleanup scripts
+        run: |
+          python3 -m py_compile .github/scripts/install-customer-offers.py .github/scripts/cleanup-customer-offers.py
+          git diff --check
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: quality
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned SFTP deployment dependency
+        run: sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3-paramiko
+      - name: Install and verify customer offer routes
+        env:
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: python3 .github/scripts/install-customer-offers.py
