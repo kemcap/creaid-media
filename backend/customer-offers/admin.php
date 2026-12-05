@@ -10,20 +10,62 @@ function customerOfferSend(int $status, array $data): never {
     echo customerOfferJson($data);
     exit;
 }
-function customerOfferPackages(): array {
+function customerOfferEuro(int $cents): string {
+    return ($cents % 100 === 0)
+        ? number_format($cents / 100, 0, ',', '.') . ' €'
+        : number_format($cents / 100, 2, ',', '.') . ' €';
+}
+function customerOfferPercent(int $savingCents, int $baselineCents): int {
+    return $baselineCents > 0 ? (int)round($savingCents * 100 / $baselineCents) : 0;
+}
+function customerOfferPackages(array $seoUnitPrices, array $socialPrices): array {
+    $seoCounts = ['Kompakt'=>4,'Plus'=>8,'Premium'=>12];
+    $socialCounts = ['Kompakt'=>8,'Plus'=>16,'Premium'=>24];
     $seoFeatures = ['Themen- und Keyword-Recherche', 'Bildauswahl', 'SEO-/GEO-Aufbereitung', 'Veröffentlichung auf Ihrer Website'];
-    return [
-        'seo' => [
-            'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'39 € pro Artikel','badge'=>'','savingText'=>'','recommended'=>false,'features'=>array_merge(['4 Blogartikel pro Monat'],$seoFeatures)],
-            'Plus' => ['priceCents'=>28000,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'35 € pro Artikel','badge'=>'10 % günstiger','savingText'=>'32 € Ersparnis pro Monat','recommended'=>true,'features'=>array_merge(['8 Blogartikel pro Monat'],$seoFeatures)],
-            'Premium' => ['priceCents'=>36000,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'30 € pro Artikel','badge'=>'23 % günstiger','savingText'=>'108 € Ersparnis pro Monat','recommended'=>false,'features'=>array_merge(['12 Blogartikel pro Monat'],$seoFeatures)]
-        ],
-        'social' => [
-            'Kompakt' => ['priceCents'=>19900,'quantityLabel'=>'4 Posts + 4 Stories pro Monat','unitLabel'=>'Ø 25 € je Inhalt','badge'=>'','savingText'=>'','recommended'=>false,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte']],
-            'Plus' => ['priceCents'=>34900,'quantityLabel'=>'8 Posts + 8 Stories pro Monat','unitLabel'=>'Ø 22 € je Inhalt','badge'=>'12 % günstiger','savingText'=>'49 € Ersparnis pro Monat','recommended'=>true,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte','Reporting']],
-            'Premium' => ['priceCents'=>54900,'quantityLabel'=>'12 Posts + 12 Stories pro Monat','unitLabel'=>'Ø 23 € je Post/Story','badge'=>'8 % günstiger','savingText'=>'48 € Preisvorteil + 2 Reels inklusive','recommended'=>false,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte','Reporting','2 Reels aus bereitgestelltem Material']]
-        ]
-    ];
+    $seo = [];
+    foreach ($seoCounts as $name => $count) {
+        $unit = $seoUnitPrices[$name];
+        $price = $unit * $count;
+        $baseline = $seoUnitPrices['Kompakt'] * $count;
+        $saving = max(0, $baseline - $price);
+        $percent = customerOfferPercent($saving, $baseline);
+        $seo[$name] = [
+            'priceCents'=>$price,
+            'quantityLabel'=>$count . ' Blogartikel pro Monat',
+            'unitLabel'=>customerOfferEuro($unit) . ' pro Artikel',
+            'badge'=>$percent > 0 ? $percent . ' % günstiger' : '',
+            'savingText'=>$saving > 0 ? customerOfferEuro($saving) . ' Ersparnis pro Monat' : '',
+            'recommended'=>$name === 'Plus',
+            'features'=>array_merge([$count . ' Blogartikel pro Monat'], $seoFeatures)
+        ];
+    }
+    $social = [];
+    foreach ($socialCounts as $name => $count) {
+        $price = $socialPrices[$name];
+        $baseline = (int)round($socialPrices['Kompakt'] * $count / $socialCounts['Kompakt']);
+        $saving = max(0, $baseline - $price);
+        $percent = customerOfferPercent($saving, $baseline);
+        $averageEuro = (int)round($price / $count / 100);
+        $savingText = '';
+        if ($saving > 0) {
+            $savingText = $name === 'Premium'
+                ? customerOfferEuro($saving) . ' Preisvorteil + 2 Reels inklusive'
+                : customerOfferEuro($saving) . ' Ersparnis pro Monat';
+        }
+        $features = ['Instagram & Facebook', 'Redaktionsplanung', 'Grafiken und Texte'];
+        if ($name !== 'Kompakt') $features[] = 'Reporting';
+        if ($name === 'Premium') $features[] = '2 Reels aus bereitgestelltem Material';
+        $social[$name] = [
+            'priceCents'=>$price,
+            'quantityLabel'=>($count / 2) . ' Posts + ' . ($count / 2) . ' Stories pro Monat',
+            'unitLabel'=>'Ø ' . $averageEuro . ' € je Inhalt',
+            'badge'=>$percent > 0 ? $percent . ' % günstiger' : '',
+            'savingText'=>$savingText,
+            'recommended'=>$name === 'Plus',
+            'features'=>$features
+        ];
+    }
+    return ['seo'=>$seo,'social'=>$social];
 }
 function customerOfferRead(string $file): ?array {
     if (!is_file($file) || is_link($file)) return null;
@@ -56,14 +98,18 @@ function customerOfferPurgeExpired(string $directory): int {
     return $removed;
 }
 function customerOfferSelfTest(): void {
-    $p = customerOfferPackages();
-    if ($p['seo']['Kompakt']['priceCents'] !== 15600 || $p['seo']['Plus']['priceCents'] !== 28000 || $p['seo']['Premium']['priceCents'] !== 36000) throw new RuntimeException('SEO price snapshot failed.');
-    if ($p['social']['Kompakt']['priceCents'] !== 19900 || $p['social']['Plus']['priceCents'] !== 34900 || $p['social']['Premium']['priceCents'] !== 54900) throw new RuntimeException('Social price snapshot failed.');
+    $p = customerOfferPackages(
+        ['Kompakt'=>1000,'Plus'=>900,'Premium'=>800],
+        ['Kompakt'=>8000,'Plus'=>14000,'Premium'=>18000]
+    );
+    if ($p['seo']['Kompakt']['priceCents'] !== 4000 || $p['seo']['Plus']['priceCents'] !== 7200 || $p['seo']['Premium']['priceCents'] !== 9600) throw new RuntimeException('SEO price calculation failed.');
+    if ($p['social']['Kompakt']['priceCents'] !== 8000 || $p['social']['Plus']['priceCents'] !== 14000 || $p['social']['Premium']['priceCents'] !== 18000) throw new RuntimeException('Social price snapshot failed.');
+    if ($p['seo']['Plus']['badge'] !== '10 % günstiger' || $p['seo']['Premium']['badge'] !== '20 % günstiger') throw new RuntimeException('SEO savings percentage failed.');
+    if ($p['social']['Plus']['savingText'] !== '2.000 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '6.000 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
     if ($p['seo']['Plus']['recommended'] !== true || $p['social']['Plus']['recommended'] !== true) throw new RuntimeException('Recommended package flags failed.');
-    if ($p['seo']['Plus']['savingText'] !== '32 € Ersparnis pro Monat' || $p['seo']['Premium']['savingText'] !== '108 € Ersparnis pro Monat') throw new RuntimeException('SEO savings labels failed.');
-    if ($p['social']['Plus']['savingText'] !== '49 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '48 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
     $subtotal = $p['seo']['Plus']['priceCents'] + $p['social']['Plus']['priceCents'];
-    if ((int)round($subtotal * 5 / 100) !== 3145 || $subtotal - 3145 !== 59755) throw new RuntimeException('Combined discount calculation failed.');
+    $combo = (int)round($subtotal * 5 / 100);
+    if ($combo !== 1060 || $subtotal - $combo !== 20140) throw new RuntimeException('Combined discount calculation failed.');
     echo "Customer offer admin self-test passed.\n";
 }
 if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
