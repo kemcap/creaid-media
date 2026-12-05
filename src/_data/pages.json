@@ -387,8 +387,8 @@
     "structuredData": "{\"@context\": \"https://schema.org\", \"@type\": \"BlogPosting\", \"headline\": \"Markenauftritt für kleine Unternehmen: Grundlagen\", \"description\": \"Wie Sie Positionierung, Gestaltung und Sprache für kleine Unternehmen abstimmen – vom ersten Kundenkontakt bis zu Website und Print.\", \"mainEntityOfPage\": {\"@type\": \"WebPage\", \"@id\": \"https://creaid-media.de/markenauftritt-fuer-kleine-unternehmen\"}, \"url\": \"https://creaid-media.de/markenauftritt-fuer-kleine-unternehmen\", \"image\": \"https://creaid-media.de/assets/blog/original/2026/03/markenauftritt-fuer-kleine-unternehmen-richtig-auf-featured-1080x675.webp\", \"author\": {\"@type\": \"Organization\", \"name\": \"CreAid-Media\", \"url\": \"https://creaid-media.de/ueber-uns\"}, \"publisher\": {\"@type\": \"Organization\", \"name\": \"CreAid-Media\", \"url\": \"https://creaid-media.de/\"}, \"inLanguage\": \"de-DE\", \"datePublished\": \"2026-03-24\", \"articleSection\": \"Branding & Design\"}"
   },
   "marketing": {
-    "title": "Digitales Marketing für Unternehmen: SEO, Ads & Social Media | CreAid-Media",
-    "description": "SEO-Content ab 156 €/Monat, Social Media ab 199 €/Monat und Google-/Meta-Ads-Einrichtung ab 445 €. Maßnahmen passend zu Zielgruppe, Budget und Anfrageziel planen.",
+    "title": "Digitales Marketing: SEO, Ads und Social Media | CreAid-Media",
+    "description": "SEO-Content ab 156 €/Monat, Social Media ab 199 €/Monat und Google-/Meta-Ads-Einrichtung ab 445 €. Angebote für Unternehmen vergleichen.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/digitales-marketing",
@@ -399,7 +399,7 @@
     "isPost": false,
     "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Digitales Marketing\",\"serviceType\":\"Digitales Marketing\",\"description\":\"SEO-Content ab 156 €/Monat, Social Media ab 199 €/Monat und Google-/Meta-Ads-Einrichtung ab 445 €. Maßnahmen passend zu Zielgruppe, Budget und Anfrageziel planen.\",\"url\":\"https://creaid-media.de/digitales-marketing\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"@id\":\"https://creaid-media.de/digitales-marketing#service\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Digitales Marketing\",\"serviceType\":\"Digitales Marketing\",\"description\":\"SEO-Content ab 156 €/Monat, Social Media ab 199 €/Monat und Google-/Meta-Ads-Einrichtung ab 445 €. Angebote für Unternehmen vergleichen.\",\"url\":\"https://creaid-media.de/digitales-marketing\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"@id\":\"https://creaid-media.de/digitales-marketing#service\"}"
   },
   "marktplatz-plattform-entwickeln": {
     "title": "Online-Marktplatz entwickeln: MVP, Rollen und Betrieb | CreAid-Media",
@@ -807,7 +807,7 @@
   },
   "webdesign-handwerker": {
     "title": "Webdesign für Handwerker ab 790 € | CreAid-Media",
-    "description": "Handwerker-Website ab 790 € netto: Leistungen, Einsatzgebiete, Projektbilder und mobile Kontaktwege klar präsentieren. Webdesign-Pakete vergleichen und regional sichtbar werden.",
+    "description": "Handwerker-Website ab 790 € netto. Leistungen, Einsatzgebiete, Referenzen und Kontaktwege mobil präsentieren. Passendes Webdesign-Paket vergleichen.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
@@ -818,7 +818,7 @@
     "isPost": false,
     "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Webdesign für Handwerker\",\"serviceType\":\"Webdesign für Handwerker\",\"description\":\"Handwerker-Website ab 790 € netto: Leistungen, Einsatzgebiete, Projektbilder und mobile Kontaktwege klar präsentieren. Webdesign-Pakete vergleichen und regional sichtbar werden.\",\"url\":\"https://creaid-media.de/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"@id\":\"https://creaid-media.de/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen#service\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Webdesign für Handwerker\",\"serviceType\":\"Webdesign für Handwerker\",\"description\":\"Handwerker-Website ab 790 € netto. Leistungen, Einsatzgebiete, Referenzen und Kontaktwege mobil präsentieren. Passendes Webdesign-Paket vergleichen.\",\"url\":\"https://creaid-media.de/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"@id\":\"https://creaid-media.de/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen#service\"}"
   },
   "webdesign-outsourcing-deutschland": {
     "title": "Webdesign-Outsourcing: Briefing, Abnahme und Übergabe | CreAid-Media",
@@ -837,7 +837,7 @@
   },
   "webdesign": {
     "title": "Webdesign-Agentur: Pakete ab 790 € | CreAid-Media",
-    "description": "Webdesign für Unternehmen ab 790 € netto: drei Pakete mit klaren Seitenumfängen, SEO-Grundlagen, Kontaktformular und technischer Wartung. Conversion-Optimierung separat wählbar.",
+    "description": "Webdesign für Unternehmen ab 790 € netto. Drei Website-Pakete mit klaren Seitenumfängen, SEO-Grundlagen und Kontaktformular vergleichen.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/webdesign",
@@ -848,7 +848,7 @@
     "isPost": false,
     "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
     "ogType": "website",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Webdesign und Webentwicklung\",\"serviceType\":\"Webdesign und Webentwicklung\",\"description\":\"Webdesign für Unternehmen ab 790 € netto: drei Pakete mit klaren Seitenumfängen, SEO-Grundlagen, Kontaktformular und technischer Wartung. Conversion-Optimierung separat wählbar.\",\"url\":\"https://creaid-media.de/webdesign\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"@id\":\"https://creaid-media.de/webdesign#service\"}"
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Webdesign und Webentwicklung\",\"serviceType\":\"Webdesign und Webentwicklung\",\"description\":\"Webdesign für Unternehmen ab 790 € netto. Drei Website-Pakete mit klaren Seitenumfängen, SEO-Grundlagen und Kontaktformular vergleichen.\",\"url\":\"https://creaid-media.de/webdesign\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"inLanguage\":\"de-DE\",\"@id\":\"https://creaid-media.de/webdesign#service\"}"
   },
   "website-wartung-fuer-firmen": {
     "title": "Website-Wartung für Firmen: Aufgaben und Ablauf | CreAid",
