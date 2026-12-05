@@ -32,7 +32,7 @@ try{
             try {
                 require_once $private.'/hubspot.php';
                 $crm = \CreAid\Contact\recordHubSpotContact($data, $c, \CreAid\Contact\postHubSpotContact(...));
-                if (!in_array($crm, ['created', 'existing'], true)) error_log('CreAid contact CRM: '.$crm);
+                if (!in_array($crm, ['created', 'existing', 'disabled_origin'], true)) error_log('CreAid contact CRM: '.$crm);
             } catch (Throwable) {
                 error_log('CreAid contact CRM: unavailable');
             }
