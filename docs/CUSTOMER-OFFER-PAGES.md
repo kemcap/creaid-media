@@ -23,7 +23,7 @@ CreAid-Media kann über den geschützten Pricing Manager persönliche, interakti
 
 ## Aktueller Angebotsstand
 
-Die Vorlage speichert Preis-Snapshots beim Erstellen des Links. Änderungen an späteren Vorlagenpreisen ändern bereits erstellte Angebote nicht.
+Die Vorlage speichert Preis-Snapshots beim Erstellen des Links. Änderungen an späteren Vorlagenpreisen ändern bereits erstellte Angebote nicht. Der aktuell hinterlegte SEO-Preisstand 39 / 35 / 30 € pro Artikel ist die individuell vereinbarte Sonderkondition für das Ismetabi-Angebot und ändert den öffentlichen Preiskalkulator nicht.
 
 - SEO & GEO: Kompakt 156 €, Plus 280 €, Premium 360 € pro Monat.
 - Social Media: Kompakt 199 €, Plus 349 €, Premium 549 € pro Monat.
