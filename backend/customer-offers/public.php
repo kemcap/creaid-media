@@ -123,7 +123,7 @@ function updateOffer(){
   document.getElementById('combo-saving').textContent='−'+money(combo);
   document.getElementById('combo-inactive').style.display=seo&&social?'none':'block';
   document.getElementById('total').textContent=money(total);
-  const setup=Number(data.setupFeeCents||0);
+  const setup=enabled.seo?Number(data.setupFeeCents||0):0;
   document.getElementById('setup-row').hidden=setup<=0;
   document.getElementById('setup-fee').textContent=setup>0?money(setup):'—';
   const subject='Persönliches Marketingangebot für '+data.customer;
