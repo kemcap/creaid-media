@@ -21,7 +21,6 @@
       null,
       null,
       null,
-      null,
       "Webdesign-Projekt besprechen"
     ],
     "mode": "creative",
@@ -53,6 +52,7 @@
       "Google Ads und Social-Media-Kampagnen",
       "Marketing-Erfolg messen",
       "Leistungen im digitalen Marketing",
+      null,
       null,
       "Digitales Marketing besprechen"
     ],
@@ -114,6 +114,7 @@
       "SEO-Erfolg messen und einordnen",
       "Leistungen für SEO und Content-Marketing",
       "Ablauf der SEO-Zusammenarbeit",
+      null,
       null,
       "Häufige Fragen zur Suchmaschinenoptimierung",
       "SEO-Beratung anfragen",
@@ -548,8 +549,7 @@
     "mode": "plain",
     "h1": "Performance-Optimierung für Websites",
     "h2": [
-      "Ladezeiten und technische Engpässe verbessern",
-      "Website-Optimierung / Conversion-Performance"
+      "Ladezeiten und technische Engpässe verbessern"
     ],
     "h3": [
       "Caching, Medien und Frontend",
@@ -597,8 +597,7 @@
     "mode": "plain",
     "h1": "Website-Upgrades und Wartung",
     "h2": [
-      "Updates und Kompatibilität planbar prüfen",
-      "Wartungspakete"
+      "Updates und Kompatibilität planbar prüfen"
     ],
     "h3": [
       "Versionen, Backups und Erweiterungen",

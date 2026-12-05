@@ -49,6 +49,6 @@ for(const dir of ['dist','preview-cache-package/site']){
   rules+='\n# CREAID PRODUCTION INDEXING — non-production hosts stay noindex\n';
   writeFileSync(file,rules);
   writeFileSync(join(dir,'sitemap.xml'),sitemapXML);
-  writeFileSync(join(dir,'robots.txt'),'User-agent: *\nDisallow:\nSitemap: '+origin+'/sitemap.xml\n');
+  writeFileSync(join(dir,'robots.txt'),'User-agent: *\nDisallow: /intern/\nSitemap: '+origin+'/sitemap.xml\n');
 }
 console.log('Prepared '+indexable.size+' indexable canonical URLs including '+posts.length+' journal articles; other pages retain noindex.');

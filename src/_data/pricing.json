@@ -1,105 +1,107 @@
 {
-  "sourceDate": "2026-11-25",
+  "sourceDate": "2026-12-05",
   "groups": {
     "seo": {
-      "heading": "SEO-Blogpakete für mehr Anfragen",
+      "heading": "SEO- & GEO-Content-Pakete",
       "service": "SEO & Content-Marketing",
       "source": "https://creaid-media.de/webdesign",
       "packages": [
         {
-          "name": "Starter",
-          "price": 199,
-          "displayPrice": "199 €",
-          "interval": "pro Monat",
-          "term": "3 Monate Laufzeit",
+          "name": "Kompakt",
+          "price": 156,
+          "displayPrice": "156 €",
+          "interval": "pro Monat · netto",
+          "term": "",
           "featured": false,
           "lead": "",
           "highlights": [
-            "6 SEO-Artikel pro Monat",
-            "ca. 33 € pro Artikel",
-            "Basis Keyword-Recherche"
+            "4 Blogartikel pro Monat",
+            "Themen- und Keyword-Recherche",
+            "Bildauswahl",
+            "SEO- und GEO-Aufbereitung",
+            "Veröffentlichung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "6 SEO-Artikel pro Monat",
-                "ca. 33 € pro Artikel",
-                "Basis Keyword-Recherche",
-                "Einpflege in WordPress",
-                "Erste organische Sichtbarkeit",
-                "Fokus: Grundlagen & Ranking-Aufbau"
+                "4 Blogartikel pro Monat",
+                "Themen- und Keyword-Recherche",
+                "Bildauswahl",
+                "SEO- und GEO-Aufbereitung",
+                "Veröffentlichung"
               ]
             }
           ],
-          "href": "/kontakt?service=SEO%20%26%20Content-Marketing&paket=Starter#anfrage"
+          "href": "/kontakt?service=SEO%20%26%20Content-Marketing&paket=Kompakt#anfrage"
         },
         {
-          "name": "Wachstum",
-          "price": 349,
-          "displayPrice": "349 €",
-          "interval": "pro Monat",
-          "term": "3 Monate Laufzeit",
+          "name": "Plus",
+          "price": 312,
+          "displayPrice": "312 €",
+          "interval": "pro Monat · netto",
+          "term": "",
           "featured": false,
           "lead": "",
           "highlights": [
-            "12 SEO-Artikel pro Monat",
-            "ca. 29 € pro Artikel",
-            "Erweiterte Keyword-Recherche"
+            "8 Blogartikel pro Monat",
+            "Themen- und Keyword-Recherche",
+            "Bildauswahl",
+            "SEO- und GEO-Aufbereitung",
+            "Veröffentlichung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "12 SEO-Artikel pro Monat",
-                "ca. 29 € pro Artikel",
-                "Erweiterte Keyword-Recherche",
-                "(inkl. Longtail)",
-                "Einpflege in WordPress",
-                "Schnellere Ranking-Ergebnisse",
-                "Mehr Sichtbarkeit & Anfragen",
-                "Fokus: Wachstum & Skalierung"
+                "8 Blogartikel pro Monat",
+                "Themen- und Keyword-Recherche",
+                "Bildauswahl",
+                "SEO- und GEO-Aufbereitung",
+                "Veröffentlichung"
               ]
             }
           ],
-          "href": "/kontakt?service=SEO%20%26%20Content-Marketing&paket=Wachstum#anfrage"
+          "href": "/kontakt?service=SEO%20%26%20Content-Marketing&paket=Plus#anfrage"
         },
         {
-          "name": "Dominanz",
-          "price": 649,
-          "displayPrice": "649 €",
-          "interval": "pro Monat",
-          "term": "3 Monate Laufzeit",
+          "name": "Premium",
+          "price": 468,
+          "displayPrice": "468 €",
+          "interval": "pro Monat · netto",
+          "term": "",
           "featured": false,
           "lead": "",
           "highlights": [
-            "24 SEO-Artikel pro Monat",
-            "ca. 27 € pro Artikel",
-            "priorisierte Umsetzung"
+            "12 Blogartikel pro Monat",
+            "Themen- und Keyword-Recherche",
+            "Bildauswahl",
+            "SEO- und GEO-Aufbereitung",
+            "Veröffentlichung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "24 SEO-Artikel pro Monat",
-                "ca. 27 € pro Artikel",
-                "priorisierte Umsetzung",
-                "strategische Keyword-Cluster",
-                "Content-Planung",
-                "Einpflege in WordPress",
-                "maximale Sichtbarkeit",
-                "kontinuierlicher Traffic-Aufbau",
-                "Fokus: Markt-Dominanz"
+                "12 Blogartikel pro Monat",
+                "Themen- und Keyword-Recherche",
+                "Bildauswahl",
+                "SEO- und GEO-Aufbereitung",
+                "Veröffentlichung"
               ]
             }
           ],
-          "href": "/kontakt?service=SEO%20%26%20Content-Marketing&paket=Dominanz#anfrage"
+          "href": "/kontakt?service=SEO%20%26%20Content-Marketing&paket=Premium#anfrage"
         }
       ],
       "sources": [
         "https://creaid-media.de/webdesign",
         "https://creaid-media.de/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen"
-      ]
+      ],
+      "review": false,
+      "titleId": "cm-pricing-title-seo",
+      "anchor": "preise-seo",
+      "note": "Alle Preise sind Nettopreise in EUR. Umfang und mögliche Fremdkosten werden im konkreten Angebot bestätigt."
     },
     "praxis": {
       "heading": "Website-Pakete für Arztpraxen",
@@ -443,36 +445,36 @@
       "heading": "Website-Optimierung / Conversion-Performance",
       "service": "Anderes Anliegen",
       "source": "Angebote-Gesamt.pdf",
-      "anchor": "pakete-conversion",
+      "anchor": "preise-conversion",
       "titleId": "cm-pricing-title-conversion",
-      "note": "Nettopreise laut Angebotsvorlage. Ziel ist eine bessere Nutzerführung und Anfragewahrscheinlichkeit; keine Erfolgsgarantie.",
-      "review": true,
+      "note": "Alle Preise sind Nettopreise in EUR. Umfang und mögliche Fremdkosten werden im konkreten Angebot bestätigt.",
+      "review": false,
       "featuredLabel": "BESTSELLER",
       "packages": [
         {
           "name": "Conversion-Kompakt",
-          "price": 690,
-          "displayPrice": "690 €",
+          "price": 345,
+          "displayPrice": "345 €",
           "interval": "einmalig · netto",
           "featured": false,
           "term": "",
           "lead": "",
           "highlights": [
-            "Analyse von zentralen Seiten: 1",
+            "Analyse einer zentralen Seite",
             "CTA-Optimierung",
-            "Optimierung Kontaktbereich",
-            "WhatsApp-Button / Schnellkontakt"
+            "Kontaktbereich und Formular-Check",
+            "WhatsApp / Schnellkontakt",
+            "Vertrauenselemente prüfen"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "Analyse von zentralen Seiten: 1",
+                "Analyse einer zentralen Seite",
                 "CTA-Optimierung",
-                "Optimierung Kontaktbereich",
-                "WhatsApp-Button / Schnellkontakt",
-                "Formular-Check / Anfrageweg optimieren",
-                "Platzierung von Vertrauenselementen: Siegel, Bewertungen, Logos, etc."
+                "Kontaktbereich und Formular-Check",
+                "WhatsApp / Schnellkontakt",
+                "Vertrauenselemente prüfen"
               ]
             }
           ],
@@ -480,32 +482,28 @@
         },
         {
           "name": "Conversion-Plus",
-          "price": 1290,
-          "displayPrice": "1.290 €",
+          "price": 645,
+          "displayPrice": "645 €",
           "interval": "einmalig · netto",
           "featured": true,
           "term": "",
           "lead": "",
           "highlights": [
-            "Analyse von zentralen Seiten: 3",
-            "CTA-Optimierung",
-            "Optimierung Kontaktbereich",
-            "WhatsApp-Button / Schnellkontakt"
+            "Analyse von 3 zentralen Seiten",
+            "CTA- und Hero-Optimierung",
+            "Mobile Nutzerführung",
+            "Formular-Check",
+            "Struktur und Angebotskommunikation verbessern"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "Analyse von zentralen Seiten: 3",
-                "CTA-Optimierung",
-                "Optimierung Kontaktbereich",
-                "WhatsApp-Button / Schnellkontakt",
-                "Formular-Check / Anfrageweg optimieren",
-                "Platzierung von Vertrauenselementen: Siegel, Bewertungen, Logos, etc.",
-                "Hero-Bereich optimieren",
-                "Struktur-Optimierung zentraler Seiten",
-                "Mobile Nutzerführung verbessern",
-                "Stärkere Angebotskommunikation"
+                "Analyse von 3 zentralen Seiten",
+                "CTA- und Hero-Optimierung",
+                "Mobile Nutzerführung",
+                "Formular-Check",
+                "Struktur und Angebotskommunikation verbessern"
               ]
             }
           ],
@@ -513,37 +511,28 @@
         },
         {
           "name": "Conversion-Premium",
-          "price": 2190,
-          "displayPrice": "2.190 €",
+          "price": 1095,
+          "displayPrice": "1.095 €",
           "interval": "einmalig · netto",
           "featured": false,
           "term": "",
           "lead": "",
           "highlights": [
-            "Analyse von zentralen Seiten: 4",
-            "CTA-Optimierung",
-            "Optimierung Kontaktbereich",
-            "WhatsApp-Button / Schnellkontakt"
+            "Analyse von 4 zentralen Seiten",
+            "Strategische CTA-Platzierung",
+            "Optimierung von Start-, Leistungs- und Kontaktseiten",
+            "Conversion-Strecken analysieren",
+            "Strategisches Optimierungs-Dossier"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "Analyse von zentralen Seiten: 4",
-                "CTA-Optimierung",
-                "Optimierung Kontaktbereich",
-                "WhatsApp-Button / Schnellkontakt",
-                "Formular-Check / Anfrageweg optimieren",
-                "Platzierung von Vertrauenselementen: Siegel, Bewertungen, Logos, etc.",
-                "Hero-Bereich optimieren",
-                "Struktur-Optimierung zentraler Seiten",
-                "Mobile Nutzerführung verbessern",
-                "Stärkere Angebotskommunikation",
-                "Strategische CTA-Platzierung über mehrere Seiten",
-                "Analyse kompletter Conversion-Strecken",
-                "Optimierung von Startseite, Leistungsseiten und Kontaktbereich",
-                "Strategisches Optimierungs-Dossier",
-                "Fokus auf messbar höhere Abschlusswahrscheinlichkeit"
+                "Analyse von 4 zentralen Seiten",
+                "Strategische CTA-Platzierung",
+                "Optimierung von Start-, Leistungs- und Kontaktseiten",
+                "Conversion-Strecken analysieren",
+                "Strategisches Optimierungs-Dossier"
               ]
             }
           ],
@@ -677,16 +666,16 @@
       "heading": "Meta/Google Ads + optimierte Zielseite",
       "service": "Google Ads & Social Media",
       "source": "Angebote-Gesamt.pdf",
-      "anchor": "pakete-ads",
+      "anchor": "preise-ads",
       "titleId": "cm-pricing-title-ads",
-      "note": "Nettopreise laut Angebotsvorlage. Werbebudget, Abrechnung und genaue Vertragsbedingungen werden im Angebot gesondert geklärt.",
-      "review": true,
+      "note": "Alle Preise sind Nettopreise in EUR. Umfang und mögliche Fremdkosten werden im konkreten Angebot bestätigt.",
+      "review": false,
       "featuredLabel": "BESTSELLER",
       "packages": [
         {
           "name": "Ads Basis",
-          "price": 890,
-          "displayPrice": "890 €",
+          "price": 445,
+          "displayPrice": "445 €",
           "interval": "einmalig · netto",
           "featured": false,
           "term": "",
@@ -695,18 +684,18 @@
             "Eine Landingpage",
             "Klare Anfrageführung",
             "Basis-Keyword-Auswahl",
-            "Anzeigentexte: Standard"
+            "Kontaktformular",
+            "Technische Kampagnenvorbereitung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
                 "Eine Landingpage",
                 "Klare Anfrageführung",
                 "Basis-Keyword-Auswahl",
-                "Anzeigentexte: Standard",
-                "Kontaktformular / Anfrageweg",
-                "Technische Vorbereitung Kampagnenstart"
+                "Kontaktformular",
+                "Technische Kampagnenvorbereitung"
               ]
             }
           ],
@@ -714,32 +703,28 @@
         },
         {
           "name": "Ads Aktiv",
-          "price": 1390,
-          "displayPrice": "1.390 €",
+          "price": 695,
+          "displayPrice": "695 €",
           "interval": "einmalig · netto",
           "featured": true,
           "term": "",
           "lead": "",
           "highlights": [
             "Eine Landingpage",
-            "Klare Anfrageführung",
-            "Basis-Keyword-Auswahl",
-            "Anzeigentexte: Zielgruppen-fokussiert"
+            "Zielgruppenfokussierte Anzeigentexte",
+            "Anfragen-Tracking",
+            "Präzisere Keyword-Gruppierung",
+            "Conversion-orientierte Seitenführung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
                 "Eine Landingpage",
-                "Klare Anfrageführung",
-                "Basis-Keyword-Auswahl",
-                "Anzeigentexte: Zielgruppen-fokussiert",
-                "Kontaktformular / Anfrageweg",
-                "Technische Vorbereitung Kampagnenstart",
-                "Anfragen-Tracking aktivieren",
-                "Stärker ausgearbeitete Landingpage-Struktur",
+                "Zielgruppenfokussierte Anzeigentexte",
+                "Anfragen-Tracking",
                 "Präzisere Keyword-Gruppierung",
-                "Conversion-stärkere Seitenführung"
+                "Conversion-orientierte Seitenführung"
               ]
             }
           ],
@@ -747,37 +732,28 @@
         },
         {
           "name": "Ads Performance",
-          "price": 1990,
-          "displayPrice": "1.990 €",
+          "price": 995,
+          "displayPrice": "995 €",
           "interval": "einmalig · netto",
           "featured": false,
           "term": "",
           "lead": "",
           "highlights": [
             "Eine Landingpage",
-            "Klare Anfrageführung",
-            "Basis-Keyword-Auswahl",
-            "Anzeigentexte: Hochkonvertierend & A/B-Testlayout"
+            "Erweiterte Keyword-Planung",
+            "Mehrere Leistungsansätze und Suchintentionen",
+            "Vorqualifizierung von Anfragen",
+            "Hochkonvertierende Texte und A/B-Testlayout"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
                 "Eine Landingpage",
-                "Klare Anfrageführung",
-                "Basis-Keyword-Auswahl",
-                "Anzeigentexte: Hochkonvertierend & A/B-Testlayout",
-                "Kontaktformular / Anfrageweg",
-                "Technische Vorbereitung Kampagnenstart",
-                "Anfragen-Tracking aktivieren",
-                "Stärker ausgearbeitete Landingpage-Struktur",
-                "Präzisere Keyword-Gruppierung",
-                "Conversion-stärkere Seitenführung",
-                "Strategische Struktur für mehrere Leistungsansätze",
                 "Erweiterte Keyword-Planung",
-                "Aufteilung nach Suchintentionen",
-                "Stärkere Vorqualifizierung von Anfragen",
-                "Höherwertige Performance-Ausrichtung"
+                "Mehrere Leistungsansätze und Suchintentionen",
+                "Vorqualifizierung von Anfragen",
+                "Hochkonvertierende Texte und A/B-Testlayout"
               ]
             }
           ],
@@ -1083,43 +1059,41 @@
       ]
     },
     "webdesign": {
-      "heading": "Allgemeine Webdesign-Pakete",
+      "heading": "Webdesign-Pakete für Unternehmen",
       "service": "Webdesign & Entwicklung",
       "source": "Angebote-Gesamt.pdf",
-      "anchor": "pakete-webdesign",
+      "anchor": "preise-webdesign",
       "titleId": "cm-pricing-title-webdesign",
-      "note": "Nettopreise laut Angebotsvorlage. Zuzüglich laufender Hosting-Gebühren für Server, SSL und Domain. Die genaue Zahl der SEO-optimierten Seiten und der technische Wartungsumfang werden im Angebot bestätigt.",
-      "review": true,
+      "note": "Alle Preise sind Nettopreise in EUR. Umfang und mögliche Fremdkosten werden im konkreten Angebot bestätigt.",
+      "review": false,
       "featuredLabel": "BESTSELLER",
       "packages": [
         {
           "name": "Kompakt",
-          "price": 1490,
-          "displayPrice": "1.490 €",
+          "price": 790,
+          "displayPrice": "790 €",
           "interval": "einmalig · netto",
           "featured": false,
           "term": "",
           "lead": "Schnell online. Professionell & klar.",
           "highlights": [
-            "Seitenumfang: Homepage + 3 Unterseiten",
-            "Design: Logo, Unternehmensfarben & vorhandene Fotos",
-            "Inhaltsbereiche: Startseite, Leistungen, Kontaktseite",
-            "Abstimmungsrunden: 1 Runde"
+            "Homepage + 3 Unterseiten",
+            "SEO-Grundoptimierung",
+            "Kontaktformular",
+            "2 E-Mail-Adressen",
+            "1 Abstimmungsrunde",
+            "1 Jahr technische Wartung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "Seitenumfang: Homepage + 3 Unterseiten",
-                "Design: Logo, Unternehmensfarben & vorhandene Fotos",
-                "Inhaltsbereiche: Startseite, Leistungen, Kontaktseite",
-                "Abstimmungsrunden: 1 Runde",
-                "Technische Wartung (1 Jahr)",
-                "Mailadressen: 2",
-                "Plugin-Updates, Sicherheits-Updates & Backups",
-                "Hosting, SSL, DSGVO & Backups",
-                "DSGVO-konformes Kontaktformular",
-                "SEO-Optimierung: Alle 3 Seiten: Titel, Meta, Struktur"
+                "Homepage + 3 Unterseiten",
+                "SEO-Grundoptimierung",
+                "Kontaktformular",
+                "2 E-Mail-Adressen",
+                "1 Abstimmungsrunde",
+                "1 Jahr technische Wartung"
               ]
             }
           ],
@@ -1127,36 +1101,36 @@
         },
         {
           "name": "Plus",
-          "price": 2290,
-          "displayPrice": "2.290 €",
+          "price": 1145,
+          "displayPrice": "1.145 €",
           "interval": "einmalig · netto",
           "featured": true,
           "term": "",
           "lead": "Vollständig positioniert. Mehr Vertrauen, mehr Anfragen.",
           "highlights": [
-            "Seitenumfang: Homepage + 6 Unterseiten",
-            "Design: Individuelles Layout mit eigenem Erscheinungsbild",
-            "Inhaltsbereiche: Startseite, Leistungen, Über uns, Referenzen, Kontaktseite",
-            "Teamseite: Allgemeine Teamseite inklusive"
+            "Homepage + 6 Unterseiten",
+            "Individuelles Layout",
+            "Teamseite und Karriereseite",
+            "SEO mit Keywords und interner Verlinkung",
+            "WhatsApp-Button",
+            "Blog mit bis zu 5 Artikeln",
+            "4 E-Mail-Adressen",
+            "2 Abstimmungsrunden",
+            "1 Jahr technische Wartung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "Seitenumfang: Homepage + 6 Unterseiten",
-                "Design: Individuelles Layout mit eigenem Erscheinungsbild",
-                "Inhaltsbereiche: Startseite, Leistungen, Über uns, Referenzen, Kontaktseite",
-                "Teamseite: Allgemeine Teamseite inklusive",
-                "Karriereseite",
-                "Abstimmungsrunden: 2 Runden",
-                "Technische Wartung (1 Jahr)",
-                "Mailadressen: 4",
-                "Plugin-Updates, Sicherheits-Updates & Backups",
-                "Hosting, SSL, DSGVO & Backups",
-                "DSGVO-konformes Kontaktformular",
-                "SEO-Optimierung: Alle 6 Seiten + Keywords & interne Verlinkung",
-                "WhatsApp-Button mit Direktverlinkung",
-                "Blogbereich: Einrichtung & Einpflege von bis zu 5 Artikeln"
+                "Homepage + 6 Unterseiten",
+                "Individuelles Layout",
+                "Teamseite und Karriereseite",
+                "SEO mit Keywords und interner Verlinkung",
+                "WhatsApp-Button",
+                "Blog mit bis zu 5 Artikeln",
+                "4 E-Mail-Adressen",
+                "2 Abstimmungsrunden",
+                "1 Jahr technische Wartung"
               ]
             }
           ],
@@ -1164,36 +1138,36 @@
         },
         {
           "name": "Premium",
-          "price": 3490,
-          "displayPrice": "3.490 €",
+          "price": 1745,
+          "displayPrice": "1.745 €",
           "interval": "einmalig · netto",
           "featured": false,
           "term": "",
           "lead": "Marktführend auftreten. Maximum an Wirkung.",
           "highlights": [
-            "Seitenumfang: Homepage + 10 Unterseiten",
-            "Design: Hochwertiges Design, das Ihr Unternehmen klar von Mitbewerbern abhebt",
-            "Inhaltsbereiche: Startseite, Leistungen, Team, Referenzen, Blog, Kontaktseite + 4 Seiten nach Wunsch",
-            "Teamseite: Teamseite mit Einzelprofilen inklusive"
+            "Homepage + 10 Unterseiten",
+            "Hochwertiges individuelles Design",
+            "Teamseite mit Einzelprofilen",
+            "Technisches SEO und interne Verlinkung",
+            "WhatsApp-Button",
+            "Blog mit bis zu 8 Artikeln",
+            "5 E-Mail-Adressen",
+            "3 Abstimmungsrunden",
+            "1 Jahr technische Wartung"
           ],
           "blocks": [
             {
-              "title": "Leistungen",
+              "title": "Leistungsumfang",
               "items": [
-                "Seitenumfang: Homepage + 10 Unterseiten",
-                "Design: Hochwertiges Design, das Ihr Unternehmen klar von Mitbewerbern abhebt",
-                "Inhaltsbereiche: Startseite, Leistungen, Team, Referenzen, Blog, Kontaktseite + 4 Seiten nach Wunsch",
-                "Teamseite: Teamseite mit Einzelprofilen inklusive",
-                "Karriereseite",
-                "Abstimmungsrunden: 3 Runden",
-                "Technische Wartung (1 Jahr)",
-                "Mailadressen: 5",
-                "Plugin-Updates, Sicherheits-Updates & Backups",
-                "Hosting, SSL, DSGVO & Backups",
-                "DSGVO-konformes Kontaktformular",
-                "SEO-Optimierung: Alle 10 Seiten + Keywords, Verlinkung & technisches SEO",
-                "WhatsApp-Button mit Direktverlinkung",
-                "Blogbereich: Einrichtung & Einpflege von bis zu 8 Artikeln"
+                "Homepage + 10 Unterseiten",
+                "Hochwertiges individuelles Design",
+                "Teamseite mit Einzelprofilen",
+                "Technisches SEO und interne Verlinkung",
+                "WhatsApp-Button",
+                "Blog mit bis zu 8 Artikeln",
+                "5 E-Mail-Adressen",
+                "3 Abstimmungsrunden",
+                "1 Jahr technische Wartung"
               ]
             }
           ],
@@ -1369,6 +1343,100 @@
         }
       ],
       "comparison": []
+    },
+    "social": {
+      "heading": "Social-Media-Pakete für Unternehmen",
+      "titleId": "cm-pricing-title-social",
+      "anchor": "preise-social-media",
+      "service": "Social Media",
+      "source": "Pricing Manager V2.9 · veröffentlichter Katalog",
+      "note": "Monatliche Nettopreise für Instagram und Facebook. Werbebudget ist nicht enthalten.",
+      "packages": [
+        {
+          "name": "Kompakt",
+          "price": 199,
+          "displayPrice": "199 €",
+          "interval": "pro Monat · netto",
+          "term": "",
+          "featured": false,
+          "lead": "",
+          "highlights": [
+            "4 Posts und 4 Stories pro Monat",
+            "Instagram und Facebook",
+            "Redaktionsplanung",
+            "Grafiken und Texte"
+          ],
+          "blocks": [
+            {
+              "title": "Leistungen",
+              "items": [
+                "4 Posts und 4 Stories pro Monat",
+                "Instagram und Facebook",
+                "Redaktionsplanung",
+                "Grafiken und Texte"
+              ]
+            }
+          ],
+          "href": "/kontakt?service=Social%20Media&paket=Kompakt#anfrage"
+        },
+        {
+          "name": "Plus",
+          "price": 349,
+          "displayPrice": "349 €",
+          "interval": "pro Monat · netto",
+          "term": "",
+          "featured": true,
+          "lead": "",
+          "highlights": [
+            "8 Posts und 8 Stories pro Monat",
+            "Instagram und Facebook",
+            "Redaktionsplanung",
+            "Reporting"
+          ],
+          "blocks": [
+            {
+              "title": "Leistungen",
+              "items": [
+                "8 Posts und 8 Stories pro Monat",
+                "Instagram und Facebook",
+                "Redaktionsplanung",
+                "Grafiken und Texte",
+                "Reporting"
+              ]
+            }
+          ],
+          "href": "/kontakt?service=Social%20Media&paket=Plus#anfrage"
+        },
+        {
+          "name": "Premium",
+          "price": 549,
+          "displayPrice": "549 €",
+          "interval": "pro Monat · netto",
+          "term": "",
+          "featured": false,
+          "lead": "",
+          "highlights": [
+            "12 Posts und 12 Stories pro Monat",
+            "Instagram und Facebook",
+            "Reporting",
+            "2 Reels aus bereitgestelltem Material"
+          ],
+          "blocks": [
+            {
+              "title": "Leistungen",
+              "items": [
+                "12 Posts und 12 Stories pro Monat",
+                "Instagram und Facebook",
+                "Redaktionsplanung",
+                "Grafiken und Texte",
+                "Reporting",
+                "2 Reels aus bereitgestelltem Material"
+              ]
+            }
+          ],
+          "href": "/kontakt?service=Social%20Media&paket=Premium#anfrage"
+        }
+      ]
     }
   },
   "modules": [
@@ -1499,17 +1567,27 @@
     }
   ],
   "additionalSource": {
-    "file": "Angebote-Gesamt.pdf",
-    "status": "Vorschau zur Freigabe",
-    "reviewRequired": [
-      "Allgemeine Webdesign-Pakete nicht mit den abweichenden veröffentlichten Praxis-/Immo-Paketen vereinheitlichen.",
-      "Webdesign: zusätzliche laufende Hosting-Gebühren für Server, SSL und Domain laut Fußnote Seite 7. Keine stillschweigende Gleichsetzung mit den branchenspezifischen Angeboten.",
-      "Webdesign-Wartung umfasst WordPress-Plugin-Updates; nicht als Wartungsumfang für Eleventy übernehmen.",
-      "Unklarer Seitenumfang: Tabelle nennt Homepage plus Unterseiten, SEO-Zeile hingegen alle 3/6/10 Seiten. Vor Freigabe klären.",
-      "Werbebudget, Steuerhinweise und genaue Vertragsbedingungen nicht eigenständig ergänzen.",
-      "Zusatzmodule nur nach dokumentierter Paket-Zuordnung; die PDF-Zuordnungen sind nicht automatisch für Branchenpakete gültig.",
-      "Seite 9 formuliert «keine laufenden Kosten», Seite 7 nennt laufende Hosting-Gebühren. Vor Veröffentlichung Widerspruch bereinigen."
+    "file": "CreAid-Media Pricing Manager V2.9",
+    "status": "Abgleich mit veröffentlichtem Online-Katalog am 05.12.2026",
+    "publishedCatalogVersion": "20261204-224803-b211cb15b4a2418d",
+    "publishedPackageCount": 15,
+    "websitePublishedGroups": [
+      "webdesign",
+      "conversion",
+      "ads",
+      "seo",
+      "social"
     ],
-    "taxNote": "Steuerliche Behandlung wird im konkreten Angebot bestätigt."
+    "pendingWebsiteRelease": [
+      "monthlyAds",
+      "maintenance",
+      "modules"
+    ],
+    "reviewRequired": [
+      "Ads-Betreuung, Wartung und Zusatzmodule sind intern bepreist, aber noch nicht im öffentlichen Katalog freigegeben. Sie bleiben bis zur separaten Website-Freigabe ausgeblendet.",
+      "Praxis- und Immobilienpakete behalten ihren eigenen branchenspezifischen Leistungsumfang.",
+      "Hosting, Domain, SSL, steuerliche Behandlung und Fremdkosten im konkreten Angebot ausweisen."
+    ],
+    "taxNote": "Alle angezeigten Preise sind Nettopreise in EUR für Geschäftskunden. Die steuerliche Behandlung und mögliche Fremdkosten werden im individuellen Angebot bestätigt."
   }
 }

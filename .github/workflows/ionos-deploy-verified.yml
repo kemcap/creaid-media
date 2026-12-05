@@ -139,6 +139,7 @@ jobs:
         run: python .github/scripts/update-preview-contact-core.py
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: creaid-ionos-live-verification
           path: |
