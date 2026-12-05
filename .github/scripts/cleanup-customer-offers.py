@@ -54,6 +54,9 @@ def main():
                         invalid += 1
                         continue
                     record = json.loads(raw.decode("utf-8"))
+                    if not isinstance(record, dict) or not isinstance(record.get("expiresAt"), str):
+                        invalid += 1
+                        continue
                     expiry = datetime.fromisoformat(record["expiresAt"].replace("Z", "+00:00"))
                     if expiry.tzinfo is None:
                         invalid += 1
@@ -63,7 +66,7 @@ def main():
                         removed += 1
                     else:
                         retained += 1
-                except (KeyError, ValueError, UnicodeDecodeError, json.JSONDecodeError, OSError):
+                except (KeyError, TypeError, AttributeError, ValueError, UnicodeDecodeError, json.JSONDecodeError, OSError):
                     invalid += 1
         print(f"Customer offers cleanup complete: {removed} expired record(s) removed; {retained} active record(s) retained; {invalid} invalid record(s) left untouched.")
     finally:
