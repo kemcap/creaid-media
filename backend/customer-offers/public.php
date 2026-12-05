@@ -150,22 +150,22 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
         'customer' => ['displayName' => 'Testkunde'],
         'expiresAt' => '2027-01-04T00:00:00+00:00',
         'comboDiscountPercent' => 5,
-        'setupFeeCents' => 14900,
+        'setupFeeCents' => 12345,
         'packages' => [
             'seo' => [
-                'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'39 € pro Artikel','features'=>['4 Blogartikel pro Monat']],
-                'Plus' => ['priceCents'=>28000,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'35 € pro Artikel','features'=>['8 Blogartikel pro Monat'],'recommended'=>true],
-                'Premium' => ['priceCents'=>36000,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'30 € pro Artikel','features'=>['12 Blogartikel pro Monat']]
+                'Kompakt' => ['priceCents'=>4000,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'10 € pro Artikel','features'=>['4 Blogartikel pro Monat']],
+                'Plus' => ['priceCents'=>7200,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'9 € pro Artikel','features'=>['8 Blogartikel pro Monat'],'recommended'=>true],
+                'Premium' => ['priceCents'=>9600,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'8 € pro Artikel','features'=>['12 Blogartikel pro Monat']]
             ],
             'social' => [
-                'Kompakt' => ['priceCents'=>19900,'quantityLabel'=>'4 Posts + 4 Stories','unitLabel'=>'Ø 25 € je Inhalt','features'=>['Instagram & Facebook']],
-                'Plus' => ['priceCents'=>34900,'quantityLabel'=>'8 Posts + 8 Stories','unitLabel'=>'Ø 22 € je Inhalt','features'=>['Reporting'],'recommended'=>true],
-                'Premium' => ['priceCents'=>54900,'quantityLabel'=>'12 Posts + 12 Stories + 2 Reels','unitLabel'=>'Ø 23 € je Post/Story','features'=>['2 Reels inklusive']]
+                'Kompakt' => ['priceCents'=>8000,'quantityLabel'=>'4 Posts + 4 Stories','unitLabel'=>'Ø 10 € je Inhalt','features'=>['Instagram & Facebook']],
+                'Plus' => ['priceCents'=>14000,'quantityLabel'=>'8 Posts + 8 Stories','unitLabel'=>'Ø 9 € je Inhalt','features'=>['Reporting'],'recommended'=>true],
+                'Premium' => ['priceCents'=>18000,'quantityLabel'=>'12 Posts + 12 Stories + 2 Reels','unitLabel'=>'Ø 8 € je Post/Story','features'=>['2 Reels inklusive']]
             ]
         ]
     ];
     $html = renderOffer($test);
-    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','280,00 €','349,00 €','14900','noindex,nofollow'] as $needle) {
+    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','72,00 €','140,00 €','12345','noindex,nofollow'] as $needle) {
         if (!str_contains($html, $needle)) throw new RuntimeException('Public offer self-test failed: ' . $needle);
     }
     echo "Customer offer page self-test passed.\n";
