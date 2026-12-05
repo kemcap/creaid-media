@@ -175,9 +175,15 @@ if ($action !== '') {
             $displayName = trim((string)($input['displayName'] ?? ''));
             $validDays = $input['validDays'] ?? 30;
             $setupFeeCents = $input['setupFeeCents'] ?? 0;
+            $seoUnitPrices = $input['seoUnitPrices'] ?? null;
+            $socialPrices = $input['socialPrices'] ?? null;
             if ($displayName === '' || strlen($displayName) > 120) customerOfferSend(422, ['error'=>'Bitte einen gültigen Kundennamen eingeben.']);
             if (!is_int($validDays) || $validDays < 7 || $validDays > 60) customerOfferSend(422, ['error'=>'Die Gültigkeit muss zwischen 7 und 60 Tagen liegen.']);
             if (!is_int($setupFeeCents) || $setupFeeCents < 0 || $setupFeeCents > 10000000) customerOfferSend(422, ['error'=>'Bitte eine gültige einmalige SEO-Einrichtungsgebühr eingeben.']);
+            foreach (['Kompakt','Plus','Premium'] as $packageName) {
+                if (!is_array($seoUnitPrices) || !is_int($seoUnitPrices[$packageName] ?? null) || $seoUnitPrices[$packageName] < 1 || $seoUnitPrices[$packageName] > 10000000) customerOfferSend(422, ['error'=>'Bitte alle drei SEO-Stückpreise korrekt eingeben.']);
+                if (!is_array($socialPrices) || !is_int($socialPrices[$packageName] ?? null) || $socialPrices[$packageName] < 1 || $socialPrices[$packageName] > 100000000) customerOfferSend(422, ['error'=>'Bitte alle drei Social-Media-Monatspreise korrekt eingeben.']);
+            }
             $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
             $expires = $now->modify('+' . $validDays . ' days');
             $record = [
@@ -189,7 +195,7 @@ if ($action !== '') {
                 'setupFeeCents'=>$setupFeeCents,
                 'currency'=>'EUR',
                 'net'=>true,
-                'packages'=>customerOfferPackages()
+                'packages'=>customerOfferPackages($seoUnitPrices, $socialPrices)
             ];
             $token = bin2hex(random_bytes(32));
             $hash = hash('sha256', $token);
