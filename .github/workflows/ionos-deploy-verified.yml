@@ -7,6 +7,14 @@ on:
         required: false
         type: string
         default: ''
+      build_digest:
+        description: "SHA-256 digest of the tested build from the quality job"
+        required: true
+        type: string
+      build_transport:
+        description: "Artifact or release cache selected by the quality job"
+        required: true
+        type: string
 permissions:
   contents: read
 concurrency:
@@ -29,13 +37,32 @@ jobs:
           cache-dependency-path: .github/requirements-deploy.txt
       - name: Install cached deployment dependencies
         run: python -m pip install --disable-pip-version-check -r .github/requirements-deploy.txt
+      - name: Remove generated output from the runner checkout before restoring the build
+        run: rm -rf -- dist preview-cache-package ionos-deploy-manifest.json
       - name: Download the exact build already tested by the quality gate
+        if: inputs.build_transport == 'artifact'
         uses: actions/download-artifact@v4
         with:
           name: creaid-ions-build
           path: .
-      - name: Verify the build artifact, including protected hidden files
+      - name: Restore the exact tested build from the release cache
+        if: inputs.build_transport == 'cache'
+        uses: actions/cache/restore@v4
+        with:
+          key: creaid-ionos-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.build_digest }}
+          fail-on-cache-miss: true
+          path: |
+            dist/
+            preview-cache-package/
+            ionos-deploy-manifest.json
+      - name: Verify the build digest and protected hidden files
+        env:
+          EXPECTED_DIGEST: ${{ inputs.build_digest }}
+          BUILD_TRANSPORT: ${{ inputs.build_transport }}
         run: |
+          test "$BUILD_TRANSPORT" = artifact || test "$BUILD_TRANSPORT" = cache
+          test -n "$EXPECTED_DIGEST"
+          test "$(python3 .github/scripts/ionos-build-digest.py)" = "$EXPECTED_DIGEST"
           test -s dist/index.html
           test -s dist/.htaccess
           test -s preview-cache-package/site/index.html
