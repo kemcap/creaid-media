@@ -69,6 +69,9 @@ jobs:
     if: needs.classify.outputs.skip != 'true' && (github.event_name != 'push' || needs.classify.outputs.deploy_required == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 50
+    outputs:
+      build_digest: ${{ steps.build-digest.outputs.sha256 }}
+      build_transport: ${{ steps.transport.outputs.mode }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -330,8 +333,18 @@ jobs:
       - name: Verify actual production Apache host rules for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         run: python scripts/test-production-hosts.py
-      - name: Upload the exact tested IONOS build for reuse
+      - name: Digest the exact tested IONOS build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'
+        id: build-digest
+        run: |
+          set -eu
+          digest=$(python3 .github/scripts/ionos-build-digest.py)
+          test "${#digest}" = 64
+          echo "sha256=$digest" >> "$GITHUB_OUTPUT"
+      - name: Upload the exact tested IONOS build for reuse
+        if: steps.build-digest.outcome == 'success'
+        id: build-artifact
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: creaid-ions-build
@@ -343,8 +356,31 @@ jobs:
           retention-days: 7
           compression-level: 0
           include-hidden-files: true
+      - name: Save the tested build to the release cache if artifact storage failed
+        if: steps.build-artifact.outcome == 'failure'
+        id: build-cache
+        uses: actions/cache/save@v4
+        with:
+          key: creaid-ionos-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ steps.build-digest.outputs.sha256 }}
+          path: |
+            dist/
+            preview-cache-package/
+            ionos-deploy-manifest.json
+      - name: Choose the verified build transport
+        if: steps.build-digest.outcome == 'success'
+        id: transport
+        env:
+          ARTIFACT: ${{ steps.build-artifact.outcome }}
+          CACHE: ${{ steps.build-cache.outcome }}
+        run: |
+          case "$ARTIFACT:$CACHE" in
+            success:*) echo "mode=artifact" >> "$GITHUB_OUTPUT" ;;
+            failure:success) echo "mode=cache" >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
       - name: Upload compact QA reports
         if: always() && needs.classify.outputs.quick_assets != 'true'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: creaid-qa-report
@@ -357,6 +393,7 @@ jobs:
           compression-level: 1
       - name: Upload visual diffs from failed Tier C audits
         if: failure() && needs.classify.outputs.tier == 'C'
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: creaid-visual-diffs
@@ -379,4 +416,6 @@ jobs:
     uses: ./.github/workflows/ionos-deploy-verified.yml
     with:
       commit_message: ${{github.event.head_commit.message || ''}}
+      build_digest: ${{ needs.quality.outputs.build_digest }}
+      build_transport: ${{ needs.quality.outputs.build_transport }}
     secrets: inherit

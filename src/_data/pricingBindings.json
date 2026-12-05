@@ -1,19 +1,5 @@
 {
   "groups": {
-    "Allgemeine Webdesign-Pakete": {
-      "Kompakt": {
-        "serviceId": "web",
-        "packageId": "web:package:0"
-      },
-      "Plus": {
-        "serviceId": "web",
-        "packageId": "web:package:1"
-      },
-      "Premium": {
-        "serviceId": "web",
-        "packageId": "web:package:2"
-      }
-    },
     "Website-Optimierung / Conversion-Performance": {
       "Conversion-Kompakt": {
         "serviceId": "conversion",
@@ -64,6 +50,48 @@
       "Jahreswartung": {
         "serviceId": "maintenance-year",
         "packageId": "maintenance-year:package:0"
+      }
+    },
+    "Webdesign-Pakete für Unternehmen": {
+      "Kompakt": {
+        "serviceId": "web",
+        "packageId": "web:package:0"
+      },
+      "Plus": {
+        "serviceId": "web",
+        "packageId": "web:package:1"
+      },
+      "Premium": {
+        "serviceId": "web",
+        "packageId": "web:package:2"
+      }
+    },
+    "SEO- & GEO-Content-Pakete": {
+      "Kompakt": {
+        "serviceId": "seo",
+        "packageId": "seo:package:0"
+      },
+      "Plus": {
+        "serviceId": "seo",
+        "packageId": "seo:package:1"
+      },
+      "Premium": {
+        "serviceId": "seo",
+        "packageId": "seo:package:2"
+      }
+    },
+    "Social-Media-Pakete für Unternehmen": {
+      "Kompakt": {
+        "serviceId": "social",
+        "packageId": "social:package:0"
+      },
+      "Plus": {
+        "serviceId": "social",
+        "packageId": "social:package:1"
+      },
+      "Premium": {
+        "serviceId": "social",
+        "packageId": "social:package:2"
       }
     }
   },

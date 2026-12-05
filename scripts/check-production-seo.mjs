@@ -26,8 +26,9 @@ function checkSitemap(xml){
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
  assert.deepEqual(urls,expected,'Production sitemap URL set');
 }
-function checkRobots(txt){
+function checkRobots(txt,strict=true){
  assert.match(txt,/^Sitemap: https:\/\/creaid-media\.de\/sitemap\.xml\s*$/m);
+ if(strict)assert.match(txt,/^Disallow: \/intern\/\s*$/m);
  assert.ok(!/^Disallow:\s*\/\s*$/m.test(txt),'Global robots block');
 }
 assert.equal(legacy.length,87);
@@ -39,7 +40,7 @@ if(process.argv.includes('--live')||process.argv.includes('--baseline')){
  const errors=[];
  const jobs=[];
  const job=(name,fn)=>jobs.push(async()=>{try{await fn()}catch(e){errors.push(name+': '+e.message)}});
- job('robots',async()=>{const r=await request(origin+'/robots.txt');assert.equal(r.status,200);checkRobots(await r.text())});
+ job('robots',async()=>{const r=await request(origin+'/robots.txt');assert.equal(r.status,200);checkRobots(await r.text(),strict)});
  job('sitemap',async()=>{const r=await request(origin+'/sitemap.xml');assert.equal(r.status,200);checkSitemap(await r.text())});
  for(const path of Object.keys(routeFiles))job(path,async()=>{
    const r=await request(origin+path);assert.equal(r.status,200);

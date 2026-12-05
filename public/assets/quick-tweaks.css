@@ -7,6 +7,9 @@
 
 /* The ticker moves from right to left; its magenta separators spin steadily
    counterclockwise, like small rolling wheels. This is independent of page scroll. */
+.hero-stage .cm-hero-ticker__track {
+  animation-duration: var(--cm-ticker-duration, 31s);
+}
 .hero-stage .cm-hero-ticker__item::after {
   display: inline-block;
   transform-origin: 50% 50%;

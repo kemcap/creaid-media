@@ -98,6 +98,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         if: always()
+        continue-on-error: true
         with:
           name: seo-phase5-journal-inventory
           path: seo-phase5-report/
