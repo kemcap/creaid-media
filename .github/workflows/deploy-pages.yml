@@ -1,18 +1,7 @@
 name: Deploy CreAid-Media preview to GitHub Pages
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - 'eleventy.config.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
@@ -24,6 +13,8 @@ concurrency:
 
 jobs:
   deploy:
+    # Explicit IONOS-only releases must not update the GitHub Pages mirror.
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[ionos-preview-only]')
     runs-on: ubuntu-latest
     environment:
       name: github-pages

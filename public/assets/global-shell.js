@@ -1,6 +1,12 @@
 /* Global CreAid-Media navigation; independent of page-specific scripts. */
 (() => {
   'use strict';
+  // Production and preview may share IONOS files; the static build defaults to production text.
+  const notice = document.querySelector('[data-creaid-preview-notice]');
+  if (notice && location.origin !== 'https://creaid-media.de') {
+    notice.textContent = 'Designvorschau · Nicht die veröffentlichte Unternehmenswebsite';
+    notice.hidden = false;
+  }
   const header = document.querySelector('#cm-global-header');
   if (!header || header.classList.contains('cm-header--ready')) return;
   const button = header.querySelector('#cm-menu-toggle');
@@ -8,6 +14,8 @@
   if (!button || !nav) return;
   const details = header.querySelector('.cm-header__services');
   const mobile = () => window.matchMedia('(max-width: 860px)').matches;
+  // Cap stagger at 110ms so even long nested service lists remain immediately usable.
+  details?.querySelectorAll('.cm-header__dropdown-kicker,.cm-header__dropdown a').forEach((item,index)=>item.style.setProperty('--cm-submenu-item-delay',`${Math.min(index,5)*22}ms`));
   const close = (restoreFocus = false) => {
     nav.classList.remove('is-open');
     button.setAttribute('aria-expanded', 'false');

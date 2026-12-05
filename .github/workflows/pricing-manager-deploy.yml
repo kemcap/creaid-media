@@ -1,0 +1,72 @@
+name: Pricing Manager - geschützter Schnellupload
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/pricing-manager/app.php'
+      - 'backend/pricing-manager/quotes.php'
+      - '.github/scripts/install-pricing-offers.py'
+      - 'backend/pricing-manager/catalog.php'
+      - '.github/scripts/install-pricing-catalog.py'
+      - '.github/scripts/update-pricing-manager.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validate PHP and deployment script
+        run: |
+          php -l backend/pricing-manager/app.php
+          php -l backend/pricing-manager/quotes.php
+          php backend/pricing-manager/quotes.php --self-test
+          python3 -m py_compile .github/scripts/install-pricing-offers.py
+          python3 -c "from pathlib import Path; s=Path('backend/pricing-manager/quotes.php').read_text(); Path('/tmp/offers-ui.js').write_text(s.rsplit('<script>',1)[1].split('</script>',1)[0].replace('<?=jsonOut('+chr(36)+'csrf)?>','null'))"
+          node --check /tmp/offers-ui.js
+          php -l backend/pricing-manager/catalog.php
+          php backend/pricing-manager/catalog.php --self-test
+          python3 -m py_compile .github/scripts/install-pricing-catalog.py
+          python3 -c "from pathlib import Path; s=Path('backend/pricing-manager/app.php').read_text(); Path('/tmp/pricing-ui.js').write_text(s.rsplit('<script>',1)[1].split('</script>',1)[0])"
+          node --check /tmp/pricing-ui.js
+          python3 -m py_compile .github/scripts/update-pricing-manager.py
+      - name: Install SFTP client
+        run: |
+          if ! /usr/bin/python3 -c 'import paramiko'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-paramiko
+          fi
+      - name: Install catalog endpoint and verify access controls
+        env:
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/install-pricing-catalog.py
+      - name: Install protected offer management
+        env:
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/install-pricing-offers.py
+      - name: Update protected app only
+        env:
+          BEFORE: ${{ github.event.before }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/update-pricing-manager.py

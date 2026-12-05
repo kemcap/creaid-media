@@ -1,0 +1,148 @@
+name: IONOS verified artifact deployment
+on:
+  workflow_call:
+    inputs:
+      commit_message:
+        description: "Original approved main-branch commit message"
+        required: false
+        type: string
+        default: ''
+      build_digest:
+        description: "SHA-256 digest of the tested build from the quality job"
+        required: true
+        type: string
+      build_transport:
+        description: "Artifact or release cache selected by the quality job"
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements-deploy.txt
+      - name: Install cached deployment dependencies
+        run: python -m pip install --disable-pip-version-check -r .github/requirements-deploy.txt
+      - name: Remove generated output from the runner checkout before restoring the build
+        run: rm -rf -- dist preview-cache-package ionos-deploy-manifest.json
+      - name: Download the exact build already tested by the quality gate
+        if: inputs.build_transport == 'artifact'
+        uses: actions/download-artifact@v4
+        with:
+          name: creaid-ions-build
+          path: .
+      - name: Restore the exact tested build from the release cache
+        if: inputs.build_transport == 'cache'
+        uses: actions/cache/restore@v4
+        with:
+          key: creaid-ionos-build-${{ github.run_id }}-${{ github.run_attempt }}-${{ inputs.build_digest }}
+          fail-on-cache-miss: true
+          path: |
+            dist/
+            preview-cache-package/
+            ionos-deploy-manifest.json
+      - name: Verify the build digest and protected hidden files
+        env:
+          EXPECTED_DIGEST: ${{ inputs.build_digest }}
+          BUILD_TRANSPORT: ${{ inputs.build_transport }}
+        run: |
+          test "$BUILD_TRANSPORT" = artifact || test "$BUILD_TRANSPORT" = cache
+          test -n "$EXPECTED_DIGEST"
+          test "$(python3 .github/scripts/ionos-build-digest.py)" = "$EXPECTED_DIGEST"
+          test -s dist/index.html
+          test -s dist/.htaccess
+          test -s preview-cache-package/site/index.html
+          test -s preview-cache-package/site/.htaccess
+          test -s ionos-deploy-manifest.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          manifest=json.loads(Path("ionos-deploy-manifest.json").read_text())
+          assert "index.html" in manifest["pages"]
+          assert Path("dist/.htaccess").is_file()
+          assert Path("preview-cache-package/site/.htaccess").is_file()
+          print("Verified artifact:",len(manifest["pages"]),"HTML routes")
+          PY
+      - name: Test uploader safety before connecting to IONOS
+        run: |
+          python -m py_compile .github/scripts/incremental-ionos.py .github/scripts/upload-ionos.py .github/scripts/activate-live-contact.py
+          python .github/scripts/test-incremental-ionos.py
+      - name: Refuse to deploy a stale main commit
+        run: |
+          git fetch --no-tags origin main
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+      - name: Install PHP for approved contact configuration changes
+        if: contains(inputs.commit_message, '[ionos-preview-contact-core]') || contains(inputs.commit_message, '[ionos-live-contact]')
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring
+          coverage: none
+      - name: Verify private contact-core change without sending mail
+        if: contains(inputs.commit_message, '[ionos-preview-contact-core]')
+        run: |
+          php -l backend/contact/core.php
+          php backend/contact/test.php
+          php backend/contact/test-turnstile.php
+          php backend/contact/test-hubspot.php
+          python -m py_compile .github/scripts/update-preview-contact-core.py
+      - name: Test and migrate explicitly approved live contact configuration
+        if: contains(inputs.commit_message, '[ionos-live-contact]')
+        env:
+          SFTP_HOST: ${{secrets.SFTP_HOST}}
+          SFTP_PORT: ${{secrets.SFTP_PORT}}
+          SFTP_USERNAME: ${{secrets.SFTP_USERNAME}}
+          SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD}}
+        run: |
+          php -l backend/contact/core.php
+          php backend/contact/test.php
+          php backend/contact/test-turnstile.php
+          php backend/contact/test-hubspot.php
+          python .github/scripts/activate-live-contact.py --self-test
+          python .github/scripts/activate-live-contact.py
+      - name: Incremental deployment of the verified build to IONOS production
+        env:
+          CREAID_IONOS_PRODUCTION: '1'
+          CREAID_PREVIEW_CACHE_MODE: normal
+          SFTP_HOST: ${{secrets.SFTP_HOST}}
+          SFTP_PORT: ${{secrets.SFTP_PORT}}
+          SFTP_USERNAME: ${{secrets.SFTP_USERNAME}}
+          SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD}}
+        run: python .github/scripts/upload-ionos.py
+      - name: Verify deployed production index policy and historical routes
+        run: node scripts/check-production-seo.mjs --live
+      - name: Verify the live technical SEO graph
+        run: python scripts/check-technical-seo.py --live --output seo-phase2-report/live.json
+      - name: Verify live OnPage SEO metadata
+        run: python scripts/check-onpage-seo.py --live --output seo-phase4-report/live.json
+      - name: Update approved private contact core after static deployment
+        if: contains(inputs.commit_message, '[ionos-preview-contact-core]')
+        env:
+          SFTP_HOST: ${{secrets.SFTP_HOST}}
+          SFTP_PORT: ${{secrets.SFTP_PORT}}
+          SFTP_USERNAME: ${{secrets.SFTP_USERNAME}}
+          SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD}}
+        run: python .github/scripts/update-preview-contact-core.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: creaid-ionos-live-verification
+          path: |
+            seo-phase2-report/
+            seo-phase4-report/
+          if-no-files-found: ignore
+          retention-days: 30

@@ -1,24 +1,15 @@
 name: Build & verify CreAid-Media preview
-
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'src/**'
-      - 'public/**'
-      - 'scripts/**'
-      - 'eleventy.config.js'
-      - 'package.json'
-      - 'package-lock.json'
-      - '.github/workflows/build-preview.yml'
   workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
+concurrency:
+  group: creaid-manual-preview
+  cancel-in-progress: true
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,40 +18,29 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build Eleventy site
+      - name: Build Eleventy site once
         run: npm run build
-      - name: Setup Python for preview image optimization
-        uses: actions/setup-python@v5
+      - name: Run non-browser quality checks on the existing build
+        run: npm run verify:built
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements-ci.txt
       - name: Optimize preview images
         run: |
-          python -m pip install --disable-pip-version-check Pillow==11.3.0
+          python -m pip install --disable-pip-version-check -r .github/requirements-ci.txt
           python scripts/optimize-preview-images.py
-      - name: Check global header, footer and routes
-        run: node scripts/check-global-shell.mjs
-      - name: Check homepage animations, mask and accessibility fallbacks
+      - name: Check shared shell and homepage motion
         run: |
-          node --check public/assets/home-motion-v5.js
+          node scripts/check-global-shell.mjs
           node scripts/check-home-motion.mjs
-      - name: Check hero centering, ticker, pointer and adaptive motion
-        run: |
-          node --check public/assets/adaptive-scroll.js
-          node --check public/assets/home-motion-v5.js
-          node --check public/assets/agency-pages.js
-          node --check public/assets/specialty-pages.js
-          node --check public/assets/journal.js
-          node --check public/assets/motion-v4.js
-          node --check public/assets/scrollstory.js
           node scripts/check-hero-experience.mjs
-      - name: Update prebuilt local preview
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist
-          if git diff --cached --quiet; then
-            echo "Compiled preview is already current"
-          else
-            git commit -m "Build CreAid preview with global header and footer"
-            git push origin HEAD:main
-          fi
+      - name: Save preview build as a downloadable artifact (no branch commit)
+        uses: actions/upload-artifact@v4
+        with:
+          name: creaid-manual-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
