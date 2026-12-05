@@ -17,23 +17,30 @@
   <meta property="og:title" content="{{ meta.title | escape }}">
   <meta property="og:description" content="{{ meta.description | escape }}">
   <meta property="og:url" content="{{ meta.canonical | escape }}">
-  {% set brandThumbnail = not meta.isPost and meta.shareImage == 'https://creaid-media.de/assets/creaid-media-logo.webp' %}
-  {% set socialImage = 'https://creaid-media.de/assets/creaid-social-thumbnail.png' if brandThumbnail else meta.shareImage %}
+  {% set socialCard = socialCards[pageKey] %}
+  {% set brandThumbnail = not socialCard and not meta.isPost and meta.shareImage == 'https://creaid-media.de/assets/creaid-media-logo.webp' %}
+  {% set socialImage = meta.shareImage %}
+  {% set socialImageAlt = meta.shareImageAlt %}
+  {% if socialCard %}
+  {% set socialImage = 'https://creaid-media.de' + socialCard.file %}
+  {% set socialImageAlt = socialCard.alt %}
+  {% elseif brandThumbnail %}
+  {% set socialImage = 'https://creaid-media.de/assets/creaid-social-thumbnail.png' %}
+  {% set socialImageAlt = 'CreAid-Media – magentafarbenes Kreislogo' %}
+  {% endif %}
   <meta property="og:image" content="{{ socialImage | escape }}">
-  {% if brandThumbnail %}
+  {% if socialCard or brandThumbnail %}
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CreAid-Media – magentafarbenes Kreislogo">
-  {% endif %}
-  {% if not brandThumbnail and meta.shareImageAlt %}<meta property="og:image:alt" content="{{ meta.shareImageAlt | escape }}">{% endif %}
-  {% if not brandThumbnail and meta.shareImageWidth and meta.shareImageHeight %}
+  {% elseif meta.shareImageWidth and meta.shareImageHeight %}
   <meta property="og:image:width" content="{{ meta.shareImageWidth | escape }}">
   <meta property="og:image:height" content="{{ meta.shareImageHeight | escape }}">
   {% endif %}
+  {% if socialImageAlt %}<meta property="og:image:alt" content="{{ socialImageAlt | escape }}">{% endif %}
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ socialImage | escape }}">
-  {% if brandThumbnail %}<meta name="twitter:image:alt" content="CreAid-Media – magentafarbenes Kreislogo">{% endif %}
+  {% if socialImageAlt %}<meta name="twitter:image:alt" content="{{ socialImageAlt | escape }}">{% endif %}
   {% if pageKey in ["webdesign", "webdesign-handwerker", "webdesign-aerzte", "webdesign-immobilienmakler", "google-ads-social-media", "seo-content-marketing", "upgrades-wartung"] %}
   <script>
     (function () {
