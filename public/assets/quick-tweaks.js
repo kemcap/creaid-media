@@ -85,3 +85,26 @@
     window.addEventListener('resize', fitTrack, {passive: true});
   }
 })();
+
+// The current Eleventy template already renders this action. Keep the previous
+// IONOS HTML usable between the quick upload and the next verified full upload.
+(() => {
+  'use strict';
+  const actions = document.querySelector('.track-hero .hero-actions');
+  if (!actions || actions.querySelector('.hero-calculator-button')) return;
+  const work = actions.querySelector('a.text-action[href="#arbeiten"]');
+  const services = actions.querySelector('a.text-action[href="#kompetenzen"]');
+  if (!work || !services) return;
+
+  const link = document.createElement('a');
+  link.className = 'button-primary hero-calculator-button';
+  link.href = '/angebot/';
+  link.title = 'Preiskalkulator öffnen';
+  link.textContent = 'Projekt kalkulieren';
+  const arrow = document.createElement('span');
+  arrow.setAttribute('aria-hidden', 'true');
+  arrow.textContent = ' ↗';
+  link.append(arrow);
+  work.replaceWith(link);
+  services.remove();
+})();
