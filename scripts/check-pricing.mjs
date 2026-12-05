@@ -24,3 +24,18 @@ assert.ok(!readFileSync('dist/webdesign.html','utf8').includes('Webdesign-Zusatz
 assert.ok(!readFileSync('dist/performance-optimization-3.html','utf8').includes('Conversion-Kompakt'));
 console.log('PASS: 6 price tables, 18 package cards, current public prices and live Pricing Manager bindings.');
 console.log('PASS: Unreleased Ads-care, maintenance and add-on prices remain hidden until website release.');
+const calculatorCtaCounts={
+ webdesign:1,
+ 'webdesign-handwerker':1,
+ 'webdesign-aerzte':1,
+ 'webdesign-immobilienmakler':1,
+ 'google-ads-social-media':2,
+ 'seo-content-marketing':1,
+ 'performance-optimization-3':0,
+ 'upgrades-wartung':0
+};
+// Verify that visitors can reach the calculator from sections that show packages.
+for(const [page,expectedCount] of Object.entries(calculatorCtaCounts)){
+ const html=readFileSync('dist/'+page+'.html','utf8');
+ assert.equal((html.match(/class="cm-pricing__calculator"/g)||[]).length,expectedCount,page+' project calculator CTA count');
+}

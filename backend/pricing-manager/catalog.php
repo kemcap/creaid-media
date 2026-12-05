@@ -43,6 +43,18 @@ function cents(mixed $v): int {
 function compileCatalog(array $draft): array {
     $services=$draft['services']??null;
     ensure(is_array($services)&&count($services)<=1000,'Ungültiger Leistungskatalog.');
+    $discountDraft=$draft['discounts']??[];
+    $packageBookingApproved=($discountDraft['packageBookingApproved']??false)===true;
+    $combination=null;
+    if($packageBookingApproved){
+        $combination=$discountDraft['combination']??null;
+        ensure(is_array($combination)&&array_is_list($combination)&&count($combination)===6,'Ungültige Paketbuchungs-Rabattstaffel.');
+        foreach($combination as $i=>$rate){
+            ensure((is_int($rate)||is_float($rate))&&is_finite((float)$rate)&&$rate>=0&&$rate<=8,'Paketbuchungsrabatt darf höchstens 8 % betragen.');
+            if($i===0)ensure((float)$rate===0.0,'Die erste Rabattstufe muss 0 % betragen.');
+            if($i>0)ensure($rate>=$combination[$i-1],'Paketbuchungsrabatte müssen monoton steigen.');
+        }
+    }
     $out=[];$all=[];$serviceIds=[];
     foreach($services as $s){
         ensure(is_array($s),'Ungültige Leistung.');
@@ -99,9 +111,9 @@ function compileCatalog(array $draft): array {
                 $item['role']=$role;$item['selectionGroup']=$role==='base'?$sid:null;
                 foreach(['requires','requiresAny','includes','excludes'] as $field)$item[$field]=refs($r[$field]??[]);
             }
-            $packages[]=$item;$all[$key]=$item+['serviceId'=>$sid,'cycle'=>$cycle];
+            $packages[]=$item;$all[$key]=$item+['serviceId'=>$sid,'cycle'=>$cycle,'main'=>($s['main']??false)===true,'combo'=>($s['combo']??false)===true];
         }
-        if($packages)$out[]=['id'=>$sid,'name'=>txt($s['name']??null,300),'category'=>txt($s['category']??null,300),'cycle'=>$s['cycle'],'packages'=>$packages];
+        if($packages)$out[]=['id'=>$sid,'name'=>txt($s['name']??null,300),'category'=>txt($s['category']??null,300),'cycle'=>$s['cycle'],'main'=>($s['main']??false)===true,'combo'=>$packageBookingApproved&&($s['combo']??false)===true,'packages'=>$packages];
     }
     foreach($all as $key=>$p){
         if(!$p['calculator'])continue;
@@ -128,13 +140,15 @@ function compileCatalog(array $draft): array {
         unset($visiting[$key]);$done[$key]=true;
     };
     foreach($all as $k=>$p)if($p['calculator'])$walk($k);
-    return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'services'=>$out,'discountsApplied'=>false];
+    return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'services'=>$out,
+        'discounts'=>$packageBookingApproved?['packageBooking'=>['combination'=>$combination]]:null,
+        'discountsApplied'=>false];
 }
 function calculate(array $catalog,array $request): array {
     ensure(($request['version']??null)===($catalog['version']??null)&&!empty($catalog['version']),'Preisliste hat sich geändert. Bitte neu laden.');
     $rows=$request['items']??null;
     ensure(is_array($rows)&&array_is_list($rows)&&count($rows)>0&&count($rows)<=100,'Bitte mindestens ein gültiges Paket auswählen.');
-    $all=[];foreach($catalog['services'] as $s)foreach($s['packages'] as $p)if($p['calculator'])$all[pair([$s['id'],$p['id']])]=$p+['cycle'=>$s['cycle'],'serviceId'=>$s['id']];
+    $all=[];foreach($catalog['services'] as $s)foreach($s['packages'] as $p)if($p['calculator'])$all[pair([$s['id'],$p['id']])]=$p+['cycle'=>$s['cycle'],'serviceId'=>$s['id'],'main'=>($s['main']??false)===true,'combo'=>($s['combo']??false)===true];
     $chosen=[];
     foreach($rows as $row){
         ensure(is_array($row)&&array_diff(array_keys($row),['serviceId','packageId','quantity'])===[],'Unzulässige Eingabefelder.');
@@ -158,15 +172,49 @@ function calculate(array $catalog,array $request): array {
         foreach($p['excludes'] as $r)ensure(!isset($effective[pair($r)]),'Diese Pakete sind nicht kombinierbar.');
     }
     ensure(count($groups)>0,'Mindestens ein Basispaket erforderlich.');
-    $totals=array_fill_keys(CYCLES,0);$lines=[];$complete=true;$lowerBound=false;
+
+    $schedule=$catalog['discounts']['packageBooking']['combination']??null;
+    $eligibleCount=0;
+    foreach($chosen as $k=>$q){$p=$all[$k];if($p['role']==='base'&&$p['main']&&$p['combo'])$eligibleCount++;}
+    $rate=0.0;
+    if(is_array($schedule)&&count($schedule)===6&&$eligibleCount>0){
+        $rate=(float)$schedule[min($eligibleCount,count($schedule))-1];
+    }
+    $basisPoints=(int)round($rate*100);
+    $totals=array_fill_keys(CYCLES,0);$grossTotals=$totals;$discountTotals=$totals;
+    $lines=[];$complete=true;$lowerBound=false;$eligibleSubtotal=0;
     foreach($effective as $k=>$q){
         $p=$all[$k];$inc=isset($included[$k]);
-        $amount=$inc?0:($p['priceCents']===null?null:$p['priceCents']*$q);
+        $gross=$inc?0:($p['priceCents']===null?null:$p['priceCents']*$q);
+        $eligible=!$inc&&$p['role']==='base'&&$p['main']&&$p['combo']&&$gross!==null;
+        $discount=$eligible?intdiv($gross*$basisPoints+5000,10000):0;
+        $amount=$gross===null?null:$gross-$discount;
         if($amount===null)$complete=false;else $totals[$p['cycle']]+=$amount;
+        if($gross!==null)$grossTotals[$p['cycle']]+=$gross;
+        if($eligible){$discountTotals[$p['cycle']]+=$discount;$eligibleSubtotal+=$gross;}
         if(!$inc&&$p['priceMode']==='from')$lowerBound=true;
-        $lines[]=['serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],'quantity'=>$q,'unit'=>$p['quantity']['unit']??'','cycle'=>$p['cycle'],'included'=>$inc,'priceCents'=>$amount,'priceMode'=>$p['priceMode']];
+        $lines[]=[
+            'serviceId'=>$p['serviceId'],'packageId'=>$p['id'],'name'=>$p['name'],
+            'quantity'=>$q,'unit'=>$p['quantity']['unit']??'','cycle'=>$p['cycle'],
+            'included'=>$inc,'priceCents'=>$amount,'grossPriceCents'=>$gross,
+            'discountCents'=>$discount,'discountRate'=>$eligible?$rate:0,
+            'priceMode'=>$p['priceMode']
+        ];
     }
-    return ['version'=>$catalog['version'],'currency'=>'EUR','net'=>true,'binding'=>false,'complete'=>$complete,'lowerBound'=>$lowerBound,'knownSubtotalCents'=>$totals,'lines'=>$lines,'discountsApplied'=>false];
+    $savings=array_sum($discountTotals);
+    $nextCount=max(2,$eligibleCount+1);
+    $nextRate=is_array($schedule)&&$nextCount<=count($schedule)?(float)$schedule[$nextCount-1]:null;
+    $packageBooking=is_array($schedule)?[
+        'eligibleCount'=>$eligibleCount,'rate'=>$rate,'savingsCents'=>$savings,
+        'eligibleSubtotalCents'=>$eligibleSubtotal,'nextCount'=>$nextRate===null?null:$nextCount,
+        'nextRate'=>$nextRate
+    ]:null;
+    return [
+        'version'=>$catalog['version'],'currency'=>'EUR','net'=>true,'binding'=>false,
+        'complete'=>$complete,'lowerBound'=>$lowerBound,'knownSubtotalCents'=>$totals,
+        'grossSubtotalCents'=>$grossTotals,'discountCents'=>$discountTotals,
+        'packageBooking'=>$packageBooking,'lines'=>$lines,'discountsApplied'=>$savings>0
+    ];
 }
 function send(int $code,array $body): never {http_response_code($code);header('Content-Type: application/json; charset=utf-8');echo enc($body);exit;}
 function payload(): array {
@@ -185,7 +233,7 @@ function adminSession(): void {
     if(!isset($_SESSION['csrf'])||!hash_equals($_SESSION['csrf'],(string)($_SERVER['HTTP_X_CSRF_TOKEN']??'')))send(403,['error'=>'Anfrage abgelehnt.']);
     session_write_close();
 }
-function emptyCatalog(): array {return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'version'=>null,'publishedAt'=>null,'services'=>[],'discountsApplied'=>false];}
+function emptyCatalog(): array {return ['schemaVersion'=>3,'currency'=>'EUR','net'=>true,'version'=>null,'publishedAt'=>null,'services'=>[],'discounts'=>null,'discountsApplied'=>false];}
 function statusOf(?array $current):array {
     return ['version'=>$current['catalog']['version']??null,'publishedAt'=>$current['catalog']['publishedAt']??null,'revision'=>$current['revision']??null,'active'=>$current['active']??false,'packageCount'=>array_sum(array_map(fn($s)=>count($s['packages']),$current['catalog']['services']??[]))];
 }
@@ -204,6 +252,32 @@ function selfTest(): void {
     $items=[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'included','packageId'=>'p'],['serviceId'=>'addon','packageId'=>'p','quantity'=>3],['serviceId'=>'hidden','packageId'=>'p']];
     $q=calculate($c,['version'=>'test','items'=>$items]);
     ensure($q['knownSubtotalCents']===['Einmalig'=>10000,'Monatlich'=>7500,'Jährlich'=>0]&&!$q['complete']&&$q['lines'][1]['included'],'Calculation test failed.');
+    $discountDraft=$draft;
+    $discountDraft['services'][0]['main']=true;$discountDraft['services'][0]['combo']=true;
+    $second=$make('base2',200);$second['main']=true;$second['combo']=true;
+    $discountDraft['services'][]=$second;
+    $discountDraft['discounts']=['packageBookingApproved'=>true,'combination'=>[0,4,5,6,7,8]];
+    $discountCatalog=compileCatalog($discountDraft)+['version'=>'discount-test'];
+    ensure($discountCatalog['services'][0]['main']===true&&$discountCatalog['services'][0]['combo']===true,'Main service discount eligibility was not published.');
+    $discountQuote=calculate($discountCatalog,['version'=>'discount-test','items'=>[
+        ['serviceId'=>'base','packageId'=>'p'],
+        ['serviceId'=>'base2','packageId'=>'p'],
+        ['serviceId'=>'addon','packageId'=>'p','quantity'=>3]
+    ]]);
+    ensure($discountQuote['packageBooking']['eligibleCount']===2&&$discountQuote['packageBooking']['rate']===4.0,'Two main services must receive the 4% package booking discount.');
+    ensure($discountQuote['packageBooking']['savingsCents']===1200&&$discountQuote['discountCents']===['Einmalig'=>1200,'Monatlich'=>0,'Jährlich'=>0],'Package discount amount or cycle allocation is wrong.');
+    ensure($discountQuote['grossSubtotalCents']===['Einmalig'=>30000,'Monatlich'=>7500,'Jährlich'=>0]&&$discountQuote['knownSubtotalCents']===['Einmalig'=>28800,'Monatlich'=>7500,'Jährlich'=>0],'Discounted and gross subtotals are wrong.');
+    ensure($discountQuote['lines'][2]['discountCents']===0,'Add-on packages must not receive the package booking discount.');
+    $oneMain=calculate($discountCatalog,['version'=>'discount-test','items'=>[['serviceId'=>'base','packageId'=>'p']]]);
+    ensure($oneMain['packageBooking']['rate']===0.0&&$oneMain['packageBooking']['nextRate']===4.0&&$oneMain['discountsApplied']===false,'Single main service must show the next discount tier without a discount.');
+    $disabledDraft=$discountDraft;$disabledDraft['discounts']['packageBookingApproved']=false;
+    $disabledCatalog=compileCatalog($disabledDraft)+['version'=>'discount-disabled'];
+    $disabledQuote=calculate($disabledCatalog,['version'=>'discount-disabled','items'=>[['serviceId'=>'base','packageId'=>'p'],['serviceId'=>'base2','packageId'=>'p']]]);
+    ensure($disabledQuote['packageBooking']===null&&$disabledQuote['knownSubtotalCents']['Einmalig']===30000,'Unapproved package booking discounts must not be applied.');
+    $badDiscount=$discountDraft;$badDiscount['discounts']['combination'][5]=8.1;
+    $expectDiscount=fn()=>compileCatalog($badDiscount);
+    try{$expectDiscount();}catch(CatalogError){$expectDiscount=null;}
+    ensure($expectDiscount===null,'Package booking discount above 8% must be rejected.');
     $addonPublic=$c['services'][2]['packages'][0];
     ensure($addonPublic['priceMode']==='quantity'&&$addonPublic['billingMode']==='unit'&&$addonPublic['quantity']['unit']==='Artikel'&&$addonPublic['quantity']['defaultQuantity']===3&&$addonPublic['quantity']['customerSelectable']===true,'Internal unit pricing and customer quantity settings failed.');
     $fixedQuantityDraft=$draft;$fixedQuantityDraft['services'][2]['packages'][0]['release']['customerQuantity']=false;$fixedQuantityDraft['services'][2]['packages'][0]['billing']['quantity']=8;

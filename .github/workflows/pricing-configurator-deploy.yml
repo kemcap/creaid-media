@@ -7,6 +7,7 @@ on:
       - 'backend/pricing-manager/catalog.php'
       - 'backend/pricing-manager/test-configurator.mjs'
       - '.github/scripts/deploy-configurator.py'
+      - '.github/scripts/refresh-live-package-discounts.py'
       - '.github/workflows/pricing-configurator-deploy.yml'
   workflow_dispatch:
 permissions:
@@ -28,14 +29,15 @@ jobs:
         run: |
           node backend/pricing-manager/test-configurator.mjs
           php backend/pricing-manager/catalog.php --self-test
-          python3 -m py_compile .github/scripts/deploy-configurator.py
+          python3 -m py_compile .github/scripts/deploy-configurator.py .github/scripts/refresh-live-package-discounts.py
+          python3 .github/scripts/refresh-live-package-discounts.py --self-test
       - name: Install SFTP client
         run: |
           if ! /usr/bin/python3 -c 'import paramiko'; then
             sudo apt-get update -qq
             sudo apt-get install -y --no-install-recommends python3-paramiko
           fi
-      - name: Deploy isolated configurator
+      - name: Deploy isolated configurator and official CreAid wordmark
         env:
           BEFORE: ${{ github.event.before }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
@@ -43,3 +45,10 @@ jobs:
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: /usr/bin/python3 .github/scripts/deploy-configurator.py
+      - name: Refresh discount metadata on existing live packages only
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/refresh-live-package-discounts.py

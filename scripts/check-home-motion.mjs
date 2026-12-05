@@ -2,6 +2,9 @@ import {readFileSync} from 'node:fs';
 
 const source = readFileSync('src/pages/index.njk','utf8');
 const html = readFileSync('dist/index.html','utf8');
+assert(html.includes('class="cm-header__cta" href="/angebot/" title="Preiskalkulator öffnen" aria-label="Preiskalkulator öffnen – Projekt unverbindlich kalkulieren">Projekt kalkulieren <span aria-hidden="true">↗</span></a>'), 'Global navigation must expose the project calculator');
+assert(html.includes('class="button-primary hero-calculator-button" href="/angebot/" title="Preiskalkulator öffnen – in wenigen Schritten zum individuellen Projektpreis" aria-label="Preiskalkulator öffnen und Projekt unverbindlich kalkulieren">Projekt kalkulieren'), 'Homepage hero must expose the project calculator');
+assert(!html.includes('Arbeiten entdecken ↓') && !html.includes('Leistungen ansehen ↓'), 'Old secondary hero links must be replaced');
 const css = readFileSync('dist/assets/home-motion-v5.css','utf8');
 const js = readFileSync('dist/assets/home-motion-v5.js','utf8');
 const fallback = readFileSync('dist/assets/no-script.css','utf8');

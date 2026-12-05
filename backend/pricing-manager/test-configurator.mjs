@@ -1,52 +1,87 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+
 const page=readFileSync('backend/pricing-manager/configurator.html','utf8');
 const code=page.split('<script>')[1].split('</script>')[0];
 const pure=code.split('// Pure selection helpers above')[0];
-const ctx=vm.createContext({Intl,Map,Set});
+const ctx=vm.createContext({Intl,Map,Set,Math,Object});
 vm.runInContext(pure+String.raw`
-const base={id:'a',name:'Basis',calculator:true,role:'base',priceCents:10000,showPrice:true,priceMode:'fixed',includes:[['incl','i']],requires:[],requiresAny:[],excludes:[]};
-const included={id:'i',name:'Enthalten',calculator:true,role:'base',priceCents:3000,showPrice:true,priceMode:'fixed',includes:[],requires:[],requiresAny:[],excludes:[]};
+const base={id:'a',name:'Basis',calculator:true,role:'base',priceCents:10000,showPrice:true,priceMode:'fixed',billingMode:'flat',includes:[['incl','i']],requires:[],requiresAny:[],excludes:[]};
+const second={...base,id:'b',name:'Zweite Hauptleistung',priceCents:20000,includes:[]};
+const included={id:'i',name:'Enthalten',calculator:true,role:'base',priceCents:3000,showPrice:true,priceMode:'fixed',billingMode:'flat',includes:[],requires:[],requiresAny:[],excludes:[]};
 const addon={id:'x',name:'Zusatz',calculator:true,role:'addon',priceCents:2500,showPrice:true,priceMode:'quantity',billingMode:'unit',quantity:{min:2,max:5,defaultQuantity:3,customerSelectable:true,unit:'Stück'},includes:[],requires:[['base','a']],requiresAny:[],excludes:[]};
 const locked={...addon,id:'locked',quantity:{min:1,max:null,defaultQuantity:8,customerSelectable:false,unit:'Artikel'}};
-const data={services:[{id:'base',name:'Basisleistung',cycle:'Einmalig',packages:[base,{...base,id:'private',calculator:false}]},{id:'incl',name:'Inklusiv',cycle:'Einmalig',packages:[included]},{id:'extra',name:'Erweiterung',cycle:'Monatlich',packages:[addon]},{id:'locked',name:'Interne Menge',cycle:'Einmalig',packages:[locked]}]};
-const items=flatten(data),idx=indexOf(items),sel=new Map([[key('base','a'),1],[key('extra','x'),3]]);
-globalThis.results={priceLabels:[priceLabel({priceCents:9500,priceMode:'quantity',billingMode:'unit',showPrice:true,quantity:{unit:'Artikel'}}),priceLabel({priceCents:9500,priceMode:'quantity',billingMode:'unit',showPrice:true,quantity:{unit:''}}),priceLabel({priceCents:9500,priceMode:'from',billingMode:'unit',showPrice:true,quantity:{unit:'Artikel'}})],length:items.length,valid:validateSelection(sel,idx),included:[...includedKeys(sel,idx)],withoutBase:validateSelection(new Map([[key('extra','x'),3]]),idx),badQuantity:validateSelection(new Map([[key('base','a'),1],[key('extra','x'),6]]),idx),visible:canShowAddon(items[2],sel,idx),hidden:canShowAddon(items[2],new Map(),idx),request:requestItems(sel,idx),lockedValid:validateSelection(new Map([[key('base','a'),1],[key('locked','locked'),8]]),idx),lockedInvalid:validateSelection(new Map([[key('base','a'),1],[key('locked','locked'),3]]),idx),defaultLocked:defaultPackageQuantity(items.find(p=>p.id==='locked')),totals:quoteTotals({lines:[{cycle:'Einmalig',priceCents:10000,priceMode:'from'},{cycle:'Einmalig',priceCents:null,priceMode:'request'},{cycle:'Monatlich',priceCents:7500,priceMode:'fixed'}],knownSubtotalCents:{Einmalig:10000,Monatlich:7500,Jährlich:0}})};
+const catalog={version:'test-v1',discounts:{packageBooking:{combination:[0,4,5,6,7,8]}},services:[
+ {id:'base',name:'Basisleistung',cycle:'Einmalig',main:true,combo:true,packages:[base]},
+ {id:'base2',name:'Zweite Hauptleistung',cycle:'Einmalig',main:true,combo:true,packages:[second]},
+ {id:'incl',name:'Inklusiv',cycle:'Einmalig',main:false,combo:false,packages:[included]},
+ {id:'extra',name:'Erweiterung',cycle:'Monatlich',main:false,combo:false,packages:[addon]},
+ {id:'locked',name:'Interne Menge',cycle:'Einmalig',main:false,combo:false,packages:[locked]}
+]};
+const items=flatten(catalog),idx=indexOf(items);
+const selected=new Map([[key('base','a'),1],[key('base2','b'),1],[key('extra','x'),3]]);
+const preview=previewQuote(selected,idx,catalog);
+const one=previewQuote(new Map([[key('base','a'),1]]),idx,catalog);
+globalThis.results={
+ priceLabels:[
+  priceLabel({priceCents:9500,priceMode:'quantity',billingMode:'unit',showPrice:true,quantity:{unit:'Artikel'}}),
+  priceLabel({priceCents:9500,priceMode:'quantity',billingMode:'unit',showPrice:true,quantity:{unit:''}}),
+  priceLabel({priceCents:9500,priceMode:'from',billingMode:'unit',showPrice:true,quantity:{unit:'Artikel'}})
+ ],
+ length:items.length,valid:validateSelection(selected,idx),included:[...includedKeys(selected,idx)],
+ withoutBase:validateSelection(new Map([[key('extra','x'),3]]),idx),
+ badQuantity:validateSelection(new Map([[key('base','a'),1],[key('extra','x'),6]]),idx),
+ visible:canShowAddon(items[3],selected,idx),hidden:canShowAddon(items[3],new Map(),idx),
+ request:requestItems(selected,idx),
+ lockedValid:validateSelection(new Map([[key('base','a'),1],[key('locked','locked'),8]]),idx),
+ lockedInvalid:validateSelection(new Map([[key('base','a'),1],[key('locked','locked'),3]]),idx),
+ defaultLocked:defaultPackageQuantity(items.find(p=>p.id==='locked')),
+ totals:quoteTotals({lines:[{cycle:'Einmalig',priceCents:9600,priceMode:'from'},{cycle:'Einmalig',priceCents:null,priceMode:'request'},{cycle:'Monatlich',priceCents:7500,priceMode:'fixed'}],knownSubtotalCents:{Einmalig:9600,Monatlich:7500,Jährlich:0}}),
+ preview,one
+};
 `,ctx);
 const r=JSON.parse(JSON.stringify(ctx.results));
-assert.ok(r.priceLabels[0].includes('/ Artikel'));assert.ok(r.priceLabels[1].includes('/ Einheit'));assert.ok(r.priceLabels[2].includes('ab ')&&r.priceLabels[2].includes('/ Artikel'));assert.equal(r.length,4);assert.deepEqual(r.valid,[]);assert.deepEqual(r.included,['["incl","i"]']);assert.ok(r.withoutBase.length>0);assert.ok(r.badQuantity.length>0);assert.equal(r.visible,true);assert.equal(r.hidden,false);assert.deepEqual(r.request,[{serviceId:'base',packageId:'a',quantity:1},{serviceId:'extra',packageId:'x',quantity:3}]);assert.deepEqual(r.lockedValid,[]);assert.ok(r.lockedInvalid.length>0);assert.equal(r.defaultLocked,8);assert.match(r.totals[0].label,/Bekannt: ab.*offen/);assert.match(r.totals[1].label,/75,00/);
-new vm.Script(code);assert.match(page,/noindex,follow/);assert.doesNotMatch(page,/innerHTML\s*=/);console.log('Configurator selection, dependencies, included modules, quantities, hidden packages, price display and JS syntax passed.');
-
-const pdfSource=code.slice(code.indexOf('function buildPdf(q,customer={})'),code.indexOf('function downloadPdf(bytes)'));
-const sampleIndex=new Map([
- ['["web","plus"]',{serviceName:'Webdesign',description:'Professionelle Unternehmenswebsite mit klarer Nutzerführung.',features:['Responsive Gestaltung','SEO-Grundoptimierung','Kontaktformular']}],
- ['["seo","article"]',{serviceName:'SEO & Content',description:'Redaktionell geprüfter SEO-Artikel.',features:['Keyword-Zuordnung','Meta-Daten','Interne Verlinkung']}]
-]);
-const sampleQuote={version:'2026-12-05-A',complete:false,lowerBound:true,knownSubtotalCents:{Einmalig:149000,Monatlich:0,Jährlich:0},lines:[
- {serviceId:'web',packageId:'plus',name:'Webdesign Plus',quantity:1,unit:'',cycle:'Einmalig',included:false,priceCents:149000,priceMode:'fixed'},
- {serviceId:'seo',packageId:'article',name:'SEO-Artikel',quantity:1,unit:'Artikel',cycle:'Monatlich',included:false,priceCents:null,priceMode:'request'}
-]};
-const pdfContext=vm.createContext({
- Uint8Array,Intl,Date,index:sampleIndex,key:(a,b)=>JSON.stringify([a,b]),
- money:n=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(n/100),
- quoteTotals:q=>[{cycle:'Einmalig',label:'1.490,00 €'},{cycle:'Monatlich',label:'Auf Anfrage'}]
-});
-vm.runInContext(pdfSource+'\nglobalThis.pdf=buildPdf('+JSON.stringify(sampleQuote)+','+JSON.stringify({name:'Max Mustermann',company:'Muster GmbH',email:'max@example.de'})+');',pdfContext);
-const pdf=Buffer.from(pdfContext.pdf).toString('latin1');
-assert.ok(pdf.startsWith('%PDF-1.4'));
-assert.ok(pdf.includes('CreAid'));
-assert.ok(pdf.includes('Erste Hilfe für Ihre Marke'));
-assert.ok(pdf.includes('1.490,00'));
-assert.ok(pdf.includes('AUF ANFRAGE'));
-assert.ok(pdf.includes('Muster GmbH'));
-assert.ok(pdf.includes('max@example.de'));
-assert.ok(pdf.includes('SEO-Grundoptimierung'));
-assert.ok(pdf.includes('keine Bestellung'));
-const start=Number(pdf.match(/startxref\n(\d+)/)[1]);assert.equal(pdf.slice(start,start+4),'xref');
-const manyQuote={...sampleQuote,complete:true,lowerBound:false,lines:Array.from({length:24},(_,i)=>({serviceId:'web',packageId:'plus',name:'Webdesign Plus Leistungsposition '+(i+1),quantity:1,unit:'',cycle:'Einmalig',included:false,priceCents:10000,priceMode:'fixed'}))};
-vm.runInContext('globalThis.multi=buildPdf('+JSON.stringify(manyQuote)+',{});',pdfContext);
-const multi=Buffer.from(pdfContext.multi).toString('latin1');
-assert.ok((multi.match(/\/Type \/Page /g)||[]).length>1,'Long selections must paginate.');
-assert.match(page,/\/api\/contact\.php/);
-console.log('Branded PDF content, customer details, pricing labels, xref and multi-page pagination checked.');
+assert.ok(r.priceLabels[0].includes('/ Artikel'));
+assert.ok(r.priceLabels[1].includes('/ Einheit'));
+assert.ok(r.priceLabels[2].includes('ab ')&&r.priceLabels[2].includes('/ Artikel'));
+assert.equal(r.length,5);
+assert.deepEqual(r.valid,[]);
+assert.deepEqual(r.included,['["incl","i"]']);
+assert.ok(r.withoutBase.length>0);
+assert.ok(r.badQuantity.length>0);
+assert.equal(r.visible,true);
+assert.equal(r.hidden,false);
+assert.deepEqual(r.request,[{serviceId:'base',packageId:'a',quantity:1},{serviceId:'base2',packageId:'b',quantity:1},{serviceId:'extra',packageId:'x',quantity:3}]);
+assert.deepEqual(r.lockedValid,[]);
+assert.ok(r.lockedInvalid.length>0);
+assert.equal(r.defaultLocked,8);
+assert.match(r.totals[0].label,/Bekannt: ab.*offen/);
+assert.match(r.totals[1].label,/75,00/);
+assert.equal(r.preview.packageBooking.eligibleCount,2);
+assert.equal(r.preview.packageBooking.rate,4);
+assert.equal(r.preview.packageBooking.savingsCents,1200);
+assert.equal(r.preview.grossSubtotalCents.Einmalig,30000);
+assert.equal(r.preview.knownSubtotalCents.Einmalig,28800);
+assert.equal(r.preview.knownSubtotalCents.Monatlich,7500);
+assert.equal(r.preview.discountCents.Einmalig,1200);
+assert.equal(r.preview.lines.find(x=>x.serviceId==='extra').discountCents,0);
+assert.equal(r.one.packageBooking.rate,0);
+assert.equal(r.one.packageBooking.nextRate,4);
+assert.equal(r.one.discountsApplied,false);
+new vm.Script(code);
+assert.match(page,/noindex,follow/);
+assert.doesNotMatch(page,/innerHTML\s*=/);
+assert.match(page,/function previewQuote/);
+assert.match(page,/Paketbuchungsrabatt/);
+assert.match(page,/brand-logo/);
+assert.match(page,/\/assets\/signatur\/logo-wordmark\.png/);
+assert.match(page,/Paketbuchungsrabatt bei Kombination/);
+assert.match(page,/\/assets\/creaid-media-logo\.webp/);
+assert.match(page,/font-family:Ubuntu/);
+assert.match(page,/window\.print\(\)/);
+assert.match(page,/PDF erstellen \/ speichern/);
+assert.doesNotMatch(page,/function buildPdf/);
+assert.doesNotMatch(page,/function downloadPdf/);
+assert.match(page,/unitMode\(p\)\)metaParts\.push/);
+console.log('Configurator dependencies, quantities, instant live totals, package booking discount tiers, exclusions, Ubuntu logo print layout and JavaScript syntax passed.');

@@ -7,6 +7,9 @@
 
 /* The ticker moves from right to left; its magenta separators spin steadily
    counterclockwise, like small rolling wheels. This is independent of page scroll. */
+.hero-stage .cm-hero-ticker__track {
+  animation-duration: var(--cm-ticker-duration, 31s);
+}
 .hero-stage .cm-hero-ticker__item::after {
   display: inline-block;
   transform-origin: 50% 50%;
@@ -30,7 +33,7 @@
   border-color: #b3284f;
 }
 
-/* Contextual calculator CTA below service pricing. */
+/* Contextual calculator CTA below service pricing. Keep the action inside narrow viewports, including 200% text zoom. */
 .cm-pricing__calculator {
   display: flex;
   align-items: center;
@@ -66,6 +69,9 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   min-height: 46px;
   padding: 12px 18px;
   background: #b3284f;
@@ -89,6 +95,13 @@
   }
   .cm-pricing__calculator-link {
     width: 100%;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    gap: 12px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -100,5 +113,12 @@
   .hero-actions .hero-calculator-button,
   .cm-pricing__calculator-link {
     transition: none;
+  }
+}
+
+/* Seventh mobile navigation item: the persistent project-calculator CTA. */
+@media (max-width: 860px) {
+  .cm-header__nav.is-open > :nth-child(7) {
+    --cm-menu-item-delay: 132ms;
   }
 }
