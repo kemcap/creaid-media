@@ -187,7 +187,7 @@ $csrfJson = customerOfferJson($csrf);
 <main>
 <div class="intro"><div><div class="kicker">Geschützter Arbeitsbereich</div><h1>Persönliche Angebotslinks.</h1></div><p>Erstellen Sie eine individuell adressierte Angebotsseite mit interaktiver Paketauswahl. Der Link läuft automatisch ab; abgelaufene Angebotsdaten werden täglich bereinigt.</p></div>
 <div class="layout">
-<section class="panel"><h2>Neuen Kundenlink erstellen</h2><p class="muted">Aktueller Preisstand: individuelle SEO-Sonderkonditionen für Ismetabi (39 / 35 / 30 € je Artikel), Social Media gemäß Preiskalkulator. Für andere Kunden bitte zuerst den Preisstand anpassen. Es wird keine E-Mail automatisch versendet.</p>
+<section class="panel"><h2>Neuen Kundenlink erstellen</h2><p class="muted">Aktueller Preisstand: individuelle SEO-Sonderkonditionen für Ismetabi (39 / 35 / 30 € je Artikel), Social Media gemäß Preiskalkulator. Für andere Kunden bitte zuerst den Preisstand anpassen. Eine einmalige SEO-Einrichtungsgebühr kann optional ergänzt werden. Es wird keine E-Mail automatisch versendet.</p>
 <label class="field">Kunde / Ansprechpartner<input id="displayName" maxlength="120" value="Ismetabi" autocomplete="off"></label>
 <label class="field">Link gültig für<select id="validDays"><option value="30" selected>30 Tage (empfohlen)</option><option value="14">14 Tage</option><option value="45">45 Tage</option><option value="60">60 Tage</option></select></label>
 <label class="field">SEO-Einrichtungsgebühr einmalig (optional, €)<input id="setupFee" type="number" min="0" max="100000" step="0.01" placeholder="Leer lassen = keine Einrichtungsgebühr"></label>
