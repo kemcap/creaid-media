@@ -39,7 +39,8 @@ function offerCard(string $service, string $key, array $package): string {
     $recommended = ($package['recommended'] ?? false) === true;
     $classes = 'cm-offer__card' . ($recommended ? ' is-recommended' : '');
     $pressed = $key === 'Plus' ? 'true' : 'false';
-    $topBadge = $recommended ? '<span class="cm-offer__pill cm-offer__pill--recommend">Unsere Empfehlung</span>' : ($badge !== '' ? '<span class="cm-offer__pill">' . offerEsc($badge) . '</span>' : '<span class="cm-offer__pill cm-offer__pill--quiet"> </span>');
+    $badges = ($recommended ? '<span class="cm-offer__pill cm-offer__pill--recommend">Unsere Empfehlung</span>' : '') . ($badge !== '' ? '<span class="cm-offer__pill">' . offerEsc($badge) . '</span>' : '');
+    $topBadge = $badges !== '' ? $badges : '<span class="cm-offer__pill cm-offer__pill--quiet"> </span>';
     $savingHtml = $saving !== '' ? '<p class="cm-offer__saving">' . offerEsc($saving) . '</p>' : '<p class="cm-offer__saving cm-offer__saving--quiet">Ihr Einstieg in die Zusammenarbeit</p>';
     return '<button type="button" class="' . $classes . '" data-service="' . offerEsc($service) . '" data-package="' . $name . '" aria-pressed="' . $pressed . '"><span class="cm-offer__card-top"><span class="cm-offer__eyebrow">' . offerEsc($service === 'seo' ? 'SEO & GEO' : 'SOCIAL MEDIA') . '</span>' . $topBadge . '</span><span class="cm-offer__card-name">' . $name . '</span><span class="cm-offer__quantity">' . offerEsc($quantity) . '</span><span class="cm-offer__price">' . $price . '<small>/ Monat</small></span><span class="cm-offer__unit">' . offerEsc($unit) . '</span>' . $savingHtml . '<span class="cm-offer__card-rule"></span><ul>' . $features . '</ul><span class="cm-offer__select-label">Paket auswählen <b>↗</b></span></button>';
 }
