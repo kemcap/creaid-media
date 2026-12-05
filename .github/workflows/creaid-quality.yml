@@ -92,7 +92,7 @@ jobs:
         run: |
           python .github/scripts/quick-assets.py validate
           python .github/scripts/test-quick-design-assets.py
-          node scripts/check-quick-tweaks.mjs
+          node scripts/check-quick-tweaks.mjs --source-only
       - uses: actions/setup-node@v4
         if: needs.classify.outputs.quick_assets != 'true'
         with:

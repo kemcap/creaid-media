@@ -2,6 +2,9 @@ import {readFileSync} from 'node:fs';
 
 const source = readFileSync('src/pages/index.njk','utf8');
 const html = readFileSync('dist/index.html','utf8');
+assert(html.includes('class="cm-header__cta" href="/angebot/" title="Preiskalkulator öffnen" aria-label="Preiskalkulator öffnen – Projekt unverbindlich kalkulieren">Projekt kalkulieren <span aria-hidden="true">↗</span></a>'), 'Global navigation must expose the project calculator');
+assert(html.includes('class="button-primary hero-calculator-button" href="/angebot/" title="Preiskalkulator öffnen – in wenigen Schritten zum individuellen Projektpreis" aria-label="Preiskalkulator öffnen und Projekt unverbindlich kalkulieren">Projekt kalkulieren'), 'Homepage hero must expose the project calculator');
+assert(!html.includes('Arbeiten entdecken ↓') && !html.includes('Leistungen ansehen ↓'), 'Old secondary hero links must be replaced');
 const css = readFileSync('dist/assets/home-motion-v5.css','utf8');
 const js = readFileSync('dist/assets/home-motion-v5.js','utf8');
 const fallback = readFileSync('dist/assets/no-script.css','utf8');
@@ -16,6 +19,11 @@ assert(html.includes('class="contact-panel"'), 'Dark contact layer not rendered'
 assert(html.includes('class="statement-mask-edge"'), 'Mask edge missing');
 assert(html.includes('id="kontakt"'), 'Contact anchor missing');
 assert(html.indexOf('id="cm-global-footer"') > html.indexOf('</main>'), 'Global footer must be outside the combined scene');
+const quickTweaksCSS = readFileSync('dist/assets/quick-tweaks.css','utf8');
+const quickTweaksJS = readFileSync('dist/assets/quick-tweaks.js','utf8');
+assert(quickTweaksCSS.includes('animation: cm-ticker-wheel-spin 3.2s linear infinite'), 'Ticker plus must rotate continuously');
+assert(quickTweaksCSS.includes('to { transform: rotate(-360deg); }'), 'Ticker plus must rotate counterclockwise');
+assert(!quickTweaksJS.includes('cm-ticker-plus-angle'), 'Ticker rotation must not depend on page scroll');
 assert((html.match(/id="cm-global-footer"/g)||[]).length===1, 'Expected exactly one footer');
 assert(css.includes('.statement-contact-stage .statement-panel') && css.includes('background:var(--pink)'), 'Fuchsia statement background missing');
 assert(css.includes('.statement-contact-stage .contact-panel') && css.includes('background:#17181a'), 'Dark contact background missing');

@@ -49,3 +49,39 @@
   }
   syncMotionPreference();
 })();
+
+(() => {
+  'use strict';
+  const viewport = document.querySelector('.cm-hero-ticker__viewport');
+  if (!viewport) return;
+  const track = viewport.querySelector('.cm-hero-ticker__track');
+  if (!track || track.children.length !== 2) return;
+  const firstGroup = track.firstElementChild;
+  const clones = [];
+
+  const fitTrack = () => {
+    const groupWidth = firstGroup.getBoundingClientRect().width;
+    if (!groupWidth) return;
+    const groupsPerHalf = Math.max(1, Math.ceil(viewport.clientWidth / groupWidth));
+    const requiredClones = (groupsPerHalf - 1) * 2;
+    if (clones.length === requiredClones) return;
+    while (clones.length > requiredClones) clones.pop().remove();
+    while (clones.length < requiredClones) {
+      const clone = firstGroup.cloneNode(true);
+      track.append(clone);
+      clones.push(clone);
+    }
+    // Both halves must cover the viewport. Keep the distance per second
+    // constant when adding identical groups to both halves of the loop.
+    track.style.setProperty('--cm-ticker-duration', (31 * groupsPerHalf) + 's');
+  };
+
+  fitTrack();
+  if (typeof ResizeObserver === 'function') {
+    const observer = new ResizeObserver(fitTrack);
+    observer.observe(viewport);
+    observer.observe(firstGroup);
+  } else {
+    window.addEventListener('resize', fitTrack, {passive: true});
+  }
+})();
