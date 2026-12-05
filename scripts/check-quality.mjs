@@ -5,10 +5,10 @@ const read=p=>readFileSync(p,'utf8');
 const data=JSON.parse(read('src/_data/pages.json'));
 const previewDrafts=JSON.parse(read('src/_data/wordpressPreviewDrafts.json'));
 const editorialLinks=JSON.parse(read('src/_data/editorialLinks.json'));
+const standaloneConfigurator=read('backend/pricing-manager/configurator.html');
+assert.ok(standaloneConfigurator.includes('<meta name="robots" content="noindex,follow">') && standaloneConfigurator.includes('<title>Projekt konfigurieren · CreAid-Media</title>'), 'Standalone project configurator source missing or not marked noindex');
 const aliases=new Map(redirects);
 const routes=new Map(Object.entries(routeFiles));
-// Server-backed public tools are deployed separately from the Eleventy page tree.
-const serverRoutes=new Set(['/angebot/']);
 const load=key=>read('dist/'+key);
 const htmlByRoute=new Map([...routes].map(([url,file])=>[url,load(file)]));
 const assets=readdirSync('public/assets').filter(f=>/\.(?:css|js)$/.test(f));
@@ -56,10 +56,16 @@ for(const [url,html] of htmlByRoute){
    if(!existsSync('dist'+target.pathname))issues.push(url+': unresolved linked asset '+href);
    continue;
   }
+  // The public project configurator is deployed separately to IONOS by
+  // pricing-configurator-deploy.yml, not generated into the Eleventy dist folder.
+  if (target.pathname === '/angebot/' || target.pathname === '/angebot') {
+   linkCount++;
+   continue;
+  }
   const path=aliases.get(target.pathname)||target.pathname;
   linkCount++;
   const dest=htmlByRoute.get(path);
-  if(!dest){if(serverRoutes.has(path))continue;issues.push(url+': unresolved internal link '+href);continue;}
+  if(!dest){issues.push(url+': unresolved internal link '+href);continue;}
   if(target.hash){let id;try{id=decodeURIComponent(target.hash.slice(1));}catch{id=target.hash.slice(1);}
     if(![...dest.matchAll(/\sid="([^"]+)"/g)].some(m=>m[1]===id))issues.push(url+': unresolved anchor '+href);
   }

@@ -70,3 +70,16 @@ for(const [page,keys] of Object.entries(pages)){
 assert.match(readFileSync('dist/webdesign.html','utf8'),/data-pricing-service="whatsapp"/);
 console.log('PASS: Pricing Manager bindings, approved website-only sync, static fallbacks and pricing markup');
 console.log('PASS: 9 package sections, 26 package cards, 11 modules, exact source prices, unique heading IDs and package CTA');
+const calculatorCtaCounts={
+ webdesign:1,
+ 'webdesign-handwerker':0,
+ 'webdesign-aerzte':1,
+ 'webdesign-immobilienmakler':1,
+ 'google-ads-social-media':1,
+ 'performance-optimization-3':1,
+ 'upgrades-wartung':1
+};
+for(const [page,expected] of Object.entries(calculatorCtaCounts)){
+ const html=readFileSync('dist/'+page+'.html','utf8');
+ assert.equal((html.match(/class="cm-pricing__calculator"/g)||[]).length,expected,page+' project calculator CTA count');
+}
