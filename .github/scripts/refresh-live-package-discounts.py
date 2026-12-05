@@ -146,10 +146,14 @@ def self_test():
         prepare_update(bad,live)
     except RuntimeError: pass
     else: raise AssertionError("Discount above 8% must be rejected")
+    same_schedule=copy.deepcopy(live);same_schedule["catalog"]["discounts"]={"packageBooking":{"combination":[0,4,5,6,7,8]}}
+    refreshed,summary=prepare_update(state,same_schedule)
+    assert all(x["main"] and x["combo"] for x in refreshed["catalog"]["services"])
     already=copy.deepcopy(live);already["catalog"]["discounts"]={"packageBooking":{"combination":[0,4,5,6,7,8]}}
+    for service in already["catalog"]["services"]:service["main"]=True;service["combo"]=True
     try: prepare_update(state,already)
     except SkipMigration: pass
-    else: raise AssertionError("Existing published discount must not be overwritten")
+    else: raise AssertionError("Current published discount must not be rewritten")
     print("Discount metadata migration self-tests passed.",flush=True)
 
 def main():
