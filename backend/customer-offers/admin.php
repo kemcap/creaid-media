@@ -1,0 +1,227 @@
+<?php
+declare(strict_types=1);
+
+function customerOfferJson(mixed $value): string {
+    return json_encode($value, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
+}
+function customerOfferSend(int $status, array $data): never {
+    http_response_code($status);
+    header('Content-Type: application/json; charset=utf-8');
+    echo customerOfferJson($data);
+    exit;
+}
+function customerOfferPackages(): array {
+    $seoFeatures = ['Themen- und Keyword-Recherche', 'Bildauswahl', 'SEO-/GEO-Aufbereitung', 'Veröffentlichung auf Ihrer Website'];
+    return [
+        'seo' => [
+            'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'39 € pro Artikel','badge'=>'','savingText'=>'','recommended'=>false,'features'=>array_merge(['4 Blogartikel pro Monat'],$seoFeatures)],
+            'Plus' => ['priceCents'=>28000,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'35 € pro Artikel','badge'=>'10 % günstiger','savingText'=>'32 € Ersparnis pro Monat','recommended'=>true,'features'=>array_merge(['8 Blogartikel pro Monat'],$seoFeatures)],
+            'Premium' => ['priceCents'=>36000,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'30 € pro Artikel','badge'=>'23 % günstiger','savingText'=>'108 € Ersparnis pro Monat','recommended'=>false,'features'=>array_merge(['12 Blogartikel pro Monat'],$seoFeatures)]
+        ],
+        'social' => [
+            'Kompakt' => ['priceCents'=>19900,'quantityLabel'=>'4 Posts + 4 Stories pro Monat','unitLabel'=>'Ø 25 € je Inhalt','badge'=>'','savingText'=>'','recommended'=>false,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte']],
+            'Plus' => ['priceCents'=>34900,'quantityLabel'=>'8 Posts + 8 Stories pro Monat','unitLabel'=>'Ø 22 € je Inhalt','badge'=>'12 % günstiger','savingText'=>'49 € Ersparnis pro Monat','recommended'=>true,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte','Reporting']],
+            'Premium' => ['priceCents'=>54900,'quantityLabel'=>'12 Posts + 12 Stories pro Monat','unitLabel'=>'Ø 23 € je Post/Story','badge'=>'8 % günstiger','savingText'=>'48 € Preisvorteil + 2 Reels inklusive','recommended'=>false,'features'=>['Instagram & Facebook','Redaktionsplanung','Grafiken und Texte','Reporting','2 Reels aus bereitgestelltem Material']]
+        ]
+    ];
+}
+function customerOfferRead(string $file): ?array {
+    if (!is_file($file) || is_link($file)) return null;
+    $raw = file_get_contents($file);
+    if (!is_string($raw) || strlen($raw) > 100000) return null;
+    $value = json_decode($raw, true);
+    return is_array($value) ? $value : null;
+}
+function customerOfferWrite(string $file, array $record): void {
+    $dir = dirname($file);
+    if (!is_dir($dir) || is_link($dir)) throw new RuntimeException('Protected offer directory unavailable.');
+    $temp = $dir . '/.tmp-' . bin2hex(random_bytes(16));
+    try {
+        $raw = customerOfferJson($record);
+        if (file_put_contents($temp, $raw, LOCK_EX) !== strlen($raw) || !chmod($temp, 0600) || !rename($temp, $file)) throw new RuntimeException('Could not write offer record.');
+    } finally {
+        if (is_file($temp)) @unlink($temp);
+    }
+}
+function customerOfferSelfTest(): void {
+    $p = customerOfferPackages();
+    if ($p['seo']['Kompakt']['priceCents'] !== 15600 || $p['seo']['Plus']['priceCents'] !== 28000 || $p['seo']['Premium']['priceCents'] !== 36000) throw new RuntimeException('SEO price snapshot failed.');
+    if ($p['social']['Kompakt']['priceCents'] !== 19900 || $p['social']['Plus']['priceCents'] !== 34900 || $p['social']['Premium']['priceCents'] !== 54900) throw new RuntimeException('Social price snapshot failed.');
+    if ($p['seo']['Plus']['recommended'] !== true || $p['social']['Plus']['recommended'] !== true) throw new RuntimeException('Recommended package flags failed.');
+    if ($p['seo']['Plus']['savingText'] !== '32 € Ersparnis pro Monat' || $p['seo']['Premium']['savingText'] !== '108 € Ersparnis pro Monat') throw new RuntimeException('SEO savings labels failed.');
+    if ($p['social']['Plus']['savingText'] !== '49 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '48 € Preisvorteil + 2 Reels inklusive') throw new RuntimeException('Social savings labels failed.');
+    $subtotal = $p['seo']['Plus']['priceCents'] + $p['social']['Plus']['priceCents'];
+    if (round($subtotal * 5 / 100) !== 3145 || $subtotal - 3145 !== 59755) throw new RuntimeException('Combined discount calculation failed.');
+    echo "Customer offer admin self-test passed.\n";
+}
+if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
+    customerOfferSelfTest();
+    exit;
+}
+
+header('Cache-Control: no-store, private, max-age=0');
+header('X-Robots-Tag: noindex, nofollow, noarchive');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
+header('X-Frame-Options: DENY');
+if (empty($_SERVER['HTTPS']) || strtolower((string)$_SERVER['HTTPS']) === 'off') {
+    http_response_code(403);
+    exit('HTTPS erforderlich.');
+}
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+session_name('creaid_pricing_session');
+session_set_cookie_params(['lifetime'=>0,'path'=>'/intern/pricing/','secure'=>true,'httponly'=>true,'samesite'=>'Strict']);
+session_start();
+$authenticated = !empty($_SESSION['auth']) && time() - (int)($_SESSION['seen'] ?? 0) <= 3600;
+if (!$authenticated) {
+    session_write_close();
+    if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && !isset($_GET['action'])) {
+        header('Location: /intern/pricing/', true, 302);
+        exit;
+    }
+    customerOfferSend(401, ['error'=>'Bitte zuerst im Pricing Manager anmelden.']);
+}
+$csrf = (string)($_SESSION['csrf'] ?? '');
+$_SESSION['seen'] = time();
+session_write_close();
+$method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+$action = $_GET['action'] ?? '';
+if ($action !== '') {
+    if ($csrf === '' || !hash_equals($csrf, (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ''))) customerOfferSend(403, ['error'=>'Anfrage abgelehnt.']);
+    $directory = __DIR__ . '/private/customer-offers';
+    try {
+        if ($action === 'list' && $method === 'GET') {
+            $offers = [];
+            foreach (glob($directory . '/*.json') ?: [] as $file) {
+                if (!preg_match('/\A[a-f0-9]{64}\.json\z/', basename($file)) || is_link($file)) continue;
+                $record = customerOfferRead($file);
+                if (!$record) continue;
+                $offers[] = [
+                    'id'=>substr(basename($file),0,64),
+                    'displayName'=>(string)($record['customer']['displayName'] ?? 'Kunde'),
+                    'createdAt'=>(string)($record['createdAt'] ?? ''),
+                    'expiresAt'=>(string)($record['expiresAt'] ?? ''),
+                    'expired'=>isset($record['expiresAt']) && strtotime((string)$record['expiresAt']) <= time()
+                ];
+            }
+            usort($offers, fn($a,$b)=>strcmp($b['createdAt'],$a['createdAt']));
+            customerOfferSend(200, ['offers'=>$offers]);
+        }
+        if ($action === 'create' && $method === 'POST') {
+            $raw = file_get_contents('php://input', false, null, 0, 10001);
+            if (!is_string($raw) || strlen($raw) > 10000) customerOfferSend(413, ['error'=>'Anfrage zu groß.']);
+            $input = json_decode($raw, true);
+            if (!is_array($input)) customerOfferSend(422, ['error'=>'Ungültige Anfrage.']);
+            $displayName = trim((string)($input['displayName'] ?? ''));
+            $validDays = $input['validDays'] ?? 30;
+            if ($displayName === '' || strlen($displayName) > 120) customerOfferSend(422, ['error'=>'Bitte einen gültigen Kundennamen eingeben.']);
+            if (!is_int($validDays) || $validDays < 7 || $validDays > 60) customerOfferSend(422, ['error'=>'Die Gültigkeit muss zwischen 7 und 60 Tagen liegen.']);
+            $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+            $expires = $now->modify('+' . $validDays . ' days');
+            $record = [
+                'schemaVersion'=>1,
+                'customer'=>['displayName'=>$displayName],
+                'createdAt'=>$now->format(DateTimeInterface::ATOM),
+                'expiresAt'=>$expires->format(DateTimeInterface::ATOM),
+                'comboDiscountPercent'=>5,
+                'currency'=>'EUR',
+                'net'=>true,
+                'packages'=>customerOfferPackages()
+            ];
+            $token = bin2hex(random_bytes(32));
+            $hash = hash('sha256', $token);
+            $file = $directory . '/' . $hash . '.json';
+            customerOfferWrite($file, $record);
+            customerOfferSend(201, [
+                'url'=>'https://creaid-media.de/angebote/?t=' . $token,
+                'expiresAt'=>$expires->format(DateTimeInterface::ATOM),
+                'displayName'=>$displayName
+            ]);
+        }
+        if ($action === 'revoke' && $method === 'POST') {
+            $raw = file_get_contents('php://input', false, null, 0, 10001);
+            $input = is_string($raw) ? json_decode($raw, true) : null;
+            $id = is_array($input) ? (string)($input['id'] ?? '') : '';
+            if (!preg_match('/\A[a-f0-9]{64}\z/', $id)) customerOfferSend(422, ['error'=>'Ungültige Angebotskennung.']);
+            $file = $directory . '/' . $id . '.json';
+            if (is_file($file) && !is_link($file)) @unlink($file);
+            customerOfferSend(200, ['success'=>true]);
+        }
+        customerOfferSend(405, ['error'=>'Methode nicht erlaubt.']);
+    } catch (Throwable $e) {
+        customerOfferSend(500, ['error'=>'Angebotslink konnte nicht verarbeitet werden.']);
+    }
+}
+
+$csrfJson = customerOfferJson($csrf);
+?>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>CreAid-Media · Kundenangebotsseiten</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+:root{--pink:#fa225b;--ink:#121315;--paper:#f4f2ee;--line:#ded9d5;--muted:#777078;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#202023;font:14px/1.55 Ubuntu,Arial,sans-serif}.top{background:var(--ink);color:#fff;padding:19px max(20px,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{font-size:21px;font-weight:800;letter-spacing:-.06em}.brand span{color:var(--pink)}.top a{color:#fff;text-decoration:none;font-size:12px;border-bottom:1px solid #777;padding-bottom:4px}main{width:min(1120px,calc(100% - 36px));margin:42px auto 70px}.kicker{color:#9a1d43;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}.intro h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.075em;line-height:.98;margin:10px 0}.intro p{max-width:430px;color:#625b60;line-height:1.7;margin:0}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.7fr);gap:18px;align-items:start}.panel{background:#fff;border:1px solid var(--line);padding:24px;min-width:0}.panel h2{font-size:20px;letter-spacing:-.04em;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;margin:0 0 18px}.field{display:grid;gap:6px;margin:14px 0;font-weight:700;font-size:12px}.field input,.field select{font:inherit;padding:12px;border:1px solid #d5ced0;background:#fff;border-radius:3px;min-width:0}.field input:focus,.field select:focus{outline:2px solid var(--pink);outline-offset:2px}.button{border:0;background:var(--pink);color:#fff;padding:14px 18px;font:700 12px Ubuntu,Arial,sans-serif;cursor:pointer;min-height:46px}.button:disabled{opacity:.5;cursor:wait}.result{display:none;margin-top:18px;padding:15px;background:#fff0f4;border-left:3px solid var(--pink);overflow-wrap:anywhere}.result.is-visible{display:block}.result a{color:#8e2040;word-break:break-all}.result button{margin-top:10px;border:1px solid #b3284f;background:transparent;color:#8e2040;padding:8px 12px;font-weight:700;cursor:pointer}.status{min-height:20px;margin-top:12px;color:#8e2040;font-size:12px}.list{display:grid;gap:10px}.entry{border:1px solid var(--line);padding:13px;display:grid;gap:6px}.entry strong{font-size:14px}.entry small{color:var(--muted);font-size:11px}.entry button{justify-self:start;background:transparent;border:1px solid #b3284f;color:#8e2040;padding:7px 10px;font-size:11px;font-weight:700;cursor:pointer}.pill{display:inline-flex;border-radius:100px;background:#fbe7ed;color:#9a1d43;padding:4px 9px;font-size:10px;font-weight:800;justify-self:start}.pill.expired{background:#eee;color:#666}.foot{margin-top:20px;color:#777078;font-size:11px;line-height:1.6}@media(max-width:760px){.intro{display:block}.intro p{margin-top:12px}.layout{grid-template-columns:1fr}main{margin-top:26px}.panel{padding:19px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">CreAid<span>.</span>Media / Kundenangebote</div><a href="/intern/pricing/quotes.php">Zur Angebotsverwaltung ↗</a></header>
+<main>
+<div class="intro"><div><div class="kicker">Geschützter Arbeitsbereich</div><h1>Persönliche Angebotslinks.</h1></div><p>Erstellen Sie eine individuell adressierte Angebotsseite mit interaktiver Paketauswahl. Der Link läuft automatisch ab; abgelaufene Angebotsdaten werden täglich bereinigt.</p></div>
+<div class="layout">
+<section class="panel"><h2>Neuen Kundenlink erstellen</h2><p class="muted">Die Pakete und Preisstaffeln sind als geprüfter Angebotsstand hinterlegt. Es wird keine E-Mail automatisch versendet.</p>
+<label class="field">Kunde / Ansprechpartner<input id="displayName" maxlength="120" value="Ismetabi" autocomplete="off"></label>
+<label class="field">Link gültig für<select id="validDays"><option value="30" selected>30 Tage (empfohlen)</option><option value="14">14 Tage</option><option value="45">45 Tage</option><option value="60">60 Tage</option></select></label>
+<button class="button" id="create">Angebotslink erstellen ↗</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="result" id="result"><strong>Ihr persönlicher Angebotslink</strong><p><a id="url" href="#" target="_blank" rel="noopener noreferrer"></a></p><small id="expiry"></small><br><button type="button" id="copy">Link kopieren</button></div>
+<p class="foot">Der zufällige Zugriffstoken wird nur gehasht gespeichert. Die Angebotsdaten liegen außerhalb des öffentlich erreichbaren Bereichs. Der Link ist nicht indexierbar und kann jederzeit widerrufen werden.</p>
+</section>
+<aside class="panel"><h2>Aktive Angebotslinks</h2><p class="muted">Nur interne Übersicht. Der Link selbst wird hier aus Sicherheitsgründen nicht erneut angezeigt.</p><div class="list" id="list"><p class="muted">Angebote werden geladen …</p></div></aside>
+</div>
+</main>
+<script>
+'use strict';
+const CSRF=<?=$csrfJson?>;
+const $=id=>document.getElementById(id);
+async function request(action,body){
+  const response=await fetch('customer-offers.php?action='+action,{method:body?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:{'X-CSRF-Token':CSRF,...(body?{'Content-Type':'application/json'}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const data=await response.json();
+  if(!response.ok)throw new Error(data.error||'Serverfehler');
+  return data;
+}
+function date(value){return new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'}).format(new Date(value))}
+async function load(){
+  const target=$('list');target.replaceChildren();
+  try{
+    const data=await request('list');
+    if(!data.offers.length){const p=document.createElement('p');p.className='muted';p.textContent='Noch keine Angebotslinks erstellt.';target.append(p);return}
+    data.offers.forEach(item=>{
+      const card=document.createElement('article');card.className='entry';
+      const title=document.createElement('strong');title.textContent=item.displayName;
+      const pill=document.createElement('span');pill.className='pill'+(item.expired?' expired':'');pill.textContent=item.expired?'Abgelaufen':'Link aktiv';
+      const small=document.createElement('small');small.textContent='Erstellt: '+date(item.createdAt)+' · Ablauf: '+date(item.expiresAt);
+      const revoke=document.createElement('button');revoke.type='button';revoke.textContent='Link widerrufen';revoke.disabled=item.expired;
+      revoke.addEventListener('click',async()=>{if(!confirm('Diesen Kundenlink wirklich widerrufen?'))return;revoke.disabled=true;try{await request('revoke',{id:item.id});await load()}catch(e){revoke.disabled=false;alert(e.message)}});
+      card.append(title,pill,small,revoke);target.append(card);
+    });
+  }catch(e){const p=document.createElement('p');p.className='muted';p.textContent=e.message;target.append(p)}
+}
+$('create').addEventListener('click',async()=>{
+  const button=$('create');button.disabled=true;$('status').textContent='Angebotslink wird erstellt …';$('result').classList.remove('is-visible');
+  try{
+    const data=await request('create',{displayName:$('displayName').value.trim(),validDays:Number($('validDays').value)});
+    $('url').href=data.url;$('url').textContent=data.url;$('expiry').textContent='Gültig bis: '+date(data.expiresAt);$('result').classList.add('is-visible');$('status').textContent='Angebotslink erfolgreich erstellt.';await load();
+  }catch(e){$('status').textContent=e.message}
+  finally{button.disabled=false}
+});
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('url').href);$('copy').textContent='Kopiert ✓'}
+  catch{$('status').textContent='Bitte den Link manuell markieren und kopieren.'}
+});
+load();
+</script>
+</body>
+</html>
