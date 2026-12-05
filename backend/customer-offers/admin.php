@@ -43,6 +43,18 @@ function customerOfferWrite(string $file, array $record): void {
         if (is_file($temp)) @unlink($temp);
     }
 }
+function customerOfferPurgeExpired(string $directory): int {
+    $removed = 0;
+    $now = new DateTimeImmutable('now', new DateTimeZone('UTC'));
+    foreach (glob($directory . '/*.json') ?: [] as $file) {
+        if (!preg_match('/\\A[a-f0-9]{64}\\.json\\z/', basename($file)) || is_link($file)) continue;
+        $record = customerOfferRead($file);
+        if (!$record || !is_string($record['expiresAt'] ?? null)) continue;
+        try { $expiry = new DateTimeImmutable($record['expiresAt']); } catch (Throwable) { continue; }
+        if ($expiry <= $now && @unlink($file)) $removed++;
+    }
+    return $removed;
+}
 function customerOfferSelfTest(): void {
     $p = customerOfferPackages();
     if ($p['seo']['Kompakt']['priceCents'] !== 15600 || $p['seo']['Plus']['priceCents'] !== 28000 || $p['seo']['Premium']['priceCents'] !== 36000) throw new RuntimeException('SEO price snapshot failed.');
@@ -91,6 +103,7 @@ if ($action !== '') {
     if ($csrf === '' || !hash_equals($csrf, (string)($_SERVER['HTTP_X_CSRF_TOKEN'] ?? ''))) customerOfferSend(403, ['error'=>'Anfrage abgelehnt.']);
     $directory = __DIR__ . '/private/customer-offers';
     try {
+        customerOfferPurgeExpired($directory);
         if ($action === 'list' && $method === 'GET') {
             $offers = [];
             foreach (glob($directory . '/*.json') ?: [] as $file) {
