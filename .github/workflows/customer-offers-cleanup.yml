@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: customer-offer-expiry-cleanup
+  group: ionos-preview-deployment
   cancel-in-progress: false
 jobs:
   cleanup:
