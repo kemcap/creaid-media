@@ -691,6 +691,12 @@
       "h1": "İşletmeler için baskı tasarımı: doğru reklam materyallerini seçin",
       "h2": [],
       "h3": []
+    },
+    "corporate-design-erstellen-lassen": {
+      "mode": "plain",
+      "h1": "Kurumsal kimlik tasarımı yaptırmak: süreç ve maliyetler",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1383,6 +1389,12 @@
     "print-design-fuer-unternehmen": {
       "mode": "plain",
       "h1": "Print design for businesses: choose suitable marketing materials",
+      "h2": [],
+      "h3": []
+    },
+    "corporate-design-erstellen-lassen": {
+      "mode": "plain",
+      "h1": "Commissioning corporate design: process and costs",
       "h2": [],
       "h3": []
     }

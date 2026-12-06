@@ -1078,7 +1078,7 @@
     "Ein Mann betrachtet nachdenklich seinen Laptop und gestikuliert mit einer Hand.": "Bir adam düşünceli biçimde dizüstü bilgisayarına bakıyor ve bir eliyle işaret ediyor.",
     "Person betrachtet Social-Media-Inhalte am Smartphone und Laptop, umgeben von eingeblendeten Reaktionssymbolen.": "Bir kişi telefon ve dizüstü bilgisayarda sosyal medya içeriklerini inceliyor; çevresinde tepki simgeleri var.",
     "Laptop mit einer Produktübersicht neben Versandkartons, Kamera und Tablet.": "Kargo kutuları, kamera ve tablet yanında ürün listesi gösteren dizüstü bilgisayar.",
-    "Person hält einen Logoentwurf über einem Tisch mit Farbmustern, Visitenkarten und Laptop.": "Bir kişi renk örnekleri, kartvizitler ve dizüstü bilgisayar bulunan masanın üzerinde logo taslağı tutuyor.",
+    "Person hält einen Logoentwurf über einem Tisch mit Farbmustern, Visitenkarten und Laptop.": "Bir kişi renk örnekleri, kartvizitler ve dizüstü bilgisayarın bulunduğu masada logo taslağı tutuyor.",
     "Laptop mit einer fehlerhaften Website-Ansicht, ansteigenden Holzklötzen und einem Tablet mit neuem Entwurf.": "Hatalı web sitesi görünümü gösteren dizüstü bilgisayar, yükselen ahşap bloklar ve yeni taslağı gösteren tablet.",
     "Eine Hand markiert einen Ausdruck mit Kampagnendiagrammen neben einer leeren Ablage.": "Bir el boş evrak tepsisinin yanında kampanya grafikleri bulunan çıktıyı işaretliyor.",
     "Laptop mit einer Dienstleister-Website und Handwerkerfotos vor einem weißen Transporter.": "Beyaz bir ticari aracın önünde, hizmet işletmesinin sitesini ve usta fotoğraflarını gösteren dizüstü bilgisayar.",
@@ -1171,7 +1171,9 @@
     "WordPress-Website erstellen lassen: Angebote richtig vergleichen Vergleichen Sie Angebote für Ihre WordPress-Website nach Seitentypen, Funktionen, Zugang, Wartung und Übergabe. Mit überprüfbaren Abnahmepunkten.": "WordPress web sitesi yaptırmak: teklifleri doğru karşılaştırın Teklifleri sayfa türleri, işlevler, erişim, bakım ve teslim açısından doğrulanabilir kabul kriterleriyle karşılaştırın.",
     "Website-Relaunch für Unternehmen: Leitfaden von Analyse bis Abnahme Planen Sie den Website-Relaunch von der Bestandsaufnahme bis zur Nachkontrolle. Prüfen Sie Inhalte, URL-Zuordnung, Kontaktwege und Verantwortliche.": "İşletmeler için web sitesi yenileme: analizden kabul testine rehber Web sitesi yenilemesini envanterden son kontrole kadar planlayın; içerikleri, URL eşleştirmelerini, iletişim yollarını ve sorumluları kontrol edin.",
     "Leistungen der Agentur im Überblick": "Ajans hizmetlerine genel bakış",
-    "Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Prüfen Sie Format, Druckfreigabe und den Weg vom gedruckten Werbemittel auf Ihre Website.": "Basılı materyalleri kullanım alanına, okuma mesafesine ve amacına göre seçin. Formatı, baskı onayını ve basılı reklamdan web sitenize geçişi kontrol edin."
+    "Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Prüfen Sie Format, Druckfreigabe und den Weg vom gedruckten Werbemittel auf Ihre Website.": "Basılı materyalleri kullanım alanına, okuma mesafesine ve amacına göre seçin. Formatı, baskı onayını ve basılı reklamdan web sitenize geçişi kontrol edin.",
+    "undefined": "Kurumsal kimlik tasarımı yaptırmak: süreç ve maliyetler",
+    "Planen Sie Ihr Corporate Design: Welche Angaben gehören ins Briefing? Klären Sie Logo, Gestaltungsregeln, Medien, Übergabe und Faktoren für den Aufwand.": "Kurumsal kimlik tasarımı ne zaman faydalıdır? Sipariş öncesinde hangi çıktıları, proje aşamalarını ve maliyet unsurlarını netleştirmeniz gerektiğini öğrenin."
   },
   "en": {
     "Schnellkontakt": "Quick contact",
@@ -2252,7 +2254,7 @@
     "Ein Mann betrachtet nachdenklich seinen Laptop und gestikuliert mit einer Hand.": "A man looks thoughtfully at his laptop and gestures with one hand.",
     "Person betrachtet Social-Media-Inhalte am Smartphone und Laptop, umgeben von eingeblendeten Reaktionssymbolen.": "A person views social media content on a phone and laptop, surrounded by reaction icons.",
     "Laptop mit einer Produktübersicht neben Versandkartons, Kamera und Tablet.": "A laptop showing a product overview beside shipping boxes, camera and tablet.",
-    "Person hält einen Logoentwurf über einem Tisch mit Farbmustern, Visitenkarten und Laptop.": "A person holds a logo draft above a table with colour samples, business cards and a laptop.",
+    "Person hält einen Logoentwurf über einem Tisch mit Farbmustern, Visitenkarten und Laptop.": "A person holds a logo design over a table with colour swatches, business cards and a laptop.",
     "Laptop mit einer fehlerhaften Website-Ansicht, ansteigenden Holzklötzen und einem Tablet mit neuem Entwurf.": "A laptop displaying a faulty website, ascending wooden blocks and a tablet with a new draft.",
     "Eine Hand markiert einen Ausdruck mit Kampagnendiagrammen neben einer leeren Ablage.": "A hand marks a printout of campaign charts beside an empty tray.",
     "Laptop mit einer Dienstleister-Website und Handwerkerfotos vor einem weißen Transporter.": "A laptop showing a service provider website with tradespeople's photographs in front of a white van.",
@@ -2345,6 +2347,8 @@
     "WordPress-Website erstellen lassen: Angebote richtig vergleichen Vergleichen Sie Angebote für Ihre WordPress-Website nach Seitentypen, Funktionen, Zugang, Wartung und Übergabe. Mit überprüfbaren Abnahmepunkten.": "Commission a WordPress website: compare quotations properly Compare WordPress website quotations by page types, features, access, maintenance and handover, using verifiable acceptance criteria.",
     "Website-Relaunch für Unternehmen: Leitfaden von Analyse bis Abnahme Planen Sie den Website-Relaunch von der Bestandsaufnahme bis zur Nachkontrolle. Prüfen Sie Inhalte, URL-Zuordnung, Kontaktwege und Verantwortliche.": "Website relaunch for businesses: from analysis to acceptance Plan a website relaunch from inventory to follow-up. Review content, URL mapping, contact routes and responsibilities.",
     "Leistungen der Agentur im Überblick": "Overview of agency services",
-    "Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Prüfen Sie Format, Druckfreigabe und den Weg vom gedruckten Werbemittel auf Ihre Website.": "Choose printed materials according to use, reading distance and purpose. Check formats, print approval and the journey from print to your website."
+    "Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Prüfen Sie Format, Druckfreigabe und den Weg vom gedruckten Werbemittel auf Ihre Website.": "Choose printed materials according to use, reading distance and purpose. Check formats, print approval and the journey from print to your website.",
+    "undefined": "Commissioning corporate design: process and costs",
+    "Planen Sie Ihr Corporate Design: Welche Angaben gehören ins Briefing? Klären Sie Logo, Gestaltungsregeln, Medien, Übergabe und Faktoren für den Aufwand.": "When is corporate design worthwhile? Discover which deliverables, project stages and cost factors to clarify before commissioning."
   }
 }
