@@ -236,6 +236,46 @@
         "Bakım kapsamı ve test ortamı",
         "Web sitesi bakımı için hazırlık"
       ]
+    },
+    "branding": {
+      "mode": "creative",
+      "h1": "İşletmeler için marka tasarımı, grafik tasarım ve kurumsal kimlik",
+      "h2": [
+        null,
+        "Marka stratejisi ve görsel kimlik",
+        "Logo ve tutarlı kurumsal kimlik",
+        "Dijital ve basılı medya için grafik tasarım",
+        "Grafik tasarım hizmetlerimiz",
+        null,
+        "Marka ve grafik tasarım danışmanlığı"
+      ]
+    },
+    "marketing": {
+      "mode": "creative",
+      "h1": "İşletmeler için dijital pazarlama",
+      "h2": [
+        null,
+        "Arama motoru optimizasyonu ve görünürlük",
+        "Google Ads ve sosyal medya kampanyaları",
+        "Pazarlama başarısını ölçme",
+        "Dijital pazarlama hizmetleri",
+        null,
+        null,
+        "Dijital pazarlama projenizi konuşalım"
+      ]
+    },
+    "ki-automatisierung": {
+      "mode": "creative",
+      "h1": "İşletmeler için yapay zekâ otomasyonu",
+      "h2": [
+        null,
+        "Otomasyona uygun iş süreçleri",
+        "Yapay zekâ iş akışları ve entegrasyonlar",
+        "Kontrollü otomasyonla zaman kazanın",
+        "Yapay zekâ otomasyon hizmetleri",
+        null,
+        "Yapay zekâ proje ve süreç danışmanlığı"
+      ]
     }
   },
   "en": {
@@ -474,6 +514,46 @@
         "Versions, backups and extensions",
         "Maintenance scope and test environment",
         "Preparing for website maintenance"
+      ]
+    },
+    "branding": {
+      "mode": "creative",
+      "h1": "Branding, graphic design and corporate design for businesses",
+      "h2": [
+        null,
+        "Brand strategy and visual identity",
+        "Logo and consistent corporate design",
+        "Graphic design for digital and print media",
+        "Our graphic design services",
+        null,
+        "Discuss branding and graphic design"
+      ]
+    },
+    "marketing": {
+      "mode": "creative",
+      "h1": "Digital marketing for businesses",
+      "h2": [
+        null,
+        "Search engine optimisation and visibility",
+        "Google Ads and social media campaigns",
+        "Measure marketing performance",
+        "Digital marketing services",
+        null,
+        null,
+        "Discuss digital marketing"
+      ]
+    },
+    "ki-automatisierung": {
+      "mode": "creative",
+      "h1": "AI automation for businesses",
+      "h2": [
+        null,
+        "Automatable business processes",
+        "AI workflows and interfaces",
+        "Save time through controlled automation",
+        "AI automation services",
+        null,
+        "AI project and process consulting"
       ]
     }
   }

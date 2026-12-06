@@ -16,8 +16,8 @@
   },
   "branding": {
     "de": "/grafikdesign-2",
-    "tr": null,
-    "en": null
+    "tr": "/marka-grafik-tasarim/",
+    "en": "/branding-graphic-design/"
   },
   "cookie-einstellungen": {
     "de": "/cookie-einstellungen",
@@ -96,8 +96,8 @@
   },
   "ki-automatisierung": {
     "de": "/ki-automatisierung",
-    "tr": null,
-    "en": null
+    "tr": "/yapay-zeka-otomasyon/",
+    "en": "/ai-automation/"
   },
   "ki-workflows-crm": {
     "de": "/ki-workflows-crm",
@@ -131,8 +131,8 @@
   },
   "marketing": {
     "de": "/digitales-marketing",
-    "tr": null,
-    "en": null
+    "tr": "/dijital-pazarlama/",
+    "en": "/digital-marketing/"
   },
   "marktplatz-plattform-entwickeln": {
     "de": "/marktplatz-plattform-entwickeln",
