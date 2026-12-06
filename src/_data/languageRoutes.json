@@ -101,8 +101,8 @@
   },
   "ki-workflows-crm": {
     "de": "/ki-workflows-crm",
-    "tr": null,
-    "en": null
+    "tr": "/yapay-zeka-is-akislari-crm/",
+    "en": "/ai-workflows-crm/"
   },
   "kontakt": {
     "de": "/kontakt",
@@ -156,13 +156,13 @@
   },
   "onlineshops-ecommerce": {
     "de": "/online-shop-entwicklung",
-    "tr": null,
-    "en": null
+    "tr": "/e-ticaret-sitesi/",
+    "en": "/online-store-development/"
   },
   "printdesign-editorial": {
     "de": "/print-design",
-    "tr": null,
-    "en": null
+    "tr": "/baski-editoryal-tasarim/",
+    "en": "/print-editorial-design/"
   },
   "produktfim-erstellen-lassen": {
     "de": "/produktfim-erstellen-lassen",

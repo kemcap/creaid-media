@@ -276,6 +276,51 @@
         null,
         "Yapay zekâ proje ve süreç danışmanlığı"
       ]
+    },
+    "onlineshops-ecommerce": {
+      "mode": "creative",
+      "h1": "Profesyonel e-ticaret sitesi geliştirme",
+      "h2": [
+        "Ürün sunumu ve mağaza yapısı",
+        "Sepet ve mobil ödeme süreci",
+        "Ürün ve sipariş yönetimi",
+        "E-ticaret sitesi geliştirme hizmetleri",
+        "Mağaza projenizin aşamaları",
+        null,
+        "E-ticaret sitesi hakkında sık sorulan sorular",
+        "E-ticaret projenizi konuşalım",
+        null
+      ]
+    },
+    "ki-workflows-crm": {
+      "mode": "creative",
+      "h1": "İşletmeler için yapay zekâ iş akışları ve CRM otomasyonu",
+      "h2": [
+        "Talepleri ve potansiyel müşterileri CRM'de kaydetme",
+        "Otomatik iş akışları ve entegrasyonlar",
+        "İş akışında onay ve teslim",
+        "CRM ve yapay zekâ iş akışı hizmetleri",
+        "Otomasyon projesinin aşamaları",
+        null,
+        "CRM iş akışları hakkında sık sorulan sorular",
+        "CRM otomasyon projenizi konuşalım",
+        null
+      ]
+    },
+    "printdesign-editorial": {
+      "mode": "creative",
+      "h1": "İşletmeler için baskı ve editoryal tasarım",
+      "h2": [
+        "Basılı materyal konsepti",
+        "Dergi ve katalog yerleşimi",
+        "Baskı dosyaları ve üretim hazırlığı",
+        "Baskı ve editoryal tasarım hizmetleri",
+        "Dizgi ve tasarım süreci",
+        null,
+        "Baskı tasarımı hakkında sık sorulan sorular",
+        "Baskı projenizi konuşalım",
+        null
+      ]
     }
   },
   "en": {
@@ -554,6 +599,51 @@
         "AI automation services",
         null,
         "AI project and process consulting"
+      ]
+    },
+    "onlineshops-ecommerce": {
+      "mode": "creative",
+      "h1": "Professional online store development",
+      "h2": [
+        "Product presentation and store structure",
+        "Basket and mobile checkout",
+        "Product and order management",
+        "Online store development services",
+        "Your store project process",
+        null,
+        "Frequently asked questions about online stores",
+        "Discuss your online store project",
+        null
+      ]
+    },
+    "ki-workflows-crm": {
+      "mode": "creative",
+      "h1": "AI workflows and CRM automation for businesses",
+      "h2": [
+        "Capture enquiries and leads in the CRM",
+        "Automated workflows and integrations",
+        "Approvals and workflow handover",
+        "CRM and AI workflow services",
+        "The automation project process",
+        null,
+        "Frequently asked questions about CRM workflows",
+        "Discuss CRM automation",
+        null
+      ]
+    },
+    "printdesign-editorial": {
+      "mode": "creative",
+      "h1": "Print and editorial design for businesses",
+      "h2": [
+        "Print media concepts",
+        "Magazine and catalogue layouts",
+        "Print files and production preparation",
+        "Print and editorial design services",
+        "Typesetting and design process",
+        null,
+        "Frequently asked questions about print design",
+        "Discuss your print project",
+        null
       ]
     }
   }
