@@ -565,6 +565,66 @@
       "h1": "Ustalar için Web Tasarım.",
       "h2": [],
       "h3": []
+    },
+    "archiv-handwerk-seo-handwerk": {
+      "mode": "plain",
+      "h1": "Ustalar için SEO.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk-handwerk-handwerk": {
+      "mode": "plain",
+      "h1": "Hizmet İşletmelerinde Dijitalleşme.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-webdesign-conversion": {
+      "mode": "plain",
+      "h1": "Web Tasarım ve Dönüşüm.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-digitalisierung": {
+      "mode": "plain",
+      "h1": "Dijitalleşme.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-suchmaschinenoptimierung": {
+      "mode": "plain",
+      "h1": "Arama Motoru Optimizasyonu.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-plattform-konzeption": {
+      "mode": "plain",
+      "h1": "Platform Planlaması.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-e-commerce": {
+      "mode": "plain",
+      "h1": "E-Ticaret.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-online-shop": {
+      "mode": "plain",
+      "h1": "E-Ticaret Sitesi.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-digitales-marketing": {
+      "mode": "plain",
+      "h1": "Dijital Pazarlama.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-google-ads": {
+      "mode": "plain",
+      "h1": "Google Ads.",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1131,6 +1191,66 @@
     "archiv-handwerk-webdesign-handwerk": {
       "mode": "plain",
       "h1": "Web Design for Trades.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk-seo-handwerk": {
+      "mode": "plain",
+      "h1": "SEO for Trades.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk-handwerk-handwerk": {
+      "mode": "plain",
+      "h1": "Digital Trade Businesses.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-webdesign-conversion": {
+      "mode": "plain",
+      "h1": "Web Design & Conversion.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-digitalisierung": {
+      "mode": "plain",
+      "h1": "Digitalisation.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-suchmaschinenoptimierung": {
+      "mode": "plain",
+      "h1": "Search Engine Optimisation.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-plattform-konzeption": {
+      "mode": "plain",
+      "h1": "Platform Planning.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-e-commerce": {
+      "mode": "plain",
+      "h1": "E-commerce.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-online-shop": {
+      "mode": "plain",
+      "h1": "Online Stores.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-digitales-marketing": {
+      "mode": "plain",
+      "h1": "Digital Marketing.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-google-ads": {
+      "mode": "plain",
+      "h1": "Google Ads.",
       "h2": [],
       "h3": []
     }

@@ -446,48 +446,48 @@
   },
   "archiv-handwerk-seo-handwerk": {
     "de": "/category/handwerk/seo-handwerk",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/hizmet-isletmeleri/seo/",
+    "en": "/topics/trades/seo/"
   },
   "archiv-handwerk-handwerk-handwerk": {
     "de": "/category/handwerk/handwerk-handwerk",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/hizmet-isletmeleri/dijitallesme/",
+    "en": "/topics/trades/digitalisation/"
   },
   "archiv-webdesign-conversion": {
     "de": "/category/webdesign-conversion",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/web-tasarim-donusum/",
+    "en": "/topics/web-design-conversion/"
   },
   "archiv-digitalisierung": {
     "de": "/category/digitalisierung",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/dijitallesme/",
+    "en": "/topics/digitalisation/"
   },
   "archiv-suchmaschinenoptimierung": {
     "de": "/category/suchmaschinenoptimierung",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/arama-motoru-optimizasyonu/",
+    "en": "/topics/search-engine-optimisation/"
   },
   "archiv-plattform-konzeption": {
     "de": "/category/plattform-konzeption",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/platform-planlamasi/",
+    "en": "/topics/platform-planning/"
   },
   "archiv-e-commerce": {
     "de": "/category/e-commerce",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/e-ticaret/",
+    "en": "/topics/e-commerce/"
   },
   "archiv-online-shop": {
     "de": "/category/online-shop",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/e-ticaret-sitesi/",
+    "en": "/topics/online-store/"
   },
   "archiv-digitales-marketing": {
     "de": "/category/digitales-marketing",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/dijital-pazarlama/",
+    "en": "/topics/digital-marketing/"
   },
   "freelancer-oder-full-service-agentur": {
     "de": "/freelancer-oder-full-service-agentur",
@@ -606,7 +606,7 @@
   },
   "archiv-google-ads": {
     "de": "/category/google-ads",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/google-ads/",
+    "en": "/topics/google-ads/"
   }
 }
