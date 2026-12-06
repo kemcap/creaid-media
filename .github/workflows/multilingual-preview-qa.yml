@@ -27,6 +27,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - name: Check shared JavaScript syntax
+        run: |
+          for file in public/assets/agency-pages.js public/assets/journal.js public/assets/portfolio.js public/assets/localized-consent-preview.js; do node --check "$file"; done
       - name: Build immutable German baseline
         run: |
           git worktree add --detach "$RUNNER_TEMP/de-baseline" a52fccdb9c741e4e664c31f6bd37d82636b652ba
