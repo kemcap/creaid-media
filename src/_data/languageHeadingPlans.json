@@ -637,6 +637,12 @@
       "h1": "360 derece sanal tur: Kendiniz mi oluşturmalı, uzmana mı yaptırmalı?",
       "h2": [],
       "h3": []
+    },
+    "7-branding-fehler-bei-neugruendung": {
+      "mode": "plain",
+      "h1": "Yeni işletmelerde kaçınılması gereken 7 marka tasarımı hatası",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1275,6 +1281,12 @@
     "360-grad-rundgang-erstellen": {
       "mode": "plain",
       "h1": "Create a 360-degree virtual tour: DIY or hire a specialist?",
+      "h2": [],
+      "h3": []
+    },
+    "7-branding-fehler-bei-neugruendung": {
+      "mode": "plain",
+      "h1": "Seven branding mistakes to avoid when starting a business",
       "h2": [],
       "h3": []
     }
