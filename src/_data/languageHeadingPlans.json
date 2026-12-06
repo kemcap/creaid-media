@@ -649,6 +649,12 @@
       "h1": "İşletmeler için web sitesi analizi: Sorunları bulun, öncelikleri belirleyin",
       "h2": [],
       "h3": []
+    },
+    "webdesign-agentur-fuer-kleine-unternehmen": {
+      "mode": "plain",
+      "h1": "KOBİ'ler için web tasarım ajansı: Teklif ve süreci değerlendirin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1299,6 +1305,12 @@
     "website-audit-unternehmen": {
       "mode": "plain",
       "h1": "Website audit for businesses: Identify issues and set priorities",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-agentur-fuer-kleine-unternehmen": {
+      "mode": "plain",
+      "h1": "Web design agency for SMEs: Assess quotations and processes",
       "h2": [],
       "h3": []
     }

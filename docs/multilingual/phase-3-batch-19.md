@@ -1,0 +1,3 @@
+# Phase 3 · Paket 19: Webdesign-Agentur für KMU
+
+Fünfter Artikel vollständig in TR/EN übertragen; hier die individuelle Originalvorlage statt des Datenartikels verwendet. Alle sichtbaren Textsegmente und geprüften aria-label/alt-Attribute, Inhaltsverzeichnisse, Anker, Tabelle, FAQ, Metadaten und Artikelkarten übersetzt. Unveränderte Bilder und Anker-IDs, lokalisierte interne Zielrouten. Zusätzliche redaktionelle Linkbeschriftungen des vorherigen Audits ergänzt. 44 Seitenkörper + 21 Übersichtsseiten je Sprache, 57 Artikel je Sprache offen. Keine Veröffentlichung; Build und visuelle Abnahme ausstehend.
