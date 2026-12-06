@@ -369,6 +369,34 @@
         "Kampanya danışmanlığı talep edin",
         null
       ]
+    },
+    "leistungen": {
+      "mode": "creative",
+      "h1": "Web tasarım, pazarlama, tasarım ve yapay zekâ hizmetleri",
+      "h2": [
+        "Reklam ajansımızın uzmanlık alanları",
+        "İşletmeniz için özel hizmetler",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "webdesign-handwerker": {
+      "mode": "creative",
+      "h1": "Ustalar ve hizmet işletmeleri için web tasarım",
+      "h2": [
+        "Ustalar için hizmet sayfaları",
+        "Yerel görünürlük ve hizmet bölgeleri",
+        "Ustalar için müşteri talepleri",
+        "Web sitesi geliştirme hizmetleri",
+        "Web sitesi projenizin aşamaları",
+        null,
+        null,
+        "Ustalar için web tasarım hakkında sık sorulan sorular",
+        "Web sitesi projenizi konuşalım",
+        null
+      ]
     }
   },
   "en": {
@@ -739,6 +767,34 @@
         null,
         "Frequently asked questions about advertising campaigns",
         "Enquire about campaign consulting",
+        null
+      ]
+    },
+    "leistungen": {
+      "mode": "creative",
+      "h1": "Web design, marketing, design and AI services",
+      "h2": [
+        "Our creative agency's areas of expertise",
+        "Specialist services for your business",
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "webdesign-handwerker": {
+      "mode": "creative",
+      "h1": "Web design for tradespeople",
+      "h2": [
+        "Service pages for trade businesses",
+        "Local visibility and service areas",
+        "Enquiries for tradespeople",
+        "Website services for trade businesses",
+        "Your trade website project process",
+        null,
+        null,
+        "Frequently asked questions about web design for tradespeople",
+        "Discuss your trade website",
         null
       ]
     }

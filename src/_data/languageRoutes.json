@@ -111,8 +111,8 @@
   },
   "leistungen": {
     "de": "/leistungen",
-    "tr": null,
-    "en": null
+    "tr": "/hizmetler/",
+    "en": "/services/"
   },
   "logo-design-agentur": {
     "de": "/logo-design-agentur",
@@ -271,8 +271,8 @@
   },
   "webdesign-handwerker": {
     "de": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
-    "tr": null,
-    "en": null
+    "tr": "/ustalar-icin-web-tasarim/",
+    "en": "/web-design-for-tradespeople/"
   },
   "webdesign-outsourcing-deutschland": {
     "de": "/webdesign-outsourcing-deutschland",
