@@ -727,6 +727,18 @@
       "h1": "Sosyal medya yönetimi: hizmetler ve iş yükü",
       "h2": [],
       "h3": []
+    },
+    "website-wartung-fuer-firmen": {
+      "mode": "plain",
+      "h1": "İşletmeler için web sitesi bakımı: görevler ve süreç",
+      "h2": [],
+      "h3": []
+    },
+    "warum-corporate-design-wichtig-ist": {
+      "mode": "plain",
+      "h1": "Kurumsal kimlik tasarımı neden önemli? Günlük faydaları",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1455,6 +1467,18 @@
     "social-media-betreuung-unternehmen": {
       "mode": "plain",
       "h1": "Social media management: services and effort",
+      "h2": [],
+      "h3": []
+    },
+    "website-wartung-fuer-firmen": {
+      "mode": "plain",
+      "h1": "Website maintenance for businesses: tasks and process",
+      "h2": [],
+      "h3": []
+    },
+    "warum-corporate-design-wichtig-ist": {
+      "mode": "plain",
+      "h1": "Why corporate design matters: everyday benefits",
       "h2": [],
       "h3": []
     }
