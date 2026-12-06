@@ -4,9 +4,16 @@ import { redirect, routeFiles } from './scripts/routes.mjs';
 import { transformHeadings } from './scripts/heading-semantics.mjs';
 import { decoratePageHeadings } from './scripts/heading-dot.mjs';
 import { canonicalPageLinks } from './scripts/canonical-page-links.mjs';
+import { localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeCanonical, previewPairs } from './scripts/multilingual.mjs';
 
 export default function (eleventyConfig) {
   const releaseReview = process.env.CREAID_RELEASE_REVIEW === '1';
+  const localePreview = process.env.CREAID_TR_PREVIEW === '1';
+  if (releaseReview && localePreview) throw new Error('TR preview must never be combined with release review');
+  const output = localePreview ? 'dist-tr-preview' : 'dist';
+  if (!localePreview) eleventyConfig.ignores.add('src/tr/**');
+  eleventyConfig.addGlobalData('localePreview', localePreview);
+  for (const [name, fn] of Object.entries({ localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeCanonical })) eleventyConfig.addFilter(name, fn);
   const publishedKeys = new Set(JSON.parse(readFileSync(new URL('./src/_data/postsIndex.json', import.meta.url), 'utf8')).filter(post => post.status === 'published').map(post => post.slug));
   const draftKeys = new Set(Object.keys(JSON.parse(readFileSync(new URL('./src/_data/wordpressPreviewDrafts.json', import.meta.url), 'utf8'))).filter(key => !publishedKeys.has(key)));
   eleventyConfig.addFilter('isUnreleasedJournalImport', key => draftKeys.has(key));
@@ -45,7 +52,10 @@ export default function (eleventyConfig) {
   });
 
   // Alias canonical requests to the underlying preview files while retaining hot reload.
-  const aliases = Object.fromEntries(Object.entries(routeFiles).map(([url, file]) => [url, `dist/${file}`]));
+  const aliases = Object.fromEntries(Object.entries(routeFiles).map(([url, file]) => [url, `${output}/${file}`]));
+  if (localePreview) for (const pair of previewPairs()) {
+    aliases[pair.href] = output + pair.href + 'index.html';
+  }
   eleventyConfig.setServerOptions({
     host: '127.0.0.1',
     aliases,
@@ -57,13 +67,13 @@ export default function (eleventyConfig) {
     }
   });
 
-  eleventyConfig.addTransform('semantic-headings',function(content){return decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);});
+  eleventyConfig.addTransform('semantic-headings',function(content){return /[\\/]tr[\\/]/.test(this.page.outputPath || '') ? decoratePageHeadings(content,this.page.outputPath) : decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);});
   eleventyConfig.addTransform('canonical-page-links', function(content){
     return this.page.outputPath?.endsWith('.html') ? canonicalPageLinks(content) : content;
   });
   eleventyConfig.addWatchTarget('src/_data/');
   return {
-    dir: { input: 'src', includes: '_includes', data: '_data', output: 'dist' },
+    dir: { input: 'src', includes: '_includes', data: '_data', output },
     templateFormats: ['njk', 'md'],
     htmlTemplateEngine: 'njk',
     markdownTemplateEngine: 'njk'

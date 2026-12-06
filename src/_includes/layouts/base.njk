@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="de">
-{% set meta = pages[pageKey] %}
+<html lang="{{ localeCode | localeLanguage }}">
+{% set meta = localizedMeta or pages[pageKey] %}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,14 +10,14 @@
   <title>{{ meta.title | escape }}</title>
   <meta name="description" content="{{ meta.description | escape }}">
   <meta name="robots" content="{{ meta.robots or 'noindex,nofollow,noarchive' }}">
-  <link rel="canonical" href="{{ meta.canonical | escape }}">
+  <link rel="canonical" href="{{ meta.canonical | localeCanonical(pageKey, localeCode) | escape }}">
   <meta property="og:site_name" content="{{ site.name | escape }}">
-  <meta property="og:locale" content="de_DE">
+  <meta property="og:locale" content="{{ localeCode | localeOg }}">>
   <meta property="og:type" content="{{ meta.ogType | escape }}">
   <meta property="og:title" content="{{ meta.title | escape }}">
   <meta property="og:description" content="{{ meta.description | escape }}">
-  <meta property="og:url" content="{{ meta.canonical | escape }}">
-  {% set socialCard = socialCards[pageKey] %}
+  <meta property="og:url" content="{{ meta.canonical | localeCanonical(pageKey, localeCode) | escape }}">
+  {% set socialCard = socialCards[pageKey] if localeCode != "tr" else false %}
   {% set brandThumbnail = not socialCard and not meta.isPost and meta.shareImage == 'https://creaid-media.de/assets/creaid-media-logo.webp' %}
   {% set socialImage = meta.shareImage %}
   {% set socialImageAlt = meta.shareImageAlt %}
@@ -26,7 +26,7 @@
   {% set socialImageAlt = socialCard.alt %}
   {% elseif brandThumbnail %}
   {% set socialImage = 'https://creaid-media.de/assets/creaid-social-thumbnail.png' %}
-  {% set socialImageAlt = 'CreAid-Media – magentafarbenes Kreislogo' %}
+  {% set socialImageAlt = 'CreAid-Media – magentafarbenes Kreislogo' | localeText(localeCode) %}
   {% endif %}
   <meta property="og:image" content="{{ socialImage | escape }}">
   {% if socialCard or brandThumbnail %}
@@ -58,7 +58,7 @@
     }
   </style>
   {% endif %}
-  <script src="/assets/tracking-engine.js"></script>
+  {% if localeCode != "tr" %}<script src="/assets/tracking-engine.js"></script>{% endif %}
   <link rel="stylesheet" href="/assets/fonts.css">
   <script defer src="/assets/adaptive-scroll.js"></script>
   {{ meta.extraHead | safe }}
