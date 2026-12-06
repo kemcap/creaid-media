@@ -475,6 +475,26 @@
         "Yayın öncesi veri koruma incelemesi",
         "Veri koruma soruları için iletişim"
       ]
+    },
+    "kontakt": {
+      "mode": "creative",
+      "h1": "CreAid-Media iletişim ve proje talebi",
+      "h2": [
+        "Proje talebiniz için iletişim seçenekleri",
+        "Proje talebinizi gönderin",
+        "CreAid-Media ile ilk görüşmeniz",
+        null
+      ]
+    },
+    "cookie-einstellungen": {
+      "mode": "creative",
+      "h1": "Çerez ayarları ve harici hizmetler",
+      "h2": [
+        "Güncel çerez ve hizmet durumu",
+        "Yerel ayarlar ve tercihler",
+        "Harici kaynaklar ve üçüncü taraflar",
+        "Çerez ve veri koruma soruları için iletişim"
+      ]
     }
   },
   "en": {
@@ -952,6 +972,26 @@
         "Data protection rights and retention",
         "Privacy review before production release",
         "Contact for privacy questions"
+      ]
+    },
+    "kontakt": {
+      "mode": "creative",
+      "h1": "Contact and project enquiries at CreAid-Media",
+      "h2": [
+        "Contact options for your project enquiry",
+        "Send a project enquiry",
+        "Your first discussion with CreAid-Media",
+        null
+      ]
+    },
+    "cookie-einstellungen": {
+      "mode": "creative",
+      "h1": "Cookie settings and external services",
+      "h2": [
+        "Current cookie and service status",
+        "Local settings and preferences",
+        "External resources and third parties",
+        "Contact for cookie and privacy questions"
       ]
     }
   }

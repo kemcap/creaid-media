@@ -21,8 +21,8 @@
   },
   "cookie-einstellungen": {
     "de": "/cookie-einstellungen",
-    "tr": null,
-    "en": null
+    "tr": "/cerez-ayarlari/",
+    "en": "/cookie-settings/"
   },
   "corporate-design-erstellen-lassen": {
     "de": "/corporate-design-erstellen-lassen",
@@ -106,8 +106,8 @@
   },
   "kontakt": {
     "de": "/kontakt",
-    "tr": null,
-    "en": null
+    "tr": "/iletisim/",
+    "en": "/contact/"
   },
   "leistungen": {
     "de": "/leistungen",
