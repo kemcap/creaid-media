@@ -306,38 +306,38 @@
   },
   "performance-optimization-3": {
     "de": "/performance-optimization-3",
-    "tr": null,
-    "en": null
+    "tr": "/performans-optimizasyonu/",
+    "en": "/performance-optimisation/"
   },
   "load-testing-3": {
     "de": "/load-testing-3",
-    "tr": null,
-    "en": null
+    "tr": "/yuk-testi/",
+    "en": "/load-testing/"
   },
   "performance-audit-3": {
     "de": "/performance-audit-3",
-    "tr": null,
-    "en": null
+    "tr": "/performans-analizi/",
+    "en": "/performance-audit/"
   },
   "code-ueberpruefung": {
     "de": "/code-ueberpruefung",
-    "tr": null,
-    "en": null
+    "tr": "/kod-inceleme/",
+    "en": "/code-review/"
   },
   "upgrades-wartung": {
     "de": "/upgrades-wartung",
-    "tr": null,
-    "en": null
+    "tr": "/web-sitesi-bakimi/",
+    "en": "/website-maintenance/"
   },
   "server-wartung": {
     "de": "/server-wartung",
-    "tr": null,
-    "en": null
+    "tr": "/sunucu-bakimi/",
+    "en": "/server-maintenance/"
   },
   "cloud-hosting-3": {
     "de": "/cloud-hosting-3",
-    "tr": null,
-    "en": null
+    "tr": "/bulut-hosting/",
+    "en": "/cloud-hosting/"
   },
   "systemintegration": {
     "de": "/systemintegration",
@@ -346,33 +346,33 @@
   },
   "cs-cart-lizenz-reseller": {
     "de": "/cs-cart-lizenz-reseller",
-    "tr": null,
-    "en": null
+    "tr": "/cs-cart-lisans/",
+    "en": "/cs-cart-licences/"
   },
   "cs-cart-konfiguration-einrichtung": {
     "de": "/cs-cart-konfiguration-einrichtung",
-    "tr": null,
-    "en": null
+    "tr": "/cs-cart-kurulum/",
+    "en": "/cs-cart-setup/"
   },
   "store-builder-standardlizenzen": {
     "de": "/store-builder-standardlizenzen",
-    "tr": null,
-    "en": null
+    "tr": "/store-builder-lisanslar/",
+    "en": "/store-builder-licences/"
   },
   "b2b-portal-entwicklung": {
     "de": "/b2b-portal-entwicklung",
-    "tr": null,
-    "en": null
+    "tr": "/b2b-portal-gelistirme/",
+    "en": "/b2b-portal-development/"
   },
   "marktplatz-entwicklung": {
     "de": "/marktplatz-entwicklung",
-    "tr": null,
-    "en": null
+    "tr": "/pazaryeri-gelistirme/",
+    "en": "/marketplace-development/"
   },
   "e-commerce": {
     "de": "/e-commerce",
-    "tr": null,
-    "en": null
+    "tr": "/e-ticaret/",
+    "en": "/e-commerce/"
   },
   "kundenspezifische-entwicklung": {
     "de": "/kundenspezifische-entwicklung",

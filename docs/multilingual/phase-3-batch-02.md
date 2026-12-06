@@ -1,0 +1,5 @@
+# Phase 3 · Übersetzungspaket 02
+
+13 technische Leistungsseiten, jeweils TR und EN: b2b-portal-entwicklung, cloud-hosting-3, code-ueberpruefung, cs-cart-konfiguration-einrichtung, cs-cart-lizenz-reseller, e-commerce, load-testing-3, marktplatz-entwicklung, performance-audit-3, performance-optimization-3, server-wartung, store-builder-standardlizenzen, upgrades-wartung. 26 Seitenkörper mit lokalisierten Metadaten, Heading-Plänen und Routen. Bestehende Vorlagen und Funktionsstruktur beibehalten. Einschränkungen zu CS-Cart-Lizenzen, Verfügbarkeit, Hosting, Wartung und genehmigten Lasttests übersetzt; keine neuen Zusagen. Unübersetzte Linkziele bleiben vorläufig als DE markiert. Preise, Steuerregeln und Rechtsangaben unverändert. Keine Veröffentlichung.
+
+Gesamt: 20 von 122 Seitenkörpern pro Sprache, 40 von 244 Übersetzungen; weitere Funktions-/Browser- und Marktprüfung ausstehend. Gemeinsame Templates, CSS, JS und deutsche Originale in diesem Paket nicht verändert. Ein gebündelter Commit. CI-Optimierung als separate Arbeit offen.

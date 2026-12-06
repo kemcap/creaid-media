@@ -80,6 +80,162 @@
         "Standart çözümler ve özel geliştirme",
         "Özel yazılım projenizin hazırlığı"
       ]
+    },
+    "b2b-portal-entwicklung": {
+      "mode": "plain",
+      "h1": "İşletmeler için B2B portal geliştirme",
+      "h2": [
+        "Kurumsal müşteri süreçlerini dijitalleştirin"
+      ],
+      "h3": [
+        "Roller, fiyat koşulları ve onaylar",
+        "İşlev kapsamı ve entegrasyonlar",
+        "B2B portalınız için hazırlık"
+      ]
+    },
+    "cloud-hosting-3": {
+      "mode": "plain",
+      "h1": "Bulut hosting danışmanlığı ve proje planlama",
+      "h2": [
+        "Hosting gereksinimlerini değerlendirin"
+      ],
+      "h3": [
+        "Kaynaklar, veri konumu ve yedekler",
+        "Hosting sağlayıcıları ve sözleşme kapsamı",
+        "Hosting seçimi için hazırlık"
+      ]
+    },
+    "code-ueberpruefung": {
+      "mode": "plain",
+      "h1": "Web uygulamaları için kod inceleme",
+      "h2": [
+        "Kod kalitesini ve riskleri değerlendirin"
+      ],
+      "h3": [
+        "Kod bölümleri ve bağımlılıklar",
+        "İnceleme kapsamı ve onaylar",
+        "Kod incelemesi için hazırlık"
+      ]
+    },
+    "cs-cart-konfiguration-einrichtung": {
+      "mode": "plain",
+      "h1": "CS-Cart mağaza kurulumu ve yapılandırma",
+      "h2": [
+        "Mağaza yapılandırmasını hazırlayın"
+      ],
+      "h3": [
+        "Mağaza sürümü ve gereksinimler",
+        "Uyumluluk ve destek",
+        "CS-Cart kurulumu için hazırlık"
+      ]
+    },
+    "cs-cart-lizenz-reseller": {
+      "mode": "plain",
+      "h1": "CS-Cart lisansları: bayi sorgulaması ve danışmanlık",
+      "h2": [
+        "Lisans ihtiyacınızı netleştirin"
+      ],
+      "h3": [
+        "Lisans modelleri ve bayi statüsü",
+        "Uygunluk ve koşullar",
+        "CS-Cart lisansı için hazırlık"
+      ]
+    },
+    "e-commerce": {
+      "mode": "plain",
+      "h1": "E-ticaret danışmanlığı ve ticaret mimarisi",
+      "h2": [
+        "İşinize uygun e-ticaret altyapısını seçin"
+      ],
+      "h3": [
+        "İş modeli ve sipariş süreçleri",
+        "Sistem seçimi ve işletim modeli",
+        "E-ticaret projeniz için hazırlık"
+      ]
+    },
+    "load-testing-3": {
+      "mode": "plain",
+      "h1": "Web siteleri ve uygulamalar için yük testi",
+      "h2": [
+        "Yük altında dayanıklılığı ölçün"
+      ],
+      "h3": [
+        "Yük profilleri ve test senaryoları",
+        "Test ortamı ve onay",
+        "Yük testi için hazırlık"
+      ]
+    },
+    "marktplatz-entwicklung": {
+      "mode": "plain",
+      "h1": "Çevrimiçi pazaryeri geliştirme",
+      "h2": [
+        "Satıcıları ve alıcıları buluşturun"
+      ],
+      "h3": [
+        "Satıcı rolleri ve sipariş süreçleri",
+        "MVP ve işletim gereksinimleri",
+        "Pazaryeri projeniz için hazırlık"
+      ]
+    },
+    "performance-audit-3": {
+      "mode": "plain",
+      "h1": "Web siteleri için teknik performans analizi",
+      "h2": [
+        "Teknik sorunların nedenlerini ortaya çıkarın"
+      ],
+      "h3": [
+        "Teknik performans incelemesi",
+        "Öncelikler ve değerlendirme",
+        "Performans analizi için hazırlık"
+      ]
+    },
+    "performance-optimization-3": {
+      "mode": "plain",
+      "h1": "Web siteleri için performans optimizasyonu",
+      "h2": [
+        "Yükleme sürelerini hedefli biçimde iyileştirin"
+      ],
+      "h3": [
+        "Önbellek, medya ve frontend",
+        "Optimizasyon kapsamı ve ölçüm",
+        "Web sitesi performansı için hazırlık"
+      ]
+    },
+    "server-wartung": {
+      "mode": "plain",
+      "h1": "Sunucu bakımı ve işletim danışmanlığı",
+      "h2": [
+        "Sunucu işletimini ve bakım ihtiyacını netleştirin"
+      ],
+      "h3": [
+        "Servisler, yetkiler ve yedekler",
+        "Sorumluluklar ve destek",
+        "Sunucu bakımı için hazırlık"
+      ]
+    },
+    "store-builder-standardlizenzen": {
+      "mode": "plain",
+      "h1": "Store Builder ve standart lisanslar",
+      "h2": [
+        "Sürüm ve lisans kapsamını karşılaştırın"
+      ],
+      "h3": [
+        "Sürümler ve eklentiler",
+        "Üretici koşulları ve uygunluk",
+        "Lisans talebi için hazırlık"
+      ]
+    },
+    "upgrades-wartung": {
+      "mode": "plain",
+      "h1": "Web sitesi güncelleme ve bakım hizmetleri",
+      "h2": [
+        "Güncellemeleri planlı biçimde uygulayın"
+      ],
+      "h3": [
+        "Sürümler, yedekler ve eklentiler",
+        "Bakım kapsamı ve test ortamı",
+        "Web sitesi bakımı için hazırlık"
+      ]
     }
   },
   "en": {
@@ -162,6 +318,162 @@
         "Workflows, roles and technical requirements",
         "Standard solutions and bespoke development",
         "Briefing for custom development"
+      ]
+    },
+    "b2b-portal-entwicklung": {
+      "mode": "plain",
+      "h1": "B2B portal development for businesses",
+      "h2": [
+        "Digitise business customer workflows"
+      ],
+      "h3": [
+        "Roles, terms and approvals",
+        "Functional scope and integrations",
+        "Preparing your B2B portal project"
+      ]
+    },
+    "cloud-hosting-3": {
+      "mode": "plain",
+      "h1": "Cloud hosting advice and project planning",
+      "h2": [
+        "Assess your hosting requirements"
+      ],
+      "h3": [
+        "Resources, data location and backups",
+        "Hosting providers and contract scope",
+        "Preparing for hosting selection"
+      ]
+    },
+    "code-ueberpruefung": {
+      "mode": "plain",
+      "h1": "Code review for web applications",
+      "h2": [
+        "Assess code quality and risks"
+      ],
+      "h3": [
+        "Code areas and dependencies",
+        "Review scope and approvals",
+        "Preparing for a code review"
+      ]
+    },
+    "cs-cart-konfiguration-einrichtung": {
+      "mode": "plain",
+      "h1": "CS-Cart shop configuration and setup",
+      "h2": [
+        "Prepare your shop configuration"
+      ],
+      "h3": [
+        "Shop edition and requirements",
+        "Compatibility and support",
+        "Preparing for CS-Cart setup"
+      ]
+    },
+    "cs-cart-lizenz-reseller": {
+      "mode": "plain",
+      "h1": "CS-Cart licences: reseller enquiries and advice",
+      "h2": [
+        "Clarify your licensing needs"
+      ],
+      "h3": [
+        "Licensing models and reseller status",
+        "Availability and terms",
+        "Preparing a CS-Cart licence enquiry"
+      ]
+    },
+    "e-commerce": {
+      "mode": "plain",
+      "h1": "E-commerce consulting and commerce architecture",
+      "h2": [
+        "Find the right commerce architecture"
+      ],
+      "h3": [
+        "Business model and order workflows",
+        "System selection and operating model",
+        "Preparing your e-commerce project"
+      ]
+    },
+    "load-testing-3": {
+      "mode": "plain",
+      "h1": "Load testing for websites and applications",
+      "h2": [
+        "Assess resilience under load"
+      ],
+      "h3": [
+        "Load profiles and test cases",
+        "Test environment and authorisation",
+        "Preparing for a load test"
+      ]
+    },
+    "marktplatz-entwicklung": {
+      "mode": "plain",
+      "h1": "Online marketplace development",
+      "h2": [
+        "Bring vendors and buyers together"
+      ],
+      "h3": [
+        "Vendor roles and ordering workflows",
+        "MVP and operational requirements",
+        "Preparing your marketplace project"
+      ]
+    },
+    "performance-audit-3": {
+      "mode": "plain",
+      "h1": "Technical performance audits for websites",
+      "h2": [
+        "Reveal the technical causes"
+      ],
+      "h3": [
+        "Technical performance review",
+        "Priorities and evaluation",
+        "Preparing for a performance audit"
+      ]
+    },
+    "performance-optimization-3": {
+      "mode": "plain",
+      "h1": "Website performance optimisation",
+      "h2": [
+        "Improve loading times with targeted changes"
+      ],
+      "h3": [
+        "Caching, media and frontend",
+        "Optimisation scope and measurement",
+        "Preparing for website performance improvements"
+      ]
+    },
+    "server-wartung": {
+      "mode": "plain",
+      "h1": "Server maintenance and operational advice",
+      "h2": [
+        "Clarify server operation and maintenance needs"
+      ],
+      "h3": [
+        "Services, permissions and backups",
+        "Responsibilities and support",
+        "Preparing for server maintenance"
+      ]
+    },
+    "store-builder-standardlizenzen": {
+      "mode": "plain",
+      "h1": "Store Builder and standard licences",
+      "h2": [
+        "Compare editions and licence scope"
+      ],
+      "h3": [
+        "Editions and extensions",
+        "Vendor terms and availability",
+        "Preparing a licence enquiry"
+      ]
+    },
+    "upgrades-wartung": {
+      "mode": "plain",
+      "h1": "Website upgrades and maintenance",
+      "h2": [
+        "Implement updates in a planned way"
+      ],
+      "h3": [
+        "Versions, backups and extensions",
+        "Maintenance scope and test environment",
+        "Preparing for website maintenance"
       ]
     }
   }
