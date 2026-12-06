@@ -4,16 +4,16 @@ import { redirect, routeFiles } from './scripts/routes.mjs';
 import { transformHeadings } from './scripts/heading-semantics.mjs';
 import { decoratePageHeadings } from './scripts/heading-dot.mjs';
 import { canonicalPageLinks } from './scripts/canonical-page-links.mjs';
-import { localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeCanonical, previewPairs } from './scripts/multilingual.mjs';
+import { localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeSwitchLinks, localeCanonical, previewPairs } from './scripts/multilingual.mjs';
 
 export default function (eleventyConfig) {
   const releaseReview = process.env.CREAID_RELEASE_REVIEW === '1';
-  const localePreview = process.env.CREAID_TR_PREVIEW === '1';
-  if (releaseReview && localePreview) throw new Error('TR preview must never be combined with release review');
-  const output = localePreview ? 'dist-tr-preview' : 'dist';
-  if (!localePreview) eleventyConfig.ignores.add('src/tr/**');
+  const localePreview = process.env.CREAID_MULTILINGUAL_PREVIEW === '1' || process.env.CREAID_TR_PREVIEW === '1';
+  if (releaseReview && localePreview) throw new Error('Multilingual preview must never be combined with release review');
+  const output = localePreview ? 'dist-multilingual-preview' : 'dist';
+  if (!localePreview) for (const lang of ['tr','en']) eleventyConfig.ignores.add('src/'+lang+'/**');
   eleventyConfig.addGlobalData('localePreview', localePreview);
-  for (const [name, fn] of Object.entries({ localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeCanonical })) eleventyConfig.addFilter(name, fn);
+  for (const [name, fn] of Object.entries({ localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeSwitchLinks, localeCanonical })) eleventyConfig.addFilter(name, fn);
   const publishedKeys = new Set(JSON.parse(readFileSync(new URL('./src/_data/postsIndex.json', import.meta.url), 'utf8')).filter(post => post.status === 'published').map(post => post.slug));
   const draftKeys = new Set(Object.keys(JSON.parse(readFileSync(new URL('./src/_data/wordpressPreviewDrafts.json', import.meta.url), 'utf8'))).filter(key => !publishedKeys.has(key)));
   eleventyConfig.addFilter('isUnreleasedJournalImport', key => draftKeys.has(key));
@@ -67,7 +67,7 @@ export default function (eleventyConfig) {
     }
   });
 
-  eleventyConfig.addTransform('semantic-headings',function(content){return /[\\/]tr[\\/]/.test(this.page.outputPath || '') ? decoratePageHeadings(content,this.page.outputPath) : decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);});
+  eleventyConfig.addTransform('semantic-headings',function(content){return /[\\/](?:tr|en)[\\/]/.test(this.page.outputPath || '') ? decoratePageHeadings(content,this.page.outputPath) : decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);});
   eleventyConfig.addTransform('canonical-page-links', function(content){
     return this.page.outputPath?.endsWith('.html') ? canonicalPageLinks(content) : content;
   });

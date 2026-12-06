@@ -7,3 +7,4 @@ node_modules/
 .performance-tools/
 .performance-browser-tools/
 /dist-tr-preview/
+/dist-multilingual-preview/

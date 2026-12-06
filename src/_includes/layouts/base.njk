@@ -17,7 +17,7 @@
   <meta property="og:title" content="{{ meta.title | escape }}">
   <meta property="og:description" content="{{ meta.description | escape }}">
   <meta property="og:url" content="{{ meta.canonical | localeCanonical(pageKey, localeCode) | escape }}">
-  {% set socialCard = socialCards[pageKey] if localeCode != "tr" else false %}
+  {% set socialCard = socialCards[pageKey] if (localeCode | localeLanguage) == "de" else false %}
   {% set brandThumbnail = not socialCard and not meta.isPost and meta.shareImage == 'https://creaid-media.de/assets/creaid-media-logo.webp' %}
   {% set socialImage = meta.shareImage %}
   {% set socialImageAlt = meta.shareImageAlt %}
@@ -58,7 +58,7 @@
     }
   </style>
   {% endif %}
-  {% if localeCode != "tr" %}<script src="/assets/tracking-engine.js"></script>{% endif %}
+  {% if (localeCode | localeLanguage) == "de" %}<script src="/assets/tracking-engine.js"></script>{% endif %}
   <link rel="stylesheet" href="/assets/fonts.css">
   <script defer src="/assets/adaptive-scroll.js"></script>
   {{ meta.extraHead | safe }}

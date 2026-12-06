@@ -4,43 +4,50 @@ export const pairs = load('languageRoutes');
 const strings = load('languageStrings');
 const deByPath = new Map(Object.entries(pairs).map(([key,pair])=>[pair.de,key]));
 const DE_ORIGIN = 'https://creaid-media.de';
-export const localeLanguage = lang => lang === 'tr' ? 'tr' : 'de';
-export const localeOg = lang => lang === 'tr' ? 'tr_TR' : 'de_DE';
-export const localeText = (text,lang) => lang === 'tr' ? (strings.tr[text] ?? text) : text;
-// Stable page key, not a string replacement on German slugs. A null TR entry is not published.
-export function publicUrl(key,lang,{turkishOrigin=null}={}) {
-  const pair=pairs[key];
+export const languages = ['de','tr','en'];
+const labels = {de:'Deutsch',tr:'Türkçe',en:'English'};
+const locales = {de:'de_DE',tr:'tr_TR',en:'en_GB'};
+export const localeLanguage = lang => languages.includes(lang) ? lang : 'de';
+export const localeOg = lang => locales[localeLanguage(lang)];
+export const localeText = (text,lang) => strings[localeLanguage(lang)]?.[text] ?? text;
+// Stable page keys and independent language origins. Null routes remain unpublished.
+export function publicUrl(key,lang,{turkishOrigin=null,englishOrigin=null}={}) {
+  const pair=pairs[key], code=localeLanguage(lang);
   if (!pair) return null;
-  if (lang!=='tr') return DE_ORIGIN+pair.de;
-  if (!pair.tr) return null;
-  if (turkishOrigin) {
-    const parsed=new URL(turkishOrigin);
-    if (parsed.protocol!=='https:' || parsed.username || parsed.password || parsed.pathname!=='/' || parsed.search || parsed.hash) throw new Error('Use a bare HTTPS Turkish origin');
-    return parsed.origin+pair.tr;
+  if (code==='de') return DE_ORIGIN+pair.de;
+  if (!pair[code]) return null;
+  const origin=code==='tr'?turkishOrigin:englishOrigin;
+  if (origin) {
+    const parsed=new URL(origin);
+    if (parsed.protocol!=='https:' || parsed.username || parsed.password || parsed.pathname!=='/' || parsed.search || parsed.hash) throw new Error('Use a bare HTTPS language origin');
+    return parsed.origin+pair[code];
   }
-  return DE_ORIGIN+'/tr'+pair.tr;
+  return DE_ORIGIN+'/'+code+pair[code];
 }
-export const previewPairs=()=>Object.entries(pairs).filter(([,p])=>p.tr).map(([key,p])=>({key,href:'/tr'+p.tr}));
+const localPath=(key,lang)=>lang==='de'?pairs[key].de:'/'+lang+pairs[key][lang];
+export const previewPairs=()=>Object.entries(pairs).flatMap(([key,p])=>['tr','en'].filter(lang=>p[lang]).map(lang=>({key,lang,href:localPath(key,lang)})));
 const deKey=href=>deByPath.get(String(href).split(/[?#]/,1)[0]);
 export function localeHref(href,lang) {
-  if(lang!=='tr' || typeof href!=='string')return href;
+  const code=localeLanguage(lang);
+  if(code==='de' || typeof href!=='string')return href;
   const key=deKey(href);
-  if(!key||!pairs[key].tr)return href;
-  return '/tr'+pairs[key].tr+href.slice(pairs[key].de.length);
+  if(!key||!pairs[key][code])return href;
+  return localPath(key,code)+href.slice(pairs[key].de.length);
 }
 export function localeLinkText(text,href,lang) {
-  if(lang!=='tr')return text;
+  if(localeLanguage(lang)==='de')return text;
   const label=localeText(text,lang);
   return localeHref(href,lang)===href && typeof href==='string' && href.startsWith('/') ? label+' (DE)' : label;
 }
-export function localeSwitchHref(key,lang) {
-  const pair=pairs[key];
-  if(!pair?.tr)return null;
-  return lang==='tr'?pair.de:'/tr'+pair.tr;
+export function localeSwitchLinks(key,lang) {
+  const pair=pairs[key],current=localeLanguage(lang);
+  if(!pair||!pair[current])return [];
+  return languages.filter(code=>code!==current&&pair[code]).map(code=>({lang:code,href:localPath(key,code),label:labels[code],code:code.toUpperCase()}));
 }
+export function localeSwitchHref(key,lang) { return localeSwitchLinks(key,lang)[0]?.href ?? null; }
 export function localeCanonical(existing,key,lang) {
-  if(lang!=='tr')return existing;
-  const url=publicUrl(key,'tr');
-  if(!url)throw new Error('Missing TR counterpart for '+key);
+  if(localeLanguage(lang)==='de')return existing;
+  const url=publicUrl(key,lang);
+  if(!url)throw new Error('Missing localized counterpart for '+key);
   return url;
 }

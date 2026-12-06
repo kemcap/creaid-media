@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'src/tr/**'
+      - 'src/en/**'
       - 'src/_data/language*.json'
       - 'src/_includes/**'
       - 'scripts/multilingual.mjs'
@@ -32,15 +33,15 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/de-baseline/node_modules"
           cd "$RUNNER_TEMP/de-baseline"
           npm run build
-      - name: Build normal German site and isolated TR preview
+      - name: Build normal German site and isolated TR/EN preview
         run: |
           node scripts/test-multilingual.mjs
           npm run build
-          CREAID_TR_PREVIEW=1 npm run build
+          CREAID_MULTILINGUAL_PREVIEW=1 npm run build
           CREAID_DE_BASELINE_DIST="$RUNNER_TEMP/de-baseline/dist" node scripts/test-multilingual.mjs --built
       - name: Reject preview in release-review mode
         run: |
-          if CREAID_TR_PREVIEW=1 CREAID_RELEASE_REVIEW=1 npm run build; then
+          if CREAID_MULTILINGUAL_PREVIEW=1 CREAID_RELEASE_REVIEW=1 npm run build; then
             echo "Unexpectedly allowed a preview release build"
             exit 1
           fi
