@@ -1,6 +1,18 @@
 {% set layoutInfo = journalEditorial[pageKey] %}
 {% set article = localizedArticle %}
-{% set editorial = article.html | previewArticleLinks | localizedArticleLinks(localeCode) | editorialArticle(false) %}
+{% set articleTableLabel = "Makaledeki tablo" if localeCode == "tr" else "Table in article" %}
+{% set quoteComparisonLabel = "Teklif karşılaştırmasında sorumluluklar" if localeCode == "tr" else "Responsibilities when comparing quotations" %}
+{% set geographicLabel = "Coğrafi kapsama göre içerik seçin" if localeCode == "tr" else "Choose content by geographic relevance" %}
+{% set priorityLabel = "Bir işletme web sitesi için örnek öncelikler" if localeCode == "tr" else "Example priorities for a business website" %}
+{% set decisionLabel = "İş yükü ve hedefe göre karar" if localeCode == "tr" else "Decision by effort and objective" %}
+{% set draftLabel = "WORDPRESS TASLAĞI" if localeCode == "tr" else "WORDPRESS DRAFT" %}
+{% set articleHtml = article.html
+  | replace('aria-label="Tabelle im Artikel"', 'aria-label="' + articleTableLabel + '"')
+  | replace('aria-label="Zuständigkeiten beim Angebotsvergleich"', 'aria-label="' + quoteComparisonLabel + '"')
+  | replace('aria-label="Inhalt nach geografischem Bezug wählen"', 'aria-label="' + geographicLabel + '"')
+  | replace('aria-label="Beispielprioritäten für eine Firmenwebsite"', 'aria-label="' + priorityLabel + '"')
+  | replace('aria-label="Entscheidung nach Aufwand und Ziel"', 'aria-label="' + decisionLabel + '"') %}
+{% set editorial = articleHtml | previewArticleLinks | localizedArticleLinks(localeCode) | editorialArticle(false) %}
 <a class="j-skip" href="#hauptinhalt">{{ "Zum Inhalt springen" | localeText(localeCode) | escape }}</a>
 {% include "partials/header-journal.njk" %}
 <div class="j-readbar" aria-hidden="true"><i></i></div>
@@ -9,7 +21,7 @@
     <div class="j-shell">
       <div class="j-article-hcontent">
         <nav class="j-breadcrumb" aria-label="{{ "Brotkrumen" | localeText(localeCode) | escape }}"><a href="{{ '/' | localeHref(localeCode) | escape }}">{{ "START" | localeText(localeCode) | escape }}</a><span>/</span><a href="{{ '/creaid-blog' | localeHref(localeCode) | escape }}">{{ "JOURNAL" | localeText(localeCode) | escape }}</a></nav>
-        {% if isDraft %}<div class="j-micro j-article-kicker">WORDPRESS-ENTWURF</div>{% endif %}
+        {% if isDraft %}<div class="j-micro j-article-kicker">{{ draftLabel | escape }}</div>{% endif %}
         <h1 id="article-title">{{ localizedHeading | escape }}</h1>
         {% set articleMeta -%}
           {%- if localizedArticleMeta -%}
@@ -42,7 +54,7 @@
           </nav>
         </details>
         {% endif %}
-        {% if journalBatch %}{{ editorial.body | safe }}{% else %}{{ editorial.body | replace('<table', '<div class="j-table-scroll" tabindex="0" role="region" aria-label="Tabelle im Artikel"><table') | replace('</table>', '</table></div>') | safe }}{% endif %}
+        {% if journalBatch %}{{ editorial.body | safe }}{% else %}{{ editorial.body | replace('<table', '<div class="j-table-scroll" tabindex="0" role="region" aria-label="' + articleTableLabel + '"><table') | replace('</table>', '</table></div>') | safe }}{% endif %}
         <div class="j-article-actions"><a class="j-article-to-index" href="{{ '/creaid-blog#artikel' | localeHref(localeCode) | escape }}">{{ "Alle Artikel ↗" | localeText(localeCode) | escape }}</a></div>
       </article>
       {% if editorial.toc.length %}
