@@ -505,6 +505,66 @@
         null,
         "Bir sonraki dijital projeniz için danışmanlık"
       ]
+    },
+    "archiv-corporate-design": {
+      "mode": "plain",
+      "h1": "Kurumsal Kimlik.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-branding": {
+      "mode": "plain",
+      "h1": "Marka Tasarımı.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-seo": {
+      "mode": "plain",
+      "h1": "SEO.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-lokales-marketing": {
+      "mode": "plain",
+      "h1": "Yerel Pazarlama.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-kundengewinnung": {
+      "mode": "plain",
+      "h1": "Müşteri Kazanımı.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-lokal": {
+      "mode": "plain",
+      "h1": "Yerel İşletmeler.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-marketing": {
+      "mode": "plain",
+      "h1": "Pazarlama.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-webdesign": {
+      "mode": "plain",
+      "h1": "Web Tasarım.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk": {
+      "mode": "plain",
+      "h1": "Ustalar ve Hizmet İşletmeleri.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk-webdesign-handwerk": {
+      "mode": "plain",
+      "h1": "Ustalar için Web Tasarım.",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1013,6 +1073,66 @@
         null,
         "Consultation for your next digital project"
       ]
+    },
+    "archiv-corporate-design": {
+      "mode": "plain",
+      "h1": "Corporate Design.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-branding": {
+      "mode": "plain",
+      "h1": "Branding.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-seo": {
+      "mode": "plain",
+      "h1": "SEO.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-lokales-marketing": {
+      "mode": "plain",
+      "h1": "Local Marketing.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-kundengewinnung": {
+      "mode": "plain",
+      "h1": "Customer Acquisition.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-lokal": {
+      "mode": "plain",
+      "h1": "Local Businesses.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-marketing": {
+      "mode": "plain",
+      "h1": "Marketing.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-webdesign": {
+      "mode": "plain",
+      "h1": "Web Design.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk": {
+      "mode": "plain",
+      "h1": "Trade Businesses.",
+      "h2": [],
+      "h3": []
+    },
+    "archiv-handwerk-webdesign-handwerk": {
+      "mode": "plain",
+      "h1": "Web Design for Trades.",
+      "h2": [],
+      "h3": []
     }
   }
 }

@@ -396,53 +396,53 @@
   },
   "archiv-corporate-design": {
     "de": "/category/corporate-design",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/kurumsal-kimlik/",
+    "en": "/topics/corporate-design/"
   },
   "archiv-branding": {
     "de": "/category/branding",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/marka-tasarimi/",
+    "en": "/topics/branding/"
   },
   "archiv-seo": {
     "de": "/category/seo",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/seo/",
+    "en": "/topics/seo/"
   },
   "archiv-lokales-marketing": {
     "de": "/category/lokales-marketing",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/yerel-pazarlama/",
+    "en": "/topics/local-marketing/"
   },
   "archiv-kundengewinnung": {
     "de": "/category/kundengewinnung",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/musteri-kazanimi/",
+    "en": "/topics/customer-acquisition/"
   },
   "archiv-lokal": {
     "de": "/category/lokal",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/yerel-isletmeler/",
+    "en": "/topics/local-businesses/"
   },
   "archiv-marketing": {
     "de": "/category/marketing",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/pazarlama/",
+    "en": "/topics/marketing/"
   },
   "archiv-webdesign": {
     "de": "/category/webdesign",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/web-tasarim/",
+    "en": "/topics/web-design/"
   },
   "archiv-handwerk": {
     "de": "/category/handwerk",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/hizmet-isletmeleri/",
+    "en": "/topics/trades/"
   },
   "archiv-handwerk-webdesign-handwerk": {
     "de": "/category/handwerk/webdesign-handwerk",
-    "tr": null,
-    "en": null
+    "tr": "/kategori/hizmet-isletmeleri/web-tasarim/",
+    "en": "/topics/trades/web-design/"
   },
   "archiv-handwerk-seo-handwerk": {
     "de": "/category/handwerk/seo-handwerk",
