@@ -4,7 +4,7 @@
   // Production and preview may share IONOS files; the static build defaults to production text.
   const notice = document.querySelector('[data-creaid-preview-notice]');
   if (notice && location.origin !== 'https://creaid-media.de') {
-    notice.textContent = 'Designvorschau · Nicht die veröffentlichte Unternehmenswebsite';
+    notice.textContent = ({tr:'Tasarım önizlemesi · Yayında olmayan site',en:'Design preview · Not the published company website'})[document.documentElement.lang] || 'Designvorschau · Nicht die veröffentlichte Unternehmenswebsite';
     notice.hidden = false;
   }
   const header = document.querySelector('#cm-global-header');

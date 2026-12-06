@@ -1,0 +1,31 @@
+---
+layout: layouts/base.njk
+pageKey: webdesign
+localeCode: tr
+permalink: /tr/web-tasarim/index.html
+eleventyExcludeFromCollections: true
+localizedMeta:
+  title: "Web Tasarım | CreAid-Media"
+  description: "Web tasarım hizmetleri için Türkçe teknik önizleme."
+  robots: "noindex,nofollow,noarchive"
+  themeColor: "#121315"
+  canonical: "https://creaid-media.de/tr/web-tasarim/"
+  ogType: website
+  shareImage: "https://creaid-media.de/assets/creaid-media-logo.webp"
+  extraHead: '<link rel="stylesheet" href="/assets/home-motion-v5.css"><link rel="stylesheet" href="/assets/agency-pages.css">'
+  bodyAttrs: ""
+---
+<a class="skip-link" href="#top">İçeriğe geç</a>
+{% include "partials/header-service.njk" %}
+<main id="top">
+  <section class="motion-track track-hero" style="--track:118vh">
+    <div class="motion-stage hero-stage">
+      <div class="shell hero-content">
+        <div class="overline"><span class="pink-plus" aria-hidden="true">+</span> CREAID-MEDIA / TEKNİK ÖNİZLEME</div>
+        <h1 class="hero-heading"><span class="hero-line-1">WEB</span><span class="hero-last">TASARIM<span class="pink-dot" aria-hidden="true"></span></span></h1>
+        <div class="hero-bottom"><div class="hero-intro"><p>İşletmenize özel profesyonel web tasarım.</p><p>Bu sayfa dil altyapısının teknik önizlemesidir. Tam hizmet içeriği henüz hazırlanmadı.</p></div></div>
+        <div class="hero-actions"><a class="button-primary" href="{{ '/' | localeHref(localeCode) }}">Ana Sayfa <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </div>
+  </section>
+</main>

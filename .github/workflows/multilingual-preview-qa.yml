@@ -1,0 +1,47 @@
+name: Multilingual preview QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/tr/**'
+      - 'src/en/**'
+      - 'src/_data/language*.json'
+      - 'src/_includes/**'
+      - 'scripts/multilingual.mjs'
+      - 'scripts/test-multilingual.mjs'
+      - 'eleventy.config.js'
+      - '.github/workflows/multilingual-preview-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Build immutable German baseline
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/de-baseline" a52fccdb9c741e4e664c31f6bd37d82636b652ba
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/de-baseline/node_modules"
+          cd "$RUNNER_TEMP/de-baseline"
+          npm run build
+      - name: Build normal German site and isolated TR/EN preview
+        run: |
+          node scripts/test-multilingual.mjs
+          npm run build
+          CREAID_MULTILINGUAL_PREVIEW=1 npm run build
+          CREAID_DE_BASELINE_DIST="$RUNNER_TEMP/de-baseline/dist" node scripts/test-multilingual.mjs --built
+      - name: Reject preview in release-review mode
+        run: |
+          if CREAID_MULTILINGUAL_PREVIEW=1 CREAID_RELEASE_REVIEW=1 npm run build; then
+            echo "Unexpectedly allowed a preview release build"
+            exit 1
+          fi

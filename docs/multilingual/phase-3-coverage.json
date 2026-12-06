@@ -1,0 +1,495 @@
+{
+  "sourceCommit": "9aff06106586ca939b9b6d63612dc41cfa07e153",
+  "scope": 244,
+  "description": "body-translated = full page body plus localized metadata written, pending rendered/function/market review; pilot is not translated",
+  "routes": {
+    "b2b-portal-entwickeln-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "beste-landingpage-elemente-fuer-kampagnen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "blog": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "branding": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "cookie-einstellungen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "corporate-design-erstellen-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "datenschutz": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "deutschsprachige-agentur-in-der-tuerkei-finden": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "firmennamen-entwickeln-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "flyer-design-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "google-ads-aber-keine-anfragen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "google-ads-social-media": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "google-maps-auffindbarkeit-verbessern": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "guenstige-webdesign-agentur-europa-finden": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "impressum": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "index": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "individuelle-webentwicklung-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "kampagne-fuer-lokale-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "ki-automatisierung-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "ki-automatisierung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "ki-workflows-crm": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "kontakt": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "leistungen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "logo-design-agentur": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "logo-und-slogan-entwickeln": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "markenauftritt-fuer-kleine-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "marketing": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "marktplatz-plattform-entwickeln": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "messeauftritt-gestalten-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "onlineshop-erfolgreich-aufbauen-anleitung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "onlineshop-erstellen-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "onlineshops-ecommerce": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "printdesign-editorial": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "produktfim-erstellen-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "professionelle-website-fuer-lokale-dienstleister": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "projekt-detail": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "referenzen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "schlechte-website-verbessern": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "seo-content-marketing": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "seo-fuer-lokale-sichtbarkeit": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "seo-grundlagen-lokale-dienstleister": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "shopware-vs-wordpress-shop": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "social-media-betreuung-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "ueber-uns": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "warum-bringt-meine-website-keine-kunden": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "warum-corporate-design-wichtig-ist": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "was-kostet-ein-imagefilm": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-agentur-fuer-handwerker": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-agentur-fuer-kleine-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-arztpraxen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-dachdecker-firma": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-handwerker": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-handwerksbetriebe": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-kleine-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-handwerker": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-outsourcing-deutschland": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign": {
+      "tr": "pilot",
+      "en": "pilot"
+    },
+    "website-wartung-fuer-firmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "wie-wirkt-corporate-design": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-aerzte": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-immobilienmakler": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "performance-optimization-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "load-testing-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "performance-audit-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "code-ueberpruefung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "upgrades-wartung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "server-wartung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cloud-hosting-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "systemintegration": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cs-cart-lizenz-reseller": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cs-cart-konfiguration-einrichtung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "store-builder-standardlizenzen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "b2b-portal-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "marktplatz-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "e-commerce": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "kundenspezifische-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "addon-theme-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "ui-ux-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "animation": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "archiv-corporate-design": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-branding": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-seo": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-lokales-marketing": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-kundengewinnung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-lokal": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-marketing": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-webdesign": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-handwerk": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-handwerk-webdesign-handwerk": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-handwerk-seo-handwerk": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-handwerk-handwerk-handwerk": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-webdesign-conversion": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-digitalisierung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-suchmaschinenoptimierung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-plattform-konzeption": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-e-commerce": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-online-shop": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-digitales-marketing": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "freelancer-oder-full-service-agentur": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "fehler-beim-online-shop-start-vermeiden": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "google-maps-eintrag-optimieren": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-trends-2026-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "corporate-naming-fuer-startups": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "print-design-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "full-service-werbeagentur-b2b": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "guide-ui-ux-fuer-firmenwebsites": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-immobilienmakler-berlin": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "beste-ecommerce-loesungen-mittelstand": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "social-media-content-plan-mit-wirkung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "produktfotografie-fuer-onlineshop": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "hosting-anbieter-fuer-firmenwebsites-waehlen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webseite-fuer-handwerker": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "barrierefreie-website-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "webdesign-fuer-lokale-dienstleister": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "wordpress-website-erstellen-lassen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "leitfaden-website-relaunch-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "wann-lohnt-sich-seo": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "7-branding-fehler-bei-neugruendung": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "website-audit-unternehmen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "360-grad-rundgang-erstellen": {
+      "tr": "pending",
+      "en": "pending"
+    },
+    "archiv-google-ads": {
+      "tr": "pending",
+      "en": "pending"
+    }
+  }
+}

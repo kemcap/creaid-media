@@ -6,3 +6,5 @@ node_modules/
 .creaid-performance-runs/
 .performance-tools/
 .performance-browser-tools/
+/dist-tr-preview/
+/dist-multilingual-preview/
