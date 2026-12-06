@@ -661,6 +661,12 @@
       "h1": "Küçük işletmeler için web tasarım: Web sitenizi planlayın",
       "h2": [],
       "h3": []
+    },
+    "seo-fuer-lokale-sichtbarkeit": {
+      "mode": "plain",
+      "h1": "Yerel SEO: Bölgenizde daha fazla görünürlük için strateji",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1323,6 +1329,12 @@
     "webdesign-fuer-kleine-unternehmen": {
       "mode": "plain",
       "h1": "Web design for small businesses: Plan your website",
+      "h2": [],
+      "h3": []
+    },
+    "seo-fuer-lokale-sichtbarkeit": {
+      "mode": "plain",
+      "h1": "Local SEO: A strategy for greater local visibility",
       "h2": [],
       "h3": []
     }
