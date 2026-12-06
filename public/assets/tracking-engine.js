@@ -81,7 +81,11 @@
   window.CreAidTracking=Object.freeze({
     openSettings,
     getConsent:()=>({analytics:!!choice?.analytics,decided:!!choice,live}),
-    trackLead:()=>{if(live && started && choice?.analytics && Date.now()-choice.time<TTL)layer.push({event:'creaid_lead_submitted'});}
+    trackLead:()=>{
+      if(!live || !started || !choice?.analytics || Date.now()-choice.time>=TTL) return;
+      layer.push({event:'creaid_lead_submitted'});
+      gtag('event','generate_lead',{send_to:GA});
+    }
   });
   if(choice?.analytics) grant(); else if(live) stop();
   schedule();
