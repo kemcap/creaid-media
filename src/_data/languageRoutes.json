@@ -176,13 +176,13 @@
   },
   "projekt-detail": {
     "de": "/projekt-detail",
-    "tr": null,
-    "en": null
+    "tr": "/web-tasarim-proje-calismasi/",
+    "en": "/web-design-case-study/"
   },
   "referenzen": {
     "de": "/referenzen",
-    "tr": null,
-    "en": null
+    "tr": "/portfolyo/",
+    "en": "/portfolio/"
   },
   "schlechte-website-verbessern": {
     "de": "/schlechte-website-verbessern",

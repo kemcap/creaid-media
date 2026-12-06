@@ -429,6 +429,31 @@
         "Emlak web sitenizi konuşalım",
         null
       ]
+    },
+    "referenzen": {
+      "mode": "creative",
+      "h1": "Web tasarım, grafik tasarım ve editoryal tasarım portfolyosu",
+      "h2": [
+        null,
+        "Mobil uyumlu web tasarım – konsept çalışması",
+        "Editoryal tasarım – konsept çalışması",
+        "Yapay zekâ iş akışları – konsept çalışması",
+        "Diğer tasarım ve proje olanakları",
+        "Projeniz için danışmanlık",
+        null
+      ]
+    },
+    "projekt-detail": {
+      "mode": "creative",
+      "h1": "Web tasarım çalışması: yapıdan kullanıcı deneyimine",
+      "h2": [
+        "Görev ve web sitesi konsepti",
+        "Bilgi mimarisi ve kullanıcı deneyimi",
+        "Tüm cihazlar için mobil uyumlu tasarım",
+        "Tasarım kararları ve uygulama",
+        "Kendi web tasarım projeniz",
+        null
+      ]
     }
   },
   "en": {
@@ -859,6 +884,31 @@
         null,
         "Frequently asked questions about estate agency websites",
         "Discuss your property website",
+        null
+      ]
+    },
+    "referenzen": {
+      "mode": "creative",
+      "h1": "Portfolio and design studies for web design, graphic design and editorial",
+      "h2": [
+        null,
+        "Responsive web design – concept study",
+        "Editorial design – concept study",
+        "AI workflows – concept study",
+        "Further design and project possibilities",
+        "Consultation for your own project",
+        null
+      ]
+    },
+    "projekt-detail": {
+      "mode": "creative",
+      "h1": "Web design study: from structure to user journeys",
+      "h2": [
+        "Challenge and website concept",
+        "Information architecture and user journeys",
+        "Responsive design on every device",
+        "Design decisions and implementation",
+        "Your own web design project",
         null
       ]
     }
