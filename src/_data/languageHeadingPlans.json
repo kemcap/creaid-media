@@ -321,6 +321,22 @@
         "Baskı projenizi konuşalım",
         null
       ]
+    },
+    "seo-content-marketing": {
+      "mode": "creative",
+      "h1": "İşletmeler için SEO ve içerik pazarlaması",
+      "h2": [
+        "Anahtar kelime araştırması ve arama niyeti",
+        "SEO içerikleri ve yayın planlaması",
+        "SEO başarısını ölçme ve değerlendirme",
+        "SEO ve içerik pazarlaması hizmetleri",
+        "SEO çalışma süreci",
+        null,
+        null,
+        "SEO hakkında sık sorulan sorular",
+        "SEO danışmanlığı talep edin",
+        null
+      ]
     }
   },
   "en": {
@@ -643,6 +659,22 @@
         null,
         "Frequently asked questions about print design",
         "Discuss your print project",
+        null
+      ]
+    },
+    "seo-content-marketing": {
+      "mode": "creative",
+      "h1": "Search engine optimisation and content marketing for businesses",
+      "h2": [
+        "Keyword research and search intent",
+        "SEO content and editorial planning",
+        "Measure and assess SEO performance",
+        "SEO and content marketing services",
+        "The SEO collaboration process",
+        null,
+        null,
+        "Frequently asked questions about SEO",
+        "Enquire about SEO consulting",
         null
       ]
     }

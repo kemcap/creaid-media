@@ -1,0 +1,3 @@
+# Phase 3 · Übersetzungspaket 05
+
+SEO & Content-Marketing: zwei vollständige Seitenkörper TR/EN inklusive Animation, FAQ, Service-Depth, redaktionellen Links, Metadaten und Heading-Plan. Wiederverwendbare lokalisierte Preiskomponente als separates Template; das deutsche Original-Template bleibt unangetastet. Die SEO-Pakete (156/312/468 EUR netto monatlich), Manager-Bindings, href-Parameter und Preisquelle unverändert. Live-Preisfunktion bleibt eingebunden; lokalisierter Funktions- und Browsertest noch ausstehend. Kontakt und Rechner vorläufig DE-Fallback. Webdesign, Ads und weitere Preisgruppen noch nicht übersetzt. Keine Veröffentlichung. Gesamt 27/122 Seitenkörper pro Sprache, 54/244.

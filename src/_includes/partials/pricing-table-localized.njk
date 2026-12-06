@@ -1,0 +1,49 @@
+{% set groupBindings = pricingBindings.groups[pricingGroup.heading] or {} %}
+<section class="cm-pricing" id="{{ pricingGroup.anchor or 'pakete' }}" aria-labelledby="{{ pricingGroup.titleId or 'cm-pricing-title' }}">
+  <div class="cm-pricing__inner">
+    <p class="cm-pricing__kicker">{{ "+ CREAID / ANGEBOTE IM ÜBERBLICK" | localeText(localeCode) | escape }}</p>
+    <h2 class="cm-pricing__title" id="{{ pricingGroup.titleId or 'cm-pricing-title' }}">{{ pricingGroup.heading | localeText(localeCode) | escape }}</h2>
+    {% if pricingGroup.review %}<p class="cm-pricing__review">{{ "Angebotsentwurf · Konditionen vor Beauftragung bestätigen" | localeText(localeCode) | escape }}</p>{% endif %}
+    <p class="cm-pricing__intro">{{ "Vergleichen Sie die Leistungen und wählen Sie das Paket, das zu Ihrem Vorhaben passt." | localeText(localeCode) | escape }}</p>
+    <div class="cm-pricing__grid">
+      {% for package in pricingGroup.packages %}
+      {% set managerBinding = groupBindings[package.name] %}
+      <article class="cm-pricing__card{% if package.featured %} cm-pricing__card--featured{% endif %}">
+        <p class="cm-pricing__index">0{{ loop.index }} / {{ "PAKET" | localeText(localeCode) | escape }}{% if package.featured %} · {{ (pricingGroup.featuredLabel or "EMPFOHLEN") | localeText(localeCode) | escape }}{% endif %}</p>
+        <h3>{{ package.name | localeText(localeCode) | escape }}</h3>
+        <p class="cm-pricing__price"><span{% if managerBinding %} data-live-price data-pricing-service="{{ managerBinding.serviceId | escape }}" data-pricing-package="{{ managerBinding.packageId | escape }}"{% endif %}>{{ package.displayPrice | escape }}</span>{% if package.interval %}<small>{{ package.interval | localeText(localeCode) | escape }}</small>{% endif %}</p>
+        {% if package.term %}<p class="cm-pricing__term">{{ package.term | localeText(localeCode) | escape }}</p>{% endif %}
+        {% if package.lead %}<p class="cm-pricing__lead">{{ package.lead | localeText(localeCode) | escape }}</p>{% endif %}
+        <ul class="cm-pricing__highlights">{% for item in package.highlights %}<li>{{ item | localeText(localeCode) | escape }}</li>{% endfor %}</ul>
+        <a class="cm-pricing__cta" href="{{ package.href | localeHref(localeCode) | escape }}">{{ "Paket anfragen" | localeLinkText(package.href, localeCode) | escape }} <span class="cm-pricing__sr">– {{ package.name | localeText(localeCode) | escape }}</span><span aria-hidden="true">↗</span></a>
+        <details class="cm-pricing__details"><summary>{{ "Alle Leistungsdetails" | localeText(localeCode) | escape }} <span class="cm-pricing__sr">{{ "für" | localeText(localeCode) | escape }} {{ package.name | localeText(localeCode) | escape }}</span></summary>
+        {% for block in package.blocks %}
+          <p class="cm-pricing__label">{{ block.title | localeText(localeCode) | escape }}</p>
+          <ul>{% for item in block.items %}<li>{{ item | localeText(localeCode) | escape }}</li>{% endfor %}</ul>
+        {% endfor %}
+        </details>
+      </article>
+      {% endfor %}
+    </div>
+    {% if pricingGroup.comparison and pricingGroup.comparison.length %}
+    <details class="cm-pricing__comparison"><summary>{{ "Pakete direkt vergleichen" | localeText(localeCode) | escape }}</summary>
+      <div class="cm-pricing__table-scroll" role="region" tabindex="0" aria-label="{{ "Paketvergleich" | localeText(localeCode) | escape }} {{ pricingGroup.heading | localeText(localeCode) | escape }}">
+        <table><caption>{{ pricingGroup.heading | localeText(localeCode) | escape }}</caption><thead><tr><th scope="col">{{ "Leistung" | localeText(localeCode) | escape }}</th>{% for package in pricingGroup.packages %}{% set managerBinding = groupBindings[package.name] %}<th scope="col">{{ package.name | localeText(localeCode) | escape }}<br><span{% if managerBinding %} data-live-price data-pricing-service="{{ managerBinding.serviceId | escape }}" data-pricing-package="{{ managerBinding.packageId | escape }}"{% endif %}>{{ package.displayPrice | escape }}</span></th>{% endfor %}</tr></thead><tbody>
+          {% for item in pricingGroup.comparison %}<tr><th scope="row">{{ item.label | localeText(localeCode) | escape }}</th>{% for value in item.values %}<td{% if value == "Nicht enthalten" %} class="cm-pricing__excluded"{% endif %}>{{ value | localeText(localeCode) | escape }}</td>{% endfor %}</tr>{% endfor %}
+        </tbody></table>
+      </div>
+    </details>
+    {% endif %}
+    <p class="cm-pricing__note">{{ (pricingGroup.note or "Preis und Leistungsumfang werden vor Beauftragung bestätigt.") | localeText(localeCode) | escape }}</p>
+    <p class="cm-pricing__note">{{ pricing.additionalSource.taxNote | localeText(localeCode) | escape }}</p>
+    {% if pricingGroup.service != "Webdesign & Entwicklung" or pageKey == "webdesign-handwerker" %}
+    <div class="cm-pricing__calculator">
+      <div class="cm-pricing__calculator-copy">
+        <p class="cm-pricing__calculator-kicker">{{ "INDIVIDUELL ZUSAMMENSTELLEN" | localeText(localeCode) | escape }}</p>
+        <p>{{ "Sie möchten Leistungen kombinieren oder Ihr Vorhaben genauer planen? Stellen Sie Ihr Projekt selbst zusammen und erhalten Sie eine unverbindliche Kosteneinschätzung." | localeText(localeCode) | escape }}</p>
+      </div>
+      <a class="cm-pricing__calculator-link" href="{{ '/angebot/' | localeHref(localeCode) | escape }}" title="{{ "Preiskalkulator öffnen und Projektpreis berechnen" | localeText(localeCode) | escape }}">{{ "Projekt kalkulieren" | localeLinkText("/angebot/", localeCode) | escape }} <span aria-hidden="true">↗</span></a>
+    </div>
+    {% endif %}
+  </div>
+</section>
