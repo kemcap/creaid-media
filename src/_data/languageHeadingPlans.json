@@ -679,6 +679,12 @@
       "h1": "Freelancer mı tam hizmet ajansı mı? Karar rehberi",
       "h2": [],
       "h3": []
+    },
+    "corporate-naming-fuer-startups": {
+      "mode": "plain",
+      "h1": "Girişimler için marka adı: isim geliştirme ve değerlendirme",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1359,6 +1365,12 @@
     "freelancer-oder-full-service-agentur": {
       "mode": "plain",
       "h1": "Freelancer or full-service agency? A decision guide",
+      "h2": [],
+      "h3": []
+    },
+    "corporate-naming-fuer-startups": {
+      "mode": "plain",
+      "h1": "Corporate naming for startups: develop and assess names",
       "h2": [],
       "h3": []
     }
