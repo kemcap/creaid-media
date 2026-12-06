@@ -921,7 +921,20 @@
     "ca.": "yaklaşık",
     "Min.": "dk.",
     "Beiträge": "yazı",
-    "Deutschsprachiger Artikel": "Almanca yazı"
+    "Deutschsprachiger Artikel": "Almanca yazı",
+    "Brotkrumen": "Gezinme yolu",
+    "START": "ANA SAYFA",
+    "JOURNAL": "BLOG",
+    "Lesezeit:": "Okuma süresi:",
+    "Inhaltsverzeichnis": "İçindekiler",
+    "Artikel-Inhaltsverzeichnis": "Yazının içindekiler bölümü",
+    "Alle Artikel ↗": "Tüm yazılar ↗",
+    "In diesem Artikel": "Bu yazıda",
+    "Wann lohnt sich SEO wirklich für Handwerker?": "Ustalar için SEO ne zaman gerçekten fayda sağlar?",
+    "Wann rechnet sich SEO für Handwerksbetriebe? Prüfen Sie lokale Nachfrage, Website und Auftragswert und berechnen Sie, wie viele neue Aufträge nötig sind.": "Hizmet işletmeleri için SEO ne zaman ekonomik olur? Yerel talebi, web sitenizi ve iş başına katkıyı inceleyin; kaç yeni iş gerektiğini hesaplayın.",
+    "Wann lohnt sich SEO wirklich für Handwerker? Wann lohnt sich SEO für Handwerker und lokale Betriebe? Erfahren Sie, ab wann sich Suchmaschinenoptimierung rechnet und worauf es ankommt.": "ustalar için SEO yerel arama katkı payı SEO bütçesi müşteri kazanımı",
+    "SEO und Content-Marketing für lokale Betriebe": "Yerel işletmeler için SEO ve içerik pazarlaması",
+    "Lokale SEO-Strategie: Website und Google-Profil abstimmen": "Yerel SEO stratejisi: web sitesi ve Google profilini uyumlu hâle getirin"
   },
   "en": {
     "Schnellkontakt": "Quick contact",
@@ -1845,6 +1858,19 @@
     "ca.": "approx.",
     "Min.": "min.",
     "Beiträge": "articles",
-    "Deutschsprachiger Artikel": "German-language article"
+    "Deutschsprachiger Artikel": "German-language article",
+    "Brotkrumen": "Breadcrumbs",
+    "START": "HOME",
+    "JOURNAL": "JOURNAL",
+    "Lesezeit:": "Reading time:",
+    "Inhaltsverzeichnis": "Contents",
+    "Artikel-Inhaltsverzeichnis": "Article contents",
+    "Alle Artikel ↗": "All articles ↗",
+    "In diesem Artikel": "In this article",
+    "Wann lohnt sich SEO wirklich für Handwerker?": "When does SEO really pay off for tradespeople?",
+    "Wann rechnet sich SEO für Handwerksbetriebe? Prüfen Sie lokale Nachfrage, Website und Auftragswert und berechnen Sie, wie viele neue Aufträge nötig sind.": "When does SEO make financial sense for trade businesses? Assess local demand, your website and job value, and calculate how many new jobs you need.",
+    "Wann lohnt sich SEO wirklich für Handwerker? Wann lohnt sich SEO für Handwerker und lokale Betriebe? Erfahren Sie, ab wann sich Suchmaschinenoptimierung rechnet und worauf es ankommt.": "SEO for tradespeople local search contribution margin SEO budget customer acquisition",
+    "SEO und Content-Marketing für lokale Betriebe": "SEO and content marketing for local businesses",
+    "Lokale SEO-Strategie: Website und Google-Profil abstimmen": "Local SEO strategy: align your website and Google profile"
   }
 }

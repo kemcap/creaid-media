@@ -51,3 +51,15 @@ export function localeCanonical(existing,key,lang) {
   if(!url)throw new Error('Missing localized counterpart for '+key);
   return url;
 }
+
+// Resolve internal article links as counterparts are added.
+export function localizedArticleLinks(html,lang){
+  if(localeLanguage(lang)==='de')return html;
+  return html.replace(/(<a\b[^>]*?\shref=")([^"]+)("[^>]*>)([\s\S]*?)(<\/a>)/gi,(all,prefix,href,close,label,end)=>{
+    const path=href.startsWith(DE_ORIGIN+'/')?href.slice(DE_ORIGIN.length):href;
+    if(!path.startsWith('/')||path.startsWith('//'))return all;
+    const key=deKey(path);if(!key)return all;
+    const target=localeHref(path,lang);
+    return prefix+target+close+label+(target===path?' (DE)':'')+end;
+  });
+}
