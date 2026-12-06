@@ -10,9 +10,11 @@ from urllib.request import Request,urlopen
 
 ROOT=Path(__file__).resolve().parent.parent
 ORIGIN="https://creaid-media.de"
+ORGANIZATION_ID=ORIGIN+"/#organization"
 routes=json.loads((ROOT/"src/_data/routes.json").read_text())
 metadata=json.loads((ROOT/"src/_data/pages.json").read_text())
 owners=json.loads((ROOT/"docs/seo/phase-3/page-ownership.json").read_text())
+social_profiles=set(json.loads((ROOT/"src/_data/site.json").read_text())["social"].values())
 scope={x["pageKey"] for x in owners if x["role"] in ("service","navigation")}
 services={x["pageKey"] for x in owners if x["role"]=="service"}
 unconfirmed={"server-wartung","cloud-hosting-3","cs-cart-lizenz-reseller","cs-cart-konfiguration-einrichtung","store-builder-standardlizenzen"}
@@ -76,10 +78,19 @@ def main():
             if not (0<len(title)<=70 and 100<=len(desc)<=160):e.append("editorial snippet bounds")
             expected=json.loads(m["structuredData"]) if m.get("structuredData") else None
             if expected is None or expected not in p.schemas:e.append("schema not rendered")
+            if k=="index":
+                organizations=[schema for schema in p.schemas if schema.get("@type")=="Organization"]
+                if len(organizations)!=1 or organizations[0].get("@id")!=ORGANIZATION_ID:
+                    e.append("homepage organization identity")
+                elif set(organizations[0].get("sameAs",[]))!=social_profiles:
+                    e.append("organization profile links")
+            entity_field={"ueber-uns":"mainEntity","kontakt":"about"}.get(k)
+            if entity_field and (expected or {}).get(entity_field)!={"@id":ORGANIZATION_ID}:
+                e.append("organization reference in "+entity_field)
             if expected and k in services:
                 if k in unconfirmed:
                     if expected.get("@type")!="WebPage":e.append("unconfirmed service schema")
-                elif expected.get("@type")!="Service" or expected.get("provider",{}).get("@id")!=ORIGIN+"/#organization":e.append("service provider identity")
+                elif expected.get("@type")!="Service" or expected.get("provider",{}).get("@id")!=ORGANIZATION_ID:e.append("service provider identity")
                 if expected.get("description")!=desc or expected.get("url")!=canonical:e.append("schema metadata mismatch")
             if k in services and "Wir klären anhand des konkreten Vorhabens, welche Umsetzung sinnvoll und machbar ist." in visible:e.append("generic legacy paragraph")
             if k in services and "Beschreiben Sie Ihre Ausgangslage, verwendete Systeme, Ziel, vorhandene Zugänge" in visible:e.append("generic legacy briefing")

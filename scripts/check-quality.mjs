@@ -4,6 +4,7 @@ import {routeFiles,redirects} from './routes.mjs';
 const read=p=>readFileSync(p,'utf8');
 const data=JSON.parse(read('src/_data/pages.json'));
 const previewDrafts=JSON.parse(read('src/_data/wordpressPreviewDrafts.json'));
+const publishedImports=new Set(JSON.parse(read('src/_data/postsIndex.json')).filter(post=>post.status==='published').map(post=>post.slug));
 const editorialLinks=JSON.parse(read('src/_data/editorialLinks.json'));
 const standaloneConfigurator=read('backend/pricing-manager/configurator.html');
 assert.ok(standaloneConfigurator.includes('<meta name="robots" content="noindex,follow">') && standaloneConfigurator.includes('<title>Projekt konfigurieren · CreAid-Media</title>'), 'Standalone project configurator source missing or not marked noindex');
@@ -32,11 +33,31 @@ for(const [url,html] of htmlByRoute){
  const schemas=[...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)].flatMap(([,value])=>{
   try{return [JSON.parse(value)];}catch{issues.push(url+': invalid JSON-LD');return [];}
  });
- if(meta.isPost&&!Object.hasOwn(previewDrafts,key)){
+ if(meta.isPost&&(!Object.hasOwn(previewDrafts,key)||publishedImports.has(key))){
+  const closings=[...html.matchAll(/<h([23])\b([^>]*)>([\s\S]*?)<\/h\1>/gi)].filter(([, , , text])=>
+   /^Der springende Punkt[\s\u2060.]*$/.test(text.replace(/<[^>]*>/g,'').replace(/&#8288;/g,'')));
+  const closingId=closings[0]?.[2].match(/\bid="([^"]+)"/)?.[1];
+  if(closings.length!==1||!closingId||html.split('href="#'+closingId+'"').length<3){
+   issues.push(url+': missing or ambiguous closing section and journal navigation');
+  }
   const posts=schemas.filter(schema=>schema?.['@type']==='BlogPosting');
   const post=posts[0];
-  if(posts.length!==1||!post.headline?.trim()||post.description!==meta.description||post.url!==meta.canonical||post.image!==meta.shareImage){
+  if(posts.length!==1||!post.headline?.trim()||post.description!==meta.description||post.url!==meta.canonical||post.image!==meta.shareImage||post.mainEntityOfPage?.['@id']!==meta.canonical){
    issues.push(url+': missing or inconsistent BlogPosting metadata');
+  }
+  const authorUrl=post?.author?.url ? new URL(post.author.url,meta.canonical) : null;
+  if(!post?.author?.name?.trim()||(authorUrl?.host==='creaid-media.de'&&!routes.has(authorUrl.pathname))){
+   issues.push(url+': missing author or unresolved local author page');
+  }
+  const titleImage=html.match(/<div class="j-article-cover">\s*(<img\b[^>]*>)/)?.[1]??'';
+  const imageAttribute=name=>titleImage.match(new RegExp('\\b'+name+'="([^"]*)"'))?.[1];
+  const graphAttribute=name=>html.match(new RegExp('<meta property="og:image:'+name+'" content="([^"]*)"'))?.[1];
+  const coverAlt=imageAttribute('alt');
+  const dimensions=[['width',meta.shareImageWidth],['height',meta.shareImageHeight]];
+  if(!meta.shareImageAlt?.trim()||!coverAlt||graphAttribute('alt')!==coverAlt||
+    dimensions.some(([name,value])=>!Number.isInteger(value)||value<=0||
+     graphAttribute(name)!==String(value)||imageAttribute(name)!==String(value))){
+   issues.push(url+': incomplete or mismatched title image sharing metadata');
   }
  }
  const shareImage=new URL(meta.shareImage,meta.canonical);

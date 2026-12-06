@@ -1,5 +1,6 @@
 {% set post = pages[pageKey] %}
 {% set article = journalEditorial[pageKey] %}
 {% set isDraft = pageKey | isUnreleasedJournalImport %}
+{% set journalBatch = true %}
 {% set sourceHtml = wordpressPreviewDrafts[pageKey] %}
 {% include "partials/journal-editorial.njk" %}

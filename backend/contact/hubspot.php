@@ -33,12 +33,25 @@ function postHubSpotContact(string $token, array $properties): int {
 function recordHubSpotContact(array $data, array $config, callable $post): string {
     if (($config['hubspot_enabled'] ?? false) !== true) return 'disabled';
     $token = $config['hubspot_token'] ?? '';
+    $preview = 'https://vorschau.creaid-media.de';
+    $trusted = [$preview, 'https://creaid-media.de'];
+    $allowed = $config['allowed_origins'] ?? [];
+    // Older configurations can only send from the explicitly preview-only setup.
+    $crmOrigins = $config['hubspot_origins'] ?? ($allowed === [$preview] ? [$preview] : []);
+    $challengeHost = $config['turnstile_hostname'] ?? null;
+    $requestOrigin = is_string($challengeHost) ? 'https://'.$challengeHost : '';
     if (($config['turnstile_required'] ?? false) !== true ||
-        ($config['turnstile_hostname'] ?? '') !== 'vorschau.creaid-media.de' ||
-        ($config['allowed_origins'] ?? []) !== ['https://vorschau.creaid-media.de'] ||
+        !is_array($allowed) || !is_array($crmOrigins) || !array_is_list($crmOrigins) ||
+        !in_array($requestOrigin, $trusted, true) || !in_array($requestOrigin, $allowed, true) ||
         !is_string($token) || !preg_match('/^[A-Za-z0-9._-]+$/D', $token)) {
         return 'configuration_error';
     }
+    foreach ($crmOrigins as $origin) {
+        if (!in_array($origin, $trusted, true) || !in_array($origin, $allowed, true)) {
+            return 'configuration_error';
+        }
+    }
+    if (!in_array($requestOrigin, $crmOrigins, true)) return 'disabled_origin';
     try {
         $status = $post($token, hubSpotContactProperties($data));
     } catch (\Throwable) {

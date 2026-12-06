@@ -1,0 +1,1768 @@
+{
+  "stand": "2026-12-01",
+  "basis": "d940e4391bfca25dad55093661687cece4f80bb3",
+  "umfang": "Ältere Titel- und Inhaltsbilder in den 43 Artikeln außerhalb der Entwurfsgruppe",
+  "hinweis": "Archivabgleich und Git-Verlauf belegen die technische Herkunft. Der offene Status bezeichnet den fehlenden belastbaren Einzelnachweis zum Nutzungsrecht.",
+  "dateien": [
+    {
+      "datei": "/assets/blog/editorial/onlineshop-bestellprozess-fulfillment-editorial.webp",
+      "sha256": "2424a27e9af1ccc64f346221f6cafbd894436c3090bc3dc95d564d93d8bdcf64",
+      "importCommit": "339657d",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erfolgreich-aufbauen-anleitung",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "gestaltungsfreigabe": "Als geprüfter Illustrationspilot im Importcommit dokumentiert"
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/ablauf-eines-shop-projekts.webp",
+      "sha256": "cb2e6d846fe185ebc372e80d6d92f75da94b8128ce087eb12350d2140a60c21c",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erstellen-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/backup-wiederherstellen.webp",
+      "sha256": "962a619cab2965d2025d992367871da5f81d0b2aeef7917e89eac86566397e37",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-wartung-fuer-firmen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/filmproduktion-planen.webp",
+      "sha256": "d99fd9810b13be97996d81e602f4b146b970f95b7ac8dab84693e1821b051fde",
+      "importCommit": "71ac0ca",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/was-kostet-ein-imagefilm",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/imagefilm-drehtag-kamera-und-licht.webp",
+      "sha256": "37ddd4b435606ab5d00b5e38cc8e8e7479bc0e1374a43ad628565b947e6bb527",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/was-kostet-ein-imagefilm",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/imagefilm-schnitt-hoch-und-querformat.webp",
+      "sha256": "d5d4f8bd703cf334032a602766f1eee75ec34f724f244bcbfce57f48acc4e0e2",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/was-kostet-ein-imagefilm",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/mobile-produktseite.webp",
+      "sha256": "7bd9a5bee2f7d7785ca83705a4bf4c1de50c04e2b43f0010e8ec665b0c1a8002",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erstellen-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/seo-handwerk-sichtbarkeit-pilot.webp",
+      "sha256": "07af5526f6a2bf6f2020ce14f5cafc9dda3cb9404e813db070e91598c239123f",
+      "importCommit": "9dce812",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/wann-lohnt-sich-seo",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "gestaltungsfreigabe": "Als freigegebene Illustration im Importcommit dokumentiert"
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/shopware-fuer-komplexe-sortimente.webp",
+      "sha256": "68d111356a899e7befd8274826bd06cba672e8236fe9d1a21e98a2db878bef66",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/shopware-vs-wordpress-shop",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/shopware-woocommerce-systemwahl-pilot.webp",
+      "sha256": "1dd0332bd9d8558d68e7ea28600f4e538a15e2881128646de0dd1a6e1edf7d82",
+      "importCommit": "9dce812",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/shopware-vs-wordpress-shop",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "gestaltungsfreigabe": "Als freigegebene Illustration im Importcommit dokumentiert"
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/tonaufnahme-beim-imagefilm.webp",
+      "sha256": "677e7c772f431d56d6492785eb18522c5306f1059c475b4dbc22fe6b06f28049",
+      "importCommit": "71ac0ca",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/was-kostet-ein-imagefilm",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/updates-vorab-pruefen.webp",
+      "sha256": "ee8d1e837e44a872a18ac1ebb31f9f423e9a88e34fc6dd09f611b36381e10698",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-wartung-fuer-firmen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/website-audit-engpass-pilot.webp",
+      "sha256": "30162ad419d7b7128487f49f649b75016279f2041e8d89454c280f9b55dae707",
+      "importCommit": "9dce812",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-audit-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "gestaltungsfreigabe": "Als freigegebene Illustration im Importcommit dokumentiert"
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/website-wartung-wartungsprozess.svg",
+      "sha256": "e5162d46d584a40fd5b4e9a75c7158b171695af0d10a1b73b377110e1c02e315",
+      "importCommit": "b3037ab",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-wartung-fuer-firmen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/journal-batch-01/wordpress-fuer-inhalte-und-shop.webp",
+      "sha256": "309ec83ed1de480410871373d5a61f32c8e0f0c6aa4871f5788f59747539e752",
+      "importCommit": "83051b1",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/shopware-vs-wordpress-shop",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/ki-workflow.svg",
+      "sha256": "e1b5577e7aca515bcc46099e044a021940f3f200804becc97023ac7837263d80",
+      "importCommit": "8fc0839",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/ki-automatisierung-fuer-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/22664-Messestand.webp",
+      "sha256": "f36e48e2e84084fde95075269fab148552e870d9b46353696c5927baf7c0ec92",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/messeauftritt-gestalten-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/22664-Messestand.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/creaid-media-markenberatung-malermax-redesign-gespraech-1024x687.webp",
+      "sha256": "036a956696adb7d01e1a47617a1df810da7e2a600db84307bc3ddb44cc20c508",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/markenauftritt-fuer-kleine-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/creaid-media-markenberatung-malermax-redesign-gespraech-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/creaid-media-messestand-branding-identity-design-1024x571.webp",
+      "sha256": "54d5a4a2c0509801cecd891955b65d1d9907420e5af1257f187cfb68322cda17",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/messeauftritt-gestalten-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/creaid-media-messestand-branding-identity-design-1024x571.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/flyer-design-fuer-unternehmen-das-wirkt-featured-1080x675.webp",
+      "sha256": "64539fc79988477d089e733fa1196b5b34d9190b37f017c82a5b95811b61dc1e",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/flyer-design-fuer-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/flyer-design-fuer-unternehmen-das-wirkt-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/google-maps-auffindbarkeit-verbessern-featured-1024x683.webp",
+      "sha256": "643b22432fa0f7370d73fd1e13b38eeea06688dfd71e7bfff068eeecd3f09cc1",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-arztpraxen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/google-maps-auffindbarkeit-verbessern-featured-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/google-maps-auffindbarkeit-verbessern-featured-1080x675.webp",
+      "sha256": "9a442f03fbbb02c77c850bddf958f0a11c273ed34c7ba5bca75c2e404db883a1",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/google-maps-auffindbarkeit-verbessern",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/google-maps-auffindbarkeit-verbessern-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/kampagne-fuer-lokale-unternehmen-die-wirkt-featured-1080x675.webp",
+      "sha256": "d625072cd4ac4077f27c6859d5a20e8c53da1b8816d27562f85978ff56a24542",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/kampagne-fuer-lokale-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/kampagne-fuer-lokale-unternehmen-die-wirkt-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/kemal-capaci-creaid-media-webdesign-aerzte-beratung-aerztin.jpg-1-1024x1024.webp",
+      "sha256": "cd5db108cba6b5344e47fc3790cbec86f3e4d7636cc250d3108bcd92b48c773f",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-arztpraxen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/kemal-capaci-creaid-media-webdesign-aerzte-beratung-aerztin.jpg-1-1024x1024.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/logo-und-slogan-entwickeln-mit-wirkung-featured-1080x675.webp",
+      "sha256": "e81d9d5afd01fbc2ac68fd39d6a6ba80324d77d8e9ba2f06cefa291ba2e0bf30",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/logo-und-slogan-entwickeln",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/logo-und-slogan-entwickeln-mit-wirkung-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/markenauftritt-fuer-kleine-unternehmen-richtig-auf-featured-1080x675.webp",
+      "sha256": "448997b21058fbb4002c4259a1924e6c89fa11cfe726dfdddd7981d67b63ed1d",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/markenauftritt-fuer-kleine-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/markenauftritt-fuer-kleine-unternehmen-richtig-auf-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/messeauftritt-gestalten-lassen-lohnt-sich-das-featured-1080x675.webp",
+      "sha256": "c83d642b07779390889e79fe7e53f5e35d9658df1b4bdda05ee288f3a25ddd82",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/messeauftritt-gestalten-lassen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/messeauftritt-gestalten-lassen-lohnt-sich-das-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/messestand-design-vorher-langweilig-schlecht-gestaltet.webp",
+      "sha256": "106a9dd3461e9b5d6690465257c3602bbc05c9989e876a94fe7250d66b975878",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/messeauftritt-gestalten-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/messestand-design-vorher-langweilig-schlecht-gestaltet.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/professionelles-messestand-design-branding-technik-solutions-2.webp",
+      "sha256": "a9fb4960c0739ef1fa76cd466933e6908b13dd9efbd5f90bb0af4d5271b81f64",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/messeauftritt-gestalten-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/professionelles-messestand-design-branding-technik-solutions-2.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/side-view-hands-holding-smartphone-683x1024.webp",
+      "sha256": "18f8a0ee83cc578e1c1b44cd177441a03ef742c0eea96e9e8eb45bd188f79dc5",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/google-maps-auffindbarkeit-verbessern",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/side-view-hands-holding-smartphone-683x1024.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/warum-corporate-design-wichtig-ist-featured-1080x675.webp",
+      "sha256": "c79b377fd4262dd46d0d8f893f38b9462b97b42ccfad43dd8d8fd055441407b9",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/warum-corporate-design-wichtig-ist",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/warum-corporate-design-wichtig-ist-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/webdesign-fuer-aerzte-beispiel-patientin-bucht-termin-online-1024x1024.webp",
+      "sha256": "a93285088449edc647f36b0695603c80f3269af4f4fe92a29e0abc381a7ac2b7",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-arztpraxen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/webdesign-fuer-aerzte-beispiel-patientin-bucht-termin-online-1024x1024.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/03/webdesign-fuer-handwerksbetriebe-das-verkauft-featured-1080x675.webp",
+      "sha256": "12f84b6272695a02f8d776974921411a54ec01add39474e7c2dd79081c402e7f",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-handwerksbetriebe",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/03/webdesign-fuer-handwerksbetriebe-das-verkauft-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/agenturprojekt-webdesign-branding-tuerkei-1024x687.webp",
+      "sha256": "0f1ee03a18bba0c4dbafb567861dfb72681d2f118d6570de98584ee980148b5a",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/deutschsprachige-agentur-in-der-tuerkei-finden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/agenturprojekt-webdesign-branding-tuerkei-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/b2b-portal-entwickeln-lassen-worauf-es-ankommt-featured-1080x675.webp",
+      "sha256": "1cb971db42b9fb3e212290f0005b3eeecea1e79cd884516995df5c7a04f64d9c",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/b2b-portal-entwickeln-lassen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/b2b-portal-entwickeln-lassen-worauf-es-ankommt-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/corporate-design-anwendungen-1024x687.webp",
+      "sha256": "119876d5b28e7a89bd8cd2f7c2708c0b860d165342b6c9be02f0b7ea479c6020",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/corporate-design-erstellen-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/corporate-design-anwendungen-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/corporate-design-erstellen-lassen-lohnt-sich-featured-1080x675.webp",
+      "sha256": "bd937d99434b1e01ff32f989dda3c2e5e555398d609c3f14b9e2c86bd156eaba",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/corporate-design-erstellen-lassen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/corporate-design-erstellen-lassen-lohnt-sich-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/corporate-design-markenauftritt-1024x687.webp",
+      "sha256": "57b70e227f51d5050060b874551596c11531f6452ef3eed9148a9181cb74d3ee",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/corporate-design-erstellen-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/corporate-design-markenauftritt-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/deutschsprachige-agentur-in-der-tuerkei-finden-featured-1080x675.webp",
+      "sha256": "dc036580135a66ff80e8aec74d3435fcbe2df5650c5f3f0b7cb0e12316a2ffcf",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/deutschsprachige-agentur-in-der-tuerkei-finden",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/deutschsprachige-agentur-in-der-tuerkei-finden-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/deutschsprachige-agentur-tuerkei-suchen-1024x687.webp",
+      "sha256": "f55fc0dc47f5c052c039fec47afe64297f94d2629f024f07508994bbe54442fb",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/deutschsprachige-agentur-in-der-tuerkei-finden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/deutschsprachige-agentur-tuerkei-suchen-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/deutschsprachige-beratung-agentur-tuerkei-1024x687.webp",
+      "sha256": "1586ee17c8e0783ade70185464b443db35b604d1b55eebd6d1e8b6f637687e56",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/deutschsprachige-agentur-in-der-tuerkei-finden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/deutschsprachige-beratung-agentur-tuerkei-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/falsche-besucher-keine-kunden-1024x683.webp",
+      "sha256": "9dca0fd5215e17c0df19090005210c6ad3640c1c1750ca099ed569722e112c5a",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/warum-bringt-meine-website-keine-kunden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/falsche-besucher-keine-kunden-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/firmennamen-entwickeln-lassen-lohnt-sich-das-featured-1080x675.webp",
+      "sha256": "f28607b4ec40625a28204c74c63f208b6d00bb872742e3718db9f86e397aef9e",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/firmennamen-entwickeln-lassen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/firmennamen-entwickeln-lassen-lohnt-sich-das-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/firmennamen-entwickeln-lassen-problem-1024x683.webp",
+      "sha256": "f3e1676b2b9670a89e85f4dfe159aad8831b6eb52ca7f2f98a4bcf8fb9251d98",
+      "importCommit": "0f77475",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/firmennamen-entwickeln-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/firmennamen-entwickeln-lassen-problem-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/firmennamen-naming-prozess-agentur-1024x683.webp",
+      "sha256": "0de67fa0eae6550640d17e0801ef3ad47427a7aa690777c724009105c5bd7d35",
+      "importCommit": "0f77475",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/firmennamen-entwickeln-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/firmennamen-naming-prozess-agentur-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/firmennamen-vorschlaege-praxistest-1024x571.webp",
+      "sha256": "959b524693f59a5e8b006f3bdc81e43794316505bab7e51c6f13b1f192fc1bfa",
+      "importCommit": "0f77475",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/firmennamen-entwickeln-lassen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/firmennamen-vorschlaege-praxistest-1024x571.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/guenstige-webdesign-agentur-europa-beratung-1024x571.webp",
+      "sha256": "f0957216d0352d73281495e516ef3e453e511f90bc36c742234e69219ed7b06f",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/guenstige-webdesign-agentur-europa-finden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/guenstige-webdesign-agentur-europa-beratung-1024x571.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/guenstige-webdesign-agentur-europa-finden-featured-1080x675.webp",
+      "sha256": "5745935d9f53cc06a81d9988eec0831e318dbc3a3908886d0ab5f677d9af879f",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/guenstige-webdesign-agentur-europa-finden",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/guenstige-webdesign-agentur-europa-finden-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/handwerker-prueft-website-smartphone-webdesign.jpg-1024x558.webp",
+      "sha256": "5b4c694e6b5a33517fe6f6534fff1e1fb3c6466626e24ced4bc06caf8da980a9",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-agentur-fuer-handwerker",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/handwerker-prueft-website-smartphone-webdesign.jpg-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/individuelle-webentwicklung-fuer-unternehmen-featured-1080x675.webp",
+      "sha256": "5020551e7f2d5ac6d8e8f8a8ee22d95b70aae8ff67d6092e6ddd5f9957c72a0d",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/individuelle-webentwicklung-fuer-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/individuelle-webentwicklung-fuer-unternehmen-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/individuelle-webentwicklung-prozess-automation-tablet-1024x558.webp",
+      "sha256": "7f910f586ff7042df7a9c53a16e7406db3d7f254091adb7f2afe5efc5ea3cb05",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/individuelle-webentwicklung-fuer-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/individuelle-webentwicklung-prozess-automation-tablet-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/logo-design-agentur-worauf-es-wirklich-ankommt-featured-1080x675.webp",
+      "sha256": "0faf49e5c1452de965e778806cf35078668ab08e66681a4e271bc05876509f64",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/logo-design-agentur",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/logo-design-agentur-worauf-es-wirklich-ankommt-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/lokale-seo-prioritaeten-beratung-1024x687.webp",
+      "sha256": "89b93fe78bf20896ec2d13bda3a9fc1946e5747a503be890d5199cc9fd60b97a",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/seo-grundlagen-lokale-dienstleister",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/lokale-seo-prioritaeten-beratung-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/lokale-seo-unternehmensprofil-website-2-1024x687.webp",
+      "sha256": "da6f592bfe2425d94c0d219693a4d42a9c676a98b02132dad3c6d82dcdf4f68c",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/seo-fuer-lokale-sichtbarkeit",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/lokale-seo-unternehmensprofil-website-2-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/marktplatz-plattform-entwickeln-so-gehts-featured-1080x675.webp",
+      "sha256": "68cc6fb0cdb9c47943c3c6b426fce8c5cc4994c967b750113609e76cd193a4cc",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/marktplatz-plattform-entwickeln",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/marktplatz-plattform-entwickeln-so-gehts-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/mobile-website-fehler-smartphone-nutzer-1024x1024.webp",
+      "sha256": "db30a5f090e02372717f3643544398a542ee74d7780a0a210206ba698450f5a7",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/schlechte-website-verbessern",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/mobile-website-fehler-smartphone-nutzer-1024x1024.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/modernes-ecommerce-marktplatz-layout-desktop-ansicht-1024x558.webp",
+      "sha256": "f2fe5475b42e7ce63b7f0eb255ca418b90df1e31448d1771053a08dd89c44eb9",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/marktplatz-plattform-entwickeln",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/modernes-ecommerce-marktplatz-layout-desktop-ansicht-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/onlineshop-erfolgreich-aufbauen-anleitung-featured-1080x675.webp",
+      "sha256": "f19defa281eb4ceee06c02c4703f040d9ed656458d0c03871f447d1383e1d724",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erfolgreich-aufbauen-anleitung",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/onlineshop-erfolgreich-aufbauen-anleitung-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/onlineshop-produktseite-checkout-1024x687.webp",
+      "sha256": "2a98d74f541f8af2ff82852ffcc14ea58abded5283a2d771de1fd234060e554c",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erfolgreich-aufbauen-anleitung",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/onlineshop-produktseite-checkout-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/onlineshop-verkaufssystem-aufbauen-1024x687.webp",
+      "sha256": "956080ea3e4452d08bee0f828ff945c1cf286da2747a232526682b2f7c337642",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erfolgreich-aufbauen-anleitung",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/onlineshop-verkaufssystem-aufbauen-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/produktfim-erstellen-lassen-lohnt-sich-das-featured-1080x675.webp",
+      "sha256": "9942a18272ac088c34196ecfe62a0676f400386e067015d2f914199324e181d9",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/produktfim-erstellen-lassen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/produktfim-erstellen-lassen-lohnt-sich-das-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/professionelle-website-fuer-lokale-dienstleister-featured-1080x675.webp",
+      "sha256": "6187030d0a5f185b0544bfb7a02bc13dd8a0cd8305c04d69bed6f2b63c7ffad0",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/professionelle-website-fuer-lokale-dienstleister",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/professionelle-website-fuer-lokale-dienstleister-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/schlechte-website-verbessern-in-7-schritten-featured-1080x675.webp",
+      "sha256": "0ab381d74bce4a01150c7896230cbcfa040516c0e8a034faa31dc2eefb210ad2",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/schlechte-website-verbessern",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/schlechte-website-verbessern-in-7-schritten-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/schlechte-website-verbessern-vorher-nachher-startseite-1024x559.webp",
+      "sha256": "bdc1e0daf8e8d3308f179d5ab9e226d0d5b8ddf7554ba6cfb5f63a0fbd98b207",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/schlechte-website-verbessern",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/schlechte-website-verbessern-vorher-nachher-startseite-1024x559.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/schoene-website-ohne-conversion-1024x683.webp",
+      "sha256": "c2ebc5d34d8e419522941c2a1a64bbe423dac7181df7c9df245bb59d20f83357",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/warum-bringt-meine-website-keine-kunden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/schoene-website-ohne-conversion-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/seo-fuer-lokale-sichtbarkeit-die-kunden-bringt-featured-1080x675.webp",
+      "sha256": "9e93555a688afe81a017310c489f424d2e01a6e2a89cf9c7456e42dcb100d3e7",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/seo-fuer-lokale-sichtbarkeit",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/seo-fuer-lokale-sichtbarkeit-die-kunden-bringt-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/seo-grundlagen-fuer-lokale-dienstleister-featured-1080x675.webp",
+      "sha256": "2d057e9de6b16572b308f0a4fa704a7d56ab1af1428d4adb42e95013df24356a",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/seo-grundlagen-lokale-dienstleister",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/seo-grundlagen-fuer-lokale-dienstleister-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/seo-lokale-sichtbarkeit-website-anfragen-1024x687.webp",
+      "sha256": "d2e0f3d4fc15d15ce891309f3bd6fcf6cbf56d812f931e6717bddd7f7bd0d042",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/seo-fuer-lokale-sichtbarkeit",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/seo-lokale-sichtbarkeit-website-anfragen-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/shopware-vs-wordpress-shop-im-vergleich-featured-1080x675.webp",
+      "sha256": "22594fe9fb8cb3726af7557cede82cb4156769286a7085eb50c61866e8ce890c",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/shopware-vs-wordpress-shop",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/shopware-vs-wordpress-shop-im-vergleich-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/social-media-betreuung-fuer-unternehmen-featured-1080x675.webp",
+      "sha256": "35e8875ed8b39c64a4a2642d7c06e7ab56d0d3c8a0c31d3157a83676a39a20f1",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/social-media-betreuung-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/social-media-betreuung-fuer-unternehmen-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/social-media-ohne-klares-ziel-1024x683.webp",
+      "sha256": "0fb8712400b35252f3985bd42fe0799777026f46ef1df281c5a45905ed9b6f23",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/social-media-betreuung-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/social-media-ohne-klares-ziel-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/social-media-strategie-redaktionsplanung-1024x683.webp",
+      "sha256": "8c2bd1ffa1a59763cf2ba1fb4ca250636016ff6d1edf0b3bd4c9f8c45a7ceb07",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/social-media-betreuung-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/social-media-strategie-redaktionsplanung-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/social-media-strategie-redaktionsplanung-2-1024x683.png",
+      "sha256": "2b3a89f7d05b2517aed159e755a191837f78d0f9b9aa4d125e02e9472ea1e37f",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/social-media-betreuung-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/social-media-strategie-redaktionsplanung-2-1024x683.png"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/veraltete-vs-moderne-handwerker-website-webdesign-1024x554.webp",
+      "sha256": "1b1a47a142a17637bd63918bd32dcd88bc81d35e83d137b6c0f4cb2738eee499",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-agentur-fuer-handwerker",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/veraltete-vs-moderne-handwerker-website-webdesign-1024x554.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/vergleich-ux-design-wireframe-vs-clean-interface.jpg-1024x558.webp",
+      "sha256": "d02db92a01351338473e503ccb28573fcbadf0ec2070496731b01d34a06ce792",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/marktplatz-plattform-entwickeln",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/vergleich-ux-design-wireframe-vs-clean-interface.jpg-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/warum-bringt-meine-website-keine-kunden-featured-1080x675.webp",
+      "sha256": "ad0a847b0651fe7bc8ff4c5a06009cd006ce6a31225a900cd855f2feb026c10b",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/warum-bringt-meine-website-keine-kunden",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/warum-bringt-meine-website-keine-kunden-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-agentur-angebote-vergleichen-1024x687.webp",
+      "sha256": "69d02e35d555ab00a4bd704b6eb14a65b2eeee2e902a5e28d7db7244cb59508d",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/guenstige-webdesign-agentur-europa-finden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-agentur-angebote-vergleichen-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-agentur-fuer-handwerker-finden-featured-1080x675.webp",
+      "sha256": "09f0a55aa126a5464e301e2f133182d7927302d6a025b828d85f946475c3c33b",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-agentur-fuer-handwerker",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-agentur-fuer-handwerker-finden-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-agentur-fuer-kleine-unternehmen-featured-1080x675.webp",
+      "sha256": "2619dbcd449d3c3e0d59754afb4f7260df6e9c7540dac3932c0b29e2d17555ba",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-agentur-fuer-kleine-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-agentur-fuer-kleine-unternehmen-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-fuer-arztpraxen-das-vertrauen-schafft-featured-1080x675.webp",
+      "sha256": "0dc71cfea0ccb155eedc993a09a8a785d0cae7ad8954436a73d9d686eb96edd4",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-arztpraxen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-fuer-arztpraxen-das-vertrauen-schafft-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-fuer-dachdecker-firma-das-verkauft-featured-1080x675.webp",
+      "sha256": "957b3521cf00f51ba626b45eb2b6e88a8a9fd5edd4d88c711d5b32d1530fbc45",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-dachdecker-firma",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-fuer-dachdecker-firma-das-verkauft-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-fuer-handwerker-das-auftraege-bringt-featured-1080x675.webp",
+      "sha256": "326102ff2e0bb2eecf420026f0e898ec514248c7b24deff6a4c98e1110616056",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-handwerker",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-fuer-handwerker-das-auftraege-bringt-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-marke-lokale-dienstleister-arbeitsplatz-1024x571.webp",
+      "sha256": "37f54b35c67dc4cecab4abc98a5cb3f9ce58865eb6273b43079a188e4cc7fb81",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/professionelle-website-fuer-lokale-dienstleister",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-marke-lokale-dienstleister-arbeitsplatz-1024x571.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-outsourcing-deutschland-richtig-nutzen-featured-1080x675.webp",
+      "sha256": "4d9c7837ef9bd8cdb1140e5b1212d5b41269131379802c9a2cf01a6bd128e8e1",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-outsourcing-deutschland",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-outsourcing-deutschland-richtig-nutzen-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-outsourcing-prozess-relaunch-1024x687.webp",
+      "sha256": "c20a15fe05341b2aa5bb5ba38e543cc0cfff4030fc04b34f80313a04596ec708",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-outsourcing-deutschland",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-outsourcing-prozess-relaunch-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-outsourcing-risiken-briefing-1024x558.webp",
+      "sha256": "c2bfbfb21195aba243831daf7eae36ab8560d0368bd1ea4901697d8637a3a9fd",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-outsourcing-deutschland",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-outsourcing-risiken-briefing-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-outsourcing-veraltete-website-1024x558.webp",
+      "sha256": "1157cfc7a7e425e4f9fc4a98eac437914464e634b3c4391d657d168252cb8c12",
+      "importCommit": "b552559",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-outsourcing-deutschland",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-outsourcing-veraltete-website-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/webdesign-team-strategie-skalierbarkeit-zusammenarbeit-1024x558.webp",
+      "sha256": "30b4f4355c111aee7a912104d44983ace47a6bb5105e7db0854318b891400c58",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/individuelle-webentwicklung-fuer-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/webdesign-team-strategie-skalierbarkeit-zusammenarbeit-1024x558.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/website-botschaft-unklar-1024x683.webp",
+      "sha256": "e0c4a05e63632dd467184762f4c96d30b7f2bffe2d8250224eff324ff759ce07",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/warum-bringt-meine-website-keine-kunden",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/website-botschaft-unklar-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/04/website-lokale-dienstleister-mobile-nutzung-1-1024x1024.webp",
+      "sha256": "e1a4d6b856629589580bfbeb1d40600171795adda7b10c0401d62dd4e4c40c6f",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/professionelle-website-fuer-lokale-dienstleister",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/04/website-lokale-dienstleister-mobile-nutzung-1-1024x1024.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/05/dachdecker_drohnenaufnahme_steildach_skalierung-1024x687.webp",
+      "sha256": "ddd0ddb77eb66bf9396b5beea9ce126258556d60a1d91967abd0fda91ba9f998",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-dachdecker-firma",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/05/dachdecker_drohnenaufnahme_steildach_skalierung-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/05/dachdecker_team_portraet_augenhoehe-1024x687.webp",
+      "sha256": "e8b8cbe424e3768a1364d87ea0c9a98e034e95f7bab7c198023b76631963e27d",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-dachdecker-firma",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/05/dachdecker_team_portraet_augenhoehe-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/05/dachdecker_team_schraegansicht_baustelle-1024x687.webp",
+      "sha256": "04dcfdca6bfaa1f75ca32251847fa461fca55c10f88d60e14ea756995b238ccc",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-dachdecker-firma",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/05/dachdecker_team_schraegansicht_baustelle-1024x687.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/05/onlineshop-erstellen-lassen-lohnt-es-sich-featured-1080x675.webp",
+      "sha256": "1e26f43d0ee89759978b66b91dc70ac3086bf5a60bd9c84897e9b28c83b5634c",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/onlineshop-erstellen-lassen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/05/onlineshop-erstellen-lassen-lohnt-es-sich-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/05/was-kostet-ein-imagefilm-wirklich-featured-1080x675.webp",
+      "sha256": "ce3b281050bc9a57859ec21a0906bf0dffa99bf8e66e9213abd44e759ab976d8",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/was-kostet-ein-imagefilm",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/05/was-kostet-ein-imagefilm-wirklich-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/05/website-wartung-fuer-firmen-richtig-planen-featured-1080x675.webp",
+      "sha256": "883ead17413b5e72413e05e40a912f6149424963b4902f1a22b4e8fc18762d5b",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-wartung-fuer-firmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/05/website-wartung-fuer-firmen-richtig-planen-featured-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/1-unklare-website-kleiner-handwerksbetrieb-1080x675.webp",
+      "sha256": "121f22802e3e50856058ea723195afc0bfa6b3e26514a72f847398ef9b8f93c4",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-kleine-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/1-unklare-website-kleiner-handwerksbetrieb-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/2-klare-startseite-kleine-unternehmen-1024x683.webp",
+      "sha256": "7cf9002abffecc3fc0d0d6a77116a81f13fbc38b4bd675c040a3eb2b5d161668",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-kleine-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/2-klare-startseite-kleine-unternehmen-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/4-mobile-landingpage-handwerker-smartphone-1024x683.webp",
+      "sha256": "4b37ef33c7c78e63a253285084c66423bf264a0487e485f93b51fd1b3e3320fd",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/webdesign-fuer-kleine-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/4-mobile-landingpage-handwerker-smartphone-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/Handwerker-sitzt-vor-seiner-Webseite-1080x675.webp",
+      "sha256": "8b2da2a8688983ebebbff9475ce3e33166c32b7056e2c2b042fb33ca73d31c72",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/beste-landingpage-elemente-fuer-kampagnen",
+          "funktion": "Titelbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/Handwerker-sitzt-vor-seiner-Webseite-1080x675.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/klarer-call-to-action-landingpage-1024x683.webp",
+      "sha256": "e2746f5a50bb8b2ee68a8e160f4f0382687e0e89f3a2db4451a5ef37d3f58741",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/beste-landingpage-elemente-fuer-kampagnen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/klarer-call-to-action-landingpage-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/landingpage-ab-test-conversion-pruefen-1024x683.webp",
+      "sha256": "181ce68da80d8082abec00e3384e9dcf78ac04349c148e5e6d4b114f6470e9c9",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/beste-landingpage-elemente-fuer-kampagnen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/landingpage-ab-test-conversion-pruefen-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/original/2026/07/mobile-landingpage-handwerker-smartphone-1024x683.webp",
+      "sha256": "66120665938c18bb79ed6cb0ca594320630b9812702907873e1a16585a2a1e93",
+      "importCommit": "8fc0839",
+      "herkunft": "Identische Datei im bereitgestellten WordPress-Archiv",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/beste-landingpage-elemente-fuer-kampagnen",
+          "funktion": "Inhaltsbild"
+        }
+      ],
+      "archivUploads": [
+        "2026/07/mobile-landingpage-handwerker-smartphone-1024x683.webp"
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/360-grad-rundgang-aufnahmestandpunkt-im-showroom.webp",
+      "sha256": "23ff8724be0aceaa2377a6f61b0e28395258d0b12ea1a510f02a8515d4652847",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/360-grad-rundgang-erstellen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/360-grad-rundgang-erstellen-lassen-oder-selbst-featured.webp",
+      "sha256": "e3ebf654278beb366c008fe909d5ea6dfcedd41457a917648e4dff26c1b8f477",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/360-grad-rundgang-erstellen",
+          "funktion": "Titelbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/360-grad-rundgang-showroom-von-zuhause.webp",
+      "sha256": "7c6bc0a84bdbb0da2a807d30957302c7fe9f2db6b8ca032a41c95b134ff6b5f6",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/360-grad-rundgang-erstellen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/7-branding-fehler-bei-neugruendung-featured.webp",
+      "sha256": "2e4ae582e94b6a1708e6da319f12e1114669cd97280219b8168faea2c6b9979e",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/7-branding-fehler-bei-neugruendung",
+          "funktion": "Titelbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/branding-handwerk-angebot-im-kundengespraech.webp",
+      "sha256": "3d166bee9afac21a19bc20b1828d22b78015947f4ea59ed960a4b200c8e87292",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/7-branding-fehler-bei-neugruendung",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/branding-wiedererkennung-auf-karte-und-smartphone.webp",
+      "sha256": "2c03321ca29d262b0fad4b95c277741ed55bcc7512d91bae31c8aeaf35f10198",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/7-branding-fehler-bei-neugruendung",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/seo-handwerk-auftraege-kalkulieren.webp",
+      "sha256": "162f0aefa4a189919402c8901820756b62f6fdd7a58d782c1c3892f3ca78a912",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/wann-lohnt-sich-seo",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/seo-handwerk-kundenanfrage-in-der-werkstatt.webp",
+      "sha256": "73ae7dcbf6b17832273a29094c877dc577f83c1e1db77d3d5e8e2792c674cf70",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/wann-lohnt-sich-seo",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/wann-lohnt-sich-seo-wirklich-fuer-handwerker-featured.webp",
+      "sha256": "abafdc5fc0cedff85a932101671dcc589c45b3033aba0e644d4c9076e16d129e",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/wann-lohnt-sich-seo",
+          "funktion": "Titelbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/website-audit-fuer-unternehmen-richtig-nutzen-featured.webp",
+      "sha256": "011d345d8b6fb62b70ce8ce31418bc07d62143ecfef0d759e7a9c44a720cec74",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-audit-unternehmen",
+          "funktion": "Titelbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/website-audit-kontaktbereich-priorisieren.webp",
+      "sha256": "3465aa8490f9a408a674b9a37258b1d7cd55293b72c90b93d7f0f1dfd658c369",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-audit-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    },
+    {
+      "datei": "/assets/blog/wp-import/website-audit-mobiles-kontaktformular-pruefen.webp",
+      "sha256": "f57d4b63c6d35cd0d110def722a9a1ee4dc02cb95d54122117d078ad302d3d80",
+      "importCommit": "6b0a511",
+      "herkunft": "Datei im Git-Verlauf nachvollzogen",
+      "nutzungsnachweis": "offen",
+      "verwendungen": [
+        {
+          "artikel": "/website-audit-unternehmen",
+          "funktion": "Inhaltsbild"
+        }
+      ]
+    }
+  ]
+}

@@ -16,7 +16,6 @@ ORIGIN = "https://creaid-media.de"
 SITEMAP = ORIGIN + "/sitemap.xml"
 API = "https://www.googleapis.com/webmasters/v3"
 OUT = Path("seo-report")
-OUT.mkdir(exist_ok=True)
 
 def request(url, method="GET", payload=None, authenticated=True):
     headers = {"User-Agent": "CreAid-SEO-Engine/1.0", "Accept": "application/json" if authenticated else "*/*"}
@@ -58,6 +57,7 @@ def inspect(url, property_url):
     return record
 
 def main():
+    OUT.mkdir(exist_ok=True)
     homepage, headers = request(ORIGIN + "/", authenticated=False)
     if "noindex" in headers.get("X-Robots-Tag", "").lower() or b'name="robots" content="index,follow"' not in homepage:
         raise RuntimeError("Production indexability not confirmed; no sitemap submission")
@@ -88,14 +88,21 @@ def main():
             f.write("\nReview signals are not proof of cannibalization. See artifact.\n\n")
     except Exception as error:
         (OUT / "performance-error.json").write_text(json.dumps({"status":"error","message":str(error)[:1000]},indent=2),encoding="utf-8")
-        print("Search performance report unavailable; index inspection continues.",flush=True)
+        message = "Search performance report unavailable; index inspection continues."
+        print(f"::warning::{message}", flush=True)
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(f"## Search performance\n\n{message} See performance-error.json.\n\n")
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         results = list(pool.map(lambda u: inspect(u, property_url), urls))
     counts = Counter(r["status"] for r in results)
+    review_reasons = Counter(
+        r["coverageState"] or "Unknown coverage state" for r in results if r["status"] == "review"
+    )
     fields = ["url", "status", "verdict", "coverageState", "indexingState", "robotsTxtState",
               "pageFetchState", "lastCrawlTime", "googleCanonical", "userCanonical", "error"]
     (OUT / "index-status.json").write_text(json.dumps({"property": property_url, "sitemap": SITEMAP,
-        "checked": len(urls), "counts": dict(counts), "urls": results}, indent=2, ensure_ascii=False))
+        "checked": len(urls), "counts": dict(counts),
+        "reviewReasons": dict(review_reasons), "urls": results}, indent=2, ensure_ascii=False))
     for filename, rows in (("index-status.csv", results), ("review-queue.csv", [r for r in results if r["status"] != "indexed"])):
         with (OUT / filename).open("w", newline="", encoding="utf-8-sig") as f:
             writer = csv.DictWriter(f, fieldnames=fields)
@@ -105,6 +112,11 @@ def main():
                f"- Sitemap URLs: {len(urls)}\n- Indexed (Google verdict PASS): {counts['indexed']}\n"
                f"- Review needed: {counts['review']}\n- Inspection errors: {counts['error']}\n\n"
                "Inspection reports Google's known indexed version, not a live URL test or indexing request.\n")
+    if review_reasons:
+        summary += "\n### Reasons for review\n\n"
+        for state, count in sorted(review_reasons.items(), key=lambda item: (-item[1], item[0])):
+            summary += f"- {count}: {' '.join(state.split())}\n"
+        summary += "\n"
     print(summary, flush=True)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
         f.write(summary)

@@ -14,6 +14,7 @@ return [
     'turnstile_hostname' => 'vorschau.creaid-media.de',
     'turnstile_hostnames' => ['vorschau.creaid-media.de', 'creaid-media.de'],
     'hubspot_enabled' => false,
+    'hubspot_origins' => [], // explicitly allow approved origins after privacy review and test
     'hubspot_token' => '', // private app token with crm.objects.contacts.write only
     'rate_secret' => '', // locally generate 32 random bytes as hex; never commit
 ];

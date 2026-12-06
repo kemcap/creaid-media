@@ -290,6 +290,7 @@ jobs:
         env:
           TIER: ${{needs.classify.outputs.tier}}
           FLAGS: ${{needs.classify.outputs.flags}}
+          BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
         run: |
           set -euo pipefail
           node scripts/preview.mjs > "$RUNNER_TEMP/creaid-preview.log" 2>&1 &
@@ -322,7 +323,12 @@ jobs:
           if [ "$TIER" = "B" ]; then
             CREAID_QA_TIER=extended node scripts/check-browser.mjs
           elif [ "$TIER" = "C" ]; then
-            CREAID_QA_TIER=full CREAID_QA_BASELINE=http://127.0.0.1:8081 CREAID_QA_BASELINE_ROUTES="$RUNNER_TEMP/creaid-baseline/src/_data/routes.json" CREAID_QA_EDGE=1 node scripts/check-browser.mjs
+            # Apply the same committed journal references in PR and post-merge release QA.
+            journal_reference=docs/seo/phase-5/visual-approved-baseline.json
+            journal_review=0
+            reference_changes="$(git diff --name-only "$BASELINE_SHA" HEAD -- "$journal_reference")"
+            if [ -n "$reference_changes" ]; then journal_review=1; fi
+            CREAID_QA_JOURNAL_REVIEW="$journal_review" CREAID_QA_TIER=full CREAID_QA_BASELINE=http://127.0.0.1:8081 CREAID_QA_BASELINE_ROUTES="$RUNNER_TEMP/creaid-baseline/src/_data/routes.json" CREAID_QA_EDGE=1 node scripts/check-browser.mjs
           fi
           if [[ "$FLAGS" == *contact* ]]; then
             node scripts/check-contact-browser.mjs
