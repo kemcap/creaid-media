@@ -697,6 +697,24 @@
       "h1": "Kurumsal kimlik tasarımı yaptırmak: süreç ve maliyetler",
       "h2": [],
       "h3": []
+    },
+    "onlineshop-erstellen-lassen": {
+      "mode": "plain",
+      "h1": "E-ticaret sitesini kendiniz mi kurmalı, yaptırmalı mısınız?",
+      "h2": [],
+      "h3": []
+    },
+    "shopware-vs-wordpress-shop": {
+      "mode": "plain",
+      "h1": "Shopware mi WooCommerce mi? İşletmeler için karşılaştırma",
+      "h2": [],
+      "h3": []
+    },
+    "was-kostet-ein-imagefilm": {
+      "mode": "plain",
+      "h1": "Kurumsal tanıtım filmi ne kadar tutar? Bütçe ve maliyet unsurları",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1395,6 +1413,24 @@
     "corporate-design-erstellen-lassen": {
       "mode": "plain",
       "h1": "Commissioning corporate design: process and costs",
+      "h2": [],
+      "h3": []
+    },
+    "onlineshop-erstellen-lassen": {
+      "mode": "plain",
+      "h1": "Build an online store yourself or commission one?",
+      "h2": [],
+      "h3": []
+    },
+    "shopware-vs-wordpress-shop": {
+      "mode": "plain",
+      "h1": "Shopware or WooCommerce? A comparison for businesses",
+      "h2": [],
+      "h3": []
+    },
+    "was-kostet-ein-imagefilm": {
+      "mode": "plain",
+      "h1": "How much does a corporate video cost? Budget and cost factors",
       "h2": [],
       "h3": []
     }
