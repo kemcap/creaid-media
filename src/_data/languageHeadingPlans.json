@@ -673,6 +673,12 @@
       "h1": "Yerel hizmet işletmeleri için web tasarım: hizmet ve bölge planlaması",
       "h2": [],
       "h3": []
+    },
+    "freelancer-oder-full-service-agentur": {
+      "mode": "plain",
+      "h1": "Freelancer mı tam hizmet ajansı mı? Karar rehberi",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1347,6 +1353,12 @@
     "webdesign-fuer-lokale-dienstleister": {
       "mode": "plain",
       "h1": "Web design for local service providers: plan services and areas",
+      "h2": [],
+      "h3": []
+    },
+    "freelancer-oder-full-service-agentur": {
+      "mode": "plain",
+      "h1": "Freelancer or full-service agency? A decision guide",
       "h2": [],
       "h3": []
     }
