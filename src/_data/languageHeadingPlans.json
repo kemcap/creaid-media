@@ -397,6 +397,38 @@
         "Web sitesi projenizi konuşalım",
         null
       ]
+    },
+    "webdesign-aerzte": {
+      "mode": "creative",
+      "h1": "Doktorlar ve muayenehaneler için web tasarım",
+      "h2": [
+        "Muayenehane tanıtımı ve tedavi hizmetleri",
+        "Konum, ulaşım ve hasta bilgileri",
+        "Randevu sistemi ve iletişim yolları",
+        "Muayenehane web sitesi hizmetleri",
+        "Web sitesi geliştirme süreci",
+        null,
+        null,
+        "Doktorlar için web tasarım hakkında sık sorulan sorular",
+        "Muayenehane web sitenizi konuşalım",
+        null
+      ]
+    },
+    "webdesign-immobilienmakler": {
+      "mode": "creative",
+      "h1": "Emlak danışmanları için web tasarım",
+      "h2": [
+        "Gayrimenkul ilanları ve listeleri",
+        "Emlak ekibi, bölge ve güven",
+        "Tanıtım dosyaları ve ilan talepleri",
+        "Emlak web sitesi hizmetleri",
+        "Emlak web sitesi geliştirme süreci",
+        null,
+        null,
+        "Emlak web siteleri hakkında sık sorulan sorular",
+        "Emlak web sitenizi konuşalım",
+        null
+      ]
     }
   },
   "en": {
@@ -795,6 +827,38 @@
         null,
         "Frequently asked questions about web design for tradespeople",
         "Discuss your trade website",
+        null
+      ]
+    },
+    "webdesign-aerzte": {
+      "mode": "creative",
+      "h1": "Web design for doctors and medical practices",
+      "h2": [
+        "Practice presentation and treatment services",
+        "Location, directions and patient information",
+        "Appointment booking and contact journeys",
+        "Services for medical practice websites",
+        "The practice website development process",
+        null,
+        null,
+        "Frequently asked questions about web design for doctors",
+        "Discuss your practice website",
+        null
+      ]
+    },
+    "webdesign-immobilienmakler": {
+      "mode": "creative",
+      "h1": "Web design for estate agents",
+      "h2": [
+        "Property listings and overviews",
+        "Agency team, region and trust",
+        "Property brochures and enquiries",
+        "Services for estate agency websites",
+        "Your estate agency website process",
+        null,
+        null,
+        "Frequently asked questions about estate agency websites",
+        "Discuss your property website",
         null
       ]
     }

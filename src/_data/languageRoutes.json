@@ -296,13 +296,13 @@
   },
   "webdesign-aerzte": {
     "de": "/webdesign/webdesign-fuer-aerzte",
-    "tr": null,
-    "en": null
+    "tr": "/doktorlar-icin-web-tasarim/",
+    "en": "/web-design-for-doctors/"
   },
   "webdesign-immobilienmakler": {
     "de": "/webdesign-fuer-immobilienmakler-moderne-immobilien-websites",
-    "tr": null,
-    "en": null
+    "tr": "/emlak-danismanlari-icin-web-tasarim/",
+    "en": "/web-design-for-estate-agents/"
   },
   "performance-optimization-3": {
     "de": "/performance-optimization-3",
