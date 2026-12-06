@@ -667,6 +667,12 @@
       "h1": "Yerel SEO: Bölgenizde daha fazla görünürlük için strateji",
       "h2": [],
       "h3": []
+    },
+    "webdesign-fuer-lokale-dienstleister": {
+      "mode": "plain",
+      "h1": "Yerel hizmet işletmeleri için web tasarım: hizmet ve bölge planlaması",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1335,6 +1341,12 @@
     "seo-fuer-lokale-sichtbarkeit": {
       "mode": "plain",
       "h1": "Local SEO: A strategy for greater local visibility",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-lokale-dienstleister": {
+      "mode": "plain",
+      "h1": "Web design for local service providers: plan services and areas",
       "h2": [],
       "h3": []
     }
