@@ -13,6 +13,9 @@ for(const s of [{host:'creaid-media.de'},{host:'creaid-media.de',value:false},{h
  const expected=s.value===true&&!s.expired&&!s.http&&/^(www\.)?creaid-media\.de$/.test(s.host);
  assert.equal(scripts.length,expected?1:0,JSON.stringify(s));
  assert.equal(window.dataLayer.some(x=>x.event==='creaid_lead_submitted'),expected);
+ const leadEvents=window.dataLayer.filter(entry=>entry[0]==='event'&&entry[1]==='generate_lead');
+ assert.equal(leadEvents.length,expected?1:0,JSON.stringify(s));
+ if(expected) assert.equal(JSON.stringify(leadEvents[0][2]),JSON.stringify({send_to:'G-Q508SZ02YF'}));
  assert.equal(window.dataLayer.some(x=>x.event==='creaid_analytics_granted'),expected);
  assert.equal(window.dataLayer[0][2].analytics_storage,'denied');
  if(expected){data=JSON.stringify({version:1,analytics:false,time:Date.now()});handlers.storage({key:'creaid-consent-v1'});assert.equal(reload,1);assert.equal(window['ga-disable-G-Q508SZ02YF'],true);}
