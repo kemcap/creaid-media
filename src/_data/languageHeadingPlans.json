@@ -643,6 +643,12 @@
       "h1": "Yeni işletmelerde kaçınılması gereken 7 marka tasarımı hatası",
       "h2": [],
       "h3": []
+    },
+    "website-audit-unternehmen": {
+      "mode": "plain",
+      "h1": "İşletmeler için web sitesi analizi: Sorunları bulun, öncelikleri belirleyin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1287,6 +1293,12 @@
     "7-branding-fehler-bei-neugruendung": {
       "mode": "plain",
       "h1": "Seven branding mistakes to avoid when starting a business",
+      "h2": [],
+      "h3": []
+    },
+    "website-audit-unternehmen": {
+      "mode": "plain",
+      "h1": "Website audit for businesses: Identify issues and set priorities",
       "h2": [],
       "h3": []
     }
