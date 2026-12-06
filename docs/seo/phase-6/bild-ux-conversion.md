@@ -14,3 +14,7 @@
 ## Abgleich vom 05.12.2026
 
 Der vorhandene Social-Card-Commit `5fd9707` wurde mit dem Journal-Stand und dem veröffentlichten Preistafel-Release zusammengeführt. Der Abgleich übernimmt die Beschreibungen für Open Graph und X sowie die freigegebene Liste für die Preisinitialisierung. Auf der SEO-Leistungsseite greifen dadurch dieselben Ladebedingungen für Preise wie im veröffentlichten Stand.
+
+## Stand vom 06.12.2026
+
+Der integrierte Stand enthält den vorbereiteten PHP-Adapter für die Hauptdomain aus PR #49. Die Einrichtung des verbundenen HubSpot-Portals ist ausstehend. Ein privater Schreibzugang und die Serverkonfiguration sind erforderlich, damit das Kontaktformular echte Datensätze anlegt. Die Website verwendet bis dahin ihre vorhandene Formularzustellung. Die Browserprüfung und die PHP-Prüfung nutzen simulierte Antworten.
