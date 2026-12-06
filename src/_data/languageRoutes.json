@@ -31,8 +31,8 @@
   },
   "datenschutz": {
     "de": "/datenschutz",
-    "tr": null,
-    "en": null
+    "tr": "/gizlilik/",
+    "en": "/privacy-policy/"
   },
   "deutschsprachige-agentur-in-der-tuerkei-finden": {
     "de": "/deutschsprachige-agentur-in-der-tuerkei-finden",
@@ -71,8 +71,8 @@
   },
   "impressum": {
     "de": "/impressum",
-    "tr": null,
-    "en": null
+    "tr": "/yasal-kunye/",
+    "en": "/legal-notice/"
   },
   "index": {
     "de": "/",

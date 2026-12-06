@@ -454,6 +454,27 @@
         "Kendi web tasarım projeniz",
         null
       ]
+    },
+    "impressum": {
+      "mode": "creative",
+      "h1": "CreAid-Media yasal künyesi",
+      "h2": [
+        "Hizmet sağlayıcı bilgileri",
+        "Kayıt ve zorunlu yasal bilgiler",
+        "Yayın öncesi hukuki inceleme durumu",
+        "CreAid-Media ile iletişim"
+      ]
+    },
+    "datenschutz": {
+      "mode": "creative",
+      "h1": "CreAid-Media gizlilik bildirimi",
+      "h2": [
+        "Veri işleme sorumlusu",
+        "Web sitesi ziyaretinde veri işleme",
+        "Veri koruma hakları ve saklama",
+        "Yayın öncesi veri koruma incelemesi",
+        "Veri koruma soruları için iletişim"
+      ]
     }
   },
   "en": {
@@ -910,6 +931,27 @@
         "Design decisions and implementation",
         "Your own web design project",
         null
+      ]
+    },
+    "impressum": {
+      "mode": "creative",
+      "h1": "CreAid-Media legal notice",
+      "h2": [
+        "Service provider information",
+        "Registration and mandatory legal information",
+        "Legal review status before publication",
+        "Contact CreAid-Media"
+      ]
+    },
+    "datenschutz": {
+      "mode": "creative",
+      "h1": "CreAid-Media privacy policy",
+      "h2": [
+        "Data controller",
+        "Data processing when visiting the website",
+        "Data protection rights and retention",
+        "Privacy review before production release",
+        "Contact for privacy questions"
       ]
     }
   }
