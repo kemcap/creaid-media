@@ -655,6 +655,12 @@
       "h1": "KOBİ'ler için web tasarım ajansı: Teklif ve süreci değerlendirin",
       "h2": [],
       "h3": []
+    },
+    "webdesign-fuer-kleine-unternehmen": {
+      "mode": "plain",
+      "h1": "Küçük işletmeler için web tasarım: Web sitenizi planlayın",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1311,6 +1317,12 @@
     "webdesign-agentur-fuer-kleine-unternehmen": {
       "mode": "plain",
       "h1": "Web design agency for SMEs: Assess quotations and processes",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-kleine-unternehmen": {
+      "mode": "plain",
+      "h1": "Web design for small businesses: Plan your website",
       "h2": [],
       "h3": []
     }

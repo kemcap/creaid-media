@@ -451,7 +451,7 @@
     "Eine Unternehmenswebsite muss Leistungen verständlich machen, Vertrauen aufbauen und die Kontaktaufnahme erleichtern. Wir klären zuerst, welche Fragen Ihre Kundschaft auf der Website beantwortet haben muss und welche Inhalte Ihr Team später selbst pflegen möchte.": "Kurumsal bir web sitesi hizmetleri anlaşılır kılmalı, güven oluşturmalı ve iletişimi kolaylaştırmalıdır. Önce müşterilerinizin sitede hangi sorulara yanıt bulması gerektiğini ve ekibinizin daha sonra hangi içerikleri kendisinin yönetmek istediğini belirliyoruz.",
     "Website und Relaunch": "Web sitesi ve yenileme",
     "Für eine neue Website legen wir Seitenstruktur, Inhalte und Kontaktwege fest. Bei einem Relaunch prüfen wir zuerst, welche Seiten bereits gefunden werden und welche Adressen beim Wechsel erhalten bleiben sollten.": "Yeni bir site için sayfa yapısını, içerikleri ve iletişim yollarını belirliyoruz. Yenileme projelerinde önce hangi sayfaların zaten bulunabildiğini ve geçiş sırasında hangi adreslerin korunması gerektiğini inceliyoruz.",
-    "Webdesign für kleine Unternehmen: Website planen": "Küçük işletmeler için web tasarım: site planlama",
+    "Webdesign für kleine Unternehmen: Website planen": "Küçük işletmeler için web tasarım: Web sitenizi planlayın",
     "Website verbessern: 7 Schritte für bestehende Seiten": "Web sitesini iyileştirme: mevcut siteler için 7 adım",
     "Branchen-Websites": "Sektöre özel web siteleri",
     "Handwerksbetriebe, Arztpraxen und Immobilienmakler benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe.": "Ustalar ve hizmet işletmeleri, muayenehaneler ve emlak danışmanları farklı içeriklere ve iletişim yollarına ihtiyaç duyar. Sitenizi hedef kitlenizin sorularına uygun biçimde yapılandırıyoruz.",
@@ -955,7 +955,10 @@
     "Webdesign-Angebot für Unternehmen kennenlernen": "İşletmeler için web tasarım hizmetlerini keşfedin",
     "Inhalte und Aufbau einer KMU-Website planen": "KOBİ web sitesinin içeriğini ve yapısını planlayın",
     "Webdesign und technische Umsetzung": "Web tasarım ve teknik uygulama",
-    "Technisches Performance-Audit für Ihre Website": "Web siteniz için teknik performans analizi"
+    "Technisches Performance-Audit für Ihre Website": "Web siteniz için teknik performans analizi",
+    "Webdesign für kleine Unternehmen planen: Welche Seiten, Referenzen und Kontaktwege braucht Ihre Website? Mit Prüfplan für den Start und den mobilen Auftritt.": "Küçük işletmeniz için web tasarım planlayın: Hangi sayfalara, referanslara ve iletişim yollarına ihtiyacınız var? Yayın ve mobil kullanım için kontrol planı.",
+    "Ein Handwerker betrachtet am Werkstatttisch die Website seines Betriebs.": "Bir usta atölye masasında işletmesinin web sitesini inceliyor.",
+    "Website für kleine Unternehmen planen Grundlagen & Zielgruppen Webdesign für kleine Unternehmen: Website planen Planen Sie Ihre Unternehmenswebsite mit klarer Startseite, verständlichen Leistungen, mobiler Nutzerführung und einem einfachen Kontaktweg.": "küçük işletmeler web tasarım hizmet sayfaları yerel görünürlük referans mobil kullanım"
   },
   "en": {
     "Schnellkontakt": "Quick contact",
@@ -1409,7 +1412,7 @@
     "Eine Unternehmenswebsite muss Leistungen verständlich machen, Vertrauen aufbauen und die Kontaktaufnahme erleichtern. Wir klären zuerst, welche Fragen Ihre Kundschaft auf der Website beantwortet haben muss und welche Inhalte Ihr Team später selbst pflegen möchte.": "A business website needs to explain services clearly, build trust and make contact easy. We first establish what questions customers need answered and which content your team wants to manage itself.",
     "Website und Relaunch": "Website and relaunch",
     "Für eine neue Website legen wir Seitenstruktur, Inhalte und Kontaktwege fest. Bei einem Relaunch prüfen wir zuerst, welche Seiten bereits gefunden werden und welche Adressen beim Wechsel erhalten bleiben sollten.": "For a new website, we define page structure, content and contact journeys. For a relaunch, we first review which pages are already discoverable and which addresses should be retained.",
-    "Webdesign für kleine Unternehmen: Website planen": "Web design for small businesses: plan your website",
+    "Webdesign für kleine Unternehmen: Website planen": "Web design for small businesses: Plan your website",
     "Website verbessern: 7 Schritte für bestehende Seiten": "Improve your website: 7 steps for existing sites",
     "Branchen-Websites": "Industry-specific websites",
     "Handwerksbetriebe, Arztpraxen und Immobilienmakler benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe.": "Trade businesses, medical practices and estate agents need distinct content and contact journeys. We structure your presence around your audience's questions.",
@@ -1913,6 +1916,9 @@
     "Webdesign-Angebot für Unternehmen kennenlernen": "Explore web design services for businesses",
     "Inhalte und Aufbau einer KMU-Website planen": "Plan content and structure for an SME website",
     "Webdesign und technische Umsetzung": "Web design and technical implementation",
-    "Technisches Performance-Audit für Ihre Website": "Technical performance audit for your website"
+    "Technisches Performance-Audit für Ihre Website": "Technical performance audit for your website",
+    "Webdesign für kleine Unternehmen planen: Welche Seiten, Referenzen und Kontaktwege braucht Ihre Website? Mit Prüfplan für den Start und den mobilen Auftritt.": "Plan web design for small businesses: which pages, references and contact routes does your website need? Includes a launch and mobile usability checklist.",
+    "Ein Handwerker betrachtet am Werkstatttisch die Website seines Betriebs.": "A tradesperson views their business website at a workshop bench.",
+    "Website für kleine Unternehmen planen Grundlagen & Zielgruppen Webdesign für kleine Unternehmen: Website planen Planen Sie Ihre Unternehmenswebsite mit klarer Startseite, verständlichen Leistungen, mobiler Nutzerführung und einem einfachen Kontaktweg.": "small business web design service pages local visibility references mobile usability"
   }
 }
