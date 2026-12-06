@@ -337,6 +337,38 @@
         "SEO danışmanlığı talep edin",
         null
       ]
+    },
+    "webdesign": {
+      "mode": "creative",
+      "h1": "Profesyonel web sitesi tasarımı ve geliştirme",
+      "h2": [
+        null,
+        "İşletmeler için özel web tasarım",
+        "Tüm cihazlara uyumlu web siteleri",
+        "İletişim yolları ve açılış sayfaları",
+        "Kurumsal web sitesi hizmetleri",
+        null,
+        null,
+        null,
+        "Web tasarım projenizi konuşalım"
+      ]
+    },
+    "google-ads-social-media": {
+      "mode": "creative",
+      "h1": "İşletmeler için Google Ads ve sosyal medya kampanyaları",
+      "h2": [
+        "Hedef kitleler ve arama niyeti",
+        "Reklam ve kampanya tasarımı",
+        "Dönüşüm ölçümü ve değerlendirme",
+        "Google Ads ve sosyal medya hizmetleri",
+        "Kampanya planlama süreci",
+        null,
+        null,
+        null,
+        "Reklam kampanyaları hakkında sık sorulan sorular",
+        "Kampanya danışmanlığı talep edin",
+        null
+      ]
     }
   },
   "en": {
@@ -675,6 +707,38 @@
         null,
         "Frequently asked questions about SEO",
         "Enquire about SEO consulting",
+        null
+      ]
+    },
+    "webdesign": {
+      "mode": "creative",
+      "h1": "Professional website design and development",
+      "h2": [
+        null,
+        "Bespoke web design for businesses",
+        "Responsive websites for all devices",
+        "Contact journeys and landing pages",
+        "Services for your business website",
+        null,
+        null,
+        null,
+        "Discuss your web design project"
+      ]
+    },
+    "google-ads-social-media": {
+      "mode": "creative",
+      "h1": "Google Ads and social media campaigns for businesses",
+      "h2": [
+        "Audiences and search intent",
+        "Advertising and campaign design",
+        "Conversion measurement and evaluation",
+        "Google Ads and social media services",
+        "Campaign planning process",
+        null,
+        null,
+        null,
+        "Frequently asked questions about advertising campaigns",
+        "Enquire about campaign consulting",
         null
       ]
     }
