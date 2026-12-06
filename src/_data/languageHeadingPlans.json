@@ -685,6 +685,12 @@
       "h1": "Girişimler için marka adı: isim geliştirme ve değerlendirme",
       "h2": [],
       "h3": []
+    },
+    "print-design-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "İşletmeler için baskı tasarımı: doğru reklam materyallerini seçin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1371,6 +1377,12 @@
     "corporate-naming-fuer-startups": {
       "mode": "plain",
       "h1": "Corporate naming for startups: develop and assess names",
+      "h2": [],
+      "h3": []
+    },
+    "print-design-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Print design for businesses: choose suitable marketing materials",
       "h2": [],
       "h3": []
     }
