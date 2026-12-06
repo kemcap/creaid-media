@@ -11,8 +11,8 @@
   },
   "blog": {
     "de": "/creaid-blog",
-    "tr": null,
-    "en": null
+    "tr": "/blog/",
+    "en": "/journal/"
   },
   "branding": {
     "de": "/grafikdesign-2",

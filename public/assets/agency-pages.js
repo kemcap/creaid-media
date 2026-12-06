@@ -139,7 +139,7 @@ rn false;}
     }
     function mailto(data){
       const subject=contactText("Projektanfrage CreAid-Media: ")+String(data.get('service')||contactText("Allgemein")).slice(0,80);
-      const body=contactText("Name: ")+data.get('name')+'\nE-Mail: '+data.get('email')+'\nUnternehmen: '+(data.get('company')||'–')+'\nTelefon: '+(data.get('phone')||'–')+'\nLeistung: '+data.get('service')+'\n\nProjektbeschreibung:\n'+data.get('message');
+      const body=contactText("Name: ")+data.get('name')+'\n'+contactText("E-Mail: ")+data.get('email')+'\n'+contactText("Unternehmen: ")+(data.get('company')||'–')+'\n'+contactText("Telefon: ")+(data.get('phone')||'–')+'\n'+contactText("Leistung: ")+data.get('service')+'\n\n'+contactText('Projektbeschreibung:')+'\n'+data.get('message');
       return 'mailto:info@creaid-media.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     }
     fallback.addEventListener('click',()=>{fallback.href=mailto(new FormData(form));});

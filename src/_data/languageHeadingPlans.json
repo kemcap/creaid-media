@@ -495,6 +495,16 @@
         "Harici kaynaklar ve üçüncü taraflar",
         "Çerez ve veri koruma soruları için iletişim"
       ]
+    },
+    "blog": {
+      "mode": "creative",
+      "h1": "Web tasarım, pazarlama, marka ve dijitalleşme rehberleri",
+      "h2": [
+        "Blogda öne çıkan güncel rehber",
+        "Uzmanlık yazıları ve konular",
+        null,
+        "Bir sonraki dijital projeniz için danışmanlık"
+      ]
     }
   },
   "en": {
@@ -992,6 +1002,16 @@
         "Local settings and preferences",
         "External resources and third parties",
         "Contact for cookie and privacy questions"
+      ]
+    },
+    "blog": {
+      "mode": "creative",
+      "h1": "Guides to web design, marketing, branding and digitalisation",
+      "h2": [
+        "Current featured guide",
+        "Specialist articles and topics",
+        null,
+        "Consultation for your next digital project"
       ]
     }
   }

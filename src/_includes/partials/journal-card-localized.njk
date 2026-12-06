@@ -1,0 +1,8 @@
+<article class="j-card j-reveal" data-cat="{{ post.category | escape }}" data-keywords="{{ post.keywords | localeText(localeCode) | escape }}">
+  <a href="{{ post.url | localeHref(localeCode) | escape }}">
+    <div class="j-card-image"><img src="{{ post.image | escape }}" alt="" width="{{ post.width }}" height="{{ post.height }}" loading="lazy" decoding="async"></div>
+    <div class="j-card-top">{{ post.categoryText | localeText(localeCode) | escape }}<span> / </span>{{ post.badgeText | localeText(localeCode) | escape }}</div>
+    <h3>{{ post.title | localeLinkText(post.url, localeCode) | escape }}</h3><p>{{ post.excerpt | localeText(localeCode) | escape }}</p>
+    <div class="j-card-bottom"><span>{% if post.date %}<time datetime="{{ post.date }}">{{ post.dateLabel }}</time> · {% endif %}{{ "ca." | localeText(localeCode) }} {{ post.minutes }} {{ "Min." | localeText(localeCode) }}</span><span class="j-card-read" aria-hidden="true">{{ "LESEN ↗" | localeText(localeCode) }}</span></div>
+  </a>
+</article>
