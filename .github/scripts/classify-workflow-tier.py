@@ -50,8 +50,8 @@ def _flags_for(paths):
         if "pricing" in low:
             flags.add("pricing")
         if (
-            low.startswith("backend/pricing-manager/")
-            or (low.startswith(".github/scripts/") and ("pricing" in low or "configurator" in low))
+            low.startswith(("backend/pricing-manager/", "backend/customer-offers/"))
+            or (low.startswith(".github/scripts/") and ("pricing" in low or "configurator" in low or "customer-offers" in low))
         ):
             flags.add("pricing_backend")
         if suffix in IMAGE_SUFFIXES or "portfolio" in low:
@@ -590,6 +590,8 @@ class ClassifierTests(unittest.TestCase):
         self.assertNotIn("pricing_backend", workflow_flags)
         self.assertIn("contact", _flags_for(["backend/contact/core.php"]))
         self.assertIn("pricing_backend", _flags_for(["backend/pricing-manager/app.php"]))
+        self.assertIn("pricing_backend", _flags_for(["backend/customer-offers/public.php"]))
+        self.assertIn("pricing_backend", _flags_for([".github/scripts/install-customer-offers.py"]))
 
 
 if __name__ == "__main__":
