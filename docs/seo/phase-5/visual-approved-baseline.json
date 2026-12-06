@@ -126,16 +126,16 @@
     "chromium-390x844-barrierefreie-website-fuer-unternehmen": "748e4fab63102327e15315494ee32376407e817380156b48990f5b439c8f7970",
     "chromium-390x844-beste-ecommerce-loesungen-mittelstand": "4d4fcf373b9c183314772d3e7b2bb4d99e0f7b3f548b235f1d0f7c8c623926c0",
     "chromium-390x844-corporate-naming-fuer-startups": "6eb4ae0e48c6e9fbecf8660475c8763f6b01c3c8245349f08718cc228b1c7218",
-    "chromium-390x844-fehler-beim-online-shop-start-vermeiden": "3fc0db2005732cdaefbf289f83e509cb295123082662cae08070796c82e7956d",
+    "chromium-390x844-fehler-beim-online-shop-start-vermeiden": "23cf04608a847878eb21a75870d2980accac0351f6763c3b0e5e6444451c9268",
     "chromium-390x844-freelancer-oder-full-service-agentur": "c70d3277c86079604b8124b7cd5fafa1608af4682b4660aeeeff29ab5b759880",
     "chromium-390x844-full-service-werbeagentur-b2b": "bd67a38904b82aa85806dd0a3357548cdcd56c8ae23b498a9e9916f1529fdc42",
     "chromium-390x844-google-maps-eintrag-optimieren": "d7a39a0b507a8f8498c22a628eb8d64838d2fd3f929307d35ebb71ab9f847582",
     "chromium-390x844-guide-ui-ux-fuer-firmenwebsites": "2cace4c65f60b5fb243f70bded3ce74cd4ac2571992a6375a6a6aaf07466380a",
     "chromium-390x844-hosting-anbieter-fuer-firmenwebsites-waehlen": "6c635c8884d3b98c76ee8f09b8fc13b44f6da90525443374099e88c1fffb97b1",
     "chromium-390x844-leitfaden-website-relaunch-unternehmen": "40a933fd534d0286699b17a2751240bb15e5d6729700eeb1191fdbbf8e043fa0",
-    "chromium-390x844-print-design-fuer-unternehmen": "27695517e02d7608b075a23cab34c45f7501dea72f9ab68ea9ea92222ff04ca7",
+    "chromium-390x844-print-design-fuer-unternehmen": "a496359ef37e582951b58c2340d919f848b3d1ff2e9f1fae982c8fbf49fe8fe1",
     "chromium-390x844-produktfotografie-fuer-onlineshop": "32912bf3f36e549ea3caab26432236baa985a0e9fd398e14e104460e3ba70b35",
-    "chromium-390x844-social-media-content-plan-mit-wirkung": "e9236b91eed7656a3c9316da009646e95479f5c3ca13c4a57d672feb0fe4b716",
+    "chromium-390x844-social-media-content-plan-mit-wirkung": "c99ee51647a1c91f88245efcb5ab0095899e23e56f14d2ffb3ce3fff7f9405eb",
     "chromium-390x844-webdesign-fuer-immobilienmakler-berlin": "5a3f0d8a75efc11b270d848de34318b7e6f8b08bb3707d01741b57c673caaa5f",
     "chromium-390x844-webdesign-fuer-lokale-dienstleister": "03fa12350ece441d9c8a4a977554a6984a375ff269d52504c36ea174f80118ae",
     "chromium-390x844-webdesign-fuer-unternehmen": "00ee6961ebd051416ae13fc4c38762d8837ced2968b22dd8203312095b89f536",
@@ -391,6 +391,18 @@
         "chromium-768x1024-freelancer-oder-full-service-agentur",
         "chromium-768x1024-webdesign-fuer-immobilienmakler-berlin",
         "chromium-768x1024-webdesign-fuer-unternehmen"
+      ]
+    },
+    {
+      "sourceCommit": "bd01c661fe93205fab323bf9a8e79748fdbdbfff",
+      "workflowRunId": 47635095221,
+      "artifactId": 15981468875,
+      "reviewedAt": "2026-12-06",
+      "scope": "Full RGB comparison against the previous approved captures. All changed pixels are confined to the three intentionally revised article introductions at 390 px.",
+      "screenshots": [
+        "chromium-390x844-fehler-beim-online-shop-start-vermeiden",
+        "chromium-390x844-print-design-fuer-unternehmen",
+        "chromium-390x844-social-media-content-plan-mit-wirkung"
       ]
     }
   ]

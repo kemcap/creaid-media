@@ -1661,7 +1661,7 @@
   "fehler-beim-online-shop-start-vermeiden": {
     "title": "9 Fehler beim Onlineshop-Start und wie Sie sie vermeiden",
     "heading": "9 Fehler beim Onlineshop-Start vermeiden: Prüfliste vor dem Launch",
-    "description": "Neun typische Fehler vor dem Shopstart. Prüfen Sie Produktdaten, Checkout, Versand und Support mit einer vollständigen Probebestellung.",
+    "description": "Neun typische Fehler vor dem Onlineshop-Start. Prüfen Sie Produktdaten, Checkout, Versand und Kundensupport mit einer vollständigen Probebestellung.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/fehler-beim-online-shop-start-vermeiden",
@@ -1672,7 +1672,7 @@
     "isPost": true,
     "shareImage": "https://creaid-media.de/assets/blog/wp-original/fehler-beim-online-shop-start-vermeiden.webp",
     "ogType": "article",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"9 Fehler beim Onlineshop-Start vermeiden: Prüfliste vor dem Launch\",\"description\":\"Neun typische Fehler vor dem Shopstart. Prüfen Sie Produktdaten, Checkout, Versand und Support mit einer vollständigen Probebestellung.\",\"url\":\"https://creaid-media.de/fehler-beim-online-shop-start-vermeiden\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/fehler-beim-online-shop-start-vermeiden\"},\"image\":\"https://creaid-media.de/assets/blog/wp-original/fehler-beim-online-shop-start-vermeiden.webp\",\"inLanguage\":\"de\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de\"}}",
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"9 Fehler beim Onlineshop-Start vermeiden: Prüfliste vor dem Launch\",\"description\":\"Neun typische Fehler vor dem Onlineshop-Start. Prüfen Sie Produktdaten, Checkout, Versand und Kundensupport mit einer vollständigen Probebestellung.\",\"url\":\"https://creaid-media.de/fehler-beim-online-shop-start-vermeiden\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/fehler-beim-online-shop-start-vermeiden\"},\"image\":\"https://creaid-media.de/assets/blog/wp-original/fehler-beim-online-shop-start-vermeiden.webp\",\"inLanguage\":\"de\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de\"}}",
     "shareImageWidth": 1536,
     "shareImageAlt": "Person vor einem Onlineshop am Laptop, neben Versandkartons und einem Warnsymbol.",
     "shareImageHeight": 1024
@@ -1737,7 +1737,7 @@
   "print-design-fuer-unternehmen": {
     "title": "Printdesign für Unternehmen: passende Werbemittel wählen",
     "heading": "Printdesign für Unternehmen: Werbemittel sinnvoll auswählen",
-    "description": "Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Mit Kriterien für Format, Druckfreigabe und Übergang von Print zur Website.",
+    "description": "Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Prüfen Sie Format, Druckfreigabe und den Weg vom gedruckten Werbemittel auf Ihre Website.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/print-design-fuer-unternehmen",
@@ -1748,7 +1748,7 @@
     "isPost": true,
     "shareImage": "https://creaid-media.de/assets/blog/wp-original/print-design-fuer-unternehmen.webp",
     "ogType": "article",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Printdesign für Unternehmen: Werbemittel sinnvoll auswählen\",\"description\":\"Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Mit Kriterien für Format, Druckfreigabe und Übergang von Print zur Website.\",\"url\":\"https://creaid-media.de/print-design-fuer-unternehmen\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/print-design-fuer-unternehmen\"},\"image\":\"https://creaid-media.de/assets/blog/wp-original/print-design-fuer-unternehmen.webp\",\"inLanguage\":\"de\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de\"}}",
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Printdesign für Unternehmen: Werbemittel sinnvoll auswählen\",\"description\":\"Wählen Sie Drucksachen nach Einsatzort, Leseabstand und Ziel. Prüfen Sie Format, Druckfreigabe und den Weg vom gedruckten Werbemittel auf Ihre Website.\",\"url\":\"https://creaid-media.de/print-design-fuer-unternehmen\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/print-design-fuer-unternehmen\"},\"image\":\"https://creaid-media.de/assets/blog/wp-original/print-design-fuer-unternehmen.webp\",\"inLanguage\":\"de\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de\"}}",
     "shareImageWidth": 1536,
     "shareImageAlt": "Zwei Personen vergleichen Druckmuster, Farbfächer und Broschüren.",
     "shareImageHeight": 1024
@@ -1832,7 +1832,7 @@
   "social-media-content-plan-mit-wirkung": {
     "title": "Social-Media-Content-Plan für Unternehmen erstellen",
     "heading": "Social-Media-Content-Plan: Inhalte, Termine und Zuständigkeiten",
-    "description": "Planen Sie Themen, Termine, Freigaben und Auswertung passend zu Ihrem Team. Mit einer konkreten Stichprobe für die Redaktionswoche.",
+    "description": "Planen Sie Social-Media-Themen, Termine, Freigaben und Auswertung passend zu Ihrem Team. Ein Beispiel zeigt den Ablauf einer konkreten Redaktionswoche.",
     "robots": "noindex,nofollow,noarchive",
     "themeColor": "#121315",
     "canonical": "https://creaid-media.de/social-media-content-plan-mit-wirkung",
@@ -1843,7 +1843,7 @@
     "isPost": true,
     "shareImage": "https://creaid-media.de/assets/blog/wp-original/social-media-content-plan-mit-wirkung.webp",
     "ogType": "article",
-    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Social-Media-Content-Plan: Inhalte, Termine und Zuständigkeiten\",\"description\":\"Planen Sie Themen, Termine, Freigaben und Auswertung passend zu Ihrem Team. Mit einer konkreten Stichprobe für die Redaktionswoche.\",\"url\":\"https://creaid-media.de/social-media-content-plan-mit-wirkung\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/social-media-content-plan-mit-wirkung\"},\"image\":\"https://creaid-media.de/assets/blog/wp-original/social-media-content-plan-mit-wirkung.webp\",\"inLanguage\":\"de\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de\"}}",
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"BlogPosting\",\"headline\":\"Social-Media-Content-Plan: Inhalte, Termine und Zuständigkeiten\",\"description\":\"Planen Sie Social-Media-Themen, Termine, Freigaben und Auswertung passend zu Ihrem Team. Ein Beispiel zeigt den Ablauf einer konkreten Redaktionswoche.\",\"url\":\"https://creaid-media.de/social-media-content-plan-mit-wirkung\",\"mainEntityOfPage\":{\"@type\":\"WebPage\",\"@id\":\"https://creaid-media.de/social-media-content-plan-mit-wirkung\"},\"image\":\"https://creaid-media.de/assets/blog/wp-original/social-media-content-plan-mit-wirkung.webp\",\"inLanguage\":\"de\",\"author\":{\"@type\":\"Organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de\"}}",
     "shareImageWidth": 1536,
     "shareImageAlt": "Ein Redaktionsteam ordnet Themenkarten auf einem Tablet neben weiteren Geräten.",
     "shareImageHeight": 1024

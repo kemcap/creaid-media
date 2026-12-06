@@ -73,6 +73,8 @@ jobs:
                   assert len(y['hero'])==1 and y['hero'][0]['alt'].strip(), y['key']
                   assert not y['missingOrExternalImages'], y['key']
                   assert y['minimumImageDeficit']==0 and len(y['candidateEIds'])>=3, y['key']
+                  assert 140<=len(y['description'])<=155, (y['key'], 'meta description length')
+                  assert not y['commercialParent'] or y['hasCommercialParentLink'], (y['key'], 'missing commercial parent link')
               if y['key'] in new_sources and baseline_index[y['key']].get('status')=='published':
                   assert 'BlogPosting' in y['schemaTypes'] and not y['draftLabelRendered'], y['key']
               else:
