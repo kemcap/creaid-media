@@ -5,27 +5,155 @@ localeCode: tr
 permalink: /tr/index.html
 eleventyExcludeFromCollections: true
 localizedMeta:
-  title: "CreAid-Media | Web Tasarım ve Dijital Pazarlama"
-  description: "CreAid-Media Türkçe teknik önizlemesi."
+  title: "Reklam Ajansı | Web Tasarım, SEO ve Marka Tasarımı | CreAid-Media"
+  description: "İşletmeler için web tasarım, SEO, marka tasarımı ve yapay zekâ otomasyonu. CreAid-Media tasarımı, teknolojiyi ve kişisel proje danışmanlığını birleştirir."
   robots: "noindex,nofollow,noarchive"
   themeColor: "#121315"
   canonical: "https://creaid-media.de/tr/"
-  ogType: website
+  ogType: "website"
   shareImage: "https://creaid-media.de/assets/creaid-media-logo.webp"
-  extraHead: '<link rel="stylesheet" href="/assets/home-motion-v5.css"><link rel="stylesheet" href="/assets/agency-pages.css">'
+  extraHead: "<link href=\"/assets/home-motion-v5.css\" rel=\"stylesheet\"/>\n<script defer=\"\" src=\"/assets/home-motion-v5.js\"></script>\n<link href=\"/assets/agency-pages.css\" rel=\"stylesheet\"/>"
   bodyAttrs: ""
 ---
-<a class="skip-link" href="#top">İçeriğe geç</a>
+
+<a class="skip-link" href="#kompetenzen">İçeriğe geç</a>
+<div aria-hidden="true" class="topline"><div class="shell topline-inner"><span><span class="signal-dot"></span> CREAID · MARKANIZ İÇİN İLK YARDIM</span><span>BRAND FIRST AID / INTERACTIVE EXPERIENCE V5</span></div></div>
 {% include "partials/header-home.njk" %}
 <main id="top">
-  <section class="motion-track track-hero" style="--track:118vh">
-    <div class="motion-stage hero-stage">
-      <div class="shell hero-content">
-        <div class="overline"><span class="pink-plus" aria-hidden="true">+</span> CREAID-MEDIA / TEKNİK ÖNİZLEME</div>
-        <h1 class="hero-heading"><span class="hero-line-1">MARKANIZ</span><span class="hero-serif">için</span><span class="hero-last">İLK YARDIM<span class="pink-dot" aria-hidden="true"></span></span></h1>
-        <div class="hero-bottom"><div class="hero-intro"><p>Web tasarım, marka tasarımı, dijital pazarlama ve yapay zekâ otomasyonu.</p><p>Bu sayfa dil altyapısının teknik önizlemesidir. Tam içerik henüz hazırlanmadı.</p></div></div>
-        <div class="hero-actions"><a class="button-primary" href="{{ '/webdesign' | localeHref(localeCode) }}">Web Tasarım <span aria-hidden="true">↗</span></a></div>
+<!-- Kompaktere Scrollstrecken: die STAGE bleibt im sichtbaren Viewport, der Hero berücksichtigt den globalen Header. -->
+<section aria-labelledby="hero-title" class="motion-track track-hero" id="hero" style="--track:118vh">
+<div class="motion-stage hero-stage" data-scene="hero">
+<div aria-hidden="true" class="axes"><span></span><span></span><b></b></div>
+<div class="shell hero-content">
+<div class="overline"><span aria-hidden="true" class="pink-plus">+</span> CREAID-MEDIA <span class="overline-separator">/</span> FIRST AID FOR YOUR BRAND</div>
+<h1 class="hero-heading" id="hero-title"><span class="hero-line-1">MARKANIZ</span><span class="hero-serif">için</span><span class="hero-last">İLK YARDIM<span class="pink-dot" aria-hidden="true"></span></span></h1>
+<div class="hero-bottom">
+<div class="hero-intro"><i aria-hidden="true"></i><p>İşletmelere özel web tasarım, marka tasarımı, dijital pazarlama ve yapay zekâ otomasyonu.<br/>Hizmetlerinizi görünür kılan, müşterilerinizin size kolayca ulaşmasını sağlayan dijital çözümler tasarlıyoruz.</p></div>
+<div aria-hidden="true" class="hero-stamp"><span class="plusmark">+</span><span>CREATIVE ASSISTANCE<br/>ART DIRECTION / 2026</span></div>
+</div>
+<div class="hero-actions"><a class="button-primary" href="{{ "/kontakt#anfrage" | localeHref(localeCode) | escape }}">Projenizi konuşalım (DE) <span aria-hidden="true">↗</span></a><a class="button-primary hero-calculator-button" href="{{ "/angebot/" | localeHref(localeCode) | escape }}" title="Fiyat hesaplayıcıyı aç – birkaç adımda projenizin maliyetini hesaplayın" aria-label="Fiyat hesaplayıcıyı aç ve bağlayıcı olmayan bir tahmin al">Fiyat hesapla (DE) <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="hero-floor cm-hero-ticker" role="group" aria-label="Hizmetlerimiz">
+<span class="cm-sr-only">Web tasarım ve geliştirme, dijital pazarlama, marka ve grafik tasarım, yapay zekâ ve otomasyon.</span>
+<div class="cm-hero-ticker__viewport" aria-hidden="true">
+<div class="cm-hero-ticker__track">
+  <div class="cm-hero-ticker__group" aria-hidden="true">
+    <span class="cm-hero-ticker__item">Web Tasarım &amp; Geliştirme</span>
+    <span class="cm-hero-ticker__item">Dijital Pazarlama</span>
+    <span class="cm-hero-ticker__item">Marka &amp; Grafik Tasarım</span>
+    <span class="cm-hero-ticker__item">Yapay Zekâ &amp; Otomasyon</span>
+  </div>
+  <div class="cm-hero-ticker__group" aria-hidden="true">
+    <span class="cm-hero-ticker__item">Web Tasarım &amp; Geliştirme</span>
+    <span class="cm-hero-ticker__item">Dijital Pazarlama</span>
+    <span class="cm-hero-ticker__item">Marka &amp; Grafik Tasarım</span>
+    <span class="cm-hero-ticker__item">Yapay Zekâ &amp; Otomasyon</span>
+  </div>
+</div>
+</div>
+</div>
+<a aria-label="Uzmanlık alanlarımıza geç" class="next-arrow" href="#kompetenzen"><span>KAYDIRIN</span><span class="arrow-circle">↓</span></a>
+</div>
+</section>
+<section aria-labelledby="cap-title" class="motion-track track-capabilities" id="kompetenzen" style="--track:155vh">
+<div class="motion-stage capabilities-stage" data-scene="capabilities">
+<div class="shell capability-layout">
+<div class="cap-intro">
+<div class="eyebrow-dark">01 / NASIL YARDIMCI OLURUZ</div>
+<h2 id="cap-title">Dört uzmanlık alanı.<br/><em>Tek hedef.</em></h2>
+<p>Fikirden dijital dünyadaki varlığınıza kadar markanızı nasıl görünür ve etkili kıldığımızı keşfedin.</p>
+<div aria-hidden="true" class="cap-active"><span class="cap-active-index">01</span><span class="cap-active-label">WEB TASARIM</span><span class="cap-active-rule"></span></div>
+</div>
+<div class="cap-grid" role="group" aria-label="Dört uzmanlık alanı">
+<a aria-label="Web Tasarım &amp; Geliştirme" class="service-tile tile-web" data-label="WEB TASARIM" href="{{ "/webdesign" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>01 / DIGITAL EXPERIENCE</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-laptop"><div class="laptop-screen"><i></i><b></b><small></small></div><div class="laptop-base"></div><div class="tiny-phone"></div></div>
+<div class="tile-end"><h3>Web Tasarım &amp;<br/>Geliştirme</h3><span>KEŞFEDİN ↗</span></div>
+</a>
+<a aria-label="Dijital Pazarlama (DE)" class="service-tile tile-marketing" data-label="PAZARLAMA" href="{{ "/digitales-marketing" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>02 / VISIBILITY &amp; GROWTH</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-bars"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tile-end"><h3>Dijital<br/>Pazarlama</h3><span>KEŞFEDİN ↗</span></div>
+</a>
+<a aria-label="Yapay Zekâ &amp; Otomasyon (DE)" class="service-tile tile-ai" data-label="YAPAY ZEKÂ" href="{{ "/ki-automatisierung" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>03 / SMART WORKFLOWS</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-flow"><i></i><i></i><i></i><svg viewbox="0 0 180 72"><path d="M30 36H150M90 8V64"></path></svg></div>
+<div class="tile-end"><h3>Yapay Zekâ &amp;<br/>Otomasyon</h3><span>KEŞFEDİN ↗</span></div>
+</a>
+<a aria-label="Marka &amp; Grafik Tasarım (DE)" class="service-tile tile-brand" data-label="MARKA TASARIMI" href="{{ "/grafikdesign-2" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>04 / VISUAL IDENTITY</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-identity"><span>C</span><b></b><i></i></div>
+<div class="tile-end"><h3>Marka &amp;<br/>Grafik Tasarım</h3><span>KEŞFEDİN ↗</span></div>
+</a>
+</div>
+</div>
+<div class="stage-footer dark-footer"><span>DÖRT UZMANLIK / DÖRT HİZMET ALANI</span><span data-percent="capabilities">00 %</span></div>
+<a aria-label="Çalışma yaklaşımımıza geç" class="chapter-next" href="#ansatz">İLERİ <span>↓</span></a>
+</div>
+</section>
+<section aria-labelledby="method-title" class="motion-track track-method" id="ansatz" style="--track:185vh">
+<div class="motion-stage method-stage" data-scene="method">
+<div class="shell method-layout">
+<div class="method-overline"><span class="pink-plus">+</span> 02 / YAKLAŞIMIMIZ</div>
+<div class="method-upper">
+<div class="method-heading"><h2 id="method-title">Dikkatle inceleriz.<br/><em>Daha ilerisini düşünürüz.</em></h2><p>İlk yardım ilkemiz: önce anlamak, sonra tasarlamak, ardından hayata geçirmek.</p></div>
+<div class="method-visual" role="group" aria-label="Yaklaşımımızın görsel anlatımı">
+<img class="method-visual-image" src="/assets/approach/creaid-media-ansatz-diagnose.webp" alt="Büyüteç, göz, kulak ve filizle keşfedilmemiş potansiyeli simgeleyen reklam doktoru." width="1000" height="1000" loading="lazy" decoding="async" data-method-image="0" aria-hidden="false">
+<img class="method-visual-image" src="/assets/approach/creaid-media-ansatz-konzept.webp" alt="Fikirleri pusula ve pembe odak noktasıyla bir araya getiren reklam doktoru." width="1000" height="1000" loading="lazy" decoding="async" data-method-image="1" aria-hidden="true">
+<img class="method-visual-image" src="/assets/approach/creaid-media-ansatz-umsetzung.webp" alt="Grafik tablette çalışan reklam doktoru; yaratıcı sonuçlar olarak web sitesi, kamera ve broşür." width="1000" height="1000" loading="lazy" decoding="async" data-method-image="2" aria-hidden="true">
+</div>
+</div>
+<div aria-hidden="true" class="method-line"><span></span></div>
+<div class="method-cards">
+<article class="method-card"><span class="method-count">01 / ANLAMA</span><div aria-hidden="true" class="method-glyph">⌖</div><h3>Analiz.</h3><p>İncelemek. Dinlemek.<br/>Potansiyeli keşfetmek.</p><img class="method-inline-image" src="/assets/approach/creaid-media-ansatz-diagnose.webp" alt="Büyüteç, göz, kulak ve filizle keşfedilmemiş potansiyeli simgeleyen reklam doktoru." width="1000" height="1000" loading="lazy" decoding="async"></article>
+<article class="method-card"><span class="method-count">02 / GELİŞTİRME</span><div aria-hidden="true" class="method-glyph">✳</div><h3>Konsept.</h3><p>Fikirleri birleştirmek.<br/>Yön belirlemek.</p><img class="method-inline-image" src="/assets/approach/creaid-media-ansatz-konzept.webp" alt="Fikirleri pusula ve pembe odak noktasıyla bir araya getiren reklam doktoru." width="1000" height="1000" loading="lazy" decoding="async"></article>
+<article class="method-card"><span class="method-count">03 / HAYATA GEÇİRME</span><div aria-hidden="true" class="method-glyph">↗</div><h3>Uygulama.</h3><p>Stratejiyi<br/>görünür etkiye dönüştürmek.</p><img class="method-inline-image" src="/assets/approach/creaid-media-ansatz-umsetzung.webp" alt="Grafik tablette çalışan reklam doktoru; yaratıcı sonuçlar olarak web sitesi, kamera ve broşür." width="1000" height="1000" loading="lazy" decoding="async"></article>
+</div>
+</div>
+<div class="stage-footer dark-footer"><span>ANALİZ / KONSEPT / UYGULAMA</span><span data-percent="method">00 %</span></div>
+<a aria-label="Seçili projelere geç" class="chapter-next" href="#arbeiten">İLERİ <span>↓</span></a>
+</div>
+</section>
+<section aria-labelledby="work-title" class="motion-track track-work" id="arbeiten" style="--track:150vh">
+<div class="motion-stage work-stage" data-scene="work">
+<div class="shell work-layout">
+<div class="work-titleline"><div><div class="eyebrow-pink">03 / SEÇİLİ PROJELER</div><h2 id="work-title">İZ BIRAKAN<br/>İŞLER.</h2></div><p>Fikirler tasarımla deneyimlenebilir hâle gelir. Yayınladığımız portfolyodan seçili çalışmaları keşfedin.</p></div>
+<div class="work-gallery cm-home-portfolio">
+{% for item in portfolio.items %}{% if loop.index <= 2 %}
+<a href="{{ "/referenzen#arbeitsproben" | localeHref(localeCode) | escape }}" class="work-mock {% if loop.index == 1 %}work-mag{% else %}work-browser{% endif %}" aria-label="{{ item.title | localeText(localeCode) | escape }} – Portfolyoyu incele">
+<img src="{{ item.small }}" srcset="{{ item.small }} {{ item.smallWidth }}w, {{ item.large }} {{ item.largeWidth }}w" sizes="(max-width:600px) 48vw, 50vw" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.alt | localeText(localeCode) | escape }}" loading="lazy" decoding="async">
+<div class="work-caption">{{ item.label | localeText(localeCode) | upper | escape }} <span>{{ item.title | localeText(localeCode) | escape }} ↗</span></div></a>
+{% endif %}{% endfor %}
+</div>
+<div class="work-disclaimer">YAYINLANAN PORTFOLYODAN SEÇİLİ ÇALIŞMALAR</div><a class="portfolio-entry" href="{{ "/referenzen" | localeHref(localeCode) | escape }}">Portfolyo ve proje çalışmalarını inceleyin (DE) ↗</a>
+</div>
+<div class="stage-footer"><span>EDİTORYAL / WEB TASARIM</span><span data-percent="work">00 %</span></div>
+<a aria-label="Marka ilkemize geç" class="chapter-next" href="#markenprinzip">İLERİ <span>↓</span></a>
+</div>
+</section>
+<section aria-labelledby="statement-title" class="motion-track track-statement-contact" id="markenprinzip" style="--track:195vh">
+  <div class="motion-stage statement-contact-stage" data-scene="statementContact">
+    <div class="statement-panel">
+      <div class="shell statement-layout">
+        <div class="statement-top"><span>04 / CREAID İLKESİ</span><span>MARKANIZ İÇİN İLK YARDIM</span></div>
+        <h2 id="statement-title"><span class="kinetic-one">SADECE</span><span class="kinetic-two"><em>güzel.</em></span><span class="kinetic-three">AYNI ZAMANDA</span><span class="kinetic-four">GÜÇLÜ<span class="statement-period">.</span></span></h2>
+        <div class="statement-bottom"><span>İYİ TASARIMIN BİR AMACI VARDIR.</span><span aria-hidden="true" class="statement-cross">+</span></div>
       </div>
+      <div class="stage-footer statement-footer"><span>MARKA MESAJI / TASARIM</span><span data-percent="statementContact">00 %</span></div>
     </div>
-  </section>
-</main>
+    <div class="contact-panel" aria-labelledby="contact-title">
+      <div aria-hidden="true" class="contact-graphic"><span>+</span><i></i><b></b></div>
+      <div class="shell contact-layout">
+        <div class="contact-copy"><div class="eyebrow-pink">05 / GELİN KONUŞALIM</div><h2 id="contact-title"><span>HER</span><span>MARKANIN</span><span>BİR</span><em>potansiyeli var.</em></h2></div>
+        <div class="contact-aside"><div class="contact-overline cm-pulse-label"><span class="cm-focus-pulse cm-focus-pulse--small" aria-hidden="true"></span>SONRAKİ ADIM</div><p>Bir fikriniz mi var? Strateji, tasarım ve dijital çözümleri bir araya getiriyoruz.</p><a class="button-primary" href="{{ "/kontakt#anfrage" | localeHref(localeCode) | escape }}">Proje talebi gönderin (DE) <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="stage-footer contact-progress"><span>İLETİŞİM / SONRAKİ ADIM</span><span>CREAID-MEDIA</span></div>
+    </div>
+    <div class="statement-mask-edge" aria-hidden="true"></div>
+  </div>
+  <span id="kontakt" class="contact-scroll-anchor" aria-hidden="true"></span>
+</section>
+{% include "partials/editorial-links.njk" %}</main>
+<div aria-hidden="true" class="chapter-indicator"><span class="chapter-name">01 / BAŞLANGIÇ</span><div class="chapter-meter"><i></i></div><span class="chapter-count">01 — 05</span></div>
+<div aria-hidden="true" class="cursor-glow"></div>
+

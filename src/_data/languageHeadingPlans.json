@@ -1,0 +1,168 @@
+{
+  "tr": {
+    "index": {
+      "h1": "Web tasarım, marka tasarımı ve dijital pazarlama ajansı",
+      "h2": [
+        "Reklam ajansımızın hizmetleri",
+        "Strateji, konsept ve uygulama",
+        "Referanslar ve tasarım çalışmaları",
+        "İşletmelere özel tasarım",
+        "Yeni projeniz için danışmanlık"
+      ],
+      "mode": "creative"
+    },
+    "ueber-uns": {
+      "h1": "CreAid-Media hakkında – reklam ajansımız ve çalışma yöntemimiz",
+      "h2": [
+        "Tasarım kalitesi ve iş birliği",
+        "Proje süreci: analiz, konsept ve uygulama",
+        "CreAid-Media ile iş birliği",
+        null
+      ],
+      "mode": "creative"
+    },
+    "animation": {
+      "mode": "plain",
+      "h1": "İşletmeler ve web siteleri için animasyon",
+      "h2": [
+        "Dijital animasyon tasarımı"
+      ],
+      "h3": [
+        "Medya formatı, süre ve görsel dil",
+        "Çıktı formatları ve kullanım hakları",
+        "Animasyon projenizin hazırlığı"
+      ]
+    },
+    "ui-ux-entwicklung": {
+      "mode": "plain",
+      "h1": "Dijital ürünler için UI/UX tasarım ve geliştirme",
+      "h2": [
+        "Dijital arayüz ve kullanıcı deneyimi tasarımı"
+      ],
+      "h3": [
+        "Bilgi mimarisi ve prototipler",
+        "Kullanılabilirlik ve erişilebilirlik",
+        "UI/UX projenizin hazırlığı"
+      ]
+    },
+    "addon-theme-entwicklung": {
+      "mode": "plain",
+      "h1": "Eklenti ve tema geliştirme",
+      "h2": [
+        "Platform işlevlerini ve tasarımını genişletmek"
+      ],
+      "h3": [
+        "Ek işlevler ve platform sürümü",
+        "Uyumluluk ve test senaryoları",
+        "Eklenti geliştirme projenizin hazırlığı"
+      ]
+    },
+    "systemintegration": {
+      "mode": "plain",
+      "h1": "İşletmeler için sistem entegrasyonu",
+      "h2": [
+        "Sistemler arasında güvenilir veri akışı"
+      ],
+      "h3": [
+        "Veri alanları ve entegrasyon gereksinimleri",
+        "Veri akışı, hata yönetimi ve test",
+        "Entegrasyon projenizin hazırlığı"
+      ]
+    },
+    "kundenspezifische-entwicklung": {
+      "mode": "plain",
+      "h1": "İşletmelere özel web ve yazılım geliştirme",
+      "h2": [
+        "İş süreçlerine uygun işlevler"
+      ],
+      "h3": [
+        "Süreçler, roller ve teknik gereksinimler",
+        "Standart çözümler ve özel geliştirme",
+        "Özel yazılım projenizin hazırlığı"
+      ]
+    }
+  },
+  "en": {
+    "index": {
+      "h1": "Creative agency for web design, branding and digital marketing",
+      "h2": [
+        "Our creative agency services",
+        "Strategy, concept and delivery",
+        "Portfolio and design studies",
+        "Bespoke design for businesses",
+        "Consultation for your next project"
+      ],
+      "mode": "creative"
+    },
+    "ueber-uns": {
+      "h1": "About CreAid-Media – our creative agency and approach",
+      "h2": [
+        "Design quality and collaboration",
+        "Project process: analysis, concept and delivery",
+        "Working with CreAid-Media",
+        null
+      ],
+      "mode": "creative"
+    },
+    "animation": {
+      "mode": "plain",
+      "h1": "Animation for websites and brand communication",
+      "h2": [
+        "Plan digital animations"
+      ],
+      "h3": [
+        "Media format, duration and visual language",
+        "Output formats and usage rights",
+        "Briefing for your animation"
+      ]
+    },
+    "ui-ux-entwicklung": {
+      "mode": "plain",
+      "h1": "UI/UX design and development for digital products",
+      "h2": [
+        "Design digital interfaces and user journeys"
+      ],
+      "h3": [
+        "Information architecture and prototypes",
+        "Usability and accessibility",
+        "Briefing for your UI/UX project"
+      ]
+    },
+    "addon-theme-entwicklung": {
+      "mode": "plain",
+      "h1": "Add-on and theme development",
+      "h2": [
+        "Extend platform functionality and design"
+      ],
+      "h3": [
+        "Additional features and platform version",
+        "Compatibility and test cases",
+        "Briefing for extension development"
+      ]
+    },
+    "systemintegration": {
+      "mode": "plain",
+      "h1": "System integration for businesses",
+      "h2": [
+        "Connect systems and data flows reliably"
+      ],
+      "h3": [
+        "Data fields and interface requirements",
+        "Data flow, error handling and testing",
+        "Briefing for your integration project"
+      ]
+    },
+    "kundenspezifische-entwicklung": {
+      "mode": "plain",
+      "h1": "Custom web development for businesses",
+      "h2": [
+        "Translate business requirements into functionality"
+      ],
+      "h3": [
+        "Workflows, roles and technical requirements",
+        "Standard solutions and bespoke development",
+        "Briefing for custom development"
+      ]
+    }
+  }
+}

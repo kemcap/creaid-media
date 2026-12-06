@@ -5,27 +5,155 @@ localeCode: en
 permalink: /en/index.html
 eleventyExcludeFromCollections: true
 localizedMeta:
-  title: "CreAid-Media | Web Design & Digital Marketing"
-  description: "English technical preview of CreAid-Media."
+  title: "Creative Agency | Web Design, SEO & Branding | CreAid-Media"
+  description: "Web design, SEO, branding and AI automation for businesses. CreAid-Media combines design, technology and personal project consultation."
   robots: "noindex,nofollow,noarchive"
   themeColor: "#121315"
   canonical: "https://creaid-media.de/en/"
-  ogType: website
+  ogType: "website"
   shareImage: "https://creaid-media.de/assets/creaid-media-logo.webp"
-  extraHead: '<link rel="stylesheet" href="/assets/home-motion-v5.css"><link rel="stylesheet" href="/assets/agency-pages.css">'
+  extraHead: "<link href=\"/assets/home-motion-v5.css\" rel=\"stylesheet\"/>\n<script defer=\"\" src=\"/assets/home-motion-v5.js\"></script>\n<link href=\"/assets/agency-pages.css\" rel=\"stylesheet\"/>"
   bodyAttrs: ""
 ---
-<a class="skip-link" href="#top">Skip to content</a>
+
+<a class="skip-link" href="#kompetenzen">Skip to content</a>
+<div aria-hidden="true" class="topline"><div class="shell topline-inner"><span><span class="signal-dot"></span> CREAID · FIRST AID FOR YOUR BRAND</span><span>BRAND FIRST AID / INTERACTIVE EXPERIENCE V5</span></div></div>
 {% include "partials/header-home.njk" %}
 <main id="top">
-  <section class="motion-track track-hero" style="--track:118vh">
-    <div class="motion-stage hero-stage">
-      <div class="shell hero-content">
-        <div class="overline"><span class="pink-plus" aria-hidden="true">+</span> CREAID-MEDIA / TECHNICAL PREVIEW</div>
-        <h1 class="hero-heading"><span class="hero-line-1">FIRST AID</span><span class="hero-serif">for your</span><span class="hero-last">BRAND<span class="pink-dot" aria-hidden="true"></span></span></h1>
-        <div class="hero-bottom"><div class="hero-intro"><p>Web design, branding, digital marketing and AI automation.</p><p>This page previews the language infrastructure. The complete content is not yet available.</p></div></div>
-        <div class="hero-actions"><a class="button-primary" href="{{ '/webdesign' | localeHref(localeCode) }}">Web Design <span aria-hidden="true">↗</span></a></div>
+<!-- Kompaktere Scrollstrecken: die STAGE bleibt im sichtbaren Viewport, der Hero berücksichtigt den globalen Header. -->
+<section aria-labelledby="hero-title" class="motion-track track-hero" id="hero" style="--track:118vh">
+<div class="motion-stage hero-stage" data-scene="hero">
+<div aria-hidden="true" class="axes"><span></span><span></span><b></b></div>
+<div class="shell hero-content">
+<div class="overline"><span aria-hidden="true" class="pink-plus">+</span> CREAID-MEDIA <span class="overline-separator">/</span> FIRST AID FOR YOUR BRAND</div>
+<h1 class="hero-heading" id="hero-title"><span class="hero-line-1">FIRST AID</span><span class="hero-serif">for your</span><span class="hero-last">BRAND<span class="pink-dot" aria-hidden="true"></span></span></h1>
+<div class="hero-bottom">
+<div class="hero-intro"><i aria-hidden="true"></i><p>Web design, branding, digital marketing and AI automation for businesses.<br/>We create clear digital experiences that showcase your services and make it easier for customers to get in touch.</p></div>
+<div aria-hidden="true" class="hero-stamp"><span class="plusmark">+</span><span>CREATIVE ASSISTANCE<br/>ART DIRECTION / 2026</span></div>
+</div>
+<div class="hero-actions"><a class="button-primary" href="{{ "/kontakt#anfrage" | localeHref(localeCode) | escape }}">Discuss your project (DE) <span aria-hidden="true">↗</span></a><a class="button-primary hero-calculator-button" href="{{ "/angebot/" | localeHref(localeCode) | escape }}" title="Open the price calculator – estimate your project in a few steps" aria-label="Open the price calculator and get a no-obligation estimate">Get an estimate (DE) <span aria-hidden="true">↗</span></a></div>
+</div>
+<div class="hero-floor cm-hero-ticker" role="group" aria-label="Our services">
+<span class="cm-sr-only">Web design and development, digital marketing, branding and graphic design, AI and automation.</span>
+<div class="cm-hero-ticker__viewport" aria-hidden="true">
+<div class="cm-hero-ticker__track">
+  <div class="cm-hero-ticker__group" aria-hidden="true">
+    <span class="cm-hero-ticker__item">Web Design &amp; Development</span>
+    <span class="cm-hero-ticker__item">Digital Marketing</span>
+    <span class="cm-hero-ticker__item">Branding &amp; Graphic Design</span>
+    <span class="cm-hero-ticker__item">AI &amp; Automation</span>
+  </div>
+  <div class="cm-hero-ticker__group" aria-hidden="true">
+    <span class="cm-hero-ticker__item">Web Design &amp; Development</span>
+    <span class="cm-hero-ticker__item">Digital Marketing</span>
+    <span class="cm-hero-ticker__item">Branding &amp; Graphic Design</span>
+    <span class="cm-hero-ticker__item">AI &amp; Automation</span>
+  </div>
+</div>
+</div>
+</div>
+<a aria-label="Continue to our expertise" class="next-arrow" href="#kompetenzen"><span>SCROLL</span><span class="arrow-circle">↓</span></a>
+</div>
+</section>
+<section aria-labelledby="cap-title" class="motion-track track-capabilities" id="kompetenzen" style="--track:155vh">
+<div class="motion-stage capabilities-stage" data-scene="capabilities">
+<div class="shell capability-layout">
+<div class="cap-intro">
+<div class="eyebrow-dark">01 / HOW WE HELP</div>
+<h2 id="cap-title">Four disciplines.<br/><em>One standard.</em></h2>
+<p>From concept to digital presence, discover how we make brands visible and compelling.</p>
+<div aria-hidden="true" class="cap-active"><span class="cap-active-index">01</span><span class="cap-active-label">WEB DESIGN</span><span class="cap-active-rule"></span></div>
+</div>
+<div class="cap-grid" role="group" aria-label="Four areas of expertise">
+<a aria-label="Web Design &amp; Development" class="service-tile tile-web" data-label="WEB DESIGN" href="{{ "/webdesign" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>01 / DIGITAL EXPERIENCE</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-laptop"><div class="laptop-screen"><i></i><b></b><small></small></div><div class="laptop-base"></div><div class="tiny-phone"></div></div>
+<div class="tile-end"><h3>Web Design &amp;<br/>Development</h3><span>EXPLORE ↗</span></div>
+</a>
+<a aria-label="Digital Marketing (DE)" class="service-tile tile-marketing" data-label="MARKETING" href="{{ "/digitales-marketing" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>02 / VISIBILITY &amp; GROWTH</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-bars"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="tile-end"><h3>Digital<br/>Marketing</h3><span>EXPLORE ↗</span></div>
+</a>
+<a aria-label="AI &amp; Automation (DE)" class="service-tile tile-ai" data-label="AI &amp; AUTOMATION" href="{{ "/ki-automatisierung" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>03 / SMART WORKFLOWS</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-flow"><i></i><i></i><i></i><svg viewbox="0 0 180 72"><path d="M30 36H150M90 8V64"></path></svg></div>
+<div class="tile-end"><h3>AI &amp;<br/>Automation</h3><span>EXPLORE ↗</span></div>
+</a>
+<a aria-label="Branding &amp; Graphic Design (DE)" class="service-tile tile-brand" data-label="BRANDING" href="{{ "/grafikdesign-2" | localeHref(localeCode) | escape }}">
+<div class="tile-top"><span>04 / VISUAL IDENTITY</span><span>↗</span></div>
+<div aria-hidden="true" class="tile-art art-identity"><span>C</span><b></b><i></i></div>
+<div class="tile-end"><h3>Branding &amp;<br/>Graphic Design</h3><span>EXPLORE ↗</span></div>
+</a>
+</div>
+</div>
+<div class="stage-footer dark-footer"><span>FOUR DISCIPLINES / FOUR DEDICATED SERVICE PAGES</span><span data-percent="capabilities">00 %</span></div>
+<a aria-label="Continue to our approach" class="chapter-next" href="#ansatz">NEXT <span>↓</span></a>
+</div>
+</section>
+<section aria-labelledby="method-title" class="motion-track track-method" id="ansatz" style="--track:185vh">
+<div class="motion-stage method-stage" data-scene="method">
+<div class="shell method-layout">
+<div class="method-overline"><span class="pink-plus">+</span> 02 / OUR APPROACH</div>
+<div class="method-upper">
+<div class="method-heading"><h2 id="method-title">We look closely.<br/><em>And think ahead.</em></h2><p>Our first-aid principle: understand first, then design, then deliver.</p></div>
+<div class="method-visual" role="group" aria-label="Visual illustration of our approach">
+<img class="method-visual-image" src="/assets/approach/creaid-media-ansatz-diagnose.webp" alt="Advertising doctor with a magnifying glass, eye, ear and seedling, symbolising untapped potential." width="1000" height="1000" loading="lazy" decoding="async" data-method-image="0" aria-hidden="false">
+<img class="method-visual-image" src="/assets/approach/creaid-media-ansatz-konzept.webp" alt="Advertising doctor bringing ideas together with a compass and pink focal point." width="1000" height="1000" loading="lazy" decoding="async" data-method-image="1" aria-hidden="true">
+<img class="method-visual-image" src="/assets/approach/creaid-media-ansatz-umsetzung.webp" alt="Advertising doctor working at a graphics tablet, with a website, camera and brochure as creative outcomes." width="1000" height="1000" loading="lazy" decoding="async" data-method-image="2" aria-hidden="true">
+</div>
+</div>
+<div aria-hidden="true" class="method-line"><span></span></div>
+<div class="method-cards">
+<article class="method-card"><span class="method-count">01 / UNDERSTAND</span><div aria-hidden="true" class="method-glyph">⌖</div><h3>Diagnosis.</h3><p>Look closely. Listen.<br/>Identify potential.</p><img class="method-inline-image" src="/assets/approach/creaid-media-ansatz-diagnose.webp" alt="Advertising doctor with a magnifying glass, eye, ear and seedling, symbolising untapped potential." width="1000" height="1000" loading="lazy" decoding="async"></article>
+<article class="method-card"><span class="method-count">02 / DEVELOP</span><div aria-hidden="true" class="method-glyph">✳</div><h3>Concept.</h3><p>Bring ideas together.<br/>Set a direction.</p><img class="method-inline-image" src="/assets/approach/creaid-media-ansatz-konzept.webp" alt="Advertising doctor bringing ideas together with a compass and pink focal point." width="1000" height="1000" loading="lazy" decoding="async"></article>
+<article class="method-card"><span class="method-count">03 / MAKE IT HAPPEN</span><div aria-hidden="true" class="method-glyph">↗</div><h3>Delivery.</h3><p>Turn strategy into<br/>visible impact.</p><img class="method-inline-image" src="/assets/approach/creaid-media-ansatz-umsetzung.webp" alt="Advertising doctor working at a graphics tablet, with a website, camera and brochure as creative outcomes." width="1000" height="1000" loading="lazy" decoding="async"></article>
+</div>
+</div>
+<div class="stage-footer dark-footer"><span>DIAGNOSIS / CONCEPT / DELIVERY</span><span data-percent="method">00 %</span></div>
+<a aria-label="Continue to selected work" class="chapter-next" href="#arbeiten">NEXT <span>↓</span></a>
+</div>
+</section>
+<section aria-labelledby="work-title" class="motion-track track-work" id="arbeiten" style="--track:150vh">
+<div class="motion-stage work-stage" data-scene="work">
+<div class="shell work-layout">
+<div class="work-titleline"><div><div class="eyebrow-pink">03 / SELECTED WORK</div><h2 id="work-title">WORK THAT<br/>LASTS.</h2></div><p>Design brings ideas to life. Explore selected pieces from our published portfolio.</p></div>
+<div class="work-gallery cm-home-portfolio">
+{% for item in portfolio.items %}{% if loop.index <= 2 %}
+<a href="{{ "/referenzen#arbeitsproben" | localeHref(localeCode) | escape }}" class="work-mock {% if loop.index == 1 %}work-mag{% else %}work-browser{% endif %}" aria-label="{{ item.title | localeText(localeCode) | escape }} – View portfolio">
+<img src="{{ item.small }}" srcset="{{ item.small }} {{ item.smallWidth }}w, {{ item.large }} {{ item.largeWidth }}w" sizes="(max-width:600px) 48vw, 50vw" width="{{ item.width }}" height="{{ item.height }}" alt="{{ item.alt | localeText(localeCode) | escape }}" loading="lazy" decoding="async">
+<div class="work-caption">{{ item.label | localeText(localeCode) | upper | escape }} <span>{{ item.title | localeText(localeCode) | escape }} ↗</span></div></a>
+{% endif %}{% endfor %}
+</div>
+<div class="work-disclaimer">SELECTED PIECES FROM OUR PUBLISHED PORTFOLIO</div><a class="portfolio-entry" href="{{ "/referenzen" | localeHref(localeCode) | escape }}">Explore portfolio and project studies (DE) ↗</a>
+</div>
+<div class="stage-footer"><span>EDITORIAL / WEB DESIGN</span><span data-percent="work">00 %</span></div>
+<a aria-label="Continue to our brand principle" class="chapter-next" href="#markenprinzip">NEXT <span>↓</span></a>
+</div>
+</section>
+<section aria-labelledby="statement-title" class="motion-track track-statement-contact" id="markenprinzip" style="--track:195vh">
+  <div class="motion-stage statement-contact-stage" data-scene="statementContact">
+    <div class="statement-panel">
+      <div class="shell statement-layout">
+        <div class="statement-top"><span>04 / THE CREAID PRINCIPLE</span><span>FIRST AID FOR YOUR BRAND</span></div>
+        <h2 id="statement-title"><span class="kinetic-one">NOT JUST</span><span class="kinetic-two"><em>beautiful.</em></span><span class="kinetic-three">BUT ALSO</span><span class="kinetic-four">POWERFUL<span class="statement-period">.</span></span></h2>
+        <div class="statement-bottom"><span>GOOD DESIGN HAS A PURPOSE.</span><span aria-hidden="true" class="statement-cross">+</span></div>
       </div>
+      <div class="stage-footer statement-footer"><span>BRAND MESSAGE / DESIGN</span><span data-percent="statementContact">00 %</span></div>
     </div>
-  </section>
-</main>
+    <div class="contact-panel" aria-labelledby="contact-title">
+      <div aria-hidden="true" class="contact-graphic"><span>+</span><i></i><b></b></div>
+      <div class="shell contact-layout">
+        <div class="contact-copy"><div class="eyebrow-pink">05 / LET'S TALK</div><h2 id="contact-title"><span>EVERY</span><span>BRAND</span><span>HAS</span><em>potential.</em></h2></div>
+        <div class="contact-aside"><div class="contact-overline cm-pulse-label"><span class="cm-focus-pulse cm-focus-pulse--small" aria-hidden="true"></span>NEXT STEP</div><p>Have an idea? We bring structure, design and digital solutions together.</p><a class="button-primary" href="{{ "/kontakt#anfrage" | localeHref(localeCode) | escape }}">Enquire about a project (DE) <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="stage-footer contact-progress"><span>CONTACT / NEXT STEP</span><span>CREAID-MEDIA</span></div>
+    </div>
+    <div class="statement-mask-edge" aria-hidden="true"></div>
+  </div>
+  <span id="kontakt" class="contact-scroll-anchor" aria-hidden="true"></span>
+</section>
+{% include "partials/editorial-links.njk" %}</main>
+<div aria-hidden="true" class="chapter-indicator"><span class="chapter-name">01 / HOME</span><div class="chapter-meter"><i></i></div><span class="chapter-count">01 — 05</span></div>
+<div aria-hidden="true" class="cursor-glow"></div>
+

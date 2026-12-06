@@ -67,7 +67,16 @@ export default function (eleventyConfig) {
     }
   });
 
-  eleventyConfig.addTransform('semantic-headings',function(content){return /[\\/](?:tr|en)[\\/]/.test(this.page.outputPath || '') ? decoratePageHeadings(content,this.page.outputPath) : decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);});
+  const languageHeadingPlans = JSON.parse(readFileSync(new URL('./src/_data/languageHeadingPlans.json', import.meta.url), 'utf8'));
+  eleventyConfig.addTransform('semantic-headings',function(content){
+    const path=(this.page.outputPath || '').replaceAll('\\','/');
+    const pair=localePreview && previewPairs().find(item=>path.endsWith(item.href+'index.html'));
+    if (pair) {
+      const plan=languageHeadingPlans[pair.lang]?.[pair.key];
+      return decoratePageHeadings(plan ? transformHeadings(content,this.page.outputPath,plan) : content,this.page.outputPath);
+    }
+    return decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);
+  });
   eleventyConfig.addTransform('canonical-page-links', function(content){
     return this.page.outputPath?.endsWith('.html') ? canonicalPageLinks(content) : content;
   });

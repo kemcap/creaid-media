@@ -216,8 +216,8 @@
   },
   "ueber-uns": {
     "de": "/ueber-uns",
-    "tr": null,
-    "en": null
+    "tr": "/hakkimizda/",
+    "en": "/about-us/"
   },
   "warum-bringt-meine-website-keine-kunden": {
     "de": "/warum-bringt-meine-website-keine-kunden",
@@ -341,8 +341,8 @@
   },
   "systemintegration": {
     "de": "/systemintegration",
-    "tr": null,
-    "en": null
+    "tr": "/sistem-entegrasyonu/",
+    "en": "/system-integration/"
   },
   "cs-cart-lizenz-reseller": {
     "de": "/cs-cart-lizenz-reseller",
@@ -376,23 +376,23 @@
   },
   "kundenspezifische-entwicklung": {
     "de": "/kundenspezifische-entwicklung",
-    "tr": null,
-    "en": null
+    "tr": "/ozel-yazilim-gelistirme/",
+    "en": "/custom-development/"
   },
   "addon-theme-entwicklung": {
     "de": "/addon-theme-entwicklung",
-    "tr": null,
-    "en": null
+    "tr": "/eklenti-tema-gelistirme/",
+    "en": "/addon-theme-development/"
   },
   "ui-ux-entwicklung": {
     "de": "/ui-ux-entwicklung",
-    "tr": null,
-    "en": null
+    "tr": "/ui-ux-tasarim/",
+    "en": "/ui-ux-design/"
   },
   "animation": {
     "de": "/animation",
-    "tr": null,
-    "en": null
+    "tr": "/animasyon/",
+    "en": "/animation/"
   },
   "archiv-corporate-design": {
     "de": "/category/corporate-design",
