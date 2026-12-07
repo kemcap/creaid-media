@@ -14,6 +14,8 @@ on:
       - 'scripts/prepare-multilingual-release-review.mjs'
       - 'scripts/rehearse-multilingual-production.mjs'
       - 'scripts/multilingual-release-policy.mjs'
+      - 'scripts/build-multilingual-production.mjs'
+      - 'scripts/check-multilingual-production.mjs'
       - '.github/scripts/prepare-ionos.mjs'
       - '.github/scripts/prepare-production-indexing.mjs'
       - '.github/scripts/prepare-multilingual-indexing.mjs'
@@ -73,7 +75,7 @@ jobs:
           python3 .github/scripts/test-incremental-ionos.py
       - name: Rehearse normal and cached production builds offline
         run: |
-          if CREAID_MULTILINGUAL_RELEASE=1 CREAID_MULTILINGUAL_REHEARSAL=0 node -e "import('./scripts/multilingual-release-policy.mjs')"; then exit 1; fi
+          CREAID_MULTILINGUAL_RELEASE=1 CREAID_MULTILINGUAL_REHEARSAL=0 node --input-type=module -e "import assert from 'node:assert/strict'; import {multilingualRelease,releaseConfig} from './scripts/multilingual-release-policy.mjs'; assert.equal(multilingualRelease,true); assert.equal(releaseConfig.enabled,true); assert.equal(releaseConfig.optionalTracking,false); assert.equal(releaseConfig.calculator,false);"
           node scripts/rehearse-multilingual-production.mjs
       - name: Reject preview in release-review mode
         run: |
