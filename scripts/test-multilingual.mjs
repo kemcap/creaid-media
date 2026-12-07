@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData,localizeRenderedPageLinks} from './multilingual.mjs';
+import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData,localizeRenderedPageLinks,omitLocalizedCalculator} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
 function assertSameHtml(actual, expected, label) {
@@ -101,6 +101,10 @@ const anchorSample='<a href="/webdesign?x=1#top">A</a><a href="/webdesign" hrefl
 assert.equal(localizeRenderedPageLinks(anchorSample,'en'),anchorSample.replace('href="/webdesign?x=1#top"','href="/en/web-design/?x=1#top"'));
 assert.equal(localizeRenderedPageLinks(anchorSample,'de'),anchorSample);
 
+const calcExample='<div class="hero-actions"><a href="/kontakt">Contact</a><a href="/angebot/">Estimate</a></div>';
+assert.equal(omitLocalizedCalculator(calcExample,'en'),'<div class="hero-actions"><a href="/kontakt">Contact</a></div>');
+assert.equal(omitLocalizedCalculator(calcExample,'de'),calcExample);
+assert.equal(omitLocalizedCalculator('<div class="cm-pricing__calculator"><div class="cm-pricing__calculator-copy"><p>Estimate</p></div><a href="/angebot/">Estimate</a></div>','tr'),'');
 if(process.argv.includes('--built')){
   const baseline=process.env.CREAID_DE_BASELINE_DIST;
   assert.ok(baseline,'Set CREAID_DE_BASELINE_DIST');
@@ -127,6 +131,7 @@ if(process.argv.includes('--built')){
     assert.equal([...html.matchAll(/class="cm-header__link cm-language-switch"/g)].length,localeSwitchLinks(pair.key,pair.lang).length);
     assert.ok(!html.includes('tracking-engine.js'));
     assertAlternates(html,pair.key);
+    assert.doesNotMatch(html,/<a\b[^>]*\bhref=["'](?:https:\/\/creaid-media\.de)?\/angebot\/?(?:[?#][^"']*)?["']/i,'Parked calculator link: '+pair.href);
     assert.equal(localizeRenderedPageLinks(html,pair.lang),html,'Unlocalised mapped page anchor: '+pair.href);
     const schemas=[...html.matchAll(/<script type="application\/ld\+json" data-creaid-localized-schema>([\s\S]*?)<\/script>/g)];
     assert.equal(schemas.length,seoKeys.includes(pair.key)?1:0,'Localized schema count: '+pair.href);

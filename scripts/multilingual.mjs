@@ -121,3 +121,12 @@ export function localizeRenderedPageLinks(html,lang){
     });
   });
 }
+
+// The standalone calculator is a separate, unfinished product. Keep its
+// German implementation intact; omit all its entry points from TR/EN.
+export function omitLocalizedCalculator(html,lang){
+  if(localeLanguage(lang)==='de'||typeof html!=='string')return html;
+  const calculatorHref=/\bhref\s*=\s*(["'])(?:(?:https?:)?\/\/(?:www\.)?creaid-media\.de)?\/angebot\/?(?:[?#][^"']*)?\1/i;
+  return html.replace(/<div class="cm-pricing__calculator">[\s\S]*?<\/div>\s*<a\b[^>]*>[\s\S]*?<\/a>\s*<\/div>/gi,block=>calculatorHref.test(block)?'':block)
+    .replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>|<a\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/a>/gi,block=>/^<a\b/i.test(block)&&calculatorHref.test(block.slice(0,block.indexOf('>')+1))?'':block);
+}
