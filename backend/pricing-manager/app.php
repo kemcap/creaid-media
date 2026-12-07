@@ -382,7 +382,7 @@ body{--warn:#794600;--warnbg:#fff0cc;--okbg:#e7f5eb;--green:#14663c;--open-head:
       "packages": [
         {
           "name": "Kompakt",
-          "price": 199,
+          "price": 200,
           "features": [
             "4 Posts und 4 Stories pro Monat",
             "Instagram & Facebook",
@@ -393,7 +393,7 @@ body{--warn:#794600;--warnbg:#fff0cc;--okbg:#e7f5eb;--green:#14663c;--open-head:
         },
         {
           "name": "Plus",
-          "price": 349,
+          "price": 352,
           "features": [
             "8 Posts und 8 Stories pro Monat",
             "Instagram & Facebook",
@@ -405,7 +405,7 @@ body{--warn:#794600;--warnbg:#fff0cc;--okbg:#e7f5eb;--green:#14663c;--open-head:
         },
         {
           "name": "Premium",
-          "price": 549,
+          "price": 456,
           "features": [
             "12 Posts und 12 Stories pro Monat",
             "Instagram & Facebook",
@@ -417,7 +417,7 @@ body{--warn:#794600;--warnbg:#fff0cc;--okbg:#e7f5eb;--green:#14663c;--open-head:
           "id": "social:package:2"
         }
       ],
-      "source": "Chat-Konzept",
+      "source": "Preisstaffel 25/22/19 EUR je Post/Story · 07.12.2026",
       "status": "review",
       "main": true,
       "description": "Anzeigenbudgets, Vor-Ort-Produktion und Community-Betreuung sind nicht enthalten.",
@@ -428,7 +428,7 @@ body{--warn:#794600;--warnbg:#fff0cc;--okbg:#e7f5eb;--green:#14663c;--open-head:
       "volume": true,
       "advance": true,
       "minimumMargin": null,
-      "notes": "Entwurf – vor Freigabe prüfen.",
+      "notes": "Preis je Post/Story: 25 € / 22 € / 19 €. Zwei Reels im Premium-Paket zusätzlich.",
       "favorite": true
     },
     {
