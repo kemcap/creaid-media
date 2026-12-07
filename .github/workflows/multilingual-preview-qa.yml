@@ -16,6 +16,7 @@ on:
       - 'scripts/multilingual-release-policy.mjs'
       - '.github/scripts/prepare-ionos.mjs'
       - '.github/scripts/prepare-production-indexing.mjs'
+      - '.github/scripts/prepare-multilingual-indexing.mjs'
       - '.github/scripts/incremental-ionos.py'
       - '.github/scripts/upload-ionos.py'
       - '.github/scripts/test-incremental-ionos.py'

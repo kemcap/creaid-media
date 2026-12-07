@@ -30,6 +30,7 @@ try{
   assert.deepEqual(manifest.localeRoutes,langPaths);
   run('.github/scripts/prepare-preview-cache.mjs');
   run('.github/scripts/prepare-production-indexing.mjs');
+  run('.github/scripts/prepare-multilingual-indexing.mjs');
   const xml=read('docs/multilingual/sitemap-candidate.xml');
   const future=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
   assert.equal(future.length,354);
