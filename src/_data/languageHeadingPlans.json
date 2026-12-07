@@ -925,6 +925,18 @@
       "h1": "Ürün filmi yaptırmak: brif ve formatlar",
       "h2": [],
       "h3": []
+    },
+    "webdesign-fuer-dachdecker-firma": {
+      "mode": "plain",
+      "h1": "Çatı ustaları için web sitesi: hizmetler, görseller ve müşteri talepleri",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-agentur-fuer-handwerker": {
+      "mode": "plain",
+      "h1": "Ustalık işletmeleri için web tasarım ajansı: seçim ve brif",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1851,6 +1863,18 @@
     "produktfim-erstellen-lassen": {
       "mode": "plain",
       "h1": "Commission a product video: briefing and formats",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-dachdecker-firma": {
+      "mode": "plain",
+      "h1": "Website for roofing contractors: services, images and enquiries",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-agentur-fuer-handwerker": {
+      "mode": "plain",
+      "h1": "Web design agency for tradespeople: selection and briefing",
       "h2": [],
       "h3": []
     }

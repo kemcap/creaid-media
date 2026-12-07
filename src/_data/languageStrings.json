@@ -456,7 +456,7 @@
     "Branchen-Websites": "Sektöre özel web siteleri",
     "Handwerksbetriebe, Arztpraxen und Immobilienmakler benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe.": "Ustalar ve hizmet işletmeleri, muayenehaneler ve emlak danışmanları farklı içeriklere ve iletişim yollarına ihtiyaç duyar. Sitenizi hedef kitlenizin sorularına uygun biçimde yapılandırıyoruz.",
     "Webdesign für Handwerksbetriebe": "Ustalar ve hizmet işletmeleri için web tasarım",
-    "Website für Dachdecker: Leistungen, Bilder und Anfragen": "Çatı ustaları için web sitesi: hizmetler, görseller ve talepler",
+    "Website für Dachdecker: Leistungen, Bilder und Anfragen": "Çatı ustaları için web sitesi: hizmetler, görseller ve müşteri talepleri",
     "Onlineshop, Portal oder individuelle Entwicklung": "E-ticaret sitesi, portal veya özel geliştirme",
     "Für einen Shop klären wir Sortiment, Bestellweg und laufende Pflege. Portale und individuelle Anwendungen brauchen zusätzlich ein Bild der Rollen, Freigaben und Schnittstellen, bevor die technische Lösung feststeht.": "Bir e-ticaret sitesi için ürün yelpazesini, sipariş yolunu ve devam eden yönetimi netleştiriyoruz. Portal ve özel uygulamalarda teknik çözüm belirlenmeden önce roller, onaylar ve entegrasyonlar da tanımlanmalıdır.",
     "Onlineshops und E-Commerce": "E-ticaret siteleri ve e-ticaret",
@@ -994,7 +994,7 @@
     "Google Ads bringen Klicks, aber keine Anfragen? Prüfen Sie Suchbegriffe, Anzeigenversprechen, Zielseite und Tracking, bevor Sie das Budget erhöhen.": "Google Ads tıklama getiriyor ama müşteri talebi gelmiyor mu? Bütçeyi artırmadan önce arama terimlerini, reklam mesajını, hedef sayfayı ve takibi kontrol edin.",
     "Website für lokale Dienstleister: Aufbau und Inhalte": "Yerel hizmet işletmeleri için web sitesi: yapı ve içerik",
     "Welche Seiten braucht ein lokaler Dienstleister? Planen Sie Leistungen, Einzugsgebiet, Vertrauenssignale und mobile Kontaktmöglichkeiten.": "Hizmetleri, çalışma bölgesini, güven unsurlarını ve mobil iletişim seçeneklerini planlayın.",
-    "So zeigen Dachdeckerbetriebe Leistungen, Baustellenbilder und Einsatzgebiete auf ihrer Website und erleichtern die Kontaktaufnahme.": "Çatı işletmelerinin hizmetlerini, şantiye fotoğraflarını ve çalışma bölgelerini nasıl sunacağını ve iletişimi nasıl kolaylaştıracağını öğrenin.",
+    "So zeigen Dachdeckerbetriebe Leistungen, Baustellenbilder und Einsatzgebiete auf ihrer Website und erleichtern die Kontaktaufnahme.": "Çatı işletmelerinin hizmetlerini, şantiye fotoğraflarını ve çalışma bölgelerini web sitelerinde nasıl sunacağını ve iletişimi nasıl kolaylaştıracağını öğrenin.",
     "Webdesign-Agentur für Handwerker auswählen: Briefing & Angebot": "Ustalar için web tasarım ajansı seçimi: brif ve teklif",
     "Welche Fragen sollten Handwerksbetriebe einer Webdesign-Agentur stellen? Kriterien für Briefing, Angebot, Übergabe und Zusammenarbeit.": "Hizmet işletmelerinin ajansa sorması gereken sorular: brif, teklif, teslim ve iş birliği kriterleri.",
     "Online-Marktplatz entwickeln: MVP, Rollen und Betrieb": "Online pazaryeri geliştirme: MVP, roller ve işletim",
@@ -1082,8 +1082,8 @@
     "Laptop mit einer fehlerhaften Website-Ansicht, ansteigenden Holzklötzen und einem Tablet mit neuem Entwurf.": "Hatalı web sitesi görünümü gösteren dizüstü bilgisayar, yükselen ahşap bloklar ve yeni taslağı gösteren tablet.",
     "Eine Hand markiert einen Ausdruck mit Kampagnendiagrammen neben einer leeren Ablage.": "Bir el boş evrak tepsisinin yanındaki kampanya grafikleri çıktısını işaretliyor.",
     "Laptop mit einer Dienstleister-Website und Handwerkerfotos vor einem weißen Transporter.": "Beyaz bir ticari aracın önünde, hizmet işletmesinin sitesini ve usta fotoğraflarını gösteren dizüstü bilgisayar.",
-    "Laptop mit einer Dachdecker-Website, Schutzhelm und Werkzeug auf dem Schreibtisch.": "Masada çatı ustasının web sitesini gösteren dizüstü bilgisayar, baret ve aletler.",
-    "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.": "Biri sarı baretli iki adam dizüstü bilgisayarda web sitesi taslağını görüşüyor.",
+    "Laptop mit einer Dachdecker-Website, Schutzhelm und Werkzeug auf dem Schreibtisch.": "Masada çatı firması web sitesini gösteren dizüstü bilgisayar, baret ve aletler.",
+    "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.": "Biri sarı baretli iki kişi dizüstü bilgisayarda web sitesi taslağını görüşüyor.",
     "Laptop mit Online-Marktplatz und darüber angeordneten Symbolen für Einkauf, Zahlung und Versand.": "Dizüstü bilgisayarda online pazaryeri, üzerinde alışveriş, ödeme ve kargo simgeleri.",
     "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.": "Büyüteç ve küçük ev maketinin yanında harita ve konum işaretleri gösteren dizüstü bilgisayar.",
     "Zwei Personen besprechen eine Webanwendung mit Diagrammen und Code auf mehreren Bildschirmen.": "İki kişi birkaç ekrandaki grafik ve kod içeren web uygulamasını görüşüyor.",
@@ -1227,7 +1227,9 @@
     "Corporate Design prüfen: Kriterien & Wirkung | CreAid-Media": "Kurumsal kimlik tasarımını değerlendirmek: etki ve tutarlılık | CreAid-Media",
     "Prüfen Sie Ihr Corporate Design anhand von Wiedererkennung, Lesbarkeit, Konsistenz über verschiedene Medien und seiner Eignung für den Arbeitsalltag.": "Web sitesi, baskı ve diğer temas noktalarının tutarlı görünüm aktarıp aktarmadığını kontrol edin. Kurumsal kimlik tasarımının etkisini değerlendirme ölçütleri.",
     "UI und UX für Firmenwebsites: Nutzerführung prüfen": "İşletme web sitelerinde UI ve UX: kullanıcı yolunu değerlendirin",
-    "Webdesign für Unternehmen: Anforderungen definieren": "İşletmeler için web tasarımı: gereksinimleri belirleyin"
+    "Webdesign für Unternehmen: Anforderungen definieren": "İşletmeler için web tasarımı: gereksinimleri belirleyin",
+    "Webdesign-Agentur für Handwerker: Auswahl und Briefing": "Ustalık işletmeleri için web tasarım ajansı: seçim ve brif",
+    "Woran erkennen Handwerksbetriebe einen passenden Webdesign-Partner? Prüfen Sie Beispiele, Leistungsumfang, Kontaktwege und Übergabe.": "Ustalık işletmeleri uygun web tasarım ortağını nasıl seçebilir? Örnekleri, kapsamı, iletişim yollarını ve teslimi inceleyin."
   },
   "en": {
     "Schnellkontakt": "Quick contact",
@@ -1686,7 +1688,7 @@
     "Branchen-Websites": "Industry-specific websites",
     "Handwerksbetriebe, Arztpraxen und Immobilienmakler benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe.": "Trade businesses, medical practices and estate agents need distinct content and contact journeys. We structure your presence around your audience's questions.",
     "Webdesign für Handwerksbetriebe": "Web design for trade businesses",
-    "Website für Dachdecker: Leistungen, Bilder und Anfragen": "Websites for roofing contractors: services, imagery and enquiries",
+    "Website für Dachdecker: Leistungen, Bilder und Anfragen": "Website for roofing contractors: services, images and enquiries",
     "Onlineshop, Portal oder individuelle Entwicklung": "Online store, portal or custom development",
     "Für einen Shop klären wir Sortiment, Bestellweg und laufende Pflege. Portale und individuelle Anwendungen brauchen zusätzlich ein Bild der Rollen, Freigaben und Schnittstellen, bevor die technische Lösung feststeht.": "For a store, we clarify the product range, order journey and ongoing management. Portals and custom applications also require an understanding of roles, approvals and interfaces before selecting the technical solution.",
     "Onlineshops und E-Commerce": "Online stores and e-commerce",
@@ -2224,7 +2226,7 @@
     "Google Ads bringen Klicks, aber keine Anfragen? Prüfen Sie Suchbegriffe, Anzeigenversprechen, Zielseite und Tracking, bevor Sie das Budget erhöhen.": "Google Ads generate clicks but no enquiries? Check search terms, ad promises, landing pages and tracking before increasing the budget.",
     "Website für lokale Dienstleister: Aufbau und Inhalte": "Websites for local service providers: structure and content",
     "Welche Seiten braucht ein lokaler Dienstleister? Planen Sie Leistungen, Einzugsgebiet, Vertrauenssignale und mobile Kontaktmöglichkeiten.": "Plan services, service areas, trust signals and mobile contact options for local service providers.",
-    "So zeigen Dachdeckerbetriebe Leistungen, Baustellenbilder und Einsatzgebiete auf ihrer Website und erleichtern die Kontaktaufnahme.": "Learn how roofing contractors can present services, project photographs and service areas, and simplify contact.",
+    "So zeigen Dachdeckerbetriebe Leistungen, Baustellenbilder und Einsatzgebiete auf ihrer Website und erleichtern die Kontaktaufnahme.": "Learn how roofing contractors can present services, site photographs and service areas on their website and make contact easier.",
     "Webdesign-Agentur für Handwerker auswählen: Briefing & Angebot": "Choosing a web design agency for trades: brief and quotation",
     "Welche Fragen sollten Handwerksbetriebe einer Webdesign-Agentur stellen? Kriterien für Briefing, Angebot, Übergabe und Zusammenarbeit.": "Questions trade businesses should ask a web design agency: criteria for briefing, quotations, handover and collaboration.",
     "Online-Marktplatz entwickeln: MVP, Rollen und Betrieb": "Develop an online marketplace: MVP, roles and operation",
@@ -2312,8 +2314,8 @@
     "Laptop mit einer fehlerhaften Website-Ansicht, ansteigenden Holzklötzen und einem Tablet mit neuem Entwurf.": "A laptop displaying a faulty website, ascending wooden blocks and a tablet with a new draft.",
     "Eine Hand markiert einen Ausdruck mit Kampagnendiagrammen neben einer leeren Ablage.": "A hand marks a printout with campaign charts beside an empty tray.",
     "Laptop mit einer Dienstleister-Website und Handwerkerfotos vor einem weißen Transporter.": "A laptop showing a service provider website with tradespeople's photographs in front of a white van.",
-    "Laptop mit einer Dachdecker-Website, Schutzhelm und Werkzeug auf dem Schreibtisch.": "A laptop displaying a roofing contractor's website, a hard hat and tools on a desk.",
-    "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.": "Two men, one wearing a yellow hard hat, discuss a website draft on a laptop.",
+    "Laptop mit einer Dachdecker-Website, Schutzhelm und Werkzeug auf dem Schreibtisch.": "Laptop displaying a roofing website, hard hat and tools on a desk.",
+    "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.": "Two men, one wearing a yellow hard hat, discuss a website design on a laptop.",
     "Laptop mit Online-Marktplatz und darüber angeordneten Symbolen für Einkauf, Zahlung und Versand.": "A laptop displaying an online marketplace with shopping, payment and shipping icons above it.",
     "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.": "A laptop showing a map and location markers beside a magnifying glass and small house model.",
     "Zwei Personen besprechen eine Webanwendung mit Diagrammen und Code auf mehreren Bildschirmen.": "Two people discuss a web application with charts and code on several screens.",
@@ -2457,6 +2459,8 @@
     "Corporate Design prüfen: Kriterien & Wirkung | CreAid-Media": "Evaluate corporate design: impact and consistency | CreAid-Media",
     "Prüfen Sie Ihr Corporate Design anhand von Wiedererkennung, Lesbarkeit, Konsistenz über verschiedene Medien und seiner Eignung für den Arbeitsalltag.": "Check whether website, print and other touchpoints communicate a consistent identity. Criteria for assessing the impact of corporate design.",
     "UI und UX für Firmenwebsites: Nutzerführung prüfen": "UI and UX for business websites: review user journeys",
-    "Webdesign für Unternehmen: Anforderungen definieren": "Web design for businesses: define requirements"
+    "Webdesign für Unternehmen: Anforderungen definieren": "Web design for businesses: define requirements",
+    "Webdesign-Agentur für Handwerker: Auswahl und Briefing": "Web design agency for tradespeople: selection and briefing",
+    "Woran erkennen Handwerksbetriebe einen passenden Webdesign-Partner? Prüfen Sie Beispiele, Leistungsumfang, Kontaktwege und Übergabe.": "How can trade businesses recognise a suitable web design partner? Review examples, scope, contact routes and handover."
   }
 }
