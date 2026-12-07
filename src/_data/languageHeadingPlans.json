@@ -907,6 +907,12 @@
       "h1": "Ustalık işletmesi web sitesi: hangi içerikler gerekli?",
       "h2": [],
       "h3": []
+    },
+    "google-ads-aber-keine-anfragen": {
+      "mode": "plain",
+      "h1": "Google Ads: tıklama var ama talep yok mu? Nedenleri inceleyin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1815,6 +1821,12 @@
     "webdesign-fuer-handwerker": {
       "mode": "plain",
       "h1": "Trade business website: what content does it need?",
+      "h2": [],
+      "h3": []
+    },
+    "google-ads-aber-keine-anfragen": {
+      "mode": "plain",
+      "h1": "Google Ads: clicks but no enquiries? Identify the causes",
       "h2": [],
       "h3": []
     }
