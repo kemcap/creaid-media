@@ -859,6 +859,18 @@
       "h1": "İşletme web sitelerinde UI/UX: kullanıcı yönlendirmesi rehberi",
       "h2": [],
       "h3": []
+    },
+    "firmennamen-entwickeln-lassen": {
+      "mode": "plain",
+      "h1": "Firma adı geliştirmek: süreç ve ölçütler",
+      "h2": [],
+      "h3": []
+    },
+    "flyer-design-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "İşletmeler için el ilanı tasarımı: yapı ve tasarım",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1719,6 +1731,18 @@
     "guide-ui-ux-fuer-firmenwebsites": {
       "mode": "plain",
       "h1": "UI/UX for business websites: a guide to user journeys",
+      "h2": [],
+      "h3": []
+    },
+    "firmennamen-entwickeln-lassen": {
+      "mode": "plain",
+      "h1": "Develop a company name: process and criteria",
+      "h2": [],
+      "h3": []
+    },
+    "flyer-design-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Flyer design for businesses: structure and design",
       "h2": [],
       "h3": []
     }
