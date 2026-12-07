@@ -883,6 +883,18 @@
       "h1": "Yerel reklam kampanyası planlamak: hedefler, kanallar ve ölçüm",
       "h2": [],
       "h3": []
+    },
+    "webdesign-outsourcing-deutschland": {
+      "mode": "plain",
+      "h1": "Web tasarımını dış kaynakla yürütmek: briefing, kabul ve teslim",
+      "h2": [],
+      "h3": []
+    },
+    "wie-wirkt-corporate-design": {
+      "mode": "plain",
+      "h1": "Kurumsal kimlik tasarımını değerlendirmek: etki ve tutarlılık",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1767,6 +1779,18 @@
     "kampagne-fuer-lokale-unternehmen": {
       "mode": "plain",
       "h1": "Plan a local advertising campaign: objectives, channels and measurement",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-outsourcing-deutschland": {
+      "mode": "plain",
+      "h1": "Web design outsourcing: briefing, acceptance and handover",
+      "h2": [],
+      "h3": []
+    },
+    "wie-wirkt-corporate-design": {
+      "mode": "plain",
+      "h1": "Evaluate corporate design: impact and consistency",
       "h2": [],
       "h3": []
     }
