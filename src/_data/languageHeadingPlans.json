@@ -805,6 +805,12 @@
       "h1": "WordPress web sitesi yaptırmak: teklifleri doğru karşılaştırın",
       "h2": [],
       "h3": []
+    },
+    "webseite-fuer-handwerker": {
+      "mode": "plain",
+      "h1": "Ustalar için web sitesi: uygun proje taleplerini değerlendirin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1611,6 +1617,12 @@
     "wordpress-website-erstellen-lassen": {
       "mode": "plain",
       "h1": "Commission a WordPress website: compare quotations correctly",
+      "h2": [],
+      "h3": []
+    },
+    "webseite-fuer-handwerker": {
+      "mode": "plain",
+      "h1": "Website for tradespeople: qualify project enquiries effectively",
       "h2": [],
       "h3": []
     }
