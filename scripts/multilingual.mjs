@@ -105,3 +105,19 @@ export function localeStructuredData(meta,key,lang,sourceMeta){
   }
   return JSON.stringify(schema).replaceAll('<','\\u003c');
 }
+
+// Localise mapped page anchors in rendered TR/EN only. Keep explicitly
+// language-labelled links (including the language switch), fragments,
+// external URLs, assets, scripts, styles and unmapped app routes untouched.
+export function localizeRenderedPageLinks(html,lang){
+  if(localeLanguage(lang)==='de'||typeof html!=='string') return html;
+  return html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>|<a\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi,tag=>{
+    if(!/^<a\b/i.test(tag)||/\s(?:hreflang|lang)\s*=/i.test(tag))return tag;
+    return tag.replace(/(\s+href\s*=\s*)(["'])(.*?)\2/i,(match,prefix,quote,href)=>{
+      const parts=href.match(/^(?:(?:https?:)?\/\/(?:www\.)?creaid-media\.de)?(\/(?!\/)[^?#]*)([?#][\s\S]*)?$/i);
+      if(!parts||!deByPath.has(parts[1]))return match;
+      const next=localeHref(parts[1]+(parts[2]||''),lang);
+      return prefix+quote+next+quote;
+    });
+  });
+}

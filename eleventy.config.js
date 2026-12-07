@@ -4,7 +4,7 @@ import { redirect, routeFiles } from './scripts/routes.mjs';
 import { transformHeadings } from './scripts/heading-semantics.mjs';
 import { decoratePageHeadings } from './scripts/heading-dot.mjs';
 import { canonicalPageLinks } from './scripts/canonical-page-links.mjs';
-import { localizedArticleLinks, localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeSwitchLinks, localeCanonical, localeAlternates, localeStructuredData, previewPairs } from './scripts/multilingual.mjs';
+import { localizedArticleLinks, localeText, localeLinkText, localeHref, localeLanguage, localeOg, localeSwitchHref, localeSwitchLinks, localeCanonical, localeAlternates, localeStructuredData, localizeRenderedPageLinks, previewPairs } from './scripts/multilingual.mjs';
 
 export default function (eleventyConfig) {
   const releaseReview = process.env.CREAID_RELEASE_REVIEW === '1';
@@ -78,7 +78,11 @@ export default function (eleventyConfig) {
     return decoratePageHeadings(transformHeadings(content,this.page.outputPath),this.page.outputPath);
   });
   eleventyConfig.addTransform('canonical-page-links', function(content){
-    return this.page.outputPath?.endsWith('.html') ? canonicalPageLinks(content) : content;
+    if(!this.page.outputPath?.endsWith('.html'))return content;
+    const canonical=canonicalPageLinks(content);
+    const path=this.page.outputPath.replaceAll('\\','/');
+    const pair=localePreview && previewPairs().find(item=>path.endsWith(item.href+'index.html'));
+    return pair ? localizeRenderedPageLinks(canonical,pair.lang) : canonical;
   });
   eleventyConfig.addWatchTarget('src/_data/');
   return {

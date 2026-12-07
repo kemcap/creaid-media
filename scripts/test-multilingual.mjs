@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData} from './multilingual.mjs';
+import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData,localizeRenderedPageLinks} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
 function assertSameHtml(actual, expected, label) {
@@ -89,6 +89,18 @@ for(const key of Object.keys(routes)){
 }
 assert.equal(localeStructuredData({structuredData:'original'},'index','de',{}),'original');
 
+
+const keywordMap=JSON.parse(read('docs/multilingual/phase-4-keyword-map.json'));
+assert.deepEqual(Object.keys(keywordMap.routes).sort(),Object.keys(routes).sort());
+for(const lang of ['tr','en']){
+  const selected=Object.values(keywordMap.routes).map(row=>row[lang]?.keyword).filter(Boolean);
+  assert.equal(selected.length,seoKeys.length);
+  assert.equal(new Set(selected).size,selected.length,'Duplicate primary keyword: '+lang);
+}
+const anchorSample='<a href="/webdesign?x=1#top">A</a><a href="/webdesign" hreflang="de">DE</a><a href="/angebot/">Offer</a><a href="#top">Top</a><script>const a = \'<a href="/webdesign">X</a>\';</script>';
+assert.equal(localizeRenderedPageLinks(anchorSample,'en'),anchorSample.replace('href="/webdesign?x=1#top"','href="/en/web-design/?x=1#top"'));
+assert.equal(localizeRenderedPageLinks(anchorSample,'de'),anchorSample);
+
 if(process.argv.includes('--built')){
   const baseline=process.env.CREAID_DE_BASELINE_DIST;
   assert.ok(baseline,'Set CREAID_DE_BASELINE_DIST');
@@ -115,6 +127,7 @@ if(process.argv.includes('--built')){
     assert.equal([...html.matchAll(/class="cm-header__link cm-language-switch"/g)].length,localeSwitchLinks(pair.key,pair.lang).length);
     assert.ok(!html.includes('tracking-engine.js'));
     assertAlternates(html,pair.key);
+    assert.equal(localizeRenderedPageLinks(html,pair.lang),html,'Unlocalised mapped page anchor: '+pair.href);
     const schemas=[...html.matchAll(/<script type="application\/ld\+json" data-creaid-localized-schema>([\s\S]*?)<\/script>/g)];
     assert.equal(schemas.length,seoKeys.includes(pair.key)?1:0,'Localized schema count: '+pair.href);
     if(schemas.length){
