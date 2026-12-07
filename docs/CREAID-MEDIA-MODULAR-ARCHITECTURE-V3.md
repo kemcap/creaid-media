@@ -1,6 +1,6 @@
 # CreAid-Media Modular Architecture V3.0
 
-Arbeitsbranch [architecture/modular-v3](https://github.com/kemcap/creaid-media/tree/architecture/modular-v3) · Stand 7. Dezember 2026
+Arbeitsbranch [architecture/modular-v3](https://github.com/kemcap/creaid-media/tree/architecture/modular-v3) · Stand 8. Dezember 2026
 
 ## Ziel
 
@@ -34,7 +34,7 @@ Eleventy und Nunjucks erzeugen weiterhin das vollständige HTML aller 366 Seiten
 - Der bestehende Qualitätslauf verwendet in der SSI-Prüfung dieselben vollständigen und bereits geprüften IONOS-Artefakte in den Profilen normal und cache. Ein weiterer Eleventy-Build für SSI entfällt. Die bestehende Digest-, Artefakt- und Cache-Übergabe für reguläre Deployments bleibt erhalten.
 - Die isolierte Release-Probe vergleicht Dateien per SHA-256, bereitet bis zu vier Dateien parallel vor und verwendet vorhandene Inhalte aus dem lokalen Objektspeicher wieder. Eine Footer-Änderung ersetzt genau ein Fragment und kein Seitengerüst. Eine identische Wiederholung übernimmt null neue Dateien. Nach einem simulierten Abnahmefehler liefert Apache wieder exakt den vorherigen Stand.
 - Der bestehende SFTP-Uploader bietet auf diesem Branch optional bis zu drei getrennte Kanäle für **neue** fingerprinted Assets. Der Schalter `CREAID_IONOS_PARALLEL_ASSETS=1` ist standardmäßig aus. Schlägt der Kanalaufbau fehl, greift der serielle Upload. Geänderte Seiten und Regeln behalten ihre Reihenfolge und die bestehenden Prüfungen. Der neue SFTP-Pfad ist per lokalem Test abgedeckt und muss vor dem Einsatz auf dem getrennten IONOS-Ziel geprüft werden.
-- Die lokale Umschaltung verwendet einen atomaren Symlink-Wechsel mit serialisierter Abnahme und Rückwechsel. Phase 4 muss nachweisen, welche Umschaltung IONOS zulässt und wie laufende Requests über die Subrequests hinweg denselben Release-Stand behalten. Bis zu diesem Nachweis bleibt die Produktionsarchitektur statisch.
+- Phase 3 hat einen lokalen Symlink-Wechsel erprobt. Der Phase-4-Kandidat verwendet eine atomar ausgetauschte Apache-Regel und übernimmt die Fragmentversion zu Beginn der Seitenverarbeitung. SSI-Subrequests greifen auf die zugehörige unveränderliche Zuordnung zu. Offene Requests können den bisherigen Stand fertig rendern. Die Veröffentlichung auf IONOS setzt den Nachweis voraus, dass der betreffende Tarif alle benötigten Direktiven und eine atomare Ersetzung erlaubt.
 
 ## Reproduzierbare Prüfung
 
@@ -56,7 +56,16 @@ for mode in normal cached; do
   if [ "$mode" = cached ]; then reference=preview-cache-package/site; fi
   node scripts/modular-v3/package.mjs "$reference" "$scratch/$mode/site" ionos-deploy-manifest.json
   python scripts/modular-v3/verify.py "$reference" "$scratch/$mode/site"
+  python scripts/modular-v3/verify_pinned_release.py "$reference" "$scratch/$mode/site" "$scratch/pinned-$mode/site"
 done
 ```
 
 Die lokale Prüfung auf Apache 2.4.71 ergab insgesamt 732 bytegleiche HTTP-Seitenantworten. Sitemap, Robots-Regeln, Weiterleitungen, Zugriffsschutz der Fragmente und das Rollback wurden in beiden Profilen geprüft. Die Seiten- und Asset-Ausgabe vor der SSI-Paketierung war gegenüber dem Ausgangsstand bytegleich. Auf dem Produktionshost wurden ausschließlich Leseprüfungen ausgeführt.
+
+
+## Phase 4 · Zwischenstand
+
+- Der Apache-Test mit fester Fragmentversion pro Request hat in beiden Buildprofilen erneut je 366 HTTP-Seitenantworten bytegenau abgeglichen. Zusätzlich liefen je 960 Requests während 32 Umschaltungen auf der Startseite und auf einer intern umgeschriebenen Leistungsseite. Jede Antwort entsprach bytegenau einem vollständigen Stand.
+- Eine alleinige Footer-Änderung erzeugt genau ein neues Fragmentobjekt und eine neue kleine Zuordnung. Die Seiten bleiben dabei unverändert. Die Wiederholung erzeugt kein weiteres Fragmentobjekt. Der Test prüft direkten Fragmentzugriff, HTML-Caching und Rückkehr zum alten Stand bei einem simulierten Abnahmefehler.
+- Die IONOS-Dokumentation führt `mod_include` für Webhosting auf. Die Freigabe von `IncludesNOEXEC`, `SSIETag`, `SSILastModified`, den Rewrite-Regeln und der atomaren Ersetzung muss im konkreten Ziel geprüft werden. Der [letzte Produktions-Deploy](https://github.com/kemcap/creaid-media/actions/runs/47909910148) behandelte die Vorschau als separate, von ihm nicht verwaltete Installation. Die Vorschau lieferte am 8. Dezember HTTP 403. Für die Domain-Zuordnung und ein separat beschreibbares Testverzeichnis ist der IONOS-Konto-Zugang erforderlich.
+- Abnahmefolge auf dem getrennten Ziel: kleines SSI-Testpaket mit Versionswechsel und Rückwechsel, danach die vollständigen 366 HTTP-Vergleiche, Cache- und Browserprüfung und ein Vergleich der Antwortzeiten mit dem statischen Build. Preisrechner, Angebotsgenerator sowie das Kontakt-Backend gehören weiterhin nicht zum Umfang des SSI-Deployments.
