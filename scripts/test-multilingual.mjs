@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys} from './multilingual.mjs';
+import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
 function assertSameHtml(actual, expected, label) {
@@ -72,6 +72,23 @@ function assertAlternates(html,key){
   return actual ? html.replace(actual,'') : html;
 }
 
+
+const sourcePages=JSON.parse(read('src/_data/pages.json'));
+for(const key of Object.keys(routes)){
+  for(const lang of ['tr','en']){
+    const meta={title:'Local title | CreAid-Media',description:'Local description',shareImage:'https://creaid-media.de/assets/example.webp'};
+    const raw=localeStructuredData(meta,key,lang,sourcePages[key]);
+    if(!seoKeys.includes(key)){assert.equal(raw,'');continue;}
+    const schema=JSON.parse(raw);
+    assert.equal(schema.url,publicUrl(key,lang));
+    assert.equal(schema.inLanguage,lang);
+    assert.equal(schema.description,meta.description);
+    assert.equal(schema.headline||schema.name,'Local title');
+    assert.ok(schema['@id'].startsWith(schema.url+'#'));
+  }
+}
+assert.equal(localeStructuredData({structuredData:'original'},'index','de',{}),'original');
+
 if(process.argv.includes('--built')){
   const baseline=process.env.CREAID_DE_BASELINE_DIST;
   assert.ok(baseline,'Set CREAID_DE_BASELINE_DIST');
@@ -98,6 +115,15 @@ if(process.argv.includes('--built')){
     assert.equal([...html.matchAll(/class="cm-header__link cm-language-switch"/g)].length,localeSwitchLinks(pair.key,pair.lang).length);
     assert.ok(!html.includes('tracking-engine.js'));
     assertAlternates(html,pair.key);
+    const schemas=[...html.matchAll(/<script type="application\/ld\+json" data-creaid-localized-schema>([\s\S]*?)<\/script>/g)];
+    assert.equal(schemas.length,seoKeys.includes(pair.key)?1:0,'Localized schema count: '+pair.href);
+    if(schemas.length){
+      const schema=JSON.parse(schemas[0][1]);
+      assert.equal(schema.url,publicUrl(pair.key,pair.lang));
+      assert.equal(schema.inLanguage,pair.lang);
+      assert.ok(schema.name||schema.headline);
+      assert.ok(schema.description);
+    }
   }
 }
 console.log('Multilingual checks passed: '+Object.keys(pairs).length+' mapped DE routes, '+active.length+' isolated localized routes.');

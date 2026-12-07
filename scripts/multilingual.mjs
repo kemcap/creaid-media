@@ -73,3 +73,35 @@ export function localeAlternates(key) {
   if (!candidateKeys.has(key) || unreleasedPosts.has(key) || !languages.every(lang => pairs[key]?.[lang])) return [];
   return [...languages.map(lang => ({lang,href:publicUrl(key,lang)})),{lang:'x-default',href:publicUrl(key,'de')}];
 }
+
+// Build schema from localised page metadata, not translated claims from DE JSON-LD.
+// Keep one organisation identity across all language variants.
+const organisation = {'@type':'Organization','@id':DE_ORIGIN+'/#organization',name:'CreAid-Media',url:DE_ORIGIN+'/'};
+export function localeStructuredData(meta,key,lang,sourceMeta){
+  const code=localeLanguage(lang);
+  if(code==='de') return meta?.structuredData || '';
+  if(!localeAlternates(key).length || !meta?.title || !meta?.description) return '';
+  const url=publicUrl(key,code);
+  const name=meta.title.replace(/\s*\|\s*CreAid(?:-Media)?\s*$/i,'');
+  let original={};
+  if(sourceMeta?.structuredData) original=JSON.parse(sourceMeta.structuredData);
+  const sourceType=original['@type'];
+  const type=['BlogPosting','Service','CollectionPage','ContactPage','AboutPage','WebPage'].includes(sourceType)?sourceType:'WebPage';
+  const schema={'@context':'https://schema.org','@type':type,'@id':url+(type==='Service'?'#service':type==='BlogPosting'?'#article':'#webpage'),url,inLanguage:code,description:meta.description};
+  if(type==='BlogPosting'){
+    schema.headline=name;
+    schema.mainEntityOfPage={'@type':'WebPage','@id':url};
+    schema.author=organisation;
+    schema.publisher=organisation;
+    if(original.datePublished) schema.datePublished=original.datePublished;
+    if(original.dateModified) schema.dateModified=original.dateModified;
+    if(meta.shareImage) schema.image=meta.shareImage;
+  } else {
+    schema.name=name;
+    if(type==='Service') schema.provider=organisation;
+    else schema.publisher=organisation;
+    if(key==='index'||type==='AboutPage') schema.mainEntity=organisation;
+    if(type==='ContactPage') schema.about=organisation;
+  }
+  return JSON.stringify(schema).replaceAll('<','\\u003c');
+}

@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="/assets/fonts.css">
   <script defer src="/assets/adaptive-scroll.js"></script>
   {{ meta.extraHead | safe }}
-  {% if meta.structuredData %}<script type="application/ld+json">{{ meta.structuredData | safe }}</script>{% endif %}
+  {% if (localeCode | localeLanguage) == "de" %}{% if meta.structuredData %}<script type="application/ld+json">{{ meta.structuredData | safe }}</script>{% endif %}{% else %}{% set localSchema = meta | localeStructuredData(pageKey, localeCode, pages[pageKey]) %}{% if localSchema %}<script type="application/ld+json" data-creaid-localized-schema>{{ localSchema | safe }}</script>{% endif %}{% endif %}
   <link rel="stylesheet" href="/assets/audit.css">
   <link rel="stylesheet" href="/assets/global-shell.css">
   <link rel="stylesheet" href="/assets/hero-balance.css">
