@@ -12,6 +12,10 @@ on:
       - 'scripts/check-multilingual-browser.mjs'
       - 'scripts/check-multilingual-contact.mjs'
       - 'scripts/prepare-multilingual-release-review.mjs'
+      - 'scripts/rehearse-multilingual-production.mjs'
+      - '.github/scripts/incremental-ionos.py'
+      - '.github/scripts/upload-ionos.py'
+      - '.github/scripts/test-incremental-ionos.py'
       - 'scripts/preview.mjs'
       - 'scripts/test-multilingual-pricing.mjs'
       - 'src/assets/pricing-live.js'
@@ -59,6 +63,12 @@ jobs:
           npm run build
           CREAID_MULTILINGUAL_PREVIEW=1 npm run build
           CREAID_DE_BASELINE_DIST="$RUNNER_TEMP/de-baseline/dist" node scripts/test-multilingual.mjs --built
+      - name: Test the exact nested upload scope without remote access
+        run: |
+          python3 -m py_compile .github/scripts/upload-ionos.py .github/scripts/incremental-ionos.py
+          python3 .github/scripts/test-incremental-ionos.py
+      - name: Rehearse normal and cached production builds offline
+        run: node scripts/rehearse-multilingual-production.mjs
       - name: Reject preview in release-review mode
         run: |
           if CREAID_MULTILINGUAL_PREVIEW=1 CREAID_RELEASE_REVIEW=1 npm run build; then
