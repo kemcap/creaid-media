@@ -215,8 +215,7 @@ function renderOffer(array $record): string {
 <footer class="cm-offer__footer"><div class="cm-offer__shell cm-offer__footer-inner"><span><strong>CreAid-Media</strong> · Erste Hilfe für Ihre Marke</span><span>Dieses Angebot ist persönlich adressiert und nicht öffentlich indexiert.</span><span>Gültig bis {$expires}</span></div></footer><div class="cm-offer__mobile-summary" aria-live="polite"><div><small id="mobile-caption">Ihr monatlicher Zahlbetrag · netto</small><strong id="mobile-total">{$defaultTotal}</strong></div><a href="#offer-summary">Angebot ansehen</a></div>
 <script type="application/json" id="offer-data">{$json}</script>
 <script>
-'use strict';
-const data=JSON.parse(document.getElementById('offer-data').textContent);
+'use strict';const data=JSON.parse(document.getElementById('offer-data').textContent);
 const selected={seo:'Plus',social:'Plus'};
 const enabled={seo:true,social:true};
 const current={term:12,payment:'monthly'};
@@ -300,12 +299,6 @@ document.querySelectorAll('input[name="contract"]').forEach(input=>input.addEven
   const [term,payment]=input.value.split('-');
   current.term=Number(term);
   current.payment=payment;
-  updateOffer();
-}));
-updateOffer();
-}));
-document.querySelectorAll('[data-service-toggle]').forEach(input=>input.addEventListener('change',()=>{
-  enabled[input.dataset.serviceToggle]=input.checked;
   updateOffer();
 }));
 updateOffer();
