@@ -49,8 +49,8 @@ def main():
                 path = DIRECTORY + "/" + entry.filename
                 try:
                     with sftp.open(path, "rb") as f:
-                        raw = f.read(100001)
-                    if len(raw) > 100000:
+                        raw = f.read(250001)
+                    if len(raw) > 250000:
                         invalid += 1
                         continue
                     record = json.loads(raw.decode("utf-8"))

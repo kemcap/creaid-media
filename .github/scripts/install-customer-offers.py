@@ -1,5 +1,7 @@
 """Install the customer-offer page and authenticated link manager without touching customer records."""
 import hashlib
+import json
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import os
 from pathlib import Path
@@ -59,6 +61,63 @@ def probe():
     status, headers, body, final_url = request("https://creaid-media.de/intern/pricing/private/customer-offers/probe.json")
     require(status in (403, 404), "Private customer-offer storage appears publicly accessible.")
     print("Customer-offer route, noindex headers, admin login gate and private storage verified.", flush=True)
+
+# Publish the approved V16 without changing its content or existing customer records.
+SNAPSHOT = Path("backend/customer-offers/snapshots/pflegedienst-mitte-v16.html")
+TOKEN = "73a2873371697f479e7f2f7a8f44796fd188eaf13e3d784b67ef5427a4ce6108"
+DIGEST = "fddb61f8d9a29fc70c8793dd1e46c5625524e7fbd4cd70c5c7406bb469fc5af1"
+DEADLINE = datetime(2026, 12, 8, 23, 59, 59, tzinfo=timezone.utc)
+
+def publish_snapshot(sftp):
+    html = SNAPSHOT.read_bytes()
+    require(hashlib.sha256(html).hexdigest() == DIGEST, "Approved V16 snapshot changed.")
+    directory = "intern/pricing/private/customer-offers"
+    target = directory + "/" + hashlib.sha256(TOKEN.encode("ascii")).hexdigest() + ".json"
+    now = datetime.now(timezone.utc)
+    try:
+        mode = sftp.lstat(target).st_mode
+    except FileNotFoundError:
+        mode = None
+    if mode is not None:
+        require(stat.S_ISREG(mode), "Unsafe existing record.")
+        record = json.loads(read_remote(sftp, target, 250000).decode("utf-8"))
+        require(record.get("schemaVersion") == 2 and record.get("htmlSha256") == DIGEST and record.get("html", "").encode("utf-8") == html, "Existing record mismatch.")
+        expiry = datetime.fromisoformat(record["expiresAt"])
+        if expiry <= now:
+            return
+    elif now > DEADLINE:
+        return
+    else:
+        expiry = now + timedelta(days=30)
+        record = {"schemaVersion": 2, "customer": {"displayName": "Pflegedienst MITTE"}, "packages": {}, "createdAt": now.isoformat(), "expiresAt": expiry.isoformat(), "htmlSha256": DIGEST, "html": html.decode("utf-8")}
+    temp = directory + "/.tmp-" + uuid.uuid4().hex
+    created = False
+    try:
+        if mode is None:
+            payload = json.dumps(record, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+            require(len(payload) <= 250000, "Record too large.")
+            with sftp.open(temp, "wb") as stream:
+                stream.write(payload)
+            sftp.chmod(temp, 0o600)
+            require(read_remote(sftp, temp, 250000) == payload, "Snapshot staging mismatch.")
+            sftp.rename(temp, target)
+            created = True
+        url = "https://creaid-media.de/angebote/?t=" + TOKEN
+        with urlopen(Request(url, headers={"Cache-Control": "no-cache", "User-Agent": "CreAid V16 verification"}), timeout=25) as response:
+            require(response.status == 200 and response.geturl() == url, "Snapshot route failed.")
+            require("noindex" in response.headers.get("X-Robots-Tag", "").lower(), "Missing noindex.")
+            require("no-store" in response.headers.get("Cache-Control", "").lower(), "Missing no-store.")
+            require(response.read(200001) == html, "Live snapshot differs from approved V16.")
+        print("Approved V16 snapshot live; expires UTC " + expiry.isoformat(), flush=True)
+    except Exception:
+        if created:
+            sftp.remove(target)
+        raise
+    finally:
+        try:
+            sftp.remove(temp)
+        except OSError:
+            pass
 
 def main():
     payloads = {target: source.read_bytes() for target, source in SOURCES.items()}
@@ -135,6 +194,7 @@ def main():
                     except OSError:
                         pass
             probe()
+            publish_snapshot(sftp)
             print("Customer-offer page and protected manager installed; existing customer records were preserved.", flush=True)
     except Exception:
         try:

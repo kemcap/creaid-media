@@ -70,7 +70,7 @@ function customerOfferPackages(array $seoPrices, array $socialPrices): array {
 function customerOfferRead(string $file): ?array {
     if (!is_file($file) || is_link($file)) return null;
     $raw = file_get_contents($file);
-    if (!is_string($raw) || strlen($raw) > 100000) return null;
+    if (!is_string($raw) || strlen($raw) > 250000) return null;
     $value = json_decode($raw, true);
     return is_array($value) ? $value : null;
 }

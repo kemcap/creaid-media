@@ -346,7 +346,7 @@ $file = $directory . '/' . $hash . '.json';
 if (!is_file($file) || is_link($file)) offerStatusPage(404, 'Angebot nicht gefunden', 'Dieser persönliche Angebotslink ist ungültig oder nicht mehr verfügbar.');
 $raw = file_get_contents($file);
 $record = is_string($raw) ? json_decode($raw, true) : null;
-if (!is_array($record) || ($record['schemaVersion'] ?? null) !== 1 || !is_array($record['customer'] ?? null) || !is_array($record['packages'] ?? null) || !is_string($record['expiresAt'] ?? null)) offerStatusPage(404, 'Angebot nicht verfügbar', 'Das Angebot konnte nicht geladen werden. Bitte fordern Sie einen neuen Link an.');
+if (!is_array($record) || !in_array($record['schemaVersion'] ?? null, [1, 2], true) || !is_array($record['customer'] ?? null) || !is_array($record['packages'] ?? null) || !is_string($record['expiresAt'] ?? null)) offerStatusPage(404, 'Angebot nicht verfügbar', 'Das Angebot konnte nicht geladen werden. Bitte fordern Sie einen neuen Link an.');
 try {
     $expiry = new DateTimeImmutable($record['expiresAt']);
 } catch (Throwable) {
@@ -355,5 +355,13 @@ try {
 if ($expiry <= new DateTimeImmutable('now', new DateTimeZone('UTC'))) {
     @unlink($file);
     offerStatusPage(410, 'Dieses Angebot ist abgelaufen', 'Der persönliche Angebotslink ist nicht mehr gültig. Kontaktieren Sie uns gerne für ein aktualisiertes Angebot.');
+}
+if (($record['schemaVersion'] ?? null) === 2) {
+    $html = $record['html'] ?? null;
+    if (!is_string($html) || strlen($html) > 200000 || !hash_equals((string)($record['htmlSha256'] ?? ''), hash('sha256', $html)) || !str_starts_with($html, '<!DOCTYPE html>')) {
+        offerStatusPage(404, 'Angebot nicht verfügbar', 'Das Angebot konnte nicht geladen werden.');
+    }
+    echo $html;
+    exit;
 }
 echo renderOffer($record);
