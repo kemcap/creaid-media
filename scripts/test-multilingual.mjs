@@ -9,6 +9,18 @@ for(const [key,path] of Object.entries(routes)){assert.equal(pairs[key].de,path,
 const active=previewPairs();
 assert.equal(new Set(active.map(p=>p.href)).size,active.length);
 assert.ok(active.every(p=>/^\/(?:tr|en)\/(?:[a-z0-9-]+\/)*$/.test(p.href)));
+
+// Phase 3 consolidated translation coverage gate.
+const coverage=JSON.parse(read('docs/multilingual/phase-3-coverage.json'));
+assert.equal(coverage.scope,244);
+assert.equal(active.length,coverage.scope,'Incomplete localized route inventory');
+assert.equal(Object.keys(coverage.routes).length,Object.keys(routes).length);
+for(const pair of active){
+  const status=coverage.routes[pair.key]?.[pair.lang];
+  assert.ok(['body-translated','shell-translated'].includes(status),'Pending or unknown translation: '+pair.key+' '+pair.lang);
+  assert.ok(existsSync('src'+pair.href+'index.njk')||existsSync('src'+pair.href.replace(/\/$/,'')+'.njk'),'Missing localized source: '+pair.href);
+}
+
 assert.equal(localeLanguage(undefined),'de');
 assert.equal(localeOg('tr'),'tr_TR');
 assert.equal(localeOg('en'),'en_GB');
