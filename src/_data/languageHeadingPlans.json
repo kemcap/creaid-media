@@ -847,6 +847,12 @@
       "h1": "Logo tasarım ajansı: seçim, süreç ve hizmet kapsamı",
       "h2": [],
       "h3": []
+    },
+    "webdesign-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "İşletmeler için web tasarımı: etkili site gereksinimleri",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1695,6 +1701,12 @@
     "logo-design-agentur": {
       "mode": "plain",
       "h1": "Logo design agency: selection, process and scope",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Web design for businesses: requirements for an effective website",
       "h2": [],
       "h3": []
     }
