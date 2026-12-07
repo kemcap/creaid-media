@@ -64,7 +64,8 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Install pinned SFTP deployment dependency
-        run: sudo apt-get update -qq
+        run: |
+          sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends python3-paramiko
       - name: Install and verify customer offer routes
         env:
