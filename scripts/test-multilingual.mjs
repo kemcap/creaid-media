@@ -112,7 +112,13 @@ if(process.argv.includes('--built')){
   for(const key of Object.keys(routes)){
     const name=key+'.html';
     const normal=read(join('dist',name));
-    assertSameHtml(normal,read(join(baseline,name)),'German baseline changed: '+name);
+    const baselineHtml=read(join(baseline,name));
+    // The approved local-language preference disclosure is the sole German content addition.
+    const preferenceDisclosure="<p>Bei einer ausdrücklich gewählten Website-Sprache speichern wir das Sprachkürzel (de, tr oder en) lokal in Ihrem Browser unter dem Schlüssel creaid-language-preference-v1, damit Ihre Auswahl bei einem späteren Besuch berücksichtigt wird. Die Einstellung verbleibt auf Ihrem Gerät, bis Sie sie ändern oder den lokalen Website-Speicher löschen. Die automatische Sprachauswahl auf der Startseite nutzt die Browsersprache; es erfolgt keine Standortbestimmung oder Übermittlung dieser Einstellung an Dritte.</p>";
+    if(key==='datenschutz'&&!baselineHtml.includes(preferenceDisclosure)){
+      assert.ok(normal.includes(preferenceDisclosure),'Missing local preference disclosure');
+      assertSameHtml(normal.replace(preferenceDisclosure,''),baselineHtml,'German privacy baseline changed beyond language disclosure');
+    }else assertSameHtml(normal,baselineHtml,'German baseline changed: '+name);
     const preview=read(join('dist-multilingual-preview',name));
     const switches=[...preview.matchAll(/<a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g)];
     const expected=localeSwitchLinks(key,'de').length;
