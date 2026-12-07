@@ -973,6 +973,12 @@
       "h1": "Yerel SEO: hizmet işletmeleri için kontrol listesi",
       "h2": [],
       "h3": []
+    },
+    "professionelle-website-fuer-lokale-dienstleister": {
+      "mode": "plain",
+      "h1": "Yerel hizmet işletmeleri için web sitesi: yapı ve içerik",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1947,6 +1953,12 @@
     "seo-grundlagen-lokale-dienstleister": {
       "mode": "plain",
       "h1": "Local SEO: checklist for service providers",
+      "h2": [],
+      "h3": []
+    },
+    "professionelle-website-fuer-lokale-dienstleister": {
+      "mode": "plain",
+      "h1": "Website for local service providers: structure and content",
       "h2": [],
       "h3": []
     }
