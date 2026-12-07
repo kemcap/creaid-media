@@ -48,6 +48,7 @@ jobs:
           PY
           node --check /tmp/customer-offer-public.js
           node --check /tmp/customer-offer-admin.js
+          node backend/customer-offers/test-contract-calculation.mjs
       - name: Validate deployment and cleanup scripts
         run: |
           python3 -m py_compile .github/scripts/install-customer-offers.py .github/scripts/cleanup-customer-offers.py

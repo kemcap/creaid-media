@@ -33,7 +33,7 @@ function customerOfferPackages(array $seoPrices, array $socialPrices): array {
         $baseline = (int)round($seoPrices['Kompakt'] * $count / $seoCounts['Kompakt']);
         $saving = max(0, $baseline - $price);
         $percent = customerOfferPercent($saving, $baseline);
-        $averageEuroCents = (int)round($price / $count / 100) * 100;
+        $averageEuroCents = (int)round($price / $count);
         $seo[$name] = [
             'priceCents'=>$price,
             'quantityLabel'=>$count . ' Blogartikel pro Monat',
@@ -51,7 +51,7 @@ function customerOfferPackages(array $seoPrices, array $socialPrices): array {
         $baseline = (int)round($socialPrices['Kompakt'] * $count / $socialCounts['Kompakt']);
         $saving = max(0, $baseline - $price);
         $percent = customerOfferPercent($saving, $baseline);
-        $averageEuroCents = (int)round($price / $count / 100) * 100;
+        $averageEuroCents = (int)round($price / $count);
         $features = ['Instagram & Facebook', 'Redaktionsplanung', 'Grafiken und Texte'];
         if ($name !== 'Kompakt') $features[] = 'Reporting';
         $social[$name] = [
@@ -102,8 +102,8 @@ function customerOfferSelfTest(): void {
     $p = customerOfferPackages($defaults['seo'], $defaults['social']);
     if ($p['seo']['Kompakt']['priceCents'] !== 15600 || $p['seo']['Plus']['priceCents'] !== 28000 || $p['seo']['Premium']['priceCents'] !== 36000) throw new RuntimeException('SEO price snapshot changed.');
     if ($p['social']['Kompakt']['priceCents'] !== 19900 || $p['social']['Plus']['priceCents'] !== 34900 || $p['social']['Premium']['priceCents'] !== 54900) throw new RuntimeException('Social price snapshot changed.');
-    if ($p['seo']['Plus']['unitLabel'] !== 'Ø 35 € je Blogartikel' || $p['seo']['Premium']['unitLabel'] !== 'Ø 30 € je Blogartikel') throw new RuntimeException('SEO average unit price failed.');
-    if ($p['social']['Plus']['unitLabel'] !== 'Ø 22 € je Post/Story' || $p['social']['Premium']['unitLabel'] !== 'Ø 23 € je Post/Story') throw new RuntimeException('Social average unit price failed.');
+    if ($p['seo']['Kompakt']['unitLabel'] !== 'Ø 39 € je Blogartikel' || $p['seo']['Plus']['unitLabel'] !== 'Ø 35 € je Blogartikel' || $p['seo']['Premium']['unitLabel'] !== 'Ø 30 € je Blogartikel') throw new RuntimeException('SEO average unit price failed.');
+    if ($p['social']['Kompakt']['unitLabel'] !== 'Ø 24,88 € je Post/Story' || $p['social']['Plus']['unitLabel'] !== 'Ø 21,81 € je Post/Story' || $p['social']['Premium']['unitLabel'] !== 'Ø 22,88 € je Post/Story') throw new RuntimeException('Social average unit price failed.');
     if ($p['seo']['Plus']['savingText'] !== '32 € Ersparnis pro Monat' || $p['seo']['Premium']['savingText'] !== '108 € Ersparnis pro Monat') throw new RuntimeException('SEO savings calculation failed.');
     if ($p['social']['Plus']['savingText'] !== '49 € Ersparnis pro Monat' || $p['social']['Premium']['savingText'] !== '48 € Ersparnis pro Monat') throw new RuntimeException('Social savings calculation failed.');
     if (($p['social']['Premium']['extras'] ?? []) !== ['2 Reels aus bereitgestelltem Material']) throw new RuntimeException('Reels must remain a separate extra.');
@@ -111,8 +111,9 @@ function customerOfferSelfTest(): void {
     $subtotal = $p['seo']['Plus']['priceCents'] + $p['social']['Plus']['priceCents'];
     $combo = (int)round($subtotal * 5 / 100);
     if ($combo !== 3145 || $subtotal - $combo !== 59755) throw new RuntimeException('Combined discount calculation changed.');
-    $custom = customerOfferPackages(['Kompakt'=>16000,'Plus'=>32000,'Premium'=>48000], ['Kompakt'=>24000,'Plus'=>48000,'Premium'=>72000]);
-    if ($custom['seo']['Plus']['unitLabel'] !== 'Ø 40 € je Blogartikel' || $custom['social']['Premium']['unitLabel'] !== 'Ø 30 € je Post/Story') throw new RuntimeException('Custom package price averages are not derived.');
+    $custom = customerOfferPackages(['Kompakt'=>16100,'Plus'=>29300,'Premium'=>37700], ['Kompakt'=>24000,'Plus'=>48700,'Premium'=>72800]);
+    if ($custom['seo']['Kompakt']['unitLabel'] !== 'Ø 40,25 € je Blogartikel' || $custom['seo']['Plus']['unitLabel'] !== 'Ø 36,63 € je Blogartikel' || $custom['seo']['Premium']['unitLabel'] !== 'Ø 31,42 € je Blogartikel') throw new RuntimeException('Custom SEO unit averages must be calculated separately to cents.');
+    if ($custom['social']['Kompakt']['unitLabel'] !== 'Ø 30 € je Post/Story' || $custom['social']['Plus']['unitLabel'] !== 'Ø 30,44 € je Post/Story' || $custom['social']['Premium']['unitLabel'] !== 'Ø 30,33 € je Post/Story') throw new RuntimeException('Custom social unit averages must be calculated separately to cents.');
     echo "Customer offer admin self-test passed.\n";
 }
 if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
@@ -272,10 +273,10 @@ async function request(action,body){
   return data;
 }
 function date(value){return new Intl.DateTimeFormat('de-DE',{dateStyle:'medium',timeStyle:'short',timeZone:'Europe/Berlin'}).format(new Date(value))}
-const euroWhole=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',maximumFractionDigits:0});
+const euroUnit=new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR',minimumFractionDigits:0,maximumFractionDigits:2});
 function updateAverages(){
   const rows=[['seo','Kompakt',4,'Blogartikel'],['seo','Plus',8,'Blogartikel'],['seo','Premium',12,'Blogartikel'],['social','Kompakt',8,'Post/Story'],['social','Plus',16,'Post/Story'],['social','Premium',24,'Post/Story']];
-  for(const [service,level,count,unit] of rows){const id=service+level;const value=Number($(id).value);$(id+'Average').textContent=Number.isFinite(value)&&value>0?'Ø '+euroWhole.format(Math.round(value/count))+' je '+unit:''}
+  for(const [service,level,count,unit] of rows){const id=service+level;const value=Number($(id).value);const averageCents=Math.round(value*100/count);$(id+'Average').textContent=Number.isFinite(value)&&value>0?'Ø '+euroUnit.format(averageCents/100)+' je '+unit:''}
 }
 function readPrices(service){const result={};for(const level of ['Kompakt','Plus','Premium']){const value=Number($(service+level).value);if(!Number.isFinite(value)||value<=0)throw new Error('Bitte alle sechs Paketpreise größer als 0 eingeben.');result[level]=Math.round(value*100)}return result}
 async function load(){
