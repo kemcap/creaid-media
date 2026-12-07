@@ -763,6 +763,12 @@
       "h1": "İşletmeler için erişilebilir web sitesi: kontrol ve uygulama",
       "h2": [],
       "h3": []
+    },
+    "full-service-werbeagentur-b2b": {
+      "mode": "plain",
+      "h1": "B2B tam hizmet reklam ajansı: iş birliği ne zaman faydalı?",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1527,6 +1533,12 @@
     "barrierefreie-website-fuer-unternehmen": {
       "mode": "plain",
       "h1": "Accessible business websites: testing and implementation",
+      "h2": [],
+      "h3": []
+    },
+    "full-service-werbeagentur-b2b": {
+      "mode": "plain",
+      "h1": "Full-service B2B marketing agency: when is cooperation worthwhile?",
       "h2": [],
       "h3": []
     }
