@@ -757,6 +757,12 @@
       "h1": "E-ticaret açılışında 9 hatadan kaçının: yayın öncesi kontrol listesi",
       "h2": [],
       "h3": []
+    },
+    "barrierefreie-website-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "İşletmeler için erişilebilir web sitesi: kontrol ve uygulama",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1515,6 +1521,12 @@
     "fehler-beim-online-shop-start-vermeiden": {
       "mode": "plain",
       "h1": "Avoid 9 online store launch mistakes: pre-launch checklist",
+      "h2": [],
+      "h3": []
+    },
+    "barrierefreie-website-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Accessible business websites: testing and implementation",
       "h2": [],
       "h3": []
     }
