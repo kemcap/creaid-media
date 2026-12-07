@@ -27,3 +27,6 @@ The last multilingual and general checks passed (47857967642, 47857967990). Jour
 
 ## Consent copy correction
 TR/EN currently load no optional Google analytics tags. Cookie and privacy pages now distinguish local preview testing from the actual German preference, provide a clearly marked DE link and avoid claiming that the optional HubSpot backend is definitely not configured. Fonts are self-hosted as website files. The localized legal pages retain their draft status; this copy correction is not legal approval. The real hosting log retention, CRM recipients/configuration, transfers and legal bases still need factual confirmation. Do not present test consent as live consent. No production changes.
+
+## User-requested language selection
+The user explicitly authorized public release and requested a language switcher. The picker is now a visible, dedicated DE/TR/EN control outside the mobile menu, with an active-language indicator and native links to the corresponding page. It is rendered only in the multilingual build, leaving the standard German HTML unchanged. Tests now verify visible control and active state in all sampled desktop/mobile browsers. Public activation remains technically unconnected to the main deploy pipeline; no claim of live availability. German calculator untouched.

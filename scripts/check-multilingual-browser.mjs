@@ -44,6 +44,11 @@ async function inspect(page,key,lang,engine,size){
   const unknownLinks=info.links.filter(a=>{if(!a.href?.startsWith('/')||a.href.startsWith('//'))return false;const p=a.href.split(/[?#]/)[0];return /^\/(?:tr|en)(?:\/|$)/.test(p)&&!known.has(p);});
   if(unknownLinks.length)failures.push('Unknown localised links: '+JSON.stringify(unknownLinks));
   if(lang!=='de'&&blocked.some(u=>/google-analytics|googletagmanager/.test(u)))failures.push('Unexpected tracking request');
+  const picker=page.locator('.cm-language-picker');
+  assert.equal(await picker.count(),1,'Language picker missing');
+  assert.equal(await picker.isVisible(),true,'Language picker must be visible outside menu');
+  assert.equal(await picker.locator('[aria-current=true]').textContent(),lang.toUpperCase());
+  assert.equal(await picker.locator('a').count(),2);
   if(size.width===390){
    const toggle=page.locator('#cm-menu-toggle');
    if(await toggle.isVisible()){

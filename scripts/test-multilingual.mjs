@@ -117,7 +117,8 @@ if(process.argv.includes('--built')){
     const switches=[...preview.matchAll(/<a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g)];
     const expected=localeSwitchLinks(key,'de').length;
     assert.equal(switches.length,expected,'Unexpected DE switch count '+key);
-    const without=preview.replace(/      <a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g,'');
+    assert.ok(preview.includes('<span class="cm-language-current" lang="de" aria-current="true">DE</span>'));
+    const without=preview.replace(/    <nav class="cm-language-picker"[^>]*>[\s\S]*?<\/nav>\n/g,'');
     assert.ok(!normal.includes('<link rel="alternate" hreflang='),'Standard German build must not expose hreflang '+key);
     assertSameHtml(assertAlternates(without,key),normal,'German preview changed beyond approved switch and hreflang: '+name);
   }
@@ -129,6 +130,7 @@ if(process.argv.includes('--built')){
     assert.ok(html.includes('property="og:locale" content="'+localeOg(pair.lang)+'"'));
     for(const link of localeSwitchLinks(pair.key,pair.lang))assert.ok(html.includes('href="'+link.href+'" lang="'+link.lang+'" hreflang="'+link.lang+'"'));
     assert.equal([...html.matchAll(/class="cm-header__link cm-language-switch"/g)].length,localeSwitchLinks(pair.key,pair.lang).length);
+    assert.ok(html.includes('<span class="cm-language-current" lang="'+pair.lang+'" aria-current="true">'+pair.lang.toUpperCase()+'</span>'));
     assert.ok(!html.includes('tracking-engine.js'));
     assertAlternates(html,pair.key);
     assert.doesNotMatch(html,/<a\b[^>]*\bhref=["'](?:https:\/\/creaid-media\.de)?\/angebot\/?(?:[?#][^"']*)?["']/i,'Parked calculator link: '+pair.href);
