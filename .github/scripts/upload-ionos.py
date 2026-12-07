@@ -55,7 +55,7 @@ def release_files(dist, manifest):
             continue
         require(path.is_file() and allowed_asset(path.relative_to(dist)), "Unexpected asset type: " + path.name)
         assets.append(path)
-    files = [dist / ".htaccess", dist / "robots.txt"] + ([dist / "sitemap.xml"] if os.environ.get("CREAID_IONOS_PRODUCTION") == "1" else []) + sorted(assets) + sorted(p for p in pages if p.name != "index.html") + [dist / "index.html"]
+    files = [dist / ".htaccess", dist / "robots.txt"] + ([dist / "sitemap.xml"] if os.environ.get("CREAID_IONOS_PRODUCTION") == "1" else []) + sorted(assets) + sorted(p for p in pages if p != dist / "index.html") + [dist / "index.html"]
     for path in files:
         require(path.is_file() and not path.is_symlink() and path.is_relative_to(dist), "Missing or unsafe local file.")
     return files

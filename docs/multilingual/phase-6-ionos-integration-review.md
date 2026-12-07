@@ -10,3 +10,8 @@ This increment creates an offline-only review artifact for 244 nested TR/EN HTML
 - Integrate locale HTML into both normal and cache builds before hashing and verifying assets; preserve fingerprint references. Update German production sitemap/SEO checks and live verification to include reciprocal locale groups only when truly indexable. Retain legacy and German byte/policy checks, and require complete tested build digest.
 - Existing TR/EN legal pages are drafts and consent simulation is not production-ready. Resolve these before public release; noindex is not an access restriction. Review actual visual artifacts and copy. Price calculator and PDF remain parked; no changes to central calculator.
 - No main merge, production deployment, or search console submission in this increment.
+
+## Nested uploader scope implementation
+- Fixed the file enumeration bug: only the root index.html is moved to the end; nested language index files are retained.
+- Exact 244-path manifest validator and canonical URL map added to incremental uploader, with tests for disabled default, missing/extra routes, mismatched URLs and unsafe paths. Nested pages remain refused unless both the production environment and explicit CREAID_MULTILINGUAL_RELEASE opt-in are present and the manifest matches the authoritative inventory exactly. No existing workflow sets that opt-in. No live release or new credentials.
+- Still required: generation of actual approved production manifest, cache/SEO preparation, stale nested tree and rollback tests, legal/consent/visual approval. Do not enable the opt-in before those gates pass.

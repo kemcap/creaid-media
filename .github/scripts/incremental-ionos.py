@@ -35,9 +35,34 @@ def cache_enabled(rules):
     require(engine==hosting,'Incomplete preview cache policy; no changes.')
     return engine
 def sha(data):return hashlib.sha256(data).hexdigest()
-def safe_path(path):
+
+def locale_release_paths(manifest, language_routes=None, *, enabled=False):
+    """Validate the exact nested route inventory; never allow a prefix wildcard.
+    The default production and preview callers do not opt in."""
+    pages=manifest.get('pages')
+    require(isinstance(pages,list) and all(isinstance(p,str) for p in pages),'Invalid page manifest.')
+    require(len(pages)==len(set(pages)) and 'index.html' in pages,'Invalid or duplicate pages.')
+    nested={p for p in pages if '/' in p}
+    require(all(re.fullmatch(r'[a-z0-9-]+\.html',p) for p in pages if '/' not in p),'Invalid flat HTML path.')
+    if not enabled:
+        require(not nested and not manifest.get('localeRoutes'),'Multilingual release not enabled.')
+        return {}
+    require(isinstance(language_routes,dict),'Missing authoritative language inventory.')
+    expected={}
+    for pair in language_routes.values():
+        for lang in ('tr','en'):
+            href=pair.get(lang)
+            require(isinstance(href,str) and re.fullmatch(r'/(?:[a-z0-9-]+/)*',href),'Invalid canonical language route.')
+            file=lang+href+'index.html'
+            require(file not in expected,'Duplicate canonical language route.')
+            expected[file]='/'+lang+href
+    require(len(expected)==244,'Incomplete language inventory.')
+    require(nested==set(expected) and manifest.get('localeRoutes')==expected,'Nested page inventory mismatch.')
+    return expected
+
+def safe_path(path, approved_locale_paths=()):
     require(isinstance(path,str) and not path.startswith('/') and all(p not in ('','.','..') and not p.startswith('.') for p in path.split('/')),'Invalid managed path.')
-    require(path in ('robots.txt','index.html','sitemap.xml') or re.fullmatch(r'[a-z0-9-]+\.html',path) or path.startswith('assets/'),'Unmanaged path.')
+    require(path in ('robots.txt','index.html','sitemap.xml') or re.fullmatch(r'[a-z0-9-]+\.html',path) or path.startswith('assets/') or (path in approved_locale_paths and re.fullmatch(r'(?:tr|en)/(?:[a-z0-9-]+/)*index\.html',path)),'Unmanaged path.')
     return path
 def fingerprint(a):
     return {'size':a.st_size,'mtime':a.st_mtime}
@@ -112,8 +137,13 @@ def deploy(sftp,files,dist,manifest,mode='apply'):
     started=perf_counter()
     require(mode in ('apply','audit'),'Invalid incremental mode.')
     expected={p.relative_to(dist).as_posix():p for p in files}
+    # Locale support stays disabled until the reviewed release pipeline explicitly opts in.
+    multilingual=PRODUCTION and os.environ.get('CREAID_MULTILINGUAL_RELEASE')=='1'
+    language_routes=json.loads(Path('src/_data/languageRoutes.json').read_text()) if multilingual else None
+    locale_urls=locale_release_paths(manifest,language_routes,enabled=multilingual)
+    require(set(locale_urls)<=set(expected),'Missing managed locale files.')
     for rel in expected:
-        if rel!='.htaccess':safe_path(rel)
+        if rel!='.htaccess':safe_path(rel,locale_urls)
     require('kontakt.html' in expected and 'assets/agency-pages.js' in expected,'Contact files missing.')
     # Keep the deployed spam protection intact even if an old build is selected.
     require(b'data-sitekey="0x4AAAAAAGUfI4b2efonPTdb"' in expected['kontakt.html'].read_bytes() and b'turnstile_token' in expected['assets/agency-pages.js'].read_bytes(),'Build would remove Turnstile.')
@@ -156,6 +186,7 @@ def deploy(sftp,files,dist,manifest,mode='apply'):
     critical={'.htaccess','kontakt.html','assets/agency-pages.js','datenschutz.html','index.html'}
     route_data=json.loads(Path('src/_data/routes.json').read_text())
     route_urls={k+'.html':v for k,v in route_data.items()}
+    route_urls.update(locale_urls)
     changed=[];uncertain=[];trusted=0
     for rel,p in expected.items():
         a=rows.get(rel)
