@@ -943,6 +943,12 @@
       "h1": "E-ticaret sitesi kurmak: planlamadan yayına",
       "h2": [],
       "h3": []
+    },
+    "marktplatz-plattform-entwickeln": {
+      "mode": "plain",
+      "h1": "Online pazaryeri geliştirmek: MVP, roller ve işletim",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1887,6 +1893,12 @@
     "onlineshop-erfolgreich-aufbauen-anleitung": {
       "mode": "plain",
       "h1": "Build an online shop: from planning to launch",
+      "h2": [],
+      "h3": []
+    },
+    "marktplatz-plattform-entwickeln": {
+      "mode": "plain",
+      "h1": "Develop an online marketplace: MVP, roles and operations",
       "h2": [],
       "h3": []
     }
