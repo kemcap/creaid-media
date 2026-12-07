@@ -338,7 +338,7 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
         if (!str_contains($html, $needle)) throw new RuntimeException('Public offer self-test failed: ' . $needle);
     }
     if (str_contains($html, '<ul>')) throw new RuntimeException('Offer selection button must not contain list markup.');
-    if (substr_count($html, 'cm-offer__card-heading') !== 6 || substr_count($html, 'cm-offer__quantity-inline') !== 6) throw new RuntimeException('Package title, quantity and recommendation must share one heading row.');
+    if (substr_count($html, 'class="cm-offer__card-heading"') !== 6 || substr_count($html, 'class="cm-offer__quantity-inline"') !== 6) throw new RuntimeException('Package title, quantity and recommendation must share one heading row.');
     echo "Customer offer page self-test passed.\n";
     exit;
 }
