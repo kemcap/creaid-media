@@ -21,18 +21,17 @@ CreAid-Media kann über den geschützten Pricing Manager persönliche, interakti
 - Ein täglicher GitHub-Actions-Lauf entfernt zusätzlich alle abgelaufenen Datensätze, auch wenn sie nicht erneut aufgerufen werden.
 - Ein Administrator kann Links vor Ablauf widerrufen.
 
-## Aktueller Angebotsstand
+## Preis- und Angebotsdaten
 
-Die Vorlage speichert Preis-Snapshots beim Erstellen des Links. Änderungen an späteren Vorlagenpreisen ändern bereits erstellte Angebote nicht.
+Die Paketpreise werden bei jeder Angebotserstellung durch einen angemeldeten Administrator eingegeben und ausschließlich im geschützten Angebotsdatensatz gespeichert. Der öffentliche Quellcode enthält keine kundenspezifischen Namen oder Preiswerte.
 
-- SEO & GEO: Kompakt 156 €, Plus 280 €, Premium 360 € pro Monat.
-- Social Media: Kompakt 199 €, Plus 349 €, Premium 549 € pro Monat.
-- SEO-Stückpreise: 39 €, 35 €, 30 €.
-- SEO-Vorteile: Plus 32 € / Monat; Premium 108 € / Monat gegenüber 39 € pro Artikel.
-- Social-Vorteile: Plus 49 € / Monat; Premium 48 € Preisvorteil plus zwei Reels aus bereitgestelltem Material.
+- SEO & GEO: Stückpreis je Artikel für Kompakt, Plus und Premium.
+- Social Media: monatlicher Paketpreis für Kompakt, Plus und Premium.
+- Mengen-/Stückpreisvorteile werden beim Erstellen automatisch berechnet und direkt unter den jeweiligen Paketpreisen ausgewiesen.
+- Plus wird als „Unsere Empfehlung“ hervorgehoben.
 - Zusätzlicher Kombi-Rabatt: 5 % auf die ausgewählten Monatsleistungen, wenn beide Leistungsbereiche aktiviert sind.
-- Plus wird in beiden Leistungsbereichen als Unsere Empfehlung hervorgehoben.
-- Preise sind netto. Die einmalige SEO-Einrichtung ist in diesem Angebotsstand nicht enthalten.
+- Eine optionale einmalige SEO-Einrichtungsgebühr wird separat ausgewiesen und nicht in den monatlichen Kombi-Rabatt einbezogen.
+- Preise werden als Snapshot gespeichert; spätere Änderungen an anderen Angeboten verändern bereits erstellte Angebote nicht.
 
 ## Betrieb
 
