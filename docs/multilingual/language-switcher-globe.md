@@ -1,0 +1,3 @@
+# Minimal Globe Switcher and browser preference
+
+Owner-approved native disclosure with globe, current ISO code, chevron, full language names, and existing same-page locale destinations. Sitemap and hreflang unchanged. Browser preference is evaluated only on the public root landing URL, excluding fragments and internal navigation. The first supported navigator language wins, German fallback. Explicit language switch links store a local preference taking precedence on future root visits. Direct /tr/, /en/ and deep links remain authoritative. No geolocation, tracking or server redirects. Local storage failures do not break navigation. Privacy copy must describe language preference storage.

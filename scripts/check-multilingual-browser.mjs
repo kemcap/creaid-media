@@ -49,6 +49,15 @@ async function inspect(page,key,lang,engine,size){
   assert.equal(await picker.isVisible(),true,'Language picker must be visible outside menu');
   assert.equal(await picker.locator('[aria-current=true]').textContent(),lang.toUpperCase());
   assert.equal(await picker.locator('a').count(),2);
+  const trigger=picker.locator('summary');
+  assert.equal(await trigger.isVisible(),true);
+  assert.equal(await picker.locator('a').first().isVisible(),false,'Closed dropdown must be hidden');
+  await trigger.click();
+  assert.equal(await picker.locator('a').first().isVisible(),true,'Language dropdown did not open');
+  const bounds=await picker.locator('.cm-language-dropdown').boundingBox();
+  assert.ok(bounds && bounds.x>=0 && bounds.x+bounds.width<=size.width+1,'Dropdown outside viewport');
+  await page.keyboard.press('Escape');
+  assert.equal(await picker.locator('a').first().isVisible(),false,'Escape did not close language dropdown');
   if(size.width===390){
    const toggle=page.locator('#cm-menu-toggle');
    if(await toggle.isVisible()){

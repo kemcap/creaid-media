@@ -7,6 +7,8 @@ on:
       - 'src/en/**'
       - 'src/_data/language*.json'
       - 'src/_includes/**'
+      - 'public/assets/global-shell.css'
+      - 'public/assets/global-shell.js'
       - 'scripts/multilingual.mjs'
       - 'scripts/test-multilingual.mjs'
       - 'scripts/check-multilingual-browser.mjs'
@@ -45,7 +47,7 @@ jobs:
       - run: npm ci
       - name: Check shared JavaScript syntax
         run: |
-          for file in public/assets/agency-pages.js public/assets/journal.js public/assets/portfolio.js public/assets/localized-consent-preview.js; do node --check "$file"; done
+          for file in public/assets/global-shell.js public/assets/agency-pages.js public/assets/journal.js public/assets/portfolio.js public/assets/localized-consent-preview.js; do node --check "$file"; done
       - name: Test localised live pricing against an isolated catalog
         run: node scripts/test-multilingual-pricing.mjs
       - name: Build matching German baseline
