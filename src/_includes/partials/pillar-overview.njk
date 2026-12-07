@@ -1,16 +1,16 @@
 {% set pillar = pillars[pageKey] %}
 <section id="im-ueberblick" class="audit-pillar" aria-labelledby="pillar-heading">
   <div class="audit-inner">
-    <h2 id="pillar-heading">{{ pillar.title | escape }}</h2>
-    <p class="audit-lead">{{ pillar.intro | escape }}</p>
+    <h2 id="pillar-heading">{{ pillar.title | localeText(localeCode) | escape }}</h2>
+    <p class="audit-lead">{{ pillar.intro | localeText(localeCode) | escape }}</p>
     <div class="audit-grid">
       {% for group in pillar.groups %}
       <div class="audit-panel">
-        <h3>{{ group.title | escape }}</h3>
-        <p>{{ group.copy | escape }}</p>
+        <h3>{{ group.title | localeText(localeCode) | escape }}</h3>
+        <p>{{ group.copy | localeText(localeCode) | escape }}</p>
         <ul class="audit-links">
           {% for link in group.links %}
-          <li><a href="{{ link.url | escape }}">{{ link.anchor | escape }}</a></li>
+          <li><a href="{{ link.url | localeHref(localeCode) | escape }}">{{ link.anchor | localeLinkText(link.url, localeCode) | escape }}</a></li>
           {% endfor %}
         </ul>
       </div>

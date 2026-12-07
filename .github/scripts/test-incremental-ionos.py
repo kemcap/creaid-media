@@ -18,6 +18,25 @@ class Tests(unittest.TestCase):
         for p in ('index.html','assets/blog/example.webp','robots.txt','kontakt.html'):self.assertEqual(m.safe_path(p),p)
         for p in ('../wp-config.php','/assets/a.js','assets/../../config.php','assets/.hidden','api/contact.php','config.php'):
             with self.assertRaises(RuntimeError):m.safe_path(p)
+    def test_exact_locale_release_scope(self):
+        routes={str(i):{'tr':'/sayfa-'+str(i)+'/','en':'/page-'+str(i)+'/'} for i in range(122)}
+        expected={lang+pair[lang]+'index.html':'/'+lang+pair[lang] for pair in routes.values() for lang in ('tr','en')}
+        manifest={'pages':['index.html',*expected],'localeRoutes':expected}
+        with self.assertRaisesRegex(RuntimeError,'not enabled'):
+            m.locale_release_paths(manifest,routes)
+        approved=m.locale_release_paths(manifest,routes,enabled=True)
+        self.assertEqual(len(approved),244)
+        self.assertEqual(m.safe_path('tr/sayfa-0/index.html',approved),'tr/sayfa-0/index.html')
+        self.assertEqual(m.public_path('tr/sayfa-0/index.html',approved),'/tr/sayfa-0/')
+        for p in ('tr/unknown/index.html','tr/../index.html','en/.secret/index.html','tr/index.php','angebot/index.html','intern/index.html'):
+            with self.assertRaises(RuntimeError):m.safe_path(p,approved)
+        with self.assertRaises(RuntimeError):
+            m.locale_release_paths({**manifest,'pages':manifest['pages'][:-1]},routes,enabled=True)
+        with self.assertRaises(RuntimeError):
+            m.locale_release_paths({**manifest,'pages':manifest['pages']+['tr/extra/index.html']},routes,enabled=True)
+        with self.assertRaises(RuntimeError):
+            m.locale_release_paths({**manifest,'localeRoutes':{**expected,'tr/sayfa-0/index.html':'/tr/wrong/'}},routes,enabled=True)
+        self.assertEqual(m.locale_release_paths({'pages':['index.html','kontakt.html']}),{})
     def test_public_url(self):
         self.assertEqual(m.public_path('kontakt.html',{'kontakt.html':'/kontakt'}),'/kontakt')
         self.assertEqual(m.public_path('assets/a b.webp',{}),'/assets/a%20b.webp')

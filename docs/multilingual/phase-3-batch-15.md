@@ -1,0 +1,3 @@
+# Phase 3 · Paket 15: Artikelvorlage und erster vollständiger Artikel
+
+TR/EN „Wann lohnt sich SEO wirklich für Handwerker?“: alle 82 nichtleeren Inhaltssegmente, lokalisierte Lesedauer/Themen, drei Abbildungs-Alttexte, Cover-Alttext, Metadaten, FAQ, Rechenbeispiel (600/300 EUR, 25 %, acht Anfragen) und redaktionelle Links übernommen; Originalstruktur/IDs erhalten. Lokalisierte Artikelvorlage mit dynamischem Inhaltsverzeichnis und internen Links; deutsche Vorlage unverändert. Verlinkte noch unübersetzte Beiträge sind (DE) markiert. Artikelkarte für beide Sprachen ergänzt. Weitere Artikel, Nicht-Batch-Artikelprüfung und vollständige Browserprüfung noch offen. Keine Veröffentlichung. 40 Seitenkörper + 21 Journal-/Archiv-Oberflächen je Sprache; 61 Artikel je Sprache offen.

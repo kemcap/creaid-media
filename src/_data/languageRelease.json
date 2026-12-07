@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "origin": "https://creaid-media.de",
+  "prefixes": [
+    "/tr/",
+    "/en/"
+  ],
+  "approval": "Publication explicitly requested by the site owner on 2026-12-07.",
+  "optionalTracking": false,
+  "calculator": false,
+  "legalReview": "pending; do not claim legal approval"
+}

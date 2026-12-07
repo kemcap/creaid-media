@@ -1,5 +1,8 @@
 (() => {
   'use strict';
+  const contactLanguage=['tr','en'].includes(document.documentElement.lang)?document.documentElement.lang:'de';
+  const contactStrings={"tr":{"SCHLIESSEN ×":"KAPAT ×","MENÜ ☰":"MENÜ ☰","Ich interessiere mich für das Paket ":"İlgilendiğim paket: ","Die Sicherheitsprüfung konnte nicht geladen werden. Bitte versuchen Sie es erneut oder nutzen Sie E-Mail.":"Güvenlik kontrolü yüklenemedi. Tekrar deneyin veya e-posta kullanın.","Die Sicherheitsprüfung ist abgelaufen. Bitte erneut versuchen.":"Güvenlik kontrolünün süresi doldu. Tekrar deneyin.","Die Sicherheitsprüfung ist momentan nicht verfügbar. Bitte erneut versuchen oder E-Mail nutzen.":"Güvenlik kontrolü şu anda kullanılamıyor. Tekrar deneyin veya e-posta kullanın.","Die Sicherheitsprüfung konnte nicht gestartet werden. Bitte laden Sie die Seite neu.":"Güvenlik kontrolü başlatılamadı. Sayfayı yeniden yükleyin.","Die Sicherheitsprüfung konnte nicht geladen werden. Bitte prüfen Sie Ihren Browser oder nutzen Sie E-Mail.":"Güvenlik kontrolü yüklenemedi. Tarayıcınızı kontrol edin veya e-posta kullanın.","Projektanfrage CreAid-Media: ":"CreAid-Media proje talebi: ","Allgemein":"Genel","Name: ":"Ad: ","E-Mail: ":"E-posta: ","Unternehmen: ":"İşletme: ","Telefon: ":"Telefon: ","Leistung: ":"Hizmet: ","Projektbeschreibung:":"Proje açıklaması:","Anfrage senden ↗":"Talebi gönder ↗","Ein paar Angaben genügen für den Einstieg. Beschreiben Sie kurz Ihr Vorhaben. Alternativ erreichen Sie uns telefonisch oder per E-Mail.":"Başlangıç için birkaç bilgi yeterlidir. Projenizi kısaca açıklayın. Alternatif olarak bize telefonla veya e-postayla ulaşabilirsiniz.","Ihr E-Mail-Programm wird geöffnet. Bitte die Nachricht dort noch selbst absenden.":"E-posta uygulamanız açılıyor. Mesajı oradan kendiniz gönderin.","Sicherheitsprüfung läuft … Bitte bestätigen Sie gegebenenfalls das sichtbare Prüfkästchen.":"Güvenlik kontrolü devam ediyor … Gerekirse görünen kutuyu onaylayın.","Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte erneut versuchen oder E-Mail nutzen.":"Güvenlik kontrolü tamamlanamadı. Tekrar deneyin veya e-posta kullanın.","Anfrage wird gesendet\nIhre Daten werden sicher übermittelt.":"Talep gönderiliyor\nVerileriniz güvenli biçimde iletiliyor.","Anfrage erfolgreich versendet.\nVielen Dank für Ihre Nachricht. Wir melden uns schnellstmöglich bei Ihnen.":"Talebiniz başarıyla gönderildi.\nMesajınız için teşekkür ederiz. En kısa sürede size ulaşacağız.","Die Sicherheitsprüfung ist abgelaufen oder fehlgeschlagen. Bitte erneut bestätigen.":"Güvenlik kontrolünün süresi doldu veya başarısız oldu. Tekrar onaylayın.","Ihre Anfrage wird bereits verarbeitet. Bitte warten Sie kurz, bevor Sie es erneut versuchen.":"Talebiniz zaten işleniyor. Tekrar denemeden önce kısa bir süre bekleyin.","Bitte prüfen Sie Ihre Angaben. Ihre Nachricht wurde nicht versendet.":"Bilgilerinizi kontrol edin. Mesajınız gönderilmedi.","Zu viele Anfragen. Bitte warten Sie einige Minuten oder nutzen Sie die E-Mail-Alternative.":"Çok fazla talep gönderildi. Birkaç dakika bekleyin veya e-posta seçeneğini kullanın.","Der Versand konnte nicht bestätigt werden. Ihre Angaben bleiben erhalten. Alternativ können Sie eine E-Mail vorbereiten.":"Gönderim doğrulanamadı. Bilgileriniz korunur. Alternatif olarak e-posta hazırlayabilirsiniz.","Der Versand konnte nicht bestätigt werden. Bitte nicht sofort erneut senden, um doppelte Nachrichten zu vermeiden. Ihre Angaben bleiben erhalten.":"Gönderim doğrulanamadı. Yinelenen mesajları önlemek için hemen tekrar göndermeyin. Bilgileriniz korunur.","Die Sicherheitsprüfung konnte nicht neu gestartet werden. Bitte nutzen Sie E-Mail.":"Güvenlik kontrolü yeniden başlatılamadı. Lütfen e-posta kullanın."},"en":{"SCHLIESSEN ×":"CLOSE ×","MENÜ ☰":"MENU ☰","Ich interessiere mich für das Paket ":"I am interested in the package ","Die Sicherheitsprüfung konnte nicht geladen werden. Bitte versuchen Sie es erneut oder nutzen Sie E-Mail.":"The security check could not load. Please try again or use email.","Die Sicherheitsprüfung ist abgelaufen. Bitte erneut versuchen.":"The security check has expired. Please try again.","Die Sicherheitsprüfung ist momentan nicht verfügbar. Bitte erneut versuchen oder E-Mail nutzen.":"The security check is currently unavailable. Please try again or use email.","Die Sicherheitsprüfung konnte nicht gestartet werden. Bitte laden Sie die Seite neu.":"The security check could not start. Please reload the page.","Die Sicherheitsprüfung konnte nicht geladen werden. Bitte prüfen Sie Ihren Browser oder nutzen Sie E-Mail.":"The security check could not load. Please check your browser or use email.","Projektanfrage CreAid-Media: ":"CreAid-Media project enquiry: ","Allgemein":"General","Name: ":"Name: ","E-Mail: ":"Email: ","Unternehmen: ":"Company: ","Telefon: ":"Phone: ","Leistung: ":"Service: ","Projektbeschreibung:":"Project description:","Anfrage senden ↗":"Send enquiry ↗","Ein paar Angaben genügen für den Einstieg. Beschreiben Sie kurz Ihr Vorhaben. Alternativ erreichen Sie uns telefonisch oder per E-Mail.":"A few details are enough to get started. Briefly describe your project. Alternatively, contact us by phone or email.","Ihr E-Mail-Programm wird geöffnet. Bitte die Nachricht dort noch selbst absenden.":"Your email application will open. Please send the message yourself.","Sicherheitsprüfung läuft … Bitte bestätigen Sie gegebenenfalls das sichtbare Prüfkästchen.":"Security check in progress … Please confirm the visible checkbox if necessary.","Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte erneut versuchen oder E-Mail nutzen.":"The security check could not be completed. Please try again or use email.","Anfrage wird gesendet\nIhre Daten werden sicher übermittelt.":"Sending enquiry\nYour data is being transmitted securely.","Anfrage erfolgreich versendet.\nVielen Dank für Ihre Nachricht. Wir melden uns schnellstmöglich bei Ihnen.":"Enquiry sent successfully.\nThank you for your message. We will get back to you as soon as possible.","Die Sicherheitsprüfung ist abgelaufen oder fehlgeschlagen. Bitte erneut bestätigen.":"The security check has expired or failed. Please confirm again.","Ihre Anfrage wird bereits verarbeitet. Bitte warten Sie kurz, bevor Sie es erneut versuchen.":"Your enquiry is already being processed. Please wait briefly before trying again.","Bitte prüfen Sie Ihre Angaben. Ihre Nachricht wurde nicht versendet.":"Please check your details. Your message was not sent.","Zu viele Anfragen. Bitte warten Sie einige Minuten oder nutzen Sie die E-Mail-Alternative.":"Too many requests. Please wait a few minutes or use the email alternative.","Der Versand konnte nicht bestätigt werden. Ihre Angaben bleiben erhalten. Alternativ können Sie eine E-Mail vorbereiten.":"Sending could not be confirmed. Your details are retained. Alternatively, prepare an email.","Der Versand konnte nicht bestätigt werden. Bitte nicht sofort erneut senden, um doppelte Nachrichten zu vermeiden. Ihre Angaben bleiben erhalten.":"Sending could not be confirmed. Please do not resend immediately to avoid duplicate messages. Your details are retained.","Die Sicherheitsprüfung konnte nicht neu gestartet werden. Bitte nutzen Sie E-Mail.":"The security check could not restart. Please use email."}};
+  const contactText=text=>contactStrings[contactLanguage]?.[text]??text;
   const tracks=[...document.querySelectorAll('.a-track:not(.sp-track)')];
   const root=document.documentElement;
   const reduce=window.CreAidMotion?.reduced || matchMedia('(prefers-reduced-motion: reduce)');
@@ -9,8 +12,8 @@
   const menu=document.querySelector('#agencyMenu');
   const nav=document.querySelector('#agencyLinks');
   if(menu&&nav){menu.addEventListener('click',()=>{
-    const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'SCHLIESSEN ×':'MENÜ ☰';
-  });nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENÜ ☰'}));}
+    const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?contactText("SCHLIESSEN ×"):contactText("MENÜ ☰");
+  });nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent=contactText("MENÜ ☰")}));}
   let raf=0;
   function draw(){raf=0;if(reduce.matches)return;
     let easingActive=false;
@@ -58,7 +61,7 @@
   document.querySelectorAll('[data-service]').forEach(link=>link.addEventListener('click',()=>{const sel=document.querySelector('#aService');if(sel)sel.value=link.getAttribute('data-service');}));
   const form=document.querySelector('#agencyEnquiry');
   if(form){const params=new URLSearchParams(location.search);if(params.get('service')){const sel=form.querySelector('[name="service"]');const requested=params.get('service');const legacy={'Marketing & Branding':'Digitales Marketing'};const option=[...sel.options].find(x=>x.value===(legacy[requested]||requested));if(option)sel.value=option.value;}
-    const packageName=params.get('paket');const allowedPackages=["Starter","Wachstum","Dominanz","Praxis-Kompakt","Praxis-Plus","Praxis-Premium","Immo-Kompakt","Immo-Plus","Immo-Premium","Conversion-Kompakt","Conversion-Plus","Conversion-Premium","Ads Basis","Ads Aktiv","Ads Performance","Ads Start","Ads Wachstum","Ads Premium","Kompakt","Plus","Premium","Einmalige Wartung","Jahreswartung","WhatsApp-Button mit Direktverlinkung","Hinweis-Popup","Öffnungszeiten-/Verfügbarkeitsmodul","Google Maps-Einbindung","Google Business Profil-Einrichtung","FAQ-Bereich","Teamseite (allgemein)","Teamseite-Upgrade auf Einzelprofile","Blogbereich","Blog-Erweiterung","Mehrsprachigkeit"];const message=form.querySelector('[name="message"]');if(allowedPackages.includes(packageName)&&message&&!message.value)message.value='Ich interessiere mich für das Paket '+packageName+'.\n\n';
+    const packageName=params.get('paket');const allowedPackages=["Starter","Wachstum","Dominanz","Praxis-Kompakt","Praxis-Plus","Praxis-Premium","Immo-Kompakt","Immo-Plus","Immo-Premium","Conversion-Kompakt","Conversion-Plus","Conversion-Premium","Ads Basis","Ads Aktiv","Ads Performance","Ads Start","Ads Wachstum","Ads Premium","Kompakt","Plus","Premium","Einmalige Wartung","Jahreswartung","WhatsApp-Button mit Direktverlinkung","Hinweis-Popup","Öffnungszeiten-/Verfügbarkeitsmodul","Google Maps-Einbindung","Google Business Profil-Einrichtung","FAQ-Bereich","Teamseite (allgemein)","Teamseite-Upgrade auf Einzelprofile","Blogbereich","Blog-Erweiterung","Mehrsprachigkeit"];const message=form.querySelector('[name="message"]');if(allowedPackages.includes(packageName)&&message&&!message.value)message.value=contactText("Ich interessiere mich für das Paket ")+packageName+'.\n\n';
     const direct=['https://creaid-media.de','https://vorschau.creaid-media.de'].includes(location.origin);
     const submit=form.querySelector('button[type="submit"]');
     const status=document.querySelector('#aFormMessage');
@@ -102,22 +105,22 @@
       const script=document.createElement('script');
       script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=creaidTurnstileLoaded';
       script.async=true;
-      const loadTimer=setTimeout(()=>failCaptcha('Die Sicherheitsprüfung konnte nicht geladen werden. Bitte versuchen Sie es erneut oder nutzen Sie E-Mail.'),20000);
+      const loadTimer=setTimeout(()=>failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht geladen werden. Bitte versuchen Sie es erneut oder nutzen Sie E-Mail.")),20000);
       window.creaidTurnstileLoaded=()=>{
         clearTimeout(loadTimer);
         try{
           if(widgetId!==null)return;
           const compact=slot.getBoundingClientRect().width<300;
           slot.classList.toggle('is-compact',compact);
-          widgetId=window.turnstile.render('#aTurnstile',{sitekey,action:'contact',theme:'dark',language:'de',size:compact?'compact':'flexible',appearance:'always',
+          widgetId=window.turnstile.render('#aTurnstile',{sitekey,action:'contact',theme:'dark',language:contactLanguage,size:compact?'compact':'flexible',appearance:'always',
             callback:token=>{const wasFailed=captchaFailed;captchaToken=token;captchaFailed=false;showVerified(true);if(wasFailed&&!pending){status.textContent='';fallback.hidden=true;}settleCaptcha(true);},
             'expired-callback':()=>{captchaToken='';showVerified(false);},
-            'timeout-callback':()=>failCaptcha('Die Sicherheitsprüfung ist abgelaufen. Bitte erneut versuchen.'),
-            'error-callback':code=>{console.warn('Turnstile challenge error:',String(code));failCaptcha('Die Sicherheitsprüfung ist momentan nicht verfügbar. Bitte erneut versuchen oder E-Mail nutzen.');}
+            'timeout-callback':()=>failCaptcha(contactText("Die Sicherheitsprüfung ist abgelaufen. Bitte erneut versuchen.")),
+            'error-callback':code=>{console.warn('Turnstile challenge error:',String(code));failCaptcha(contactText("Die Sicherheitsprüfung ist momentan nicht verfügbar. Bitte erneut versuchen oder E-Mail nutzen."));}
           });
-        }catch(error){console.warn('Turnstile render failed:',error?.message||'unknown');failCaptcha('Die Sicherheitsprüfung konnte nicht gestartet werden. Bitte laden Sie die Seite neu.');}
+        }catch(error){console.warn('Turnstile render failed:',error?.message||'unknown');failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht gestartet werden. Bitte laden Sie die Seite neu."));}
       };
-      script.onerror=()=>{clearTimeout(loadTimer);failCaptcha('Die Sicherheitsprüfung konnte nicht geladen werden. Bitte prüfen Sie Ihren Browser oder nutzen Sie E-Mail.');};
+      script.onerror=()=>{clearTimeout(loadTimer);failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht geladen werden. Bitte prüfen Sie Ihren Browser oder nutzen Sie E-Mail."));};
       document.head.appendChild(script);
     }
     async function awaitCaptcha(){
@@ -134,36 +137,36 @@
       });
     }
     function mailto(data){
-      const subject='Projektanfrage CreAid-Media: '+String(data.get('service')||'Allgemein').slice(0,80);
-      const body='Name: '+data.get('name')+'\nE-Mail: '+data.get('email')+'\nUnternehmen: '+(data.get('company')||'–')+'\nTelefon: '+(data.get('phone')||'–')+'\nLeistung: '+data.get('service')+'\n\nProjektbeschreibung:\n'+data.get('message');
+      const subject=contactText("Projektanfrage CreAid-Media: ")+String(data.get('service')||contactText("Allgemein")).slice(0,80);
+      const body=contactText("Name: ")+data.get('name')+'\n'+contactText("E-Mail: ")+data.get('email')+'\n'+contactText("Unternehmen: ")+(data.get('company')||'–')+'\n'+contactText("Telefon: ")+(data.get('phone')||'–')+'\n'+contactText("Leistung: ")+data.get('service')+'\n\n'+contactText('Projektbeschreibung:')+'\n'+data.get('message');
       return 'mailto:info@creaid-media.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
     }
     fallback.addEventListener('click',()=>{fallback.href=mailto(new FormData(form));});
     if(direct){
-      submit.textContent='Anfrage senden ↗';
+      submit.textContent=contactText("Anfrage senden ↗");
       // The concise required-fields and privacy line is shared by both form modes.
-      intro.textContent='Ein paar Angaben genügen für den Einstieg. Beschreiben Sie kurz Ihr Vorhaben. Alternativ erreichen Sie uns telefonisch oder per E-Mail.';
+      intro.textContent=contactText("Ein paar Angaben genügen für den Einstieg. Beschreiben Sie kurz Ihr Vorhaben. Alternativ erreichen Sie uns telefonisch oder per E-Mail.");
     }
     form.addEventListener('submit',async e=>{
       e.preventDefault();if(pending||!form.reportValidity())return;
       const data=new FormData(form);
       if(!direct){
-        status.textContent='Ihr E-Mail-Programm wird geöffnet. Bitte die Nachricht dort noch selbst absenden.';
+        status.textContent=contactText("Ihr E-Mail-Programm wird geöffnet. Bitte die Nachricht dort noch selbst absenden.");
         window.location.href=mailto(data);return;
       }
       pending=true;submit.disabled=true;slot.setAttribute('aria-busy','true');
       setFeedback('idle','');
       if(sitekey&&!captchaToken){
-        status.textContent='Sicherheitsprüfung läuft … Bitte bestätigen Sie gegebenenfalls das sichtbare Prüfkästchen.';
+        status.textContent=contactText("Sicherheitsprüfung läuft … Bitte bestätigen Sie gegebenenfalls das sichtbare Prüfkästchen.");
         if(!await awaitCaptcha()||!captchaToken){
-          status.textContent='Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte erneut versuchen oder E-Mail nutzen.';
+          status.textContent=contactText("Die Sicherheitsprüfung konnte nicht abgeschlossen werden. Bitte erneut versuchen oder E-Mail nutzen.");
           fallback.href=mailto(data);fallback.hidden=false;
           pending=false;showVerified(!!captchaToken);slot.removeAttribute('aria-busy');
           return;
         }
       }
       fallback.hidden=true;fallback.removeAttribute('href');
-      setFeedback('sending','Anfrage wird gesendet\nIhre Daten werden sicher übermittelt.');
+      setFeedback('sending',contactText("Anfrage wird gesendet\nIhre Daten werden sicher übermittelt."));
       const feedbackStarted=performance.now();
       let accepted=false;
       const controller=new AbortController();
@@ -183,27 +186,27 @@
           const remaining=Math.max(0,MIN_CONTACT_FEEDBACK_MS-(performance.now()-feedbackStarted));
           if(remaining>0)await new Promise(resolve=>setTimeout(resolve,remaining));
           form.reset();
-          setFeedback('success','Anfrage erfolgreich versendet.\nVielen Dank für Ihre Nachricht. Wir melden uns schnellstmöglich bei Ihnen.');
+          setFeedback('success',contactText("Anfrage erfolgreich versendet.\nVielen Dank für Ihre Nachricht. Wir melden uns schnellstmöglich bei Ihnen."));
         }else if(result.status==='captcha_required'||result.status==='captcha_invalid'){
-          status.textContent='Die Sicherheitsprüfung ist abgelaufen oder fehlgeschlagen. Bitte erneut bestätigen.';
+          status.textContent=contactText("Die Sicherheitsprüfung ist abgelaufen oder fehlgeschlagen. Bitte erneut bestätigen.");
         }else if(response.status===409&&result.status==='in_progress'){
-          status.textContent='Ihre Anfrage wird bereits verarbeitet. Bitte warten Sie kurz, bevor Sie es erneut versuchen.';
+          status.textContent=contactText("Ihre Anfrage wird bereits verarbeitet. Bitte warten Sie kurz, bevor Sie es erneut versuchen.");
         }else if(response.status===422){
-          status.textContent='Bitte prüfen Sie Ihre Angaben. Ihre Nachricht wurde nicht versendet.';
+          status.textContent=contactText("Bitte prüfen Sie Ihre Angaben. Ihre Nachricht wurde nicht versendet.");
         }else if(response.status===429){
-          status.textContent='Zu viele Anfragen. Bitte warten Sie einige Minuten oder nutzen Sie die E-Mail-Alternative.';
+          status.textContent=contactText("Zu viele Anfragen. Bitte warten Sie einige Minuten oder nutzen Sie die E-Mail-Alternative.");
           fallback.href=mailto(data);fallback.hidden=false;
         }else{
-          status.textContent='Der Versand konnte nicht bestätigt werden. Ihre Angaben bleiben erhalten. Alternativ können Sie eine E-Mail vorbereiten.';
+          status.textContent=contactText("Der Versand konnte nicht bestätigt werden. Ihre Angaben bleiben erhalten. Alternativ können Sie eine E-Mail vorbereiten.");
           fallback.href=mailto(data);fallback.hidden=false;
         }
       }catch{
-        status.textContent='Der Versand konnte nicht bestätigt werden. Bitte nicht sofort erneut senden, um doppelte Nachrichten zu vermeiden. Ihre Angaben bleiben erhalten.';
+        status.textContent=contactText("Der Versand konnte nicht bestätigt werden. Bitte nicht sofort erneut senden, um doppelte Nachrichten zu vermeiden. Ihre Angaben bleiben erhalten.");
         fallback.href=mailto(data);fallback.hidden=false;
       }finally{
         clearTimeout(timer);pending=false;
         if(!accepted){if(loader)loader.hidden=true;if(feedback)feedback.dataset.state='idle';}
-        if(sitekey){captchaToken='';showVerified(false);if(widgetId!==null){try{window.turnstile?.reset(widgetId);}catch{if(!accepted)failCaptcha('Die Sicherheitsprüfung konnte nicht neu gestartet werden. Bitte nutzen Sie E-Mail.');else captchaFailed=true;}}}else submit.disabled=false;
+        if(sitekey){captchaToken='';showVerified(false);if(widgetId!==null){try{window.turnstile?.reset(widgetId);}catch{if(!accepted)failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht neu gestartet werden. Bitte nutzen Sie E-Mail."));else captchaFailed=true;}}}else submit.disabled=false;
         slot.removeAttribute('aria-busy');
       }
     });

@@ -1,0 +1,8 @@
+# Phase 5 – pricing and release blockers
+2026-12-07.
+
+Verified CI: multilingual browser run 47848048497 completed; actual log reports 366 HTTP routes, 146 browser/feature results and zero errors. General quality 47848048192 and journal 47848048207 also succeeded. Browser screenshots are attached to the workflow but still require human/visual inspection.
+
+Pricing review identified German-only live price formatting and request/from labels on localised service pages. Added locale-specific formatting (EUR only, amounts unchanged), translated common unit labels and isolated mocked catalog tests; German labels/format remain unchanged. Unknown free-text units remain as supplied; the catalog's German text requires a separate multilingual data contract.
+
+The independent /angebot/ configurator is outside the 122-route inventory and currently has only a German HTML/JS interface. Its links are marked DE where localeLinkText is used; not all hand-authored labels have been verified. Existing calculator tests verify calculations, discount tiers and window.print, but do not verify a TR/EN calculator or PDF. Production calculator uses a separate deployment workflow and shared catalog, which may change on main. Do not change central catalog, commercial terms or deploy it from this branch. Next: create an isolated localised calculator presentation with stable service/package IDs and German machine-readable cycles, localise all static and dynamic messages and printable fields, validate the current merged catalog and server parity using mocked calls, then review deployment routing separately. Full visual, legal, consent and production form review still required. No live data or deployment altered.

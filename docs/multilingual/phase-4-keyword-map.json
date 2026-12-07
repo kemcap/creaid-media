@@ -1,0 +1,1404 @@
+{
+  "date": "2026-12-07",
+  "status": "editorial candidates; metrics only where matched",
+  "routes": {
+    "index": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "Antalya reklam ajansı",
+        "metrics": {
+          "volume": 720,
+          "sd": 27,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "creative digital agency",
+        "metrics": null
+      }
+    },
+    "webdesign": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "kurumsal web tasarım",
+        "metrics": {
+          "volume": 2900,
+          "sd": 7,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "web design agency",
+        "metrics": {
+          "volume": 3600,
+          "sd": 12,
+          "market": "UK"
+        }
+      }
+    },
+    "branding": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "grafik tasarım ajansı",
+        "metrics": {
+          "volume": 170,
+          "sd": 11,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "branding agency",
+        "metrics": {
+          "volume": 1900,
+          "sd": 9,
+          "market": "UK"
+        }
+      }
+    },
+    "marketing": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "dijital pazarlama ajansı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "digital marketing agency",
+        "metrics": null
+      }
+    },
+    "ki-automatisierung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "yapay zeka otomasyon",
+        "metrics": {
+          "volume": 320,
+          "sd": 13,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "ai automation agency",
+        "metrics": {
+          "volume": 720,
+          "sd": 23,
+          "market": "UK"
+        }
+      }
+    },
+    "ki-workflows-crm": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "CRM otomasyonu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "CRM workflow automation",
+        "metrics": null
+      }
+    },
+    "google-ads-social-media": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "sosyal medya yönetimi",
+        "metrics": {
+          "volume": 2400,
+          "sd": 13,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "social media management agency",
+        "metrics": {
+          "volume": 320,
+          "sd": 31,
+          "market": "UK"
+        }
+      }
+    },
+    "seo-content-marketing": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "seo ajansı",
+        "metrics": {
+          "volume": 8100,
+          "sd": 27,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "seo agency",
+        "metrics": {
+          "volume": 4400,
+          "sd": 22,
+          "market": "UK"
+        }
+      }
+    },
+    "onlineshops-ecommerce": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "e ticaret sitesi kurulumu",
+        "metrics": {
+          "volume": 2400,
+          "sd": 8,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "ecommerce website development",
+        "metrics": {
+          "volume": 480,
+          "sd": 43,
+          "market": "UK"
+        }
+      }
+    },
+    "printdesign-editorial": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "baskı tasarım hizmetleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "print and editorial design services",
+        "metrics": null
+      }
+    },
+    "webdesign-handwerker": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "ustalar için web tasarım",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "web design for tradesmen",
+        "metrics": {
+          "volume": 320,
+          "sd": 8,
+          "market": "UK"
+        }
+      }
+    },
+    "webdesign-aerzte": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "doktorlar için web tasarım",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "medical practice web design",
+        "metrics": null
+      }
+    },
+    "webdesign-immobilienmakler": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "emlak danışmanları için web tasarım",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "estate agent website design",
+        "metrics": null
+      }
+    },
+    "performance-optimization-3": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "web sitesi hız optimizasyonu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website performance optimisation",
+        "metrics": null
+      }
+    },
+    "load-testing-3": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "web sitesi yük testi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website load testing services",
+        "metrics": null
+      }
+    },
+    "performance-audit-3": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "teknik performans analizi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "technical performance audit",
+        "metrics": null
+      }
+    },
+    "code-ueberpruefung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "kod inceleme hizmeti",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "web application code review",
+        "metrics": null
+      }
+    },
+    "upgrades-wartung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "web sitesi bakımı",
+        "metrics": {
+          "volume": 10,
+          "sd": 25,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "website maintenance services",
+        "metrics": {
+          "volume": 320,
+          "sd": 13,
+          "market": "UK"
+        }
+      }
+    },
+    "server-wartung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "sunucu bakım hizmeti",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "server maintenance services",
+        "metrics": null
+      }
+    },
+    "cloud-hosting-3": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "bulut hosting danışmanlığı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "cloud hosting consultancy",
+        "metrics": null
+      }
+    },
+    "systemintegration": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "sistem entegrasyonu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business system integration",
+        "metrics": null
+      }
+    },
+    "cs-cart-lizenz-reseller": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "CS-Cart lisans danışmanlığı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "CS-Cart licence consultancy",
+        "metrics": null
+      }
+    },
+    "cs-cart-konfiguration-einrichtung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "CS-Cart kurulumu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "CS-Cart configuration services",
+        "metrics": null
+      }
+    },
+    "store-builder-standardlizenzen": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "Store Builder lisansları",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "Store Builder licences",
+        "metrics": null
+      }
+    },
+    "b2b-portal-entwicklung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "B2B portal geliştirme hizmeti",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "B2B portal development services",
+        "metrics": null
+      }
+    },
+    "marktplatz-entwicklung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "pazaryeri yazılımı geliştirme",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "marketplace development services",
+        "metrics": null
+      }
+    },
+    "e-commerce": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "e-ticaret danışmanlığı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "ecommerce consultancy",
+        "metrics": null
+      }
+    },
+    "kundenspezifische-entwicklung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "özel yazılım geliştirme",
+        "metrics": {
+          "volume": 170,
+          "sd": 5,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "custom software development",
+        "metrics": {
+          "volume": 320,
+          "sd": 31,
+          "market": "UK"
+        }
+      }
+    },
+    "addon-theme-entwicklung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "eklenti ve tema geliştirme",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "plugin and theme development",
+        "metrics": null
+      }
+    },
+    "ui-ux-entwicklung": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "UI UX tasarım ajansı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "ui ux design agency",
+        "metrics": {
+          "volume": 110,
+          "sd": 41,
+          "market": "UK"
+        }
+      }
+    },
+    "animation": {
+      "intent": "commercial",
+      "tr": {
+        "keyword": "animasyon tasarım hizmetleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business animation services",
+        "metrics": null
+      }
+    },
+    "blog": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "dijital pazarlama ve web tasarım rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "web design and digital marketing journal",
+        "metrics": null
+      }
+    },
+    "kontakt": {
+      "intent": "navigational",
+      "tr": {
+        "keyword": "CreAid-Media iletişim",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "CreAid-Media contact",
+        "metrics": null
+      }
+    },
+    "leistungen": {
+      "intent": "navigational",
+      "tr": {
+        "keyword": "CreAid-Media hizmetleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "CreAid-Media services",
+        "metrics": null
+      }
+    },
+    "referenzen": {
+      "intent": "navigational",
+      "tr": {
+        "keyword": "CreAid-Media portfolyo",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "CreAid-Media portfolio",
+        "metrics": null
+      }
+    },
+    "ueber-uns": {
+      "intent": "navigational",
+      "tr": {
+        "keyword": "CreAid-Media hakkında",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "about CreAid-Media",
+        "metrics": null
+      }
+    },
+    "cookie-einstellungen": {
+      "intent": "excluded",
+      "tr": null,
+      "en": null
+    },
+    "datenschutz": {
+      "intent": "excluded",
+      "tr": null,
+      "en": null
+    },
+    "impressum": {
+      "intent": "excluded",
+      "tr": null,
+      "en": null
+    },
+    "projekt-detail": {
+      "intent": "excluded",
+      "tr": null,
+      "en": null
+    },
+    "b2b-portal-entwickeln-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "B2B portal geliştirme maliyeti ve işlevleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "B2B portal development planning",
+        "metrics": null
+      }
+    },
+    "beste-landingpage-elemente-fuer-kampagnen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "reklam açılış sayfası kontrol listesi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "campaign landing page checklist",
+        "metrics": null
+      }
+    },
+    "corporate-design-erstellen-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "kurumsal kimlik tasarımı nasıl yaptırılır",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to commission corporate design",
+        "metrics": null
+      }
+    },
+    "deutschsprachige-agentur-in-der-tuerkei-finden": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Türkiye'de Almanca hizmet veren ajans",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "German-speaking agency in Türkiye",
+        "metrics": null
+      }
+    },
+    "firmennamen-entwickeln-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "firma adı nasıl belirlenir",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to choose a company name",
+        "metrics": null
+      }
+    },
+    "flyer-design-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletmeler için el ilanı tasarım rehberi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business flyer design guide",
+        "metrics": null
+      }
+    },
+    "google-ads-aber-keine-anfragen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Google Ads tıklama var dönüşüm yok",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "Google Ads clicks but no enquiries",
+        "metrics": null
+      }
+    },
+    "google-maps-auffindbarkeit-verbessern": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Google Haritalar görünürlüğünü artırma",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to improve Google Maps visibility",
+        "metrics": null
+      }
+    },
+    "guenstige-webdesign-agentur-europa-finden": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Avrupa web tasarım ajansları karşılaştırması",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "compare web design agencies in Europe",
+        "metrics": null
+      }
+    },
+    "individuelle-webentwicklung-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "özel web geliştirme mi hazır çözüm mü",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "custom web development vs standard solutions",
+        "metrics": null
+      }
+    },
+    "kampagne-fuer-lokale-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "yerel reklam kampanyası nasıl planlanır",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to plan a local advertising campaign",
+        "metrics": null
+      }
+    },
+    "ki-automatisierung-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "küçük işletmelerde yapay zeka otomasyonu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "AI automation for small businesses",
+        "metrics": null
+      }
+    },
+    "logo-design-agentur": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "logo tasarım ajansı nasıl seçilir",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to choose a logo design agency",
+        "metrics": null
+      }
+    },
+    "logo-und-slogan-entwickeln": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "logo ve slogan nasıl geliştirilir",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to develop a logo and slogan",
+        "metrics": null
+      }
+    },
+    "markenauftritt-fuer-kleine-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "küçük işletmeler için marka kimliği",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "brand identity for small businesses",
+        "metrics": null
+      }
+    },
+    "marktplatz-plattform-entwickeln": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "online pazaryeri MVP planlama",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "online marketplace MVP planning",
+        "metrics": null
+      }
+    },
+    "messeauftritt-gestalten-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "fuar standı tasarımı nasıl planlanır",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "exhibition stand design planning",
+        "metrics": null
+      }
+    },
+    "onlineshop-erfolgreich-aufbauen-anleitung": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "e ticaret sitesi nasıl kurulur",
+        "metrics": {
+          "volume": 390,
+          "sd": 28,
+          "market": "TR"
+        }
+      },
+      "en": {
+        "keyword": "how to build an online shop",
+        "metrics": null
+      }
+    },
+    "onlineshop-erstellen-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "e-ticaret sitesi kendin kurmak mı yaptırmak mı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "build or commission an online store",
+        "metrics": null
+      }
+    },
+    "produktfim-erstellen-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "ürün tanıtım filmi nasıl hazırlanır",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to commission a product video",
+        "metrics": null
+      }
+    },
+    "professionelle-website-fuer-lokale-dienstleister": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "yerel hizmet işletmesi web sitesi içeriği",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website content for local service providers",
+        "metrics": null
+      }
+    },
+    "schlechte-website-verbessern": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "mevcut web sitesi nasıl iyileştirilir",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to improve an existing website",
+        "metrics": null
+      }
+    },
+    "seo-fuer-lokale-sichtbarkeit": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "yerel SEO stratejisi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "local SEO strategy guide",
+        "metrics": null
+      }
+    },
+    "seo-grundlagen-lokale-dienstleister": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "yerel hizmet işletmeleri SEO kontrol listesi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "local SEO checklist for service businesses",
+        "metrics": null
+      }
+    },
+    "shopware-vs-wordpress-shop": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Shopware WooCommerce karşılaştırması",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "Shopware vs WooCommerce",
+        "metrics": null
+      }
+    },
+    "social-media-betreuung-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletmeler için sosyal medya yönetimi kapsamı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "what does social media management include",
+        "metrics": null
+      }
+    },
+    "warum-bringt-meine-website-keine-kunden": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "web sitesi neden müşteri getirmiyor",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "why is my website not generating enquiries",
+        "metrics": null
+      }
+    },
+    "warum-corporate-design-wichtig-ist": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "kurumsal kimlik neden önemlidir",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "why corporate design matters",
+        "metrics": null
+      }
+    },
+    "was-kostet-ein-imagefilm": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "kurumsal tanıtım filmi maliyeti",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "corporate video production cost",
+        "metrics": null
+      }
+    },
+    "webdesign-agentur-fuer-handwerker": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "usta işletmeleri web tasarım ajansı seçimi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to choose a web design agency for tradespeople",
+        "metrics": null
+      }
+    },
+    "webdesign-agentur-fuer-kleine-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "KOBİ web tasarım ajansı seçimi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "choosing a web design agency for SMEs",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-arztpraxen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "muayenehane web sitesi içerikleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "medical practice website content",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-dachdecker-firma": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "çatı ustaları için web sitesi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website for roofing contractors",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-handwerker": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "ustalar için ilk web sitesi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "first website for tradespeople",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-handwerksbetriebe": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "usta işletmesi web sitesi yenileme",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "trade business website relaunch checklist",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-kleine-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "küçük işletme web sitesi planlama",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "small business website planning",
+        "metrics": null
+      }
+    },
+    "webdesign-outsourcing-deutschland": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Almanya web tasarım dış kaynak kullanımı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "web design outsourcing Germany",
+        "metrics": null
+      }
+    },
+    "website-wartung-fuer-firmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "web sitesi bakımında neler yapılır",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "what does website maintenance include",
+        "metrics": null
+      }
+    },
+    "wie-wirkt-corporate-design": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "kurumsal kimlik tasarımı nasıl değerlendirilir",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to evaluate corporate design",
+        "metrics": null
+      }
+    },
+    "freelancer-oder-full-service-agentur": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "freelancer mı tam hizmet ajansı mı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "freelancer vs full-service agency",
+        "metrics": null
+      }
+    },
+    "fehler-beim-online-shop-start-vermeiden": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "e-ticaret sitesi açılış hataları",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "online store launch mistakes",
+        "metrics": null
+      }
+    },
+    "google-maps-eintrag-optimieren": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Google Haritalar işletme kaydı optimizasyonu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to optimise a Google Maps listing",
+        "metrics": null
+      }
+    },
+    "webdesign-trends-2026-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "2026 web tasarım trendleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "web design trends 2026 for businesses",
+        "metrics": null
+      }
+    },
+    "corporate-naming-fuer-startups": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "girişimler için marka adı seçimi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "brand naming for startups",
+        "metrics": null
+      }
+    },
+    "print-design-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletmeler için basılı reklam malzemeleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "print marketing materials for businesses",
+        "metrics": null
+      }
+    },
+    "full-service-werbeagentur-b2b": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "B2B tam hizmet reklam ajansı ne zaman gerekli",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "when to hire a full-service B2B agency",
+        "metrics": null
+      }
+    },
+    "guide-ui-ux-fuer-firmenwebsites": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletme web siteleri UI UX rehberi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "UI UX guide for business websites",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-immobilienmakler-berlin": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "Berlin emlak danışmanı web sitesi planlama",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website planning for Berlin estate agents",
+        "metrics": null
+      }
+    },
+    "beste-ecommerce-loesungen-mittelstand": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "KOBİ e-ticaret çözümleri karşılaştırması",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "ecommerce solutions for SMEs comparison",
+        "metrics": null
+      }
+    },
+    "social-media-content-plan-mit-wirkung": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "sosyal medya içerik planı nasıl hazırlanır",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how to create a social media content plan",
+        "metrics": null
+      }
+    },
+    "produktfotografie-fuer-onlineshop": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "e-ticaret ürün fotoğrafçılığı planlama",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "product photography for online stores",
+        "metrics": null
+      }
+    },
+    "hosting-anbieter-fuer-firmenwebsites-waehlen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletme web sitesi hosting seçimi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "choosing hosting for business websites",
+        "metrics": null
+      }
+    },
+    "webseite-fuer-handwerker": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "ustalar web sitesi ile proje talebi artırma",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "how tradespeople can generate project enquiries online",
+        "metrics": null
+      }
+    },
+    "barrierefreie-website-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletmeler için erişilebilir web sitesi kontrolü",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "accessible business website checklist",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletme web sitesi gereksinimleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business website design requirements",
+        "metrics": null
+      }
+    },
+    "webdesign-fuer-lokale-dienstleister": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "yerel hizmet web sitesi hizmet bölgesi planlama",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "service area website planning",
+        "metrics": null
+      }
+    },
+    "wordpress-website-erstellen-lassen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "WordPress web sitesi yaptırırken dikkat edilecekler",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "what to check when commissioning a WordPress website",
+        "metrics": null
+      }
+    },
+    "leitfaden-website-relaunch-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletme web sitesi yenileme rehberi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business website relaunch guide",
+        "metrics": null
+      }
+    },
+    "wann-lohnt-sich-seo": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "ustalar için SEO ne zaman faydalı",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "when does SEO pay off for tradespeople",
+        "metrics": null
+      }
+    },
+    "7-branding-fehler-bei-neugruendung": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "yeni işletmelerde marka tasarımı hataları",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "branding mistakes when starting a business",
+        "metrics": null
+      }
+    },
+    "website-audit-unternehmen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "işletme web sitesi analiz kontrol listesi",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business website audit checklist",
+        "metrics": null
+      }
+    },
+    "360-grad-rundgang-erstellen": {
+      "intent": "informational",
+      "tr": {
+        "keyword": "360 derece sanal tur oluşturma maliyeti",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "360-degree virtual tour cost",
+        "metrics": null
+      }
+    },
+    "archiv-corporate-design": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "kurumsal kimlik tasarımı rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "corporate design guides",
+        "metrics": null
+      }
+    },
+    "archiv-branding": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "marka tasarımı rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "branding guides",
+        "metrics": null
+      }
+    },
+    "archiv-seo": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "SEO rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "SEO guides",
+        "metrics": null
+      }
+    },
+    "archiv-lokales-marketing": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "yerel pazarlama rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "local marketing guides",
+        "metrics": null
+      }
+    },
+    "archiv-kundengewinnung": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "müşteri kazanımı rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "customer acquisition guides",
+        "metrics": null
+      }
+    },
+    "archiv-lokal": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "yerel işletmeler için web sitesi rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website guides for local businesses",
+        "metrics": null
+      }
+    },
+    "archiv-marketing": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "reklam ve kampanya planlama rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "marketing campaign planning guides",
+        "metrics": null
+      }
+    },
+    "archiv-webdesign": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "web tasarım rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "web design guides",
+        "metrics": null
+      }
+    },
+    "archiv-handwerk": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "usta işletmelerinde dijitalleşme rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "digital guides for tradespeople",
+        "metrics": null
+      }
+    },
+    "archiv-handwerk-webdesign-handwerk": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "ustalar için web sitesi rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website guides for tradespeople",
+        "metrics": null
+      }
+    },
+    "archiv-handwerk-seo-handwerk": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "ustalar için SEO rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "SEO guides for tradespeople",
+        "metrics": null
+      }
+    },
+    "archiv-handwerk-handwerk-handwerk": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "usta işletmesi web sitesi hizmet sunumu",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "trade website service presentation guides",
+        "metrics": null
+      }
+    },
+    "archiv-webdesign-conversion": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "web sitesi dönüşüm optimizasyonu rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "website conversion guides",
+        "metrics": null
+      }
+    },
+    "archiv-digitalisierung": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "işletme dijitalleşme rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "business digitalisation guides",
+        "metrics": null
+      }
+    },
+    "archiv-suchmaschinenoptimierung": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "yerel arama motoru optimizasyonu rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "local search optimisation guides",
+        "metrics": null
+      }
+    },
+    "archiv-plattform-konzeption": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "platform planlama rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "platform planning guides",
+        "metrics": null
+      }
+    },
+    "archiv-e-commerce": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "e-ticaret rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "ecommerce guides",
+        "metrics": null
+      }
+    },
+    "archiv-online-shop": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "online mağaza kurulum rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "online shop setup guides",
+        "metrics": null
+      }
+    },
+    "archiv-digitales-marketing": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "dijital pazarlama rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "digital marketing guides",
+        "metrics": null
+      }
+    },
+    "archiv-google-ads": {
+      "intent": "topic-hub",
+      "tr": {
+        "keyword": "Google Ads rehberleri",
+        "metrics": null
+      },
+      "en": {
+        "keyword": "Google Ads guides",
+        "metrics": null
+      }
+    }
+  }
+}

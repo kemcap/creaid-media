@@ -1,0 +1,3 @@
+# Phase 3 · Paket 16: 360-Grad-Rundgang
+
+Zweiter vollständiger Ratgeber in TR/EN: 86 nichtleere Inhaltssegmente, drei Abbildungs-Alttexte, Cover, Lesedauer, Vergleichstabelle, Ablauf, Kosten, FAQ und Metadaten aus der Originalstruktur übernommen. Artikelkarten-Titel, Auszug und Keywords ergänzt. Redaktionelle Weiterführungslinks werden durch die bestehende Vorlage geroutet; deren Sprachtexte gegebenenfalls noch zu ergänzen. Keine neuen Preise, keine Veröffentlichung. 41 Seitenkörper plus 21 Journal-/Archiv-Oberflächen je Sprache; 60 Artikel je Sprache offen. Build- und lokalisierte visuelle Prüfung ausstehend.

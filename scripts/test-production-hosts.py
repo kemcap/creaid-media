@@ -24,6 +24,11 @@ def check(source):
         shutil.copyfile(source/'.htaccess',site/'.htaccess')
         for f in ('index.html','webdesign.html'):
             (site/f).write_text('<html><body>Fixture</body></html>')
+        locale=(source/'tr/index.html').exists()
+        if locale:
+            for f in ('tr/index.html','en/index.html','tr/web-tasarim/index.html','en/web-design/index.html'):
+                (site/f).parent.mkdir(parents=True,exist_ok=True)
+                (site/f).write_text('<html><body>Locale fixture</body></html>')
         subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','1','-subj','/CN=localhost','-keyout',str(root/'key.pem'),'-out',str(root/'cert.pem')],check=True,capture_output=True)
         http,https=port(),port()
         while https==http:https=port()
@@ -49,6 +54,15 @@ def check(source):
                     assert (code,loc)==(301,'https://'+HOST+path),(host,path,code,loc)
             code,loc,_=request(https,True,HOST,'/webdesign?qa=1')
             assert (code,loc)==(200,None),(code,loc)
+            if locale:
+                for canonical in ('/tr/','/en/','/tr/web-tasarim/','/en/web-design/'):
+                    code,loc,robots=request(https,True,HOST,canonical)
+                    assert code==200 and not loc and 'noindex' not in robots.lower(),(canonical,code,loc,robots)
+                    for alias in (canonical.rstrip('/'),canonical+'index.html'):
+                        code,loc,_=request(https,True,HOST,alias+'?qa=1')
+                        assert code==301 and loc=='https://'+HOST+canonical+'?qa=1',(alias,code,loc)
+                    code,_,robots=request(https,True,'vorschau.'+HOST,canonical)
+                    assert code==200 and 'noindex' in robots.lower(),(canonical,code,robots)
             code,_,robots=request(https,True,'vorschau.'+HOST,'/')
             assert code==200 and 'noindex' in robots.lower(),(code,robots)
             code,_,_=request(http,False,'unrelated.example','/')

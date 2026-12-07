@@ -1,0 +1,23 @@
+<section class="cm-portfolio-proof cm-portfolio" id="arbeitsproben" aria-labelledby="arbeitsproben-title">
+  <div class="cm-portfolio__heading"><div><span class="a-mini a-magenta">{{ "AUSGEWÄHLTE ARBEITEN / CREAID-MEDIA" | localeText(localeCode) | escape }}</span><h2 id="arbeitsproben-title">{{ "Gestaltung aus der Praxis" | localeText(localeCode) | escape }}&#8288;<span class="cm-heading-dot" aria-hidden="true">.</span></h2></div><p>{{ "Eine Auswahl aus dem bereits veröffentlichten CreAid-Media-Portfolio. Die Motive zeigen auch Mockup-Ansichten; Projektrollen und Ergebnisse werden hier nicht behauptet." | localeText(localeCode) | escape }}</p></div>
+  <div class="cm-portfolio__filters" hidden role="group" aria-label="{{ "Arbeitsproben nach Kategorie filtern" | localeText(localeCode) | escape }}">
+    <button type="button" data-filter="all" aria-pressed="true">{{ "Alle" | localeText(localeCode) | escape }} <span>16</span></button>
+    {% for category in portfolio.categories %}<button type="button" data-filter="{{ category.id }}" aria-pressed="false">{{ category.label | localeText(localeCode) | escape }}</button>{% endfor %}
+  </div>
+  <p class="cm-portfolio__count" aria-live="polite">{{ "16 Arbeitsproben" | localeText(localeCode) | escape }}</p>
+  <div class="cm-portfolio__grid">
+  {% for item in portfolio.items %}
+    <article class="cm-portfolio__item" data-category="{{ item.category }}" data-portfolio-index="{{ loop.index0 }}">
+      <a class="cm-portfolio__image" href="{{ item.large }}" aria-label="{{ item.title | localeText(localeCode) | escape }} – {{ "Bild vergrößern" | localeText(localeCode) | escape }}">
+        <img src="{{ item.small }}" srcset="{{ item.small }} {{ item.smallWidth }}w, {{ item.large }} {{ item.largeWidth }}w" sizes="(max-width:600px) 100vw, (max-width:980px) 50vw, 33vw" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async" alt="{{ item.alt | localeText(localeCode) | escape }}">
+        <span class="cm-portfolio__expand" aria-hidden="true">↗</span>
+      </a>
+      <div class="cm-portfolio__caption"><div><span class="cm-portfolio__category">{{ item.label | localeText(localeCode) | escape }}</span><h3>{{ item.title | localeText(localeCode) | escape }}</h3></div><span class="cm-portfolio__number" aria-hidden="true">{{ loop.index }}</span></div>
+    </article>
+  {% endfor %}
+  </div>
+  <dialog class="cm-portfolio__dialog" aria-labelledby="portfolio-dialog-title">
+    <div class="cm-portfolio__dialog-head"><div id="portfolio-dialog-title" role="heading" aria-level="2">{{ "Arbeitsprobe" | localeText(localeCode) | escape }}</div><button type="button" data-portfolio-close aria-label="{{ "Bildansicht schließen" | localeText(localeCode) | escape }}">×</button></div>
+    <img class="cm-portfolio__dialog-image" src="{{ portfolio.items[0].large }}" width="{{ portfolio.items[0].width }}" height="{{ portfolio.items[0].height }}" alt="{{ portfolio.items[0].alt | localeText(localeCode) | escape }}"><div class="cm-portfolio__dialog-foot"><button type="button" data-portfolio-prev aria-label="{{ "Vorherige Arbeitsprobe" | localeText(localeCode) | escape }}">←</button><span data-portfolio-position></span><button type="button" data-portfolio-next aria-label="{{ "Nächste Arbeitsprobe" | localeText(localeCode) | escape }}">→</button></div>
+  </dialog>
+</section>

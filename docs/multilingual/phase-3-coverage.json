@@ -1,0 +1,495 @@
+{
+  "sourceCommit": "9aff06106586ca939b9b6d63612dc41cfa07e153",
+  "scope": 244,
+  "description": "body-translated = full page body plus localized metadata written, pending rendered/function/market review; pilot is not translated",
+  "routes": {
+    "b2b-portal-entwickeln-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "beste-landingpage-elemente-fuer-kampagnen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "blog": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "branding": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cookie-einstellungen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "corporate-design-erstellen-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "datenschutz": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "deutschsprachige-agentur-in-der-tuerkei-finden": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "firmennamen-entwickeln-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "flyer-design-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "google-ads-aber-keine-anfragen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "google-ads-social-media": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "google-maps-auffindbarkeit-verbessern": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "guenstige-webdesign-agentur-europa-finden": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "impressum": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "index": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "individuelle-webentwicklung-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "kampagne-fuer-lokale-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "ki-automatisierung-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "ki-automatisierung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "ki-workflows-crm": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "kontakt": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "leistungen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "logo-design-agentur": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "logo-und-slogan-entwickeln": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "markenauftritt-fuer-kleine-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "marketing": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "marktplatz-plattform-entwickeln": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "messeauftritt-gestalten-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "onlineshop-erfolgreich-aufbauen-anleitung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "onlineshop-erstellen-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "onlineshops-ecommerce": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "printdesign-editorial": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "produktfim-erstellen-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "professionelle-website-fuer-lokale-dienstleister": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "projekt-detail": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "referenzen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "schlechte-website-verbessern": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "seo-content-marketing": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "seo-fuer-lokale-sichtbarkeit": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "seo-grundlagen-lokale-dienstleister": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "shopware-vs-wordpress-shop": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "social-media-betreuung-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "ueber-uns": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "warum-bringt-meine-website-keine-kunden": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "warum-corporate-design-wichtig-ist": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "was-kostet-ein-imagefilm": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-agentur-fuer-handwerker": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-agentur-fuer-kleine-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-arztpraxen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-dachdecker-firma": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-handwerker": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-handwerksbetriebe": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-kleine-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-handwerker": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-outsourcing-deutschland": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "website-wartung-fuer-firmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "wie-wirkt-corporate-design": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-aerzte": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-immobilienmakler": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "performance-optimization-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "load-testing-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "performance-audit-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "code-ueberpruefung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "upgrades-wartung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "server-wartung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cloud-hosting-3": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "systemintegration": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cs-cart-lizenz-reseller": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "cs-cart-konfiguration-einrichtung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "store-builder-standardlizenzen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "b2b-portal-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "marktplatz-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "e-commerce": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "kundenspezifische-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "addon-theme-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "ui-ux-entwicklung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "animation": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "archiv-corporate-design": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-branding": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-seo": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-lokales-marketing": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-kundengewinnung": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-lokal": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-marketing": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-webdesign": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-handwerk": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-handwerk-webdesign-handwerk": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-handwerk-seo-handwerk": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-handwerk-handwerk-handwerk": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-webdesign-conversion": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-digitalisierung": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-suchmaschinenoptimierung": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-plattform-konzeption": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-e-commerce": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-online-shop": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "archiv-digitales-marketing": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    },
+    "freelancer-oder-full-service-agentur": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "fehler-beim-online-shop-start-vermeiden": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "google-maps-eintrag-optimieren": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-trends-2026-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "corporate-naming-fuer-startups": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "print-design-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "full-service-werbeagentur-b2b": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "guide-ui-ux-fuer-firmenwebsites": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-immobilienmakler-berlin": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "beste-ecommerce-loesungen-mittelstand": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "social-media-content-plan-mit-wirkung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "produktfotografie-fuer-onlineshop": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "hosting-anbieter-fuer-firmenwebsites-waehlen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webseite-fuer-handwerker": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "barrierefreie-website-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "webdesign-fuer-lokale-dienstleister": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "wordpress-website-erstellen-lassen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "leitfaden-website-relaunch-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "wann-lohnt-sich-seo": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "7-branding-fehler-bei-neugruendung": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "website-audit-unternehmen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "360-grad-rundgang-erstellen": {
+      "tr": "body-translated",
+      "en": "body-translated"
+    },
+    "archiv-google-ads": {
+      "tr": "shell-translated",
+      "en": "shell-translated"
+    }
+  }
+}

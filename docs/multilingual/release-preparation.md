@@ -1,0 +1,7 @@
+# Release preparation – multilingual, 2026-12-07
+
+User decision: park standalone /angebot/ calculator and PDF translation until the separate German calculator project is complete. No changes to backend/pricing-manager or central pricing catalog. Omit calculator entry points only from TR/EN. DE remains unchanged. New live-price formatting from preceding commit awaits CI.
+
+Previous browser matrix 47848048497 succeeded (366 HTTP routes, 146 browser/feature checks, 0 errors). Add hosted contact scenarios using mocked CAPTCHA and API responses for TR/EN; no real email or lead created. No external API calls are permitted.
+
+Recommended initial URL structure: creaid-media.de/tr/ and /en/; DE URLs unchanged. Existing production indexing and verified upload pipeline only understand German flat HTML routes; no deployment until protected multilingual nested routes and artifact manifest, sitemap and exact production indexability policy are implemented and tested. Localized legal pages explicitly identify themselves as unapproved drafts; obtain appropriate legal approval/market-specific content before publishing. Localized consent currently simulates preferences and does not load analytics; decide either explicitly tracking-free release with truthful privacy/consent text or actual localized shared consent. Visual review still required. Keep preview noindex, no deploy, no main merge. Release checklist is not a claim of approval.

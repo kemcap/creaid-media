@@ -2,6 +2,7 @@ name: CreAid quality gate
 on:
   pull_request:
     branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
   push:
     branches: [main]
     paths:
@@ -37,6 +38,7 @@ jobs:
   classify:
     runs-on: ubuntu-24.04
     outputs:
+      draft_localization: ${{steps.draft-localization.outputs.fast}}
       tier: ${{steps.route.outputs.tier}}
       flags: ${{steps.route.outputs.flags}}
       skip: ${{steps.route.outputs.skip}}
@@ -56,6 +58,11 @@ jobs:
         run: python .github/scripts/classify-workflow-tier.py test
       - name: Test the allowlisted quick-media routing rules
         run: python .github/scripts/quick-assets.py test
+      - name: Test draft-only localization routing
+        run: python .github/scripts/draft-localization-qa.py test
+      - name: Check isolated draft translation increment
+        id: draft-localization
+        run: python .github/scripts/draft-localization-qa.py
       - name: Classify this exact change set
         id: route
         env:
@@ -64,9 +71,34 @@ jobs:
           HEAD_SHA: ${{github.event.pull_request.head.sha || github.sha}}
           EVENT_NAME: ${{github.event_name}}
         run: python .github/scripts/classify-workflow-tier.py
+  draft-localization:
+    needs: classify
+    if: needs.classify.outputs.draft_localization == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{github.event.pull_request.head.sha}}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - name: Verify isolated preview and byte-identical German baseline
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/de-baseline" a52fccdb9c741e4e664c31f6bd37d82636b652ba
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/de-baseline/node_modules"
+          (cd "$RUNNER_TEMP/de-baseline" && npm run build)
+          node scripts/test-multilingual.mjs
+          npm run build
+          CREAID_MULTILINGUAL_PREVIEW=1 npm run build
+          CREAID_DE_BASELINE_DIST="$RUNNER_TEMP/de-baseline/dist" node scripts/test-multilingual.mjs --built
+          if CREAID_MULTILINGUAL_PREVIEW=1 CREAID_RELEASE_REVIEW=1 npm run build; then exit 1; fi
   quality:
     needs: classify
-    if: needs.classify.outputs.skip != 'true' && (github.event_name != 'push' || needs.classify.outputs.deploy_required == 'true')
+    if: needs.classify.outputs.draft_localization != 'true' && needs.classify.outputs.skip != 'true' && (github.event_name != 'push' || needs.classify.outputs.deploy_required == 'true')
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     outputs:
@@ -355,6 +387,14 @@ jobs:
       - name: Verify actual production Apache host rules for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         run: python scripts/test-production-hosts.py
+      - name: Assemble and verify multilingual production artifact after German QA
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: |
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          node scripts/build-multilingual-production.mjs
       - name: Digest the exact tested IONOS build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'
         id: build-digest

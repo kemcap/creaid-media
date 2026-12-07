@@ -13,9 +13,9 @@ function creative(level,attrs,body,label){
  if(level===1)body=body.replace(/<span class="sp-h1-topic">[\s\S]*?<\/span>/,'');
  return sem+'<div'+addClass(keep,'cm-claim-h'+level)+'>'+decorateHeading(body)+'</div>';
 }
-export function transformHeadings(html,outputPath){
+export function transformHeadings(html,outputPath,localizedPlan=null){
  if(!outputPath?.endsWith('.html'))return html;
- const key=basename(outputPath,'.html'),plan=plans[key];
+ const key=basename(outputPath,'.html'),plan=localizedPlan || plans[key];
  if(!plan)return html;
  const main=html.match(/<main\b[^>]*>[\s\S]*?<\/main>/);
  if(!main)throw Error('Heading plan: main missing '+key);

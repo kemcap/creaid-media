@@ -2,14 +2,14 @@
 {% if info %}
 <section class="cm-service-depth" id="projektumfang" aria-labelledby="projektumfang-title">
   <div class="cm-depth-inner">
-    <p class="cm-depth-kicker">+ PROJEKTUMFANG / KONKRET</p>
-    <h2 id="projektumfang-title">{{ info.title | escape }}</h2>
+    <p class="cm-depth-kicker">{{ "+ PROJEKTUMFANG / KONKRET" | localeText(localeCode) }}</p>
+    <h2 id="projektumfang-title">{{ info.title | localeText(localeCode) | escape }}</h2>
     <div class="cm-depth-grid">
       {% for group in info.groups %}
-      <article><span aria-hidden="true">0{{ loop.index }}</span><h3>{{ group.title | escape }}</h3><p>{{ group.copy | escape }}</p></article>
+      <article><span aria-hidden="true">0{{ loop.index }}</span><h3>{{ group.title | localeText(localeCode) | escape }}</h3><p>{{ group.copy | localeText(localeCode) | escape }}</p></article>
       {% endfor %}
     </div>
-    <div class="cm-depth-actions"><a class="cm-depth-primary" href="{{ info.contact | escape }}">Projekt besprechen ↗</a><a href="{{ info.link.href | escape }}">{{ info.link.label | escape }} ↗</a>{% for item in info.related %}<a href="{{ item.href | escape }}">{{ item.label | escape }} ↗</a>{% endfor %}</div>
+    <div class="cm-depth-actions"><a class="cm-depth-primary" href="{{ info.contact | localeHref(localeCode) | escape }}">{{ "Projekt besprechen" | localeLinkText(info.contact, localeCode) }} ↗</a><a href="{{ info.link.href | localeHref(localeCode) | escape }}">{{ info.link.label | localeLinkText(info.link.href, localeCode) | escape }} ↗</a>{% for item in info.related %}<a href="{{ item.href | localeHref(localeCode) | escape }}">{{ item.label | localeLinkText(item.href, localeCode) | escape }} ↗</a>{% endfor %}</div>
   </div>
 </section>
 {% endif %}
