@@ -41,7 +41,7 @@ function customerOfferPackages(array $seoPrices, array $socialPrices): array {
             'badge'=>$percent > 0 ? $percent . ' % günstiger' : '',
             'savingText'=>$saving > 0 ? customerOfferEuro($saving) . ' Ersparnis pro Monat' : '',
             'recommended'=>$name === 'Plus',
-            'features'=>array_merge([$count . ' Blogartikel pro Monat'], $seoFeatures),
+            'features'=>$seoFeatures,
             'extras'=>[]
         ];
     }
