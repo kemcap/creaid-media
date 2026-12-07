@@ -23,7 +23,7 @@
       const link = event.target.closest('a[hreflang]');
       if (link) savePreference(link.getAttribute('hreflang'));
       const current = event.target.closest('.cm-language-active-row');
-      if (current) savePreference(document.documentElement.lang);
+      if (current) { savePreference(document.documentElement.lang); language.open = false; language.querySelector('summary')?.focus(); }
     });
     // Negotiate only the public landing root; preserve deep links and fragments.
     if (location.origin === 'https://creaid-media.de' && location.pathname === '/' && !location.hash) {

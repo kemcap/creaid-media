@@ -51,7 +51,7 @@
           <svg class="cm-language-chevron" aria-hidden="true" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 4.5 3.5 3.5 3.5-3.5"/></svg>
         </summary>
         <div class="cm-language-dropdown">
-{% for lang in ['de','tr','en'] %}{% if lang == currentLang %}          <div class="cm-language-active-row"><span lang="{{ lang }}">{% if lang == 'de' %}Deutsch{% elif lang == 'tr' %}Türkçe{% else %}English{% endif %}</span><span class="cm-language-current" lang="{{ lang }}" aria-current="true">{{ lang | upper }}</span></div>
+{% for lang in ['de','tr','en'] %}{% if lang == currentLang %}          <button type="button" class="cm-language-active-row"><span lang="{{ lang }}">{% if lang == 'de' %}Deutsch{% elif lang == 'tr' %}Türkçe{% else %}English{% endif %}</span><span class="cm-language-current" lang="{{ lang }}" aria-current="true">{{ lang | upper }}</span></button>
 {% else %}{% for link in choices %}{% if link.lang == lang %}      <a class="cm-header__link cm-language-switch" href="{{ link.href | escape }}" lang="{{ link.lang }}" hreflang="{{ link.lang }}" aria-label="{{ link.label }}">{{ link.label | escape }}</a>
 {% endif %}{% endfor %}{% endif %}{% endfor %}        </div>
       </details>

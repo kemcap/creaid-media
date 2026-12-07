@@ -105,6 +105,41 @@ async function features(browser,lang){
  }catch(e){errors.push('Features '+lang+': '+e.message);results.push({id:'features-'+lang,ok:false,error:e.message});}
  finally{await context.close();}
 }
+
+async function languagePreferences(browser){
+  const origin='https://creaid-media.de';
+  for(const [locale,expected] of [['tr-TR','/tr/'],['en-US','/en/'],['de-DE','/'],['fr-FR','/']]){
+    const context=await browser.newContext({locale,viewport:{width:390,height:844},reducedMotion:'reduce'});
+    // Serve the isolated preview under the production origin without real external requests.
+    await context.route('**/*',async route=>{
+      const url=new URL(route.request().url());
+      if(url.origin!==origin)return route.abort();
+      try{
+        const response=await route.fetch({url:base+url.pathname+url.search});
+        await route.fulfill({response});
+      }catch{return route.abort()}
+    });
+    const page=await context.newPage();
+    try{
+      await page.goto(origin+'/?utm_source=language-test');
+      await page.waitForURL(url=>url.pathname===expected&&url.search==='?utm_source=language-test');
+      assert.equal(await page.locator('html').getAttribute('lang'),expected==='/'?'de':expected.slice(1,-1));
+      // Direct deep links retain their own language regardless of browser preference.
+      await page.goto(origin+href('webdesign','en'));
+      assert.equal(new URL(page.url()).pathname,href('webdesign','en'));
+      await page.locator('.cm-language-trigger').click();
+      await page.locator('.cm-language-switch[hreflang=de]').click();
+      await page.waitForURL(origin+href('webdesign','de'));
+      assert.equal(await page.evaluate(()=>localStorage.getItem('creaid-language-preference-v1')),'de');
+      await page.goto(origin+'/');
+      await page.waitForLoadState('load');
+      assert.equal(new URL(page.url()).pathname,'/');
+      results.push({id:'browser-language-'+locale,ok:true});
+    }catch(e){errors.push('Browser language '+locale+': '+e.message);results.push({id:'browser-language-'+locale,ok:false,error:e.message});}
+    finally{await context.close();}
+  }
+}
+
 for(const [engine,launcher] of [['chromium',chromium],['firefox',firefox],['webkit',webkit]]){
  const browser=await launcher.launch({headless:true});
  try{
@@ -116,7 +151,7 @@ for(const [engine,launcher] of [['chromium',chromium],['firefox',firefox],['webk
    for(const lang of ['de','tr','en'])for(const key of (engine==='chromium'?samples:['index','webdesign','kontakt','blog','referenzen']))await inspect(page,key,lang,engine,size);
   }
   await context.close();
-  if(engine==='chromium')for(const lang of ['tr','en'])await features(browser,lang);
+  if(engine==='chromium'){for(const lang of ['tr','en'])await features(browser,lang);await languagePreferences(browser);}
  }finally{await browser.close();}
 }
 writeFileSync(out+'/report.json',JSON.stringify({routes:routeResults,results,errors},null,2));
