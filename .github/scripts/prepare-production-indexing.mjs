@@ -2,6 +2,8 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {multilingualRelease,verifyLocaleTree,localeProductionHTML,rehearsalSitemap} from '../../scripts/multilingual-release-policy.mjs';
+import {previewPairs} from '../../scripts/multilingual.mjs';
 const host='creaid-media.de';
 const origin='https://'+host;
 const routes=JSON.parse(readFileSync('src/_data/routes.json','utf8'));
@@ -20,7 +22,15 @@ const replacement='name="robots" content="index,follow"';
 const oldHeader='Header always set X-Robots-Tag "noindex, nofollow, noarchive"';
 const conditional=oldHeader+' "expr=%{HTTP_HOST} != \''+host+'\'"';
 const sitemapXML='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...indexable].sort().map(p=>'  <url><loc>'+origin+p+'</loc></url>').join('\n')+'\n</urlset>\n';
+const localizedSitemap=multilingualRelease?rehearsalSitemap(indexable):null;
 for(const dir of ['dist','preview-cache-package/site']){
+  if(multilingualRelease){
+    verifyLocaleTree(dir);
+    for(const {key,lang,href} of previewPairs()){
+      const file=join(dir,href.slice(1)+'index.html');
+      writeFileSync(file,localeProductionHTML(readFileSync(file,'utf8'),key,lang));
+    }
+  }
   for(const [key,path] of Object.entries(routes)){
     const file=join(dir,key+'.html');const html=readFileSync(file,'utf8');
     assert.equal(html.split(tag).length,2,'Expected exactly one protected robots meta '+path);
@@ -48,7 +58,7 @@ for(const dir of ['dist','preview-cache-package/site']){
   rules=rules.replace(insert,insert+'\n'+hostRules);
   rules+='\n# CREAID PRODUCTION INDEXING — non-production hosts stay noindex\n';
   writeFileSync(file,rules);
-  writeFileSync(join(dir,'sitemap.xml'),sitemapXML);
+  writeFileSync(join(dir,'sitemap.xml'),localizedSitemap||sitemapXML);
   writeFileSync(join(dir,'robots.txt'),'User-agent: *\nDisallow: /intern/\nSitemap: '+origin+'/sitemap.xml\n');
 }
 console.log('Prepared '+indexable.size+' indexable canonical URLs including '+posts.length+' journal articles; other pages retain noindex.');
