@@ -937,6 +937,12 @@
       "h1": "Ustalık işletmeleri için web tasarım ajansı: seçim ve brif",
       "h2": [],
       "h3": []
+    },
+    "onlineshop-erfolgreich-aufbauen-anleitung": {
+      "mode": "plain",
+      "h1": "E-ticaret sitesi kurmak: planlamadan yayına",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1875,6 +1881,12 @@
     "webdesign-agentur-fuer-handwerker": {
       "mode": "plain",
       "h1": "Web design agency for tradespeople: selection and briefing",
+      "h2": [],
+      "h3": []
+    },
+    "onlineshop-erfolgreich-aufbauen-anleitung": {
+      "mode": "plain",
+      "h1": "Build an online shop: from planning to launch",
       "h2": [],
       "h3": []
     }
