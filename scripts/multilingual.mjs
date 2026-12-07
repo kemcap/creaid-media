@@ -63,3 +63,13 @@ export function localizedArticleLinks(html,lang){
     return prefix+target+close+label+(target===path?' (DE)':'')+end;
   });
 }
+
+/** Preview only: future indexable route groups. Derived from the existing German release candidate. */
+const candidateKeys = new Set(load('languageSeoCandidateKeys'));
+const publishedPosts = new Set(load('postsIndex').filter(post => post.status === 'published').map(post => post.slug));
+const unreleasedPosts = new Set(Object.keys(load('wordpressPreviewDrafts')).filter(key => !publishedPosts.has(key)));
+export const seoCandidateKeys = () => [...candidateKeys].filter(key => !unreleasedPosts.has(key) && languages.every(lang => pairs[key]?.[lang]));
+export function localeAlternates(key) {
+  if (!candidateKeys.has(key) || unreleasedPosts.has(key) || !languages.every(lang => pairs[key]?.[lang])) return [];
+  return [...languages.map(lang => ({lang,href:publicUrl(key,lang)})),{lang:'x-default',href:publicUrl(key,'de')}];
+}

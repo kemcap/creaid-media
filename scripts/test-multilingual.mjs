@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs} from './multilingual.mjs';
+import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
 function assertSameHtml(actual, expected, label) {
@@ -52,6 +52,26 @@ assert.equal(publicUrl('webdesign','en',{englishOrigin:'https://example.com'}),'
 assert.throws(()=>publicUrl('webdesign','tr',{turkishOrigin:'http://example.com.tr'}));
 assert.equal(publicUrl('unmapped-test-key','tr'),null);
 assert.equal(publicUrl('unmapped-test-key','en'),null);
+
+const seoKeys=seoCandidateKeys();
+assert.equal(seoKeys.length,118,'Unexpected release candidate route count');
+assert.equal(new Set(seoKeys).size,seoKeys.length);
+const candidateXml=read('docs/multilingual/sitemap-candidate.xml');
+const xmlEscape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const expectedXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+seoKeys.flatMap(key=>['de','tr','en'].map(lang=>'  <url>\n    <loc>'+xmlEscape(publicUrl(key,lang))+'</loc>\n'+localeAlternates(key).map(a=>'    <xhtml:link rel="alternate" hreflang="'+a.lang+'" href="'+xmlEscape(a.href)+'"/>').join('\n')+'\n  </url>')).join('\n')+'\n</urlset>\n';
+assert.equal(candidateXml,expectedXml,'Multilingual sitemap candidate differs from canonical route groups');
+for(const key of Object.keys(routes)){
+  const alts=localeAlternates(key);
+  assert.equal(alts.length,seoKeys.includes(key)?4:0);
+  if(alts.length){assert.deepEqual(alts.map(a=>a.lang),['de','tr','en','x-default']);assert.equal(alts[3].href,publicUrl(key,'de'));}
+}
+function alternateMarkup(key){return localeAlternates(key).map(a=>'  <link rel="alternate" hreflang="'+a.lang+'" href="'+a.href+'">\n').join('');}
+function assertAlternates(html,key){
+  const actual=[...html.matchAll(/  <link rel="alternate" hreflang="[^"]+" href="[^"]+">\n/g)].map(m=>m[0]).join('');
+  assert.equal(actual,alternateMarkup(key),'Unexpected hreflang group '+key);
+  return actual ? html.replace(actual,'') : html;
+}
+
 if(process.argv.includes('--built')){
   const baseline=process.env.CREAID_DE_BASELINE_DIST;
   assert.ok(baseline,'Set CREAID_DE_BASELINE_DIST');
@@ -65,7 +85,8 @@ if(process.argv.includes('--built')){
     const expected=localeSwitchLinks(key,'de').length;
     assert.equal(switches.length,expected,'Unexpected DE switch count '+key);
     const without=preview.replace(/      <a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g,'');
-    assertSameHtml(without,normal,'German preview changed beyond switch: '+name);
+    assert.ok(!normal.includes('<link rel="alternate" hreflang='),'Standard German build must not expose hreflang '+key);
+    assertSameHtml(assertAlternates(without,key),normal,'German preview changed beyond approved switch and hreflang: '+name);
   }
   for(const pair of active){
     const html=read('dist-multilingual-preview'+pair.href+'index.html');
@@ -76,6 +97,7 @@ if(process.argv.includes('--built')){
     for(const link of localeSwitchLinks(pair.key,pair.lang))assert.ok(html.includes('href="'+link.href+'" lang="'+link.lang+'" hreflang="'+link.lang+'"'));
     assert.equal([...html.matchAll(/class="cm-header__link cm-language-switch"/g)].length,localeSwitchLinks(pair.key,pair.lang).length);
     assert.ok(!html.includes('tracking-engine.js'));
+    assertAlternates(html,pair.key);
   }
 }
 console.log('Multilingual checks passed: '+Object.keys(pairs).length+' mapped DE routes, '+active.length+' isolated localized routes.');

@@ -11,7 +11,8 @@
   <meta name="description" content="{{ meta.description | escape }}">
   <meta name="robots" content="{{ meta.robots or 'noindex,nofollow,noarchive' }}">
   <link rel="canonical" href="{{ meta.canonical | localeCanonical(pageKey, localeCode) | escape }}">
-  <meta property="og:site_name" content="{{ site.name | escape }}">
+{% if localePreview %}{% for alternate in pageKey | localeAlternates %}  <link rel="alternate" hreflang="{{ alternate.lang }}" href="{{ alternate.href | escape }}">
+{% endfor %}{% endif %}  <meta property="og:site_name" content="{{ site.name | escape }}">
   <meta property="og:locale" content="{{ localeCode | localeOg }}">
   <meta property="og:type" content="{{ meta.ogType | escape }}">
   <meta property="og:title" content="{{ meta.title | escape }}">
