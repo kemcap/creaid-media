@@ -823,6 +823,12 @@
       "h1": "İşletmeler için web sitesi yenileme: analizden kabule kadar rehber",
       "h2": [],
       "h3": []
+    },
+    "produktfotografie-fuer-onlineshop": {
+      "mode": "plain",
+      "h1": "E-ticaret için ürün fotoğrafçılığı: çekim ve görsel strateji planı",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1647,6 +1653,12 @@
     "leitfaden-website-relaunch-unternehmen": {
       "mode": "plain",
       "h1": "Business website relaunch: a guide from analysis to acceptance",
+      "h2": [],
+      "h3": []
+    },
+    "produktfotografie-fuer-onlineshop": {
+      "mode": "plain",
+      "h1": "Product photography for online stores: plan images and visual strategy",
       "h2": [],
       "h3": []
     }
