@@ -949,6 +949,18 @@
       "h1": "Online pazaryeri geliştirmek: MVP, roller ve işletim",
       "h2": [],
       "h3": []
+    },
+    "google-maps-auffindbarkeit-verbessern": {
+      "mode": "plain",
+      "h1": "Google Haritalar: işletmelerin görünürlüğünü artırmak",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-arztpraxen": {
+      "mode": "plain",
+      "h1": "Muayenehaneler için web sitesi: içerikler ve randevu yolları",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1899,6 +1911,18 @@
     "marktplatz-plattform-entwickeln": {
       "mode": "plain",
       "h1": "Develop an online marketplace: MVP, roles and operations",
+      "h2": [],
+      "h3": []
+    },
+    "google-maps-auffindbarkeit-verbessern": {
+      "mode": "plain",
+      "h1": "Google Maps: improve visibility for businesses",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-arztpraxen": {
+      "mode": "plain",
+      "h1": "Website for medical practices: content and appointment routes",
       "h2": [],
       "h3": []
     }
