@@ -11,6 +11,8 @@ on:
       - 'scripts/test-multilingual.mjs'
       - 'scripts/check-multilingual-browser.mjs'
       - 'scripts/preview.mjs'
+      - 'scripts/test-multilingual-pricing.mjs'
+      - 'src/assets/pricing-live.js'
       - 'eleventy.config.js'
       - '.github/workflows/multilingual-preview-qa.yml'
   workflow_dispatch:
@@ -32,6 +34,8 @@ jobs:
       - name: Check shared JavaScript syntax
         run: |
           for file in public/assets/agency-pages.js public/assets/journal.js public/assets/portfolio.js public/assets/localized-consent-preview.js; do node --check "$file"; done
+      - name: Test localised live pricing against an isolated catalog
+        run: node scripts/test-multilingual-pricing.mjs
       - name: Build matching German baseline
         run: |
           # A PR checks the synthetic merge, not the original feature branch.
