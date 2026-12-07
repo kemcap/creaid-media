@@ -43,7 +43,7 @@
       <a class="cm-header__link cm-header__contact-link" href="{{ "/kontakt" | localeHref(localeCode) | escape }}"{% if pageKey == "kontakt" %} aria-current="page"{% endif %}>{{ "Kontakt" | localeLinkText("/kontakt", localeCode) }}</a>
       <a class="cm-header__cta" href="{{ "/angebot/" | localeHref(localeCode) | escape }}" title="{{ "Preiskalkulator öffnen" | localeText(localeCode) }}" aria-label="{{ "Preiskalkulator öffnen – Projekt unverbindlich kalkulieren" | localeText(localeCode) }}">{{ "Projekt kalkulieren" | localeLinkText("/angebot/", localeCode) }} <span aria-hidden="true">↗</span></a>
     </nav>
-{% if localePreview %}    <nav class="cm-language-picker" aria-label="{{ 'Sprache' | localeText(localeCode) | escape }}">
+{% if localePreview %}    <nav class="cm-language-picker" aria-label="{% if localeCode == 'tr' %}Dil{% elif localeCode == 'en' %}Language{% else %}Sprache{% endif %}">
 {% set currentLang = localeCode | localeLanguage %}{% set choices = pageKey | localeSwitchLinks(localeCode) %}{% for lang in ['de','tr','en'] %}{% if lang == currentLang %}      <span class="cm-language-current" lang="{{ lang }}" aria-current="true">{{ lang | upper }}</span>
 {% else %}{% for link in choices %}{% if link.lang == lang %}      <a class="cm-header__link cm-language-switch" href="{{ link.href | escape }}" lang="{{ link.lang }}" hreflang="{{ link.lang }}" aria-label="{{ link.label }}">{{ link.code }}</a>
 {% endif %}{% endfor %}{% endif %}{% endfor %}    </nav>

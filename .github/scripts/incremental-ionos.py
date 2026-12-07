@@ -154,6 +154,15 @@ def deploy(sftp,files,dist,manifest,mode='apply'):
     require(len(api)==1 and api[0].filename=='contact.php' and stat.S_ISREG(api[0].st_mode),'Unexpected API contents.')
     old_pages={n for n in root if re.fullmatch(r'[a-z0-9-]+\.html',n)}
     require(not old_pages-set(manifest['pages']),'Obsolete HTML routes: explicit clean release required.')
+    def check_locale_dir(parent):
+        for entry in sftp.listdir_attr(parent):
+            path=parent+'/'+entry.filename
+            if stat.S_ISDIR(entry.st_mode):check_locale_dir(path)
+            else:require(stat.S_ISREG(entry.st_mode) and path in locale_urls,'Unexpected existing locale file: '+path)
+    for lang in ('tr','en'):
+        if lang in root:
+            require(stat.S_ISDIR(root[lang].st_mode),'Unsafe locale directory.')
+            check_locale_dir(lang)
     rules=read(sftp,'.htaccess',1024*1024)
     cached=cache_enabled(rules)
     require(PRODUCTION or b'CREAID PRODUCTION INDEXING' not in rules,'Production policy active; preview deployment forbidden.')

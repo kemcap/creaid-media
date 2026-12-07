@@ -5,7 +5,14 @@ import {readFileSync,readdirSync,lstatSync} from 'node:fs';
 import {join} from 'node:path';
 import {pairs,previewPairs,seoCandidateKeys,publicUrl,localeAlternates} from './multilingual.mjs';
 export const multilingualRelease=process.env.CREAID_MULTILINGUAL_RELEASE==='1';
-if(multilingualRelease)assert.equal(process.env.CREAID_MULTILINGUAL_REHEARSAL,'1','Multilingual production activation is not approved');
+export const releaseConfig=JSON.parse(readFileSync(new URL('../src/_data/languageRelease.json',import.meta.url),'utf8'));
+if(multilingualRelease&&process.env.CREAID_MULTILINGUAL_REHEARSAL!=='1'){
+ assert.equal(releaseConfig.enabled,true,'Language publication not enabled');
+ assert.equal(releaseConfig.origin,'https://creaid-media.de');
+ assert.deepEqual(releaseConfig.prefixes,['/tr/','/en/']);
+ assert.equal(releaseConfig.optionalTracking,false);
+ assert.equal(releaseConfig.calculator,false);
+}
 export const localePaths=()=>Object.fromEntries(previewPairs().map(p=>[p.href.slice(1)+'index.html',p.href]));
 const protectedMeta='name="robots" content="noindex,nofollow,noarchive"';
 const esc=s=>s.replaceAll('.','\\.');

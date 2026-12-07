@@ -387,6 +387,14 @@ jobs:
       - name: Verify actual production Apache host rules for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         run: python scripts/test-production-hosts.py
+      - name: Assemble and verify multilingual production artifact after German QA
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: |
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          node scripts/build-multilingual-production.mjs
       - name: Digest the exact tested IONOS build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'
         id: build-digest
