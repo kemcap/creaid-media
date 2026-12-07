@@ -961,6 +961,12 @@
       "h1": "Muayenehaneler için web sitesi: içerikler ve randevu yolları",
       "h2": [],
       "h3": []
+    },
+    "individuelle-webentwicklung-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Özel web geliştirme: standart çözüm mü, ihtiyaca özel uygulama mı?",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1923,6 +1929,12 @@
     "webdesign-fuer-arztpraxen": {
       "mode": "plain",
       "h1": "Website for medical practices: content and appointment routes",
+      "h2": [],
+      "h3": []
+    },
+    "individuelle-webentwicklung-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Custom web development: standard solution or bespoke build?",
       "h2": [],
       "h3": []
     }
