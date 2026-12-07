@@ -1,0 +1,285 @@
+{
+  "purpose": "Prepared translations for the remaining 28 source routes; metadata only, no new language routes or body-completion claims.",
+  "routes": {
+    "b2b-portal-entwickeln-lassen": {
+      "en": {
+        "title": "Commission a B2B portal: functions and effort",
+        "description": "Plan a B2B portal: clarify features, integrations and approvals before development, and learn how to estimate the effort."
+      },
+      "tr": {
+        "title": "B2B portal geliştirmek: işlevler ve proje kapsamı",
+        "description": "B2B portalınızı planlayın: geliştirme öncesinde işlevleri, entegrasyonları ve onayları netleştirin; proje iş yükünü değerlendirin."
+      }
+    },
+    "deutschsprachige-agentur-in-der-tuerkei-finden": {
+      "en": {
+        "title": "Find a German-speaking agency in Türkiye",
+        "description": "Find a German-speaking agency in Türkiye: check contacts, coordination, handover and collaboration before commissioning."
+      },
+      "tr": {
+        "title": "Türkiye'de Almanca hizmet veren ajans bulmak",
+        "description": "Türkiye'de Almanca hizmet veren ajans bulun: sipariş öncesinde muhatapları, koordinasyonu, teslimi ve iş birliğini değerlendirin."
+      }
+    },
+    "firmennamen-entwickeln-lassen": {
+      "en": {
+        "title": "Develop a company name: process and criteria",
+        "description": "How do you develop a suitable company name? Review naming directions, selection criteria and the necessary steps before choosing your brand name."
+      },
+      "tr": {
+        "title": "Firma adı geliştirmek: süreç ve ölçütler",
+        "description": "Uygun firma adı nasıl oluşturulur? Markanız için karar vermeden önce isim seçeneklerini, seçim ölçütlerini ve gerekli adımları inceleyin."
+      }
+    },
+    "flyer-design-fuer-unternehmen": {
+      "en": {
+        "title": "Flyer design for businesses: structure and design",
+        "description": "Plan a business flyer with a clear objective: coordinate the offer, structure, visual language, contact details and print format."
+      },
+      "tr": {
+        "title": "İşletmeler için el ilanı tasarımı: yapı ve tasarım",
+        "description": "İşletme broşürünüzü net hedefle planlayın: teklifi, yapıyı, görsel dili, iletişim bilgilerini ve baskı formatını uyumlu hâle getirin."
+      }
+    },
+    "google-ads-aber-keine-anfragen": {
+      "en": {
+        "title": "Google Ads but no enquiries? Identify the causes",
+        "description": "Google Ads generate clicks but no enquiries? Check search terms, ad promises, landing pages and tracking before increasing the budget."
+      },
+      "tr": {
+        "title": "Google Ads reklamları talep getirmiyor mu? Nedenleri inceleyin",
+        "description": "Google Ads tıklama getiriyor ama müşteri talebi gelmiyor mu? Bütçeyi artırmadan önce arama terimlerini, reklam mesajını, hedef sayfayı ve takibi kontrol edin."
+      }
+    },
+    "google-maps-auffindbarkeit-verbessern": {
+      "en": {
+        "title": "Google Maps: improve business visibility",
+        "description": "Improve visibility on Google Maps with relevant categories, consistent business information, reviews and a linked website."
+      },
+      "tr": {
+        "title": "Google Haritalar: işletmenizin görünürlüğünü artırın",
+        "description": "Uygun kategoriler, tutarlı işletme bilgileri, yorumlar ve web sitesi bağlantısıyla Google Haritalar'da görünürlüğünüzü artırın."
+      }
+    },
+    "guenstige-webdesign-agentur-europa-finden": {
+      "en": {
+        "title": "Web design agencies in Europe: compare quotations",
+        "description": "Compare European web design agencies by services, recurring costs and handover, using concrete criteria for fair comparisons."
+      },
+      "tr": {
+        "title": "Avrupa'daki web tasarım ajansları: teklifleri karşılaştırın",
+        "description": "Avrupa'daki web tasarım ajanslarını hizmetler, sonraki maliyetler ve teslim açısından somut ölçütlerle adil biçimde karşılaştırın."
+      }
+    },
+    "individuelle-webentwicklung-fuer-unternehmen": {
+      "en": {
+        "title": "Custom web development: standard or bespoke?",
+        "description": "When is custom web development worthwhile? Compare standard and bespoke solutions by integrations, extensibility and ongoing operations."
+      },
+      "tr": {
+        "title": "Özel web geliştirme: standart mı, özel çözüm mü?",
+        "description": "Özel web geliştirme ne zaman faydalıdır? Standart ve özel çözümleri entegrasyonlar, genişletilebilirlik ve işletim açısından karşılaştırın."
+      }
+    },
+    "kampagne-fuer-lokale-unternehmen": {
+      "en": {
+        "title": "Plan a local advertising campaign: objectives, channels and measurement",
+        "description": "Plan an advertising campaign for a local business: define objectives and service area, choose suitable channels and evaluate results transparently."
+      },
+      "tr": {
+        "title": "Yerel reklam kampanyası: hedefler, kanallar ve ölçüm",
+        "description": "Yerel işletme için reklam kampanyası planlayın: hedefi ve hizmet bölgesini belirleyin, uygun kanalları seçin ve sonuçları anlaşılır biçimde değerlendirin."
+      }
+    },
+    "ki-automatisierung-fuer-unternehmen": {
+      "en": {
+        "title": "AI automation for small businesses: getting started",
+        "description": "Which workflows suit AI automation? Plan a pilot for your small business with review rules, approvals and measurable objectives."
+      },
+      "tr": {
+        "title": "Küçük işletmeler için yapay zekâ otomasyonu: başlangıç",
+        "description": "Hangi iş akışları yapay zekâ otomasyonuna uygundur? Küçük işletmeniz için kontrol kuralları, onaylar ve ölçülebilir hedefler içeren pilot proje planlayın."
+      }
+    },
+    "logo-design-agentur": {
+      "en": {
+        "title": "Logo design agency: selection, process and scope",
+        "description": "How do you identify a suitable logo design agency? Review work samples, variants, usage rights and file formats before commissioning."
+      },
+      "tr": {
+        "title": "Logo tasarım ajansı: seçim, süreç ve hizmet kapsamı",
+        "description": "Uygun logo tasarım ajansı nasıl seçilir? Sipariş öncesinde iş örneklerini, alternatifleri, kullanım haklarını ve dosya biçimlerini inceleyin."
+      }
+    },
+    "markenauftritt-fuer-kleine-unternehmen": {
+      "en": {
+        "title": "Brand identity for small businesses: the essentials",
+        "description": "Align positioning, design and language for a consistent small-business brand, from customer contact to web and print."
+      },
+      "tr": {
+        "title": "Küçük işletmeler için marka kimliği: temel unsurlar",
+        "description": "Küçük işletmenizin marka konumlandırmasını, tasarımını ve dilini müşteri iletişiminden web ve baskıya kadar tutarlı hâle getirin."
+      }
+    },
+    "marktplatz-plattform-entwickeln": {
+      "en": {
+        "title": "Develop an online marketplace: MVP, roles and operations",
+        "description": "Plan a multi-vendor marketplace: define the business model, vendor roles, essential features and operations for the first version."
+      },
+      "tr": {
+        "title": "Çevrim içi pazaryeri geliştirme: MVP, roller ve işletim",
+        "description": "Çok satıcılı pazaryerinizi planlayın: iş modelini, satıcı rollerini, gerekli temel özellikleri ve ilk sürümün işletimini belirleyin."
+      }
+    },
+    "onlineshop-erfolgreich-aufbauen-anleitung": {
+      "en": {
+        "title": "Build an online store: from planning to launch",
+        "description": "A step-by-step guide to building an online store, from catalogue and platform choice to product pages, checkout and launch preparation."
+      },
+      "tr": {
+        "title": "E-ticaret sitesi kurmak: planlamadan yayına rehber",
+        "description": "Ürün yelpazesi, e-ticaret sistemi, ürün sayfaları, ödeme süreci ve ilk yayına hazırlık için adım adım mağaza kurma rehberi."
+      }
+    },
+    "produktfim-erstellen-lassen": {
+      "en": {
+        "title": "Commission a product video: briefing and formats",
+        "description": "Plan a product video for your online store, social media or advertising. Clarify the story, required formats and production effort before briefing."
+      },
+      "tr": {
+        "title": "Ürün tanıtım filmi yaptırmak: briefing ve formatlar",
+        "description": "E-ticaret siteniz, sosyal medya veya reklamlar için ürün filmi planlayın. Briefing öncesinde hikâyeyi, gerekli formatları ve üretim kapsamını netleştirin."
+      }
+    },
+    "professionelle-website-fuer-lokale-dienstleister": {
+      "en": {
+        "title": "Website for local service providers: structure and content",
+        "description": "Which pages does a local service provider need? Plan services, service area, trust signals and clear mobile contact options."
+      },
+      "tr": {
+        "title": "Yerel hizmet işletmeleri için web sitesi: yapı ve içerik",
+        "description": "Yerel hizmet işletmesi hangi sayfalara ihtiyaç duyar? Hizmetleri, çalışma bölgesini, güven unsurlarını ve anlaşılır mobil iletişim yollarını planlayın."
+      }
+    },
+    "schlechte-website-verbessern": {
+      "en": {
+        "title": "Improve your website: seven steps for existing sites",
+        "description": "Improve your existing website in seven steps: review the home page, content, mobile usability, loading speed, SEO and enquiry journeys."
+      },
+      "tr": {
+        "title": "Web sitenizi iyileştirin: mevcut siteler için 7 adım",
+        "description": "Mevcut web sitenizi yedi adımda iyileştirin: ana sayfayı, içerikleri, mobil kullanımı, yüklenme hızını, SEO'yu ve müşteri talebi yollarını kontrol edin."
+      }
+    },
+    "seo-grundlagen-lokale-dienstleister": {
+      "en": {
+        "title": "Local SEO: checklist for local service providers",
+        "description": "Review local SEO step by step: business information, service pages, Google Business Profile and technical foundations for local service providers."
+      },
+      "tr": {
+        "title": "Yerel SEO: hizmet işletmeleri için kontrol listesi",
+        "description": "Yerel SEO'yu adım adım kontrol edin: işletme bilgileri, hizmet sayfaları, Google İşletme Profili ve yerel hizmet işletmeleri için teknik temeller."
+      }
+    },
+    "warum-bringt-meine-website-keine-kunden": {
+      "en": {
+        "title": "Website generating no enquiries? Find the causes",
+        "description": "Why is your website not generating enquiries? Check traffic sources, offering, trust and contact routes before prioritising changes."
+      },
+      "tr": {
+        "title": "Web siteniz müşteri talebi getirmiyor mu? Nedenleri bulun",
+        "description": "Web siteniz neden müşteri talebi getirmiyor? Değişiklikleri önceliklendirmeden önce ziyaretçi kaynaklarını, hizmetleri, güveni ve iletişim yollarını kontrol edin."
+      }
+    },
+    "webdesign-agentur-fuer-handwerker": {
+      "en": {
+        "title": "Choose a web design agency for trade businesses",
+        "description": "What should trade businesses ask a web design agency? Check the briefing, quotation, handover and collaboration before commissioning."
+      },
+      "tr": {
+        "title": "Ustalar için web tasarım ajansı seçmek",
+        "description": "Ustalık işletmeleri web tasarım ajansına hangi soruları sormalı? İşe başlamadan briefing, teklif, teslim ve iş birliğini değerlendirin."
+      }
+    },
+    "webdesign-fuer-arztpraxen": {
+      "en": {
+        "title": "Website for medical practices: content and appointment journeys",
+        "description": "Plan your practice website with clear patient information, understandable contact routes and an easy-to-find appointment booking option."
+      },
+      "tr": {
+        "title": "Doktor muayenehaneleri için web sitesi: içerik ve randevu yolları",
+        "description": "Muayenehane sitenizi net hasta bilgileri, anlaşılır iletişim yolları ve kolay bulunabilir randevu alma seçeneğiyle planlayın."
+      }
+    },
+    "webdesign-fuer-dachdecker-firma": {
+      "en": {
+        "title": "Website for roofers: services, images and enquiries",
+        "description": "Show roofing services, job-site photographs and service areas on your website and make it easier for prospects to contact you."
+      },
+      "tr": {
+        "title": "Çatı ustaları için web sitesi: hizmetler, görseller ve talepler",
+        "description": "Çatı hizmetlerinizi, şantiye fotoğraflarını ve çalışma bölgelerinizi web sitenizde gösterin; potansiyel müşterilerin iletişimini kolaylaştırın."
+      }
+    },
+    "webdesign-fuer-handwerker": {
+      "en": {
+        "title": "Trade business website: content for your first website",
+        "description": "Which services, service areas, project images and contact routes belong on a trade business's first website? A guide to its structure."
+      },
+      "tr": {
+        "title": "Ustalık işletmesi web sitesi: ilk site için içerikler",
+        "description": "Ustalık işletmesinin ilk web sitesinde hangi hizmetler, çalışma bölgeleri, proje görselleri ve iletişim yolları yer almalı? Site yapısı için rehber."
+      }
+    },
+    "webdesign-fuer-handwerksbetriebe": {
+      "en": {
+        "title": "Modernise a trade business website: relaunch checklist",
+        "description": "Modernise an existing trade business website: check content, mobile usability, existing URLs and contact routes before the relaunch."
+      },
+      "tr": {
+        "title": "Ustalık işletmesi sitesini yenilemek: kontrol listesi",
+        "description": "Mevcut ustalık işletmesi sitenizi modernleştirin: yenileme öncesinde içerikleri, mobil kullanımı, eski URL'leri ve iletişim yollarını bu listeyle kontrol edin."
+      }
+    },
+    "webdesign-outsourcing-deutschland": {
+      "en": {
+        "title": "Web design outsourcing: briefing, acceptance and handover",
+        "description": "German businesses can outsource web design predictably by defining roles, briefing, milestones, acceptance and handover before the project starts."
+      },
+      "tr": {
+        "title": "Web tasarımını dış kaynakla yürütmek: briefing, kabul ve teslim",
+        "description": "Alman işletmeleri proje öncesinde rolleri, briefingi, kilometre taşlarını, kabulü ve teslimi belirleyerek web tasarımını planlı biçimde dışarıdan alabilir."
+      }
+    },
+    "wie-wirkt-corporate-design": {
+      "en": {
+        "title": "Evaluate corporate design: criteria and impact",
+        "description": "Assess your corporate design for recognisability, readability, consistency across media and suitability for everyday work."
+      },
+      "tr": {
+        "title": "Kurumsal kimlik tasarımını değerlendirmek: ölçütler ve etki",
+        "description": "Kurumsal kimlik tasarımınızı tanınırlık, okunabilirlik, farklı mecralarda tutarlılık ve günlük işlere uygunluk açısından değerlendirin."
+      }
+    },
+    "guide-ui-ux-fuer-firmenwebsites": {
+      "en": {
+        "title": "UI and UX for business websites: review user journeys",
+        "description": "Test navigation, contact and forms using real user tasks. A guide to UI, UX, mobile usability and clear feedback."
+      },
+      "tr": {
+        "title": "İşletme web sitelerinde UI ve UX: kullanıcı yolunu değerlendirin",
+        "description": "Gezinmeyi, iletişimi ve formları gerçek kullanıcı görevleriyle test edin. UI, UX, mobil kullanım ve anlaşılır geri bildirim rehberi."
+      }
+    },
+    "webdesign-fuer-unternehmen": {
+      "en": {
+        "title": "Web design for businesses: define requirements",
+        "description": "Create a requirements profile with clear objectives, content and acceptance steps. Establish maintenance and responsibilities early in the quotation."
+      },
+      "tr": {
+        "title": "İşletmeler için web tasarımı: gereksinimleri belirleyin",
+        "description": "Net hedefler, içerikler ve kabul adımlarıyla gereksinim profili oluşturun. Teklifte bakım ve sorumlulukları erkenden belirleyin."
+      }
+    }
+  }
+}

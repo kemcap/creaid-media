@@ -122,9 +122,19 @@ jobs:
           SFTP_PORT: ${{secrets.SFTP_PORT}}
           SFTP_USERNAME: ${{secrets.SFTP_USERNAME}}
           SFTP_PASSWORD: ${{secrets.SFTP_PASSWORD}}
-        run: python .github/scripts/upload-ionos.py
+        run: |
+          if python -c 'import json; assert json.load(open("ionos-deploy-manifest.json")).get("localeRoutes")' 2>/dev/null; then
+            export CREAID_MULTILINGUAL_RELEASE=1
+          fi
+          python .github/scripts/upload-ionos.py
       - name: Verify deployed production index policy and historical routes
-        run: node scripts/check-production-seo.mjs --live
+        run: |
+          if python -c 'import json; assert json.load(open("ionos-deploy-manifest.json")).get("localeRoutes")' 2>/dev/null; then
+            node scripts/check-production-seo.mjs --live --multilingual
+            node scripts/check-multilingual-production.mjs --live
+          else
+            node scripts/check-production-seo.mjs --live
+          fi
       - name: Verify the live technical SEO graph
         run: python scripts/check-technical-seo.py --live --output seo-phase2-report/live.json
       - name: Verify live OnPage SEO metadata

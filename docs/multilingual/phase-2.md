@@ -1,0 +1,8 @@
+# Phase 2 · Isolierte technische DE/TR-Infrastruktur
+
+- 122 stabile deutsche Schlüssel und Originalrouten in languageRoutes.json; zwei technische TR-Piloten: /tr/ und /tr/web-tasarim/. Keine anderen TR-Ziele vorgetäuscht.
+- Die Slugs sind vom Sprachpaar und vom späteren Domainziel getrennt; publicUrl akzeptiert wahlweise die Hauptdomain mit /tr/ oder eine separate HTTPS-TR-Origin. Die konkrete Domain ist nicht festgelegt. Der Preview-Build benutzt /tr/ auf der vorhandenen Origin.
+- Geteilte Nunjucks-Layouts und Header/Footer bleiben erhalten. DE-Ausgabe außerhalb des Opt-in soll bytegleich sein. Der Sprachwechsel erscheint im Opt-in nur auf existierenden Paarseiten, Gegenstück statt Homepage-Fallback. Nicht übersetzte Navigation führt ausdrücklich mit (DE) markiert auf die bestehende Seite. 
+- Lokale Vorschau: CREAID_TR_PREVIEW=1 npm run build (Ausgabe dist-tr-preview), Standard npm run build (dist ohne TR). Beide Pilotseiten noindex; kein hreflang-Publikationspaar, keine Sitemap-Erweiterung und kein TR-Tracking. Nicht als Produktionsseite verwenden. Der bestehende IONOS-Workflow wird nicht geändert.
+- Tests: node scripts/test-multilingual.mjs und dedizierte PR-CI mit unveränderlicher DE-Baseline, Preview-Build und Link/Meta-Prüfungen. Browser- und Produktionsabnahme bleiben getrennt.
+- Noch erforderlich: vollständige Inhalte/Übersetzung aller 122 Seiten inklusive echte türkische Heading-Pläne, formular-/JS-/Consent-Texte, Kalkulator/PDF, rechtliche Prüfung, Produktions-Routing/Sitemap/SEO und Screenshot-Vergleiche. Die zwei Pilotseiten sind absichtlich keine vollständigen Übersetzungen oder visuelle Endabnahme.

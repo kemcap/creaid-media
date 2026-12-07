@@ -1,0 +1,6 @@
+# Phase 4 – full keyword inventory and internal links
+2026-12-07.
+
+All 122 route groups mapped: 118 candidate groups in each language, four deliberately excluded. 236 primary phrase candidates are distinct within each language; 20 have matching Ubersuggest metrics from the earlier research batches. Remaining candidates are editorial intent hypotheses, not researched volumes or verified SERP intent. Existing supplementary keyword research remains in the two research files. Commercial intent belongs on service pages; journal articles answer specific questions; archives are topic hubs. No public metadata rewritten merely to insert a keyword.
+
+Rendered TR/EN anchors to known German routes are mapped after existing canonical alias resolution. Explicit language labels and language switches, fragments and query strings, unrelated app links, scripts, styles and external domains remain untouched. The German build is unaffected. Add static and rendered assertions and run the consolidated gate for all Phase 4 technical changes. Remaining: evaluate actual link/anchor destinations, stale fallback labels, language-specific functionality, content intent and SEO metadata quality; validate the eventual domain and indexability strategy before production. UK figures remain a benchmark, not an approved target region.

@@ -1,0 +1,3 @@
+# Phase 3 · Paket 28: Zehn Journalartikel
+
+Türkische und englische Fassungen für Corporate Design erstellen lassen, Onlineshop erstellen lassen, Shopware vs. WooCommerce, Imagefilm-Kosten, Messeauftritt, Social-Media-Betreuung, Website-Wartung, Nutzen von Corporate Design, Logo und Slogan sowie Kampagnen-Landingpages. Originalstruktur, Bilder, Überschriften und Metadaten übertragen. 81/122 Routen je Sprache vorbereitet (60 Inhaltsübersetzungen, 21 Archiv-/Journaloberflächen; 41 Artikel ausstehend). Zwischencommits mit [skip ci], technische und visuelle Gesamtprüfung am Phasenende. Keine Veröffentlichung.

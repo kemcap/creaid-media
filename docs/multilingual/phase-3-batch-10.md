@@ -1,0 +1,3 @@
+# Phase 3 · Paket 10: Rechtliche Entwürfe
+
+Impressum und Datenschutzerklärung als TR/EN-Übersetzungen der unveränderten DE-Entwürfe; Unternehmensdaten weiterhin dynamisch aus derselben Datenquelle. Sämtliche Prüfhinweise, Platzhalter und Rechtsvorbehalte beibehalten; keine rechtliche Freigabe, keine eigenständigen lokalen Rechtsbehauptungen. Angaben zur tatsächlichen Produktionskonfiguration (einschließlich CRM, Hosting, Tracking) müssen separat abgeglichen werden; die Übersetzung bestätigt nicht deren Aktualität. Cookie-Einstellungen und Kontakt vorläufig DE. Keine Veröffentlichung. Gesamt 37/122 Seitenkörper je Sprache, 74/244. Rein sprachlicher Commit für den Test der neuen Draft-QA-Route.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {routeFiles,redirects} from './routes.mjs';
+import {previewPairs,seoCandidateKeys,publicUrl} from './multilingual.mjs';
 const origin='https://creaid-media.de';
 const read=p=>readFileSync(p,'utf8');
 const candidate=read('docs/sitemap-kandidat-nach-freigabe.xml');
@@ -10,6 +11,7 @@ const indexable=new Set([...candidate.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>n
 const aliases=new Map(redirects);
 const legacy=JSON.parse(read('docs/seo/legacy-sitemap-paths.json')).paths;
 const expected=[...indexable].map(p=>origin+p).sort();
+const multilingualExpected=[...expected,...previewPairs().filter(p=>seoCandidateKeys().includes(p.key)).map(p=>publicUrl(p.key,p.lang))].sort();
 const notice='Designvorschau · Nicht die veröffentlichte Unternehmenswebsite';
 function checkPage(html,path,strict=true){
  assert.ok(html.includes('rel="canonical" href="'+origin+path+'"'),'Canonical: '+path);
@@ -24,7 +26,9 @@ function checkPage(html,path,strict=true){
 }
 function checkSitemap(xml){
  const urls=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.deepEqual(urls,expected,'Production sitemap URL set');
+ if(process.argv.includes('--multilingual'))assert.deepEqual(urls,multilingualExpected,'Multilingual sitemap URL set');
+ else if(process.argv.includes('--baseline')&&urls.length===multilingualExpected.length)assert.deepEqual(urls,multilingualExpected,'Live multilingual baseline sitemap');
+ else assert.deepEqual(urls,expected,'Production sitemap URL set');
 }
 function checkRobots(txt,strict=true){
  assert.match(txt,/^Sitemap: https:\/\/creaid-media\.de\/sitemap\.xml\s*$/m);

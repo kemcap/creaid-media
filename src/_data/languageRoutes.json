@@ -1,0 +1,612 @@
+{
+  "b2b-portal-entwickeln-lassen": {
+    "de": "/b2b-portal-entwickeln-lassen",
+    "tr": "/blog/b2b-portal-gelistirme/",
+    "en": "/journal/b2b-portal-development/"
+  },
+  "beste-landingpage-elemente-fuer-kampagnen": {
+    "de": "/beste-landingpage-elemente-fuer-kampagnen",
+    "tr": "/blog/kampanya-acilis-sayfasi-unsurlari/",
+    "en": "/journal/campaign-landing-page-elements/"
+  },
+  "blog": {
+    "de": "/creaid-blog",
+    "tr": "/blog/",
+    "en": "/journal/"
+  },
+  "branding": {
+    "de": "/grafikdesign-2",
+    "tr": "/marka-grafik-tasarim/",
+    "en": "/branding-graphic-design/"
+  },
+  "cookie-einstellungen": {
+    "de": "/cookie-einstellungen",
+    "tr": "/cerez-ayarlari/",
+    "en": "/cookie-settings/"
+  },
+  "corporate-design-erstellen-lassen": {
+    "de": "/corporate-design-erstellen-lassen",
+    "tr": "/blog/kurumsal-kimlik-tasarimi-yaptirmak/",
+    "en": "/journal/commission-corporate-design/"
+  },
+  "datenschutz": {
+    "de": "/datenschutz",
+    "tr": "/gizlilik/",
+    "en": "/privacy-policy/"
+  },
+  "deutschsprachige-agentur-in-der-tuerkei-finden": {
+    "de": "/deutschsprachige-agentur-in-der-tuerkei-finden",
+    "tr": "/blog/turkiyede-almanca-hizmet-veren-ajans/",
+    "en": "/journal/german-speaking-agency-in-turkiye/"
+  },
+  "firmennamen-entwickeln-lassen": {
+    "de": "/firmennamen-entwickeln-lassen",
+    "tr": "/blog/firma-adi-gelistirme/",
+    "en": "/journal/company-naming/"
+  },
+  "flyer-design-fuer-unternehmen": {
+    "de": "/flyer-design-fuer-unternehmen",
+    "tr": "/blog/isletmeler-icin-el-ilani-tasarimi/",
+    "en": "/journal/flyer-design-for-businesses/"
+  },
+  "google-ads-aber-keine-anfragen": {
+    "de": "/google-ads-aber-keine-anfragen",
+    "tr": "/blog/google-ads-tiklama-var-talep-yok/",
+    "en": "/journal/google-ads-clicks-but-no-enquiries/"
+  },
+  "google-ads-social-media": {
+    "de": "/google-ads-social-media",
+    "tr": "/google-ads-sosyal-medya/",
+    "en": "/google-ads-social-media/"
+  },
+  "google-maps-auffindbarkeit-verbessern": {
+    "de": "/google-maps-auffindbarkeit-verbessern",
+    "tr": "/blog/google-haritalar-gorunurlugunu-artirma/",
+    "en": "/journal/improve-google-maps-visibility/"
+  },
+  "guenstige-webdesign-agentur-europa-finden": {
+    "de": "/guenstige-webdesign-agentur-europa-finden",
+    "tr": "/blog/avrupa-web-tasarim-ajanslarini-karsilastirma/",
+    "en": "/journal/compare-web-design-agencies-in-europe/"
+  },
+  "impressum": {
+    "de": "/impressum",
+    "tr": "/yasal-kunye/",
+    "en": "/legal-notice/"
+  },
+  "index": {
+    "de": "/",
+    "tr": "/",
+    "en": "/"
+  },
+  "individuelle-webentwicklung-fuer-unternehmen": {
+    "de": "/individuelle-webentwicklung-fuer-unternehmen",
+    "tr": "/blog/isletmeler-icin-ozel-web-gelistirme/",
+    "en": "/journal/custom-web-development-for-businesses/"
+  },
+  "kampagne-fuer-lokale-unternehmen": {
+    "de": "/kampagne-fuer-lokale-unternehmen",
+    "tr": "/blog/yerel-reklam-kampanyasi-planlama/",
+    "en": "/journal/local-advertising-campaign/"
+  },
+  "ki-automatisierung-fuer-unternehmen": {
+    "de": "/ki-automatisierung-fuer-unternehmen",
+    "tr": "/blog/kucuk-isletmeler-icin-yapay-zeka-otomasyonu/",
+    "en": "/journal/ai-automation-for-small-businesses/"
+  },
+  "ki-automatisierung": {
+    "de": "/ki-automatisierung",
+    "tr": "/yapay-zeka-otomasyon/",
+    "en": "/ai-automation/"
+  },
+  "ki-workflows-crm": {
+    "de": "/ki-workflows-crm",
+    "tr": "/yapay-zeka-is-akislari-crm/",
+    "en": "/ai-workflows-crm/"
+  },
+  "kontakt": {
+    "de": "/kontakt",
+    "tr": "/iletisim/",
+    "en": "/contact/"
+  },
+  "leistungen": {
+    "de": "/leistungen",
+    "tr": "/hizmetler/",
+    "en": "/services/"
+  },
+  "logo-design-agentur": {
+    "de": "/logo-design-agentur",
+    "tr": "/blog/logo-tasarim-ajansi-secimi/",
+    "en": "/journal/choosing-a-logo-design-agency/"
+  },
+  "logo-und-slogan-entwickeln": {
+    "de": "/logo-und-slogan-entwickeln",
+    "tr": "/blog/logo-ve-slogan-gelistirme/",
+    "en": "/journal/develop-a-logo-and-slogan/"
+  },
+  "markenauftritt-fuer-kleine-unternehmen": {
+    "de": "/markenauftritt-fuer-kleine-unternehmen",
+    "tr": "/blog/kucuk-isletmeler-icin-marka-kimligi/",
+    "en": "/journal/brand-identity-for-small-businesses/"
+  },
+  "marketing": {
+    "de": "/digitales-marketing",
+    "tr": "/dijital-pazarlama/",
+    "en": "/digital-marketing/"
+  },
+  "marktplatz-plattform-entwickeln": {
+    "de": "/marktplatz-plattform-entwickeln",
+    "tr": "/blog/online-pazaryeri-gelistirme/",
+    "en": "/journal/develop-an-online-marketplace/"
+  },
+  "messeauftritt-gestalten-lassen": {
+    "de": "/messeauftritt-gestalten-lassen",
+    "tr": "/blog/fuar-standi-tasarimi-yaptirmak/",
+    "en": "/journal/commission-exhibition-stand-design/"
+  },
+  "onlineshop-erfolgreich-aufbauen-anleitung": {
+    "de": "/onlineshop-erfolgreich-aufbauen-anleitung",
+    "tr": "/blog/e-ticaret-sitesi-kurmak/",
+    "en": "/journal/build-an-online-shop/"
+  },
+  "onlineshop-erstellen-lassen": {
+    "de": "/onlineshop-erstellen-lassen",
+    "tr": "/blog/e-ticaret-sitesi-kendiniz-mi-yaptirmak-mi/",
+    "en": "/journal/build-or-commission-an-online-store/"
+  },
+  "onlineshops-ecommerce": {
+    "de": "/online-shop-entwicklung",
+    "tr": "/e-ticaret-sitesi/",
+    "en": "/online-store-development/"
+  },
+  "printdesign-editorial": {
+    "de": "/print-design",
+    "tr": "/baski-editoryal-tasarim/",
+    "en": "/print-editorial-design/"
+  },
+  "produktfim-erstellen-lassen": {
+    "de": "/produktfim-erstellen-lassen",
+    "tr": "/blog/urun-filmi-yaptirmak/",
+    "en": "/journal/commission-product-video/"
+  },
+  "professionelle-website-fuer-lokale-dienstleister": {
+    "de": "/professionelle-website-fuer-lokale-dienstleister",
+    "tr": "/blog/yerel-hizmet-isletmeleri-icin-web-sitesi/",
+    "en": "/journal/website-for-local-service-providers/"
+  },
+  "projekt-detail": {
+    "de": "/projekt-detail",
+    "tr": "/web-tasarim-proje-calismasi/",
+    "en": "/web-design-case-study/"
+  },
+  "referenzen": {
+    "de": "/referenzen",
+    "tr": "/portfolyo/",
+    "en": "/portfolio/"
+  },
+  "schlechte-website-verbessern": {
+    "de": "/schlechte-website-verbessern",
+    "tr": "/blog/web-sitesi-iyilestirme/",
+    "en": "/journal/improve-a-poor-website/"
+  },
+  "seo-content-marketing": {
+    "de": "/seo-3",
+    "tr": "/seo-icerik-pazarlamasi/",
+    "en": "/seo-content-marketing/"
+  },
+  "seo-fuer-lokale-sichtbarkeit": {
+    "de": "/seo-fuer-lokale-sichtbarkeit",
+    "tr": "/blog/yerel-seo-stratejisi/",
+    "en": "/journal/local-seo-strategy/"
+  },
+  "seo-grundlagen-lokale-dienstleister": {
+    "de": "/seo-grundlagen-lokale-dienstleister",
+    "tr": "/blog/yerel-hizmet-isletmeleri-icin-seo-kontrol-listesi/",
+    "en": "/journal/local-seo-checklist-for-service-providers/"
+  },
+  "shopware-vs-wordpress-shop": {
+    "de": "/shopware-vs-wordpress-shop",
+    "tr": "/blog/shopware-ve-woocommerce-karsilastirma/",
+    "en": "/journal/shopware-vs-woocommerce/"
+  },
+  "social-media-betreuung-unternehmen": {
+    "de": "/social-media-betreuung-unternehmen",
+    "tr": "/blog/isletmeler-icin-sosyal-medya-yonetimi/",
+    "en": "/journal/social-media-management-for-businesses/"
+  },
+  "ueber-uns": {
+    "de": "/ueber-uns",
+    "tr": "/hakkimizda/",
+    "en": "/about-us/"
+  },
+  "warum-bringt-meine-website-keine-kunden": {
+    "de": "/warum-bringt-meine-website-keine-kunden",
+    "tr": "/blog/web-sitesi-neden-musteri-getirmiyor/",
+    "en": "/journal/why-your-website-generates-no-customers/"
+  },
+  "warum-corporate-design-wichtig-ist": {
+    "de": "/warum-corporate-design-wichtig-ist",
+    "tr": "/blog/kurumsal-kimlik-tasarimi-neden-onemli/",
+    "en": "/journal/why-corporate-design-matters/"
+  },
+  "was-kostet-ein-imagefilm": {
+    "de": "/was-kostet-ein-imagefilm",
+    "tr": "/blog/kurumsal-tanitim-filmi-maliyeti/",
+    "en": "/journal/corporate-video-cost/"
+  },
+  "webdesign-agentur-fuer-handwerker": {
+    "de": "/webdesign-agentur-fuer-handwerker",
+    "tr": "/blog/ustalik-isletmeleri-icin-web-tasarim-ajansi/",
+    "en": "/journal/web-design-agency-for-tradespeople/"
+  },
+  "webdesign-agentur-fuer-kleine-unternehmen": {
+    "de": "/webdesign-agentur-fuer-kleine-unternehmen",
+    "tr": "/blog/kobiler-icin-web-tasarim-ajansi/",
+    "en": "/journal/web-design-agency-for-small-businesses/"
+  },
+  "webdesign-fuer-arztpraxen": {
+    "de": "/webdesign-fuer-arztpraxen",
+    "tr": "/blog/muayenehaneler-icin-web-sitesi/",
+    "en": "/journal/website-for-medical-practices/"
+  },
+  "webdesign-fuer-dachdecker-firma": {
+    "de": "/webdesign-fuer-dachdecker-firma",
+    "tr": "/blog/cati-ustalari-icin-web-sitesi/",
+    "en": "/journal/website-for-roofing-contractors/"
+  },
+  "webdesign-fuer-handwerker": {
+    "de": "/webdesign-fuer-handwerker",
+    "tr": "/blog/ustalar-icin-ilk-web-sitesi/",
+    "en": "/journal/first-website-for-tradespeople/"
+  },
+  "webdesign-fuer-handwerksbetriebe": {
+    "de": "/webdesign-fuer-handwerksbetriebe",
+    "tr": "/blog/ustalik-isletmesi-web-sitesi-yenileme/",
+    "en": "/journal/trade-business-website-relaunch/"
+  },
+  "webdesign-fuer-kleine-unternehmen": {
+    "de": "/webdesign-fuer-kleine-unternehmen",
+    "tr": "/blog/kucuk-isletmeler-icin-web-tasarim/",
+    "en": "/journal/web-design-for-small-businesses/"
+  },
+  "webdesign-handwerker": {
+    "de": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
+    "tr": "/ustalar-icin-web-tasarim/",
+    "en": "/web-design-for-tradespeople/"
+  },
+  "webdesign-outsourcing-deutschland": {
+    "de": "/webdesign-outsourcing-deutschland",
+    "tr": "/blog/almanya-web-tasarimi-dis-kaynak/",
+    "en": "/journal/web-design-outsourcing-germany/"
+  },
+  "webdesign": {
+    "de": "/webdesign",
+    "tr": "/web-tasarim/",
+    "en": "/web-design/"
+  },
+  "website-wartung-fuer-firmen": {
+    "de": "/website-wartung-fuer-firmen",
+    "tr": "/blog/isletmeler-icin-web-sitesi-bakimi/",
+    "en": "/journal/website-maintenance-for-businesses/"
+  },
+  "wie-wirkt-corporate-design": {
+    "de": "/wie-wirkt-corporate-design",
+    "tr": "/blog/kurumsal-kimlik-tasariminin-etkisi/",
+    "en": "/journal/evaluating-corporate-design/"
+  },
+  "webdesign-aerzte": {
+    "de": "/webdesign/webdesign-fuer-aerzte",
+    "tr": "/doktorlar-icin-web-tasarim/",
+    "en": "/web-design-for-doctors/"
+  },
+  "webdesign-immobilienmakler": {
+    "de": "/webdesign-fuer-immobilienmakler-moderne-immobilien-websites",
+    "tr": "/emlak-danismanlari-icin-web-tasarim/",
+    "en": "/web-design-for-estate-agents/"
+  },
+  "performance-optimization-3": {
+    "de": "/performance-optimization-3",
+    "tr": "/performans-optimizasyonu/",
+    "en": "/performance-optimisation/"
+  },
+  "load-testing-3": {
+    "de": "/load-testing-3",
+    "tr": "/yuk-testi/",
+    "en": "/load-testing/"
+  },
+  "performance-audit-3": {
+    "de": "/performance-audit-3",
+    "tr": "/performans-analizi/",
+    "en": "/performance-audit/"
+  },
+  "code-ueberpruefung": {
+    "de": "/code-ueberpruefung",
+    "tr": "/kod-inceleme/",
+    "en": "/code-review/"
+  },
+  "upgrades-wartung": {
+    "de": "/upgrades-wartung",
+    "tr": "/web-sitesi-bakimi/",
+    "en": "/website-maintenance/"
+  },
+  "server-wartung": {
+    "de": "/server-wartung",
+    "tr": "/sunucu-bakimi/",
+    "en": "/server-maintenance/"
+  },
+  "cloud-hosting-3": {
+    "de": "/cloud-hosting-3",
+    "tr": "/bulut-hosting/",
+    "en": "/cloud-hosting/"
+  },
+  "systemintegration": {
+    "de": "/systemintegration",
+    "tr": "/sistem-entegrasyonu/",
+    "en": "/system-integration/"
+  },
+  "cs-cart-lizenz-reseller": {
+    "de": "/cs-cart-lizenz-reseller",
+    "tr": "/cs-cart-lisans/",
+    "en": "/cs-cart-licences/"
+  },
+  "cs-cart-konfiguration-einrichtung": {
+    "de": "/cs-cart-konfiguration-einrichtung",
+    "tr": "/cs-cart-kurulum/",
+    "en": "/cs-cart-setup/"
+  },
+  "store-builder-standardlizenzen": {
+    "de": "/store-builder-standardlizenzen",
+    "tr": "/store-builder-lisanslar/",
+    "en": "/store-builder-licences/"
+  },
+  "b2b-portal-entwicklung": {
+    "de": "/b2b-portal-entwicklung",
+    "tr": "/b2b-portal-gelistirme/",
+    "en": "/b2b-portal-development/"
+  },
+  "marktplatz-entwicklung": {
+    "de": "/marktplatz-entwicklung",
+    "tr": "/pazaryeri-gelistirme/",
+    "en": "/marketplace-development/"
+  },
+  "e-commerce": {
+    "de": "/e-commerce",
+    "tr": "/e-ticaret/",
+    "en": "/e-commerce/"
+  },
+  "kundenspezifische-entwicklung": {
+    "de": "/kundenspezifische-entwicklung",
+    "tr": "/ozel-yazilim-gelistirme/",
+    "en": "/custom-development/"
+  },
+  "addon-theme-entwicklung": {
+    "de": "/addon-theme-entwicklung",
+    "tr": "/eklenti-tema-gelistirme/",
+    "en": "/addon-theme-development/"
+  },
+  "ui-ux-entwicklung": {
+    "de": "/ui-ux-entwicklung",
+    "tr": "/ui-ux-tasarim/",
+    "en": "/ui-ux-design/"
+  },
+  "animation": {
+    "de": "/animation",
+    "tr": "/animasyon/",
+    "en": "/animation/"
+  },
+  "archiv-corporate-design": {
+    "de": "/category/corporate-design",
+    "tr": "/kategori/kurumsal-kimlik/",
+    "en": "/topics/corporate-design/"
+  },
+  "archiv-branding": {
+    "de": "/category/branding",
+    "tr": "/kategori/marka-tasarimi/",
+    "en": "/topics/branding/"
+  },
+  "archiv-seo": {
+    "de": "/category/seo",
+    "tr": "/kategori/seo/",
+    "en": "/topics/seo/"
+  },
+  "archiv-lokales-marketing": {
+    "de": "/category/lokales-marketing",
+    "tr": "/kategori/yerel-pazarlama/",
+    "en": "/topics/local-marketing/"
+  },
+  "archiv-kundengewinnung": {
+    "de": "/category/kundengewinnung",
+    "tr": "/kategori/musteri-kazanimi/",
+    "en": "/topics/customer-acquisition/"
+  },
+  "archiv-lokal": {
+    "de": "/category/lokal",
+    "tr": "/kategori/yerel-isletmeler/",
+    "en": "/topics/local-businesses/"
+  },
+  "archiv-marketing": {
+    "de": "/category/marketing",
+    "tr": "/kategori/pazarlama/",
+    "en": "/topics/marketing/"
+  },
+  "archiv-webdesign": {
+    "de": "/category/webdesign",
+    "tr": "/kategori/web-tasarim/",
+    "en": "/topics/web-design/"
+  },
+  "archiv-handwerk": {
+    "de": "/category/handwerk",
+    "tr": "/kategori/hizmet-isletmeleri/",
+    "en": "/topics/trades/"
+  },
+  "archiv-handwerk-webdesign-handwerk": {
+    "de": "/category/handwerk/webdesign-handwerk",
+    "tr": "/kategori/hizmet-isletmeleri/web-tasarim/",
+    "en": "/topics/trades/web-design/"
+  },
+  "archiv-handwerk-seo-handwerk": {
+    "de": "/category/handwerk/seo-handwerk",
+    "tr": "/kategori/hizmet-isletmeleri/seo/",
+    "en": "/topics/trades/seo/"
+  },
+  "archiv-handwerk-handwerk-handwerk": {
+    "de": "/category/handwerk/handwerk-handwerk",
+    "tr": "/kategori/hizmet-isletmeleri/dijitallesme/",
+    "en": "/topics/trades/digitalisation/"
+  },
+  "archiv-webdesign-conversion": {
+    "de": "/category/webdesign-conversion",
+    "tr": "/kategori/web-tasarim-donusum/",
+    "en": "/topics/web-design-conversion/"
+  },
+  "archiv-digitalisierung": {
+    "de": "/category/digitalisierung",
+    "tr": "/kategori/dijitallesme/",
+    "en": "/topics/digitalisation/"
+  },
+  "archiv-suchmaschinenoptimierung": {
+    "de": "/category/suchmaschinenoptimierung",
+    "tr": "/kategori/arama-motoru-optimizasyonu/",
+    "en": "/topics/search-engine-optimisation/"
+  },
+  "archiv-plattform-konzeption": {
+    "de": "/category/plattform-konzeption",
+    "tr": "/kategori/platform-planlamasi/",
+    "en": "/topics/platform-planning/"
+  },
+  "archiv-e-commerce": {
+    "de": "/category/e-commerce",
+    "tr": "/kategori/e-ticaret/",
+    "en": "/topics/e-commerce/"
+  },
+  "archiv-online-shop": {
+    "de": "/category/online-shop",
+    "tr": "/kategori/e-ticaret-sitesi/",
+    "en": "/topics/online-store/"
+  },
+  "archiv-digitales-marketing": {
+    "de": "/category/digitales-marketing",
+    "tr": "/kategori/dijital-pazarlama/",
+    "en": "/topics/digital-marketing/"
+  },
+  "freelancer-oder-full-service-agentur": {
+    "de": "/freelancer-oder-full-service-agentur",
+    "tr": "/blog/freelancer-mi-tam-hizmet-ajansi-mi/",
+    "en": "/journal/freelancer-or-full-service-agency/"
+  },
+  "fehler-beim-online-shop-start-vermeiden": {
+    "de": "/fehler-beim-online-shop-start-vermeiden",
+    "tr": "/blog/e-ticaret-acilisinda-9-hatadan-kacinin/",
+    "en": "/journal/avoid-online-store-launch-mistakes/"
+  },
+  "google-maps-eintrag-optimieren": {
+    "de": "/google-maps-eintrag-optimieren",
+    "tr": "/blog/google-haritalar-kaydi-optimizasyonu/",
+    "en": "/journal/optimise-google-maps-listing/"
+  },
+  "webdesign-trends-2026-fuer-unternehmen": {
+    "de": "/webdesign-trends-2026-fuer-unternehmen",
+    "tr": "/blog/isletmeler-icin-web-tasarim-trendleri-2026/",
+    "en": "/journal/web-design-trends-2026-for-businesses/"
+  },
+  "corporate-naming-fuer-startups": {
+    "de": "/corporate-naming-fuer-startups",
+    "tr": "/blog/girisimler-icin-marka-adi/",
+    "en": "/journal/corporate-naming-for-startups/"
+  },
+  "print-design-fuer-unternehmen": {
+    "de": "/print-design-fuer-unternehmen",
+    "tr": "/blog/isletmeler-icin-baski-tasarimi/",
+    "en": "/journal/print-design-for-businesses/"
+  },
+  "full-service-werbeagentur-b2b": {
+    "de": "/full-service-werbeagentur-b2b",
+    "tr": "/blog/b2b-tam-hizmet-reklam-ajansi/",
+    "en": "/journal/full-service-b2b-marketing-agency/"
+  },
+  "guide-ui-ux-fuer-firmenwebsites": {
+    "de": "/guide-ui-ux-fuer-firmenwebsites",
+    "tr": "/blog/isletme-web-siteleri-icin-ui-ux-rehberi/",
+    "en": "/journal/ui-ux-guide-for-business-websites/"
+  },
+  "webdesign-fuer-immobilienmakler-berlin": {
+    "de": "/webdesign-fuer-immobilienmakler-berlin",
+    "tr": "/blog/berlin-emlak-danismanlari-icin-web-tasarimi/",
+    "en": "/journal/web-design-for-estate-agents-berlin/"
+  },
+  "beste-ecommerce-loesungen-mittelstand": {
+    "de": "/beste-ecommerce-loesungen-mittelstand",
+    "tr": "/blog/kobiler-icin-e-ticaret-cozumleri/",
+    "en": "/journal/ecommerce-solutions-for-smes/"
+  },
+  "social-media-content-plan-mit-wirkung": {
+    "de": "/social-media-content-plan-mit-wirkung",
+    "tr": "/blog/sosyal-medya-icerik-plani/",
+    "en": "/journal/social-media-content-plan/"
+  },
+  "produktfotografie-fuer-onlineshop": {
+    "de": "/produktfotografie-fuer-onlineshop",
+    "tr": "/blog/e-ticaret-icin-urun-fotografciligi/",
+    "en": "/journal/product-photography-for-online-stores/"
+  },
+  "hosting-anbieter-fuer-firmenwebsites-waehlen": {
+    "de": "/hosting-anbieter-fuer-firmenwebsites-waehlen",
+    "tr": "/blog/isletme-web-sitesi-hosting-secimi/",
+    "en": "/journal/choosing-business-website-hosting/"
+  },
+  "webseite-fuer-handwerker": {
+    "de": "/webseite-fuer-handwerker",
+    "tr": "/blog/ustalar-icin-web-sitesi-proje-talepleri/",
+    "en": "/journal/website-for-tradespeople-project-enquiries/"
+  },
+  "barrierefreie-website-fuer-unternehmen": {
+    "de": "/barrierefreie-website-fuer-unternehmen",
+    "tr": "/blog/isletmeler-icin-erisilebilir-web-sitesi/",
+    "en": "/journal/accessible-business-website/"
+  },
+  "webdesign-fuer-unternehmen": {
+    "de": "/webdesign-fuer-unternehmen",
+    "tr": "/blog/isletmeler-icin-web-tasarimi-gereksinimler/",
+    "en": "/journal/web-design-for-businesses/"
+  },
+  "webdesign-fuer-lokale-dienstleister": {
+    "de": "/webdesign-fuer-lokale-dienstleister",
+    "tr": "/blog/yerel-hizmet-isletmeleri-icin-web-tasarim/",
+    "en": "/journal/web-design-for-local-service-providers/"
+  },
+  "wordpress-website-erstellen-lassen": {
+    "de": "/wordpress-website-erstellen-lassen",
+    "tr": "/blog/wordpress-web-sitesi-yaptirmak/",
+    "en": "/journal/commissioning-a-wordpress-website/"
+  },
+  "leitfaden-website-relaunch-unternehmen": {
+    "de": "/leitfaden-website-relaunch-unternehmen",
+    "tr": "/blog/isletmeler-icin-web-sitesi-yenileme-rehberi/",
+    "en": "/journal/business-website-relaunch-guide/"
+  },
+  "wann-lohnt-sich-seo": {
+    "de": "/wann-lohnt-sich-seo",
+    "tr": "/blog/seo-ustalar-icin-ne-zaman-faydali/",
+    "en": "/journal/when-does-seo-pay-off-for-tradespeople/"
+  },
+  "7-branding-fehler-bei-neugruendung": {
+    "de": "/7-branding-fehler-bei-neugruendung",
+    "tr": "/blog/yeni-isletmelerde-7-marka-tasarimi-hatasi/",
+    "en": "/journal/seven-branding-mistakes-when-starting-a-business/"
+  },
+  "website-audit-unternehmen": {
+    "de": "/website-audit-unternehmen",
+    "tr": "/blog/isletmeler-icin-web-sitesi-analizi/",
+    "en": "/journal/website-audit-for-businesses/"
+  },
+  "360-grad-rundgang-erstellen": {
+    "de": "/360-grad-rundgang-erstellen",
+    "tr": "/blog/360-derece-sanal-tur-olusturma/",
+    "en": "/journal/create-a-360-degree-virtual-tour/"
+  },
+  "archiv-google-ads": {
+    "de": "/category/google-ads",
+    "tr": "/kategori/google-ads/",
+    "en": "/topics/google-ads/"
+  }
+}

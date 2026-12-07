@@ -113,7 +113,7 @@
         entry.target.classList.add('is-revealed');
         observer.unobserve(entry.target);
         if (group.tiles) {
-          const labels=['WEBDESIGN','MARKETING','KI & AUTOMATION','BRANDING'];
+          const labels=({tr:['WEB TASARIM','PAZARLAMA','YAPAY ZEKÂ','MARKA TASARIMI'],en:['WEB DESIGN','MARKETING','AI & AUTOMATION','BRANDING']})[document.documentElement.lang]||['WEBDESIGN','MARKETING','KI & AUTOMATION','BRANDING'];
           const timers=[0,233,467,700];
           timers.forEach((delay,i)=>setTimeout(()=>{
             const n=nodes.capabilities;
@@ -167,9 +167,9 @@
       if(meter) meter.textContent=String(Math.round(p*100)).padStart(2,'0')+' %';
       if(window.scrollY+window.innerHeight*.50 >= conf.top) {visibleIndex=i;local=p;}
     });
-    const names=['START','KOMPETENZEN','ANSATZ','ARBEITEN','CREAID-PRINZIP / KONTAKT'];
+    const names=({tr:['BAŞLANGIÇ','UZMANLIK','YAKLAŞIM','PROJELER','CREAID İLKESİ / İLETİŞİM'],en:['HOME','EXPERTISE','APPROACH','WORK','CREAID PRINCIPLE / CONTACT']})[document.documentElement.lang]||['START','KOMPETENZEN','ANSATZ','ARBEITEN','CREAID-PRINZIP / KONTAKT'];
     const chapter=$('.chapter-name'), count=$('.chapter-count'), line=$('.chapter-meter i');
-    if(chapter)chapter.textContent=String(visibleIndex+1).padStart(2,'0')+' / '+(visibleIndex===4 && local>.7?'KONTAKT':names[visibleIndex]);
+    if(chapter)chapter.textContent=String(visibleIndex+1).padStart(2,'0')+' / '+(visibleIndex===4 && local>.7?(({tr:'İLETİŞİM',en:'CONTACT'})[document.documentElement.lang]||'KONTAKT'):names[visibleIndex]);
     if(count)count.textContent=String(visibleIndex+1).padStart(2,'0')+' — 05';
     if(line)line.style.height=(100*local)+'%';
     if(easingActive) schedule();

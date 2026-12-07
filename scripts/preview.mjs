@@ -4,8 +4,11 @@ import { stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { redirect, routeFiles } from './routes.mjs';
+import {previewPairs} from './multilingual.mjs';
+const localized=new Map(process.env.CREAID_MULTILINGUAL_PREVIEW==='1'?previewPairs().map(p=>[p.href,p.href.slice(1)+'index.html']):[]);
 
-const dist = fileURLToPath(new URL('../dist', import.meta.url));
+const multilingual=process.env.CREAID_MULTILINGUAL_PREVIEW==='1';
+const dist = fileURLToPath(new URL(multilingual?'../dist-multilingual-preview':'../dist', import.meta.url));
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
@@ -31,7 +34,7 @@ createServer(async (req, res) => {
     res.writeHead(301, { Location: destination }).end();
     return;
   }
-  const route = Object.hasOwn(routeFiles, url.pathname) ? routeFiles[url.pathname] : null;
+  const route = Object.hasOwn(routeFiles, url.pathname) ? routeFiles[url.pathname] : localized.get(url.pathname)||null;
   const staticFile = /^\/(?:assets\/[A-Za-z0-9/_.-]+|robots\.txt)$/.test(url.pathname) ? url.pathname.slice(1) : null;
   if (!route && !staticFile) {
     res.writeHead(404).end('Seite nicht gefunden.');

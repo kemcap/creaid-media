@@ -1,0 +1,3511 @@
+{
+  "version": "1.0",
+  "baselineCommit": "a52fccdb9c741e4e664c31f6bd37d82636b652ba",
+  "baselineBranch": "main",
+  "date": "2026-12-06",
+  "scope": "Existing German public Eleventy route inventory; additional PHP endpoints tracked separately. Turkish URLs deliberately not assigned yet.",
+  "counts": {
+    "article": 62,
+    "page": 40,
+    "archive": 20
+  },
+  "sourcePaths": [
+    "src/_data/routes.json",
+    "src/_data/pages.json"
+  ],
+  "routeInventory": [
+    {
+      "key": "b2b-portal-entwickeln-lassen",
+      "deUrl": "/b2b-portal-entwickeln-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "beste-landingpage-elemente-fuer-kampagnen",
+      "deUrl": "/beste-landingpage-elemente-fuer-kampagnen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "blog",
+      "deUrl": "/creaid-blog",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "branding",
+      "deUrl": "/grafikdesign-2",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "cookie-einstellungen",
+      "deUrl": "/cookie-einstellungen",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "corporate-design-erstellen-lassen",
+      "deUrl": "/corporate-design-erstellen-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "datenschutz",
+      "deUrl": "/datenschutz",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "deutschsprachige-agentur-in-der-tuerkei-finden",
+      "deUrl": "/deutschsprachige-agentur-in-der-tuerkei-finden",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "firmennamen-entwickeln-lassen",
+      "deUrl": "/firmennamen-entwickeln-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "flyer-design-fuer-unternehmen",
+      "deUrl": "/flyer-design-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "google-ads-aber-keine-anfragen",
+      "deUrl": "/google-ads-aber-keine-anfragen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "google-ads-social-media",
+      "deUrl": "/google-ads-social-media",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "google-maps-auffindbarkeit-verbessern",
+      "deUrl": "/google-maps-auffindbarkeit-verbessern",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "guenstige-webdesign-agentur-europa-finden",
+      "deUrl": "/guenstige-webdesign-agentur-europa-finden",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "impressum",
+      "deUrl": "/impressum",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "index",
+      "deUrl": "/",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "individuelle-webentwicklung-fuer-unternehmen",
+      "deUrl": "/individuelle-webentwicklung-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "kampagne-fuer-lokale-unternehmen",
+      "deUrl": "/kampagne-fuer-lokale-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "ki-automatisierung-fuer-unternehmen",
+      "deUrl": "/ki-automatisierung-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "ki-automatisierung",
+      "deUrl": "/ki-automatisierung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "ki-workflows-crm",
+      "deUrl": "/ki-workflows-crm",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "kontakt",
+      "deUrl": "/kontakt",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "leistungen",
+      "deUrl": "/leistungen",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "logo-design-agentur",
+      "deUrl": "/logo-design-agentur",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "logo-und-slogan-entwickeln",
+      "deUrl": "/logo-und-slogan-entwickeln",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "markenauftritt-fuer-kleine-unternehmen",
+      "deUrl": "/markenauftritt-fuer-kleine-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "marketing",
+      "deUrl": "/digitales-marketing",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "marktplatz-plattform-entwickeln",
+      "deUrl": "/marktplatz-plattform-entwickeln",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "messeauftritt-gestalten-lassen",
+      "deUrl": "/messeauftritt-gestalten-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "onlineshop-erfolgreich-aufbauen-anleitung",
+      "deUrl": "/onlineshop-erfolgreich-aufbauen-anleitung",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "onlineshop-erstellen-lassen",
+      "deUrl": "/onlineshop-erstellen-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "onlineshops-ecommerce",
+      "deUrl": "/online-shop-entwicklung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "printdesign-editorial",
+      "deUrl": "/print-design",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "produktfim-erstellen-lassen",
+      "deUrl": "/produktfim-erstellen-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "professionelle-website-fuer-lokale-dienstleister",
+      "deUrl": "/professionelle-website-fuer-lokale-dienstleister",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "projekt-detail",
+      "deUrl": "/projekt-detail",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "referenzen",
+      "deUrl": "/referenzen",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "schlechte-website-verbessern",
+      "deUrl": "/schlechte-website-verbessern",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "seo-content-marketing",
+      "deUrl": "/seo-3",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "seo-fuer-lokale-sichtbarkeit",
+      "deUrl": "/seo-fuer-lokale-sichtbarkeit",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "seo-grundlagen-lokale-dienstleister",
+      "deUrl": "/seo-grundlagen-lokale-dienstleister",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "shopware-vs-wordpress-shop",
+      "deUrl": "/shopware-vs-wordpress-shop",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "social-media-betreuung-unternehmen",
+      "deUrl": "/social-media-betreuung-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "ueber-uns",
+      "deUrl": "/ueber-uns",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "warum-bringt-meine-website-keine-kunden",
+      "deUrl": "/warum-bringt-meine-website-keine-kunden",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "warum-corporate-design-wichtig-ist",
+      "deUrl": "/warum-corporate-design-wichtig-ist",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "was-kostet-ein-imagefilm",
+      "deUrl": "/was-kostet-ein-imagefilm",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-agentur-fuer-handwerker",
+      "deUrl": "/webdesign-agentur-fuer-handwerker",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-agentur-fuer-kleine-unternehmen",
+      "deUrl": "/webdesign-agentur-fuer-kleine-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-arztpraxen",
+      "deUrl": "/webdesign-fuer-arztpraxen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-dachdecker-firma",
+      "deUrl": "/webdesign-fuer-dachdecker-firma",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-handwerker",
+      "deUrl": "/webdesign-fuer-handwerker",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-handwerksbetriebe",
+      "deUrl": "/webdesign-fuer-handwerksbetriebe",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-kleine-unternehmen",
+      "deUrl": "/webdesign-fuer-kleine-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-handwerker",
+      "deUrl": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-outsourcing-deutschland",
+      "deUrl": "/webdesign-outsourcing-deutschland",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign",
+      "deUrl": "/webdesign",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "website-wartung-fuer-firmen",
+      "deUrl": "/website-wartung-fuer-firmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "wie-wirkt-corporate-design",
+      "deUrl": "/wie-wirkt-corporate-design",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-aerzte",
+      "deUrl": "/webdesign/webdesign-fuer-aerzte",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-immobilienmakler",
+      "deUrl": "/webdesign-fuer-immobilienmakler-moderne-immobilien-websites",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "performance-optimization-3",
+      "deUrl": "/performance-optimization-3",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "load-testing-3",
+      "deUrl": "/load-testing-3",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "performance-audit-3",
+      "deUrl": "/performance-audit-3",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "code-ueberpruefung",
+      "deUrl": "/code-ueberpruefung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "upgrades-wartung",
+      "deUrl": "/upgrades-wartung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "server-wartung",
+      "deUrl": "/server-wartung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "cloud-hosting-3",
+      "deUrl": "/cloud-hosting-3",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "systemintegration",
+      "deUrl": "/systemintegration",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "cs-cart-lizenz-reseller",
+      "deUrl": "/cs-cart-lizenz-reseller",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "cs-cart-konfiguration-einrichtung",
+      "deUrl": "/cs-cart-konfiguration-einrichtung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "store-builder-standardlizenzen",
+      "deUrl": "/store-builder-standardlizenzen",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "b2b-portal-entwicklung",
+      "deUrl": "/b2b-portal-entwicklung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "marktplatz-entwicklung",
+      "deUrl": "/marktplatz-entwicklung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "e-commerce",
+      "deUrl": "/e-commerce",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "kundenspezifische-entwicklung",
+      "deUrl": "/kundenspezifische-entwicklung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "addon-theme-entwicklung",
+      "deUrl": "/addon-theme-entwicklung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "ui-ux-entwicklung",
+      "deUrl": "/ui-ux-entwicklung",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "animation",
+      "deUrl": "/animation",
+      "type": "page",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-corporate-design",
+      "deUrl": "/category/corporate-design",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-branding",
+      "deUrl": "/category/branding",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-seo",
+      "deUrl": "/category/seo",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-lokales-marketing",
+      "deUrl": "/category/lokales-marketing",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-kundengewinnung",
+      "deUrl": "/category/kundengewinnung",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-lokal",
+      "deUrl": "/category/lokal",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-marketing",
+      "deUrl": "/category/marketing",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-webdesign",
+      "deUrl": "/category/webdesign",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-handwerk",
+      "deUrl": "/category/handwerk",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-handwerk-webdesign-handwerk",
+      "deUrl": "/category/handwerk/webdesign-handwerk",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-handwerk-seo-handwerk",
+      "deUrl": "/category/handwerk/seo-handwerk",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-handwerk-handwerk-handwerk",
+      "deUrl": "/category/handwerk/handwerk-handwerk",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-webdesign-conversion",
+      "deUrl": "/category/webdesign-conversion",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-digitalisierung",
+      "deUrl": "/category/digitalisierung",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-suchmaschinenoptimierung",
+      "deUrl": "/category/suchmaschinenoptimierung",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-plattform-konzeption",
+      "deUrl": "/category/plattform-konzeption",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-e-commerce",
+      "deUrl": "/category/e-commerce",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-online-shop",
+      "deUrl": "/category/online-shop",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-digitales-marketing",
+      "deUrl": "/category/digitales-marketing",
+      "type": "archive",
+      "trUrl": null
+    },
+    {
+      "key": "freelancer-oder-full-service-agentur",
+      "deUrl": "/freelancer-oder-full-service-agentur",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "fehler-beim-online-shop-start-vermeiden",
+      "deUrl": "/fehler-beim-online-shop-start-vermeiden",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "google-maps-eintrag-optimieren",
+      "deUrl": "/google-maps-eintrag-optimieren",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-trends-2026-fuer-unternehmen",
+      "deUrl": "/webdesign-trends-2026-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "corporate-naming-fuer-startups",
+      "deUrl": "/corporate-naming-fuer-startups",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "print-design-fuer-unternehmen",
+      "deUrl": "/print-design-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "full-service-werbeagentur-b2b",
+      "deUrl": "/full-service-werbeagentur-b2b",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "guide-ui-ux-fuer-firmenwebsites",
+      "deUrl": "/guide-ui-ux-fuer-firmenwebsites",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-immobilienmakler-berlin",
+      "deUrl": "/webdesign-fuer-immobilienmakler-berlin",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "beste-ecommerce-loesungen-mittelstand",
+      "deUrl": "/beste-ecommerce-loesungen-mittelstand",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "social-media-content-plan-mit-wirkung",
+      "deUrl": "/social-media-content-plan-mit-wirkung",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "produktfotografie-fuer-onlineshop",
+      "deUrl": "/produktfotografie-fuer-onlineshop",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "hosting-anbieter-fuer-firmenwebsites-waehlen",
+      "deUrl": "/hosting-anbieter-fuer-firmenwebsites-waehlen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webseite-fuer-handwerker",
+      "deUrl": "/webseite-fuer-handwerker",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "barrierefreie-website-fuer-unternehmen",
+      "deUrl": "/barrierefreie-website-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-unternehmen",
+      "deUrl": "/webdesign-fuer-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "webdesign-fuer-lokale-dienstleister",
+      "deUrl": "/webdesign-fuer-lokale-dienstleister",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "wordpress-website-erstellen-lassen",
+      "deUrl": "/wordpress-website-erstellen-lassen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "leitfaden-website-relaunch-unternehmen",
+      "deUrl": "/leitfaden-website-relaunch-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "wann-lohnt-sich-seo",
+      "deUrl": "/wann-lohnt-sich-seo",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "7-branding-fehler-bei-neugruendung",
+      "deUrl": "/7-branding-fehler-bei-neugruendung",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "website-audit-unternehmen",
+      "deUrl": "/website-audit-unternehmen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "360-grad-rundgang-erstellen",
+      "deUrl": "/360-grad-rundgang-erstellen",
+      "type": "article",
+      "trUrl": null
+    },
+    {
+      "key": "archiv-google-ads",
+      "deUrl": "/category/google-ads",
+      "type": "archive",
+      "trUrl": null
+    }
+  ],
+  "additionalEntrypoints": [
+    {
+      "path": "/angebot/",
+      "source": "backend/pricing-manager/configurator.html",
+      "note": "Separate PHP deployment and localized PDF/calculation UI; confirm actual mapping before implementing."
+    },
+    {
+      "source": "backend/contact-public/contact.php",
+      "note": "Existing contact backend; confirm exact public endpoint and localization."
+    },
+    {
+      "source": "backend/customer-offers/public.php",
+      "note": "Protected/tokenized offers; never index or duplicate private offers."
+    }
+  ],
+  "baselineFiles": [
+    {
+      "path": ".github/requirements-ci.txt",
+      "sha": "ef8ebe2921dbd73bbbec53dec2f00bffa314d002"
+    },
+    {
+      "path": ".github/requirements-deploy.txt",
+      "sha": "f5f71c155932633b6b1a0b2f6bcf0e3bdc4e7029"
+    },
+    {
+      "path": ".github/scripts/activate-contact-turnstile.py",
+      "sha": "8ba64bfdd9ad5dd35cbcc517526a2ad486e259f6"
+    },
+    {
+      "path": ".github/scripts/activate-live-contact.py",
+      "sha": "ba24385980f9c371712aa972b6f57992dd351c21"
+    },
+    {
+      "path": ".github/scripts/classify-workflow-tier.py",
+      "sha": "f8cc0fa4b949e8916a4c8c51812ed249e66f26b9"
+    },
+    {
+      "path": ".github/scripts/clean-upload-ionos.py",
+      "sha": "e40d358c8edf7995f1a6f05e8f744f6c51273d5e"
+    },
+    {
+      "path": ".github/scripts/cleanup-customer-offers.py",
+      "sha": "2c9e67ce161e679f928d76badcb5f453fabe9c03"
+    },
+    {
+      "path": ".github/scripts/compare-live-visual.mjs",
+      "sha": "942d5009c635099c8b55b1be823c2720615624e4"
+    },
+    {
+      "path": ".github/scripts/deploy-configurator.py",
+      "sha": "9c3ed82be17302a96eef2285d11c341f214cbb70"
+    },
+    {
+      "path": ".github/scripts/diagnose-contact-mail-delivery.py",
+      "sha": "cbbc831f5c34e19dcbc9d27806778fa59bbe4a0b"
+    },
+    {
+      "path": ".github/scripts/incremental-ionos.py",
+      "sha": "ce0d5ccc3f5a17841512f06377b5f865ab6466e5"
+    },
+    {
+      "path": ".github/scripts/install-contact-endpoint.py",
+      "sha": "faa26923cf1aed110965ff91a6db223f1841fa9a"
+    },
+    {
+      "path": ".github/scripts/install-customer-offers.py",
+      "sha": "1f0196bb6924804d74d9f10e3716146293ec6fc6"
+    },
+    {
+      "path": ".github/scripts/install-pricing-catalog.py",
+      "sha": "95ea1b1ffc62bafe3aa5565fb69a3800878fac59"
+    },
+    {
+      "path": ".github/scripts/install-pricing-offers.py",
+      "sha": "ec858031940fdd3700df167ed066a8f3616946ce"
+    },
+    {
+      "path": ".github/scripts/ionos-build-digest.py",
+      "sha": "268c02e407280abd5b27f6a1fa031f4cba902f15"
+    },
+    {
+      "path": ".github/scripts/prepare-ionos.mjs",
+      "sha": "daa576c3c2c8ed959505237a3ad6ba7fba9f5380"
+    },
+    {
+      "path": ".github/scripts/prepare-preview-cache.mjs",
+      "sha": "6277df3c8050d8dca9eab09b950f52e08a703926"
+    },
+    {
+      "path": ".github/scripts/prepare-production-indexing.mjs",
+      "sha": "7fdb24b3326af06005c89905a832c30e78313de3"
+    },
+    {
+      "path": ".github/scripts/preview_cache_activation.py",
+      "sha": "0a8261815b3d50544bce4a90d8b936d39126703b"
+    },
+    {
+      "path": ".github/scripts/provision-contact-smtp.py",
+      "sha": "e4528a7d42b3ec321caa535d029d52f2041ada04"
+    },
+    {
+      "path": ".github/scripts/quick-assets.py",
+      "sha": "113b38e583b0ff18aac4a0c069ed285fb6ed7d88"
+    },
+    {
+      "path": ".github/scripts/refresh-live-package-discounts.py",
+      "sha": "4d93fb466ae180b370ec188377df97a0be79e7e8"
+    },
+    {
+      "path": ".github/scripts/search-console-engine.py",
+      "sha": "f7f12ac21f82546e62b468a6d67fe668c62526bf"
+    },
+    {
+      "path": ".github/scripts/search_console_performance.py",
+      "sha": "952aa7b19a1596bee9547b121105f7992cbbb0c6"
+    },
+    {
+      "path": ".github/scripts/test-incremental-ionos.py",
+      "sha": "4cfac410a57bfff0d59f14a46b541093b1466150"
+    },
+    {
+      "path": ".github/scripts/test-quick-design-assets.py",
+      "sha": "0e2a822530b0d3959beb0e456e48efe7960bfdbc"
+    },
+    {
+      "path": ".github/scripts/test-search-console-performance.py",
+      "sha": "dc9e33ddfd2f84bde787a3c6430cadc3bb622047"
+    },
+    {
+      "path": ".github/scripts/test_preview_cache_activation.py",
+      "sha": "672c30a95c2f9dafba571d0a0a22304cafe3135a"
+    },
+    {
+      "path": ".github/scripts/update-preview-contact-core.py",
+      "sha": "f4df5eff6051bc68a7dc00d244039afb326e7d97"
+    },
+    {
+      "path": ".github/scripts/update-pricing-manager.py",
+      "sha": "1247f6f1b4650a966f3805f266bc6cf39cf0133f"
+    },
+    {
+      "path": ".github/scripts/upload-ionos.py",
+      "sha": "b82e686f4377621b6c2b3687cfd323b8e25bc1ff"
+    },
+    {
+      "path": ".github/scripts/verify-contact-protection.py",
+      "sha": "1046200c7b477019e726f8adfe9c604186265620"
+    },
+    {
+      "path": ".github/scripts/verify-contact-sftp.py",
+      "sha": "511a597e2f67edf496c3e3ef3415a247c426b5de"
+    },
+    {
+      "path": ".github/scripts/verify-pages-reference.py",
+      "sha": "9cf99a42905dc77b3f90afc03a1888f1e6675971"
+    },
+    {
+      "path": ".github/workflows/activate-contact-turnstile.yml",
+      "sha": "8faca12166f585adee2dbb67190000f6bed052f2"
+    },
+    {
+      "path": ".github/workflows/approved-homepage-release-qa.yml",
+      "sha": "71951c76f7d10db6b090584a22adb0b3fe81dde4"
+    },
+    {
+      "path": ".github/workflows/approved-portfolio-publication.yml",
+      "sha": "cccea6ab8c94999f0980af2e4bb5ccfcc4265a19"
+    },
+    {
+      "path": ".github/workflows/build-preview.yml",
+      "sha": "809dae8ea21844f987556e1ee3f652bd159910ae"
+    },
+    {
+      "path": ".github/workflows/compare-live-previews.yml",
+      "sha": "c12c5fc04b5ef1e25d48fb8755ff31d67cc0bf04"
+    },
+    {
+      "path": ".github/workflows/contact-frontend-qa.yml",
+      "sha": "f00a49d7ce4f842a39afbcab9964f497a64b0260"
+    },
+    {
+      "path": ".github/workflows/contact-production-qa.yml",
+      "sha": "09d1d28636eb4606430f1150e706e51224857428"
+    },
+    {
+      "path": ".github/workflows/creaid-quality.yml",
+      "sha": "231a091daf4a0d52337d173b42583f80c9f2fb2f"
+    },
+    {
+      "path": ".github/workflows/customer-offers-cleanup.yml",
+      "sha": "6b322d1bbeeb2a00ebe46e943a2aae72fa0bcbda"
+    },
+    {
+      "path": ".github/workflows/customer-offers-deploy.yml",
+      "sha": "7ac5a95b7ec4ee5fd540e0a64e11f0dcc6015b34"
+    },
+    {
+      "path": ".github/workflows/deploy-pages.yml",
+      "sha": "0cf45bdb11dcdd1729df9274ba348518f6794f2c"
+    },
+    {
+      "path": ".github/workflows/diagnose-contact-mail-delivery.yml",
+      "sha": "64a73df18049f9680609d3f084548e2c7fd90f78"
+    },
+    {
+      "path": ".github/workflows/diagnose-live-contact.yml",
+      "sha": "8accc8b4d3ddb4b0a02beaea8251039fab0ce36d"
+    },
+    {
+      "path": ".github/workflows/home-approach-qa.yml",
+      "sha": "9b4f5a317968b5dfe8bac433305156afdb5203c3"
+    },
+    {
+      "path": ".github/workflows/home-scroll-easing-qa.yml",
+      "sha": "93ccc3d93c8418e3cd70b6a491c82d05c225f71c"
+    },
+    {
+      "path": ".github/workflows/install-contact-endpoint.yml",
+      "sha": "9a43fd4147702672e166460bcedd633f5be7c813"
+    },
+    {
+      "path": ".github/workflows/ionos-deploy-verified.yml",
+      "sha": "1047cf6b30e31cfbd145e30c22ab8a9edbe79b8f"
+    },
+    {
+      "path": ".github/workflows/ionos-deploy.yml",
+      "sha": "5f7226fd89ef605e6acce0340ccfda9f44a31821"
+    },
+    {
+      "path": ".github/workflows/ionos-incremental-qa.yml",
+      "sha": "c5c61eaf7cfdd969c66042863916d5df10ab0ee8"
+    },
+    {
+      "path": ".github/workflows/ionos-preview-cache-qa.yml",
+      "sha": "24b196d2b2283077c040ebeeeee92c42b4fdea35"
+    },
+    {
+      "path": ".github/workflows/ionos-sftp-preflight.yml",
+      "sha": "3259f1b0b304c484360755b691b741f15278838c"
+    },
+    {
+      "path": ".github/workflows/live-visual-compare.yml",
+      "sha": "4dbd8ac561aec21c22f48f9aeca423720e398c07"
+    },
+    {
+      "path": ".github/workflows/observe-ionos-reference.yml",
+      "sha": "6d9521872e7e7cd9bfa1db3c1f296c9e053ec39e"
+    },
+    {
+      "path": ".github/workflows/optimization-candidate-qa.yml",
+      "sha": "3b0ebcc7c325fd671781b971c8729c5f34d28617"
+    },
+    {
+      "path": ".github/workflows/performance-engine-qa.yml",
+      "sha": "4b57512d3fdee94d3421c34b1e2f2c3cbbb58a47"
+    },
+    {
+      "path": ".github/workflows/pricing-configurator-deploy.yml",
+      "sha": "02761461dba75a15848a881ad03f7bb54b4e7039"
+    },
+    {
+      "path": ".github/workflows/pricing-manager-deploy.yml",
+      "sha": "cac6720ebe8c213843eec0eb141a8e59123df096"
+    },
+    {
+      "path": ".github/workflows/provision-contact-smtp.yml",
+      "sha": "2af40c1af3a3c9588dad7ec37f7fe94138069837"
+    },
+    {
+      "path": ".github/workflows/search-console-engine.yml",
+      "sha": "7484df0f52f68556a3f2ab9f759fc5915eeedbcc"
+    },
+    {
+      "path": ".github/workflows/seo-phase-1-qa.yml",
+      "sha": "5bb99283f5363f6a3eb9b2eee2145ef1c2e6b529"
+    },
+    {
+      "path": ".github/workflows/seo-phase-2-qa.yml",
+      "sha": "935e723abb1848b74d7af36f1a00f2242049d66c"
+    },
+    {
+      "path": ".github/workflows/seo-phase-3-qa.yml",
+      "sha": "67d367d6fe1c1f417d9c2ecf8883bb55af05a79d"
+    },
+    {
+      "path": ".github/workflows/seo-phase-4-qa.yml",
+      "sha": "9a296d8d7a1227504743548f3f6ef923889ed535"
+    },
+    {
+      "path": ".github/workflows/seo-phase-5-journal.yml",
+      "sha": "0f4ff1f849f149461430cb6815c843f1e62a83d8"
+    },
+    {
+      "path": ".github/workflows/sync-pages-to-ionos.yml",
+      "sha": "9dc06c7956a114b3358a63e68424fc39fbbdfafc"
+    },
+    {
+      "path": ".github/workflows/test-live-contact-send.yml",
+      "sha": "12176794ce3a5c7f5d0cd040f1054606b14b46a9"
+    },
+    {
+      "path": ".github/workflows/verify-contact-protection.yml",
+      "sha": "11780790ac1d5d983fc612f9373947ab996f98a8"
+    },
+    {
+      "path": ".github/workflows/verify-contact-sftp.yml",
+      "sha": "7a7f14fa9df39ce802ce77dbe82dd45df6d0bfaa"
+    },
+    {
+      "path": ".github/workflows/verify-contact-smtp.yml",
+      "sha": "f559f7340c139d19f86b06ad7a86ab855c247745"
+    },
+    {
+      "path": "backend/contact-public/contact.php",
+      "sha": "d6a7370a62969879b6df56b127703b23b0e0f8a5"
+    },
+    {
+      "path": "backend/contact/config.example.php",
+      "sha": "a7b3c37d18784c26550090b0e841e5b3270bc6c5"
+    },
+    {
+      "path": "backend/contact/core.php",
+      "sha": "a92b87d94f2699e249d50586b19a413dbbf59e64"
+    },
+    {
+      "path": "backend/contact/hubspot.php",
+      "sha": "4dd12c80fd723db515570a257174f8740ac9936b"
+    },
+    {
+      "path": "backend/contact/test-hubspot.php",
+      "sha": "1bb3d660f1b5281e5e7a97bbf309689f7e741277"
+    },
+    {
+      "path": "backend/contact/test-turnstile.php",
+      "sha": "e2b7ae248ca8b17dd809ef7b9614d14f5d97bd35"
+    },
+    {
+      "path": "backend/contact/test.php",
+      "sha": "cc280eca39b01dcfeccde8f9aa4e3a54c5bf1508"
+    },
+    {
+      "path": "backend/contact/turnstile.php",
+      "sha": "1b1acb145625e2dbcfa7311513f6dc7655143a08"
+    },
+    {
+      "path": "backend/customer-offers/admin.php",
+      "sha": "782d415633462f51833299f997fd3db322431747"
+    },
+    {
+      "path": "backend/customer-offers/public.htaccess",
+      "sha": "d2908068739c8645594cae561048e8480038ba10"
+    },
+    {
+      "path": "backend/customer-offers/public.php",
+      "sha": "2990bba5f28c4b98e71892045526ef690bde86c4"
+    },
+    {
+      "path": "backend/pricing-manager/app.php",
+      "sha": "8ae022ff050869e06c0bbbc918d1e2d2c8633558"
+    },
+    {
+      "path": "backend/pricing-manager/catalog.php",
+      "sha": "76086f74e2a094c2121deabfce02a1c298fca80a"
+    },
+    {
+      "path": "backend/pricing-manager/configurator.html",
+      "sha": "b2549760227f6d1628cf4b5a84842a2fb1fa465c"
+    },
+    {
+      "path": "backend/pricing-manager/quotes.php",
+      "sha": "bf14f9015370f6cb06644a0210d9aabc20986322"
+    },
+    {
+      "path": "backend/pricing-manager/test-configurator.mjs",
+      "sha": "cfb8b1c740245c42858738364375d2ae63a62f2a"
+    },
+    {
+      "path": "eleventy.config.js",
+      "sha": "42f1ab3c7b3c4d236ab3355e8cbbca3d78bc1490"
+    },
+    {
+      "path": "package-lock.json",
+      "sha": "6a8c46a63b81e60b81b3b45a5719ef7215fa953b"
+    },
+    {
+      "path": "package.json",
+      "sha": "06e64299b1d6e2a83728155d4466b34d34f5c428"
+    },
+    {
+      "path": "public/assets/adaptive-scroll.js",
+      "sha": "7cea14faeb709ec8decda309699d22018b39ccbd"
+    },
+    {
+      "path": "public/assets/agency-pages.css",
+      "sha": "847e7562037298b983107d62dffb299c534db678"
+    },
+    {
+      "path": "public/assets/agency-pages.js",
+      "sha": "3a07423dcb3c328e2850f483669d11f35cc59b6d"
+    },
+    {
+      "path": "public/assets/approach/creaid-media-ansatz-diagnose.webp",
+      "sha": "662630fe2adbf48426dfc882e15f8407519860bc"
+    },
+    {
+      "path": "public/assets/approach/creaid-media-ansatz-konzept.webp",
+      "sha": "6159186ea97328a0ddc1f1dfd7b680f9d4ca5d79"
+    },
+    {
+      "path": "public/assets/approach/creaid-media-ansatz-umsetzung.webp",
+      "sha": "701bbd5b1505817b564f2928c92a37c24bf928be"
+    },
+    {
+      "path": "public/assets/audit-navigation.js",
+      "sha": "b50cab96af2e76780098724ea187678c929ca682"
+    },
+    {
+      "path": "public/assets/audit.css",
+      "sha": "42029a8b709b44903dd154def6bc778e5db3f5a3"
+    },
+    {
+      "path": "public/assets/blog/corporate-design.webp",
+      "sha": "b0421f0c69c21bdd76ad608fce94d1b58989e8bb"
+    },
+    {
+      "path": "public/assets/blog/editorial/barrierefreiheit-formular-fehlerhinweis.webp",
+      "sha": "99ced674e1b9c76320f59a1fafc463ea5091dc25"
+    },
+    {
+      "path": "public/assets/blog/editorial/barrierefreiheit-tastatur-fokus.webp",
+      "sha": "612f98e9670324348f82ee6eced56ee8ec2ee07c"
+    },
+    {
+      "path": "public/assets/blog/editorial/ecommerce-system-lastfall-b2b.webp",
+      "sha": "3c215e7403c674af28c89d1deb955678a18b77c8"
+    },
+    {
+      "path": "public/assets/blog/editorial/hosting-betrieb-ressourcen-protokoll.webp",
+      "sha": "9d62a30ac697db900e55317e9713bff89177efee"
+    },
+    {
+      "path": "public/assets/blog/editorial/hosting-wiederherstellung-testsystem.webp",
+      "sha": "b6871e7905be221c7a212a64bf36e9d895884237"
+    },
+    {
+      "path": "public/assets/blog/editorial/makler-kiez-merkmale-vor-ort.webp",
+      "sha": "90f0790a0862b074bef31f566c35362ef1d8b205"
+    },
+    {
+      "path": "public/assets/blog/editorial/makler-objektunterlagen-expose.webp",
+      "sha": "3980fbd9d8a4e76e36c295934031fb6a7fb4b780"
+    },
+    {
+      "path": "public/assets/blog/editorial/naming-kandidaten-laut-testen.webp",
+      "sha": "4bae0d51297794c79fe9119ed1e6954bbd9f3bb4"
+    },
+    {
+      "path": "public/assets/blog/editorial/onlineshop-bestellprozess-fulfillment-editorial.webp",
+      "sha": "992d7d8dcb445ee0d2df18da75ccbb0d963656c9"
+    },
+    {
+      "path": "public/assets/blog/editorial/produktfoto-freisteller-und-materialdetail.webp",
+      "sha": "9e516f6623e407931c55b14e6ffd49be06d009da"
+    },
+    {
+      "path": "public/assets/blog/editorial/produktfoto-groesse-in-anwendung-zeigen.webp",
+      "sha": "348c7c79bfc45c9b051ef3e926aa1a0536542ea3"
+    },
+    {
+      "path": "public/assets/blog/editorial/produktfoto-licht-abgleich-serie.webp",
+      "sha": "1e46c685464810097a2aedc3f7843f0e9f444da1"
+    },
+    {
+      "path": "public/assets/blog/editorial/social-content-redaktionswoche.webp",
+      "sha": "5e0f50d4923b94fe2f2e7e9f08be26f7a43942c5"
+    },
+    {
+      "path": "public/assets/blog/editorial/social-content-vom-briefing-zur-freigabe.webp",
+      "sha": "cba3204745004cbc692cf0a88542bc47c0812a01"
+    },
+    {
+      "path": "public/assets/blog/editorial/ui-ux-nutzertest-aufgabenkarte.webp",
+      "sha": "d3529e241afc8da5e81cffb342a614f8e6bd5973"
+    },
+    {
+      "path": "public/assets/blog/editorial/webdesign-trends-bewegung-reduzieren.webp",
+      "sha": "0089e120736f767e33dbab6e678c755ed87817a3"
+    },
+    {
+      "path": "public/assets/blog/editorial/website-relaunch-url-zuordnung.webp",
+      "sha": "8b386fe1825d214a9133cc10d1bf7e81b19974c0"
+    },
+    {
+      "path": "public/assets/blog/flyer-design.webp",
+      "sha": "d479ac6b9d7adf5017c7516759714b274e467d58"
+    },
+    {
+      "path": "public/assets/blog/google-maps.webp",
+      "sha": "9a5e37f1a7953713222a6b262d9b48ec8482e23c"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/ablauf-eines-shop-projekts.webp",
+      "sha": "00c7ec8d4f44df06aa6b22ced09ae5854e03540a"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/backup-wiederherstellen.webp",
+      "sha": "eda5d5e967f259f60e06231dfd624700fbd08dc3"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/filmproduktion-planen.webp",
+      "sha": "7ec727a5e66a2216d8602955261a711bfb140832"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/imagefilm-drehtag-kamera-und-licht-600.webp",
+      "sha": "6ede92fe5a375932d3dbadcdd7d47552f58f6882"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/imagefilm-drehtag-kamera-und-licht.webp",
+      "sha": "d1deffbfebc589b5dbdcff464d413e646ecd24f2"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/imagefilm-schnitt-hoch-und-querformat-600.webp",
+      "sha": "ffab74b2bb937a7c8572a64896369295c2582385"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/imagefilm-schnitt-hoch-und-querformat.webp",
+      "sha": "4b07bc363eafa8399f91550d99395a6e985c12fb"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/mobile-produktseite.webp",
+      "sha": "b40503524a83a757e9c3a7815eb2ece972572a35"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/seo-handwerk-sichtbarkeit-pilot.webp",
+      "sha": "e227aa2a1340547fb6ce4f48a706e7b59962d99c"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/shopware-fuer-komplexe-sortimente.webp",
+      "sha": "b6551975cb42a1ef3b626f67e6b4656260fbfa40"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/shopware-woocommerce-systemwahl-pilot.webp",
+      "sha": "283f43787ed4c1a47e9cc435bd61fcffaa7354b7"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/tonaufnahme-beim-imagefilm.webp",
+      "sha": "7d48d933502f4ffde6833379657e9fafa4eca0ff"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/updates-vorab-pruefen.webp",
+      "sha": "fd50a046208fd42cfeecb3d902311ff0f5f77db9"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/website-audit-engpass-pilot.webp",
+      "sha": "a71d6914f9d67161f04c6a6a581db5b26a9f9c4b"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/website-wartung-wartungsprozess.svg",
+      "sha": "6382184eaf17ff5fdcafaafb89274571dafe57c7"
+    },
+    {
+      "path": "public/assets/blog/journal-batch-01/wordpress-fuer-inhalte-und-shop.webp",
+      "sha": "55e8c750675717c5f1e59f8b7cbf94ff41ba00f0"
+    },
+    {
+      "path": "public/assets/blog/ki-workflow.svg",
+      "sha": "775b2d57467b822d5215cdf3a2ebd8f886da9972"
+    },
+    {
+      "path": "public/assets/blog/logo-slogan.webp",
+      "sha": "a7bab6541cd796abd78841978fa7d90db99a982b"
+    },
+    {
+      "path": "public/assets/blog/onlineshop.webp",
+      "sha": "98209535cfd0970be7bf3bf8ce103ab5d7fde9ac"
+    },
+    {
+      "path": "public/assets/blog/original/2026/02/SEO.jpg",
+      "sha": "6b0558803f517e3e59e37cba782c96769f1b5543"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/17149-Messestand.webp",
+      "sha": "91ef65470bd24de9263815cb84bfd0b026e803c2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/22664-Messestand.webp",
+      "sha": "ee402e56052fd98fbea1004ff475915a80d200aa"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/26.webp",
+      "sha": "15f821233e27897b6038757e8d8332f442b11c76"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/Gemini_Generated_Image_7pgpod7pgpod7pgp-1080x675.webp",
+      "sha": "4ba732b955388e9353602b6f84f5139c09f7dd6c"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/Gemini_Generated_Image_92bjsu92bjsu92bj-1024x571.webp",
+      "sha": "c7ad3b06bc063b7111cc39af153e6bc6e46fb696"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/Gemini_Generated_Image_od3vqaod3vqaod3v-1024x558.webp",
+      "sha": "3eea5b18d57bd9a92592edc05589fb2987af76e5"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/creaid-media-markenberatung-malermax-redesign-gespraech-1024x687.webp",
+      "sha": "d8cffb466e6da3de3311c7d628c3e188e4d1ef21"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/creaid-media-messestand-branding-identity-design-1024x571.webp",
+      "sha": "e53e9ceeb32d0913d1fc4f65913ffad15c73c9bb"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/flyer-design-fuer-unternehmen-das-wirkt-featured-1080x675.webp",
+      "sha": "d479ac6b9d7adf5017c7516759714b274e467d58"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/google-maps-auffindbarkeit-verbessern-featured-1024x683.webp",
+      "sha": "a020ead3adcce43496db4c730d598e77818bd263"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/google-maps-auffindbarkeit-verbessern-featured-1080x675.webp",
+      "sha": "9a5e37f1a7953713222a6b262d9b48ec8482e23c"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/kampagne-fuer-lokale-unternehmen-die-wirkt-featured-1080x675.webp",
+      "sha": "8f706901b7c9a29dcd1801bfa3db5c292fc1766f"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/kemal-capaci-creaid-media-webdesign-aerzte-beratung-aerztin.jpg-1-1024x1024.webp",
+      "sha": "6fe93ad8d40682d01450bf06ecbf0109aefb7ca1"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/logo-und-slogan-entwickeln-mit-wirkung-featured-1080x675.webp",
+      "sha": "a7bab6541cd796abd78841978fa7d90db99a982b"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/markenauftritt-fuer-kleine-unternehmen-richtig-auf-featured-1080x675.webp",
+      "sha": "6f50d4690ad197de6317c04f06bbe7f83dabf152"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/messeauftritt-gestalten-lassen-lohnt-sich-das-featured-1080x675.webp",
+      "sha": "1d7f1e03d0aef679d76e2f79d7826c2ca7dcb0af"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/messestand-design-vorher-langweilig-schlecht-gestaltet.webp",
+      "sha": "5c7119273aa8de377f6c0d3e563123682b68cc1d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/professionelles-messestand-design-branding-technik-solutions-2.webp",
+      "sha": "2c98cfe644fd1b36c0592cdf7d59e40524f99de9"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/side-view-hands-holding-smartphone-683x1024.webp",
+      "sha": "ab67229a7ffd43fdf6557a2183c74969e51171f2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/warum-corporate-design-wichtig-ist-featured-1080x675.webp",
+      "sha": "2288ecd07b7ad8992ac5606eb1e838ec703306fb"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/webdesign-fuer-aerzte-beispiel-patientin-bucht-termin-online-1024x1024.webp",
+      "sha": "a8560cbefd8f3bf8158c21c861af0899783f181d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/03/webdesign-fuer-handwerksbetriebe-das-verkauft-featured-1080x675.webp",
+      "sha": "172d369e626bde800d076187d01c4225ce400455"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/5423141-1024x1024.webp",
+      "sha": "9a63b7cd421b14e1c5a681e4b43ae7ace0e0bcc0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/agenturprojekt-webdesign-branding-tuerkei-1024x687.webp",
+      "sha": "83726ba1044ecbc540a469cc570dcea79db278e0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/b2b-portal-entwickeln-lassen-worauf-es-ankommt-featured-1080x675.webp",
+      "sha": "9f3e70e2de3f42eca842e1e81e08c336199ae77a"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/corporate-design-anwendungen-1024x687.webp",
+      "sha": "415b5d7f1475ccd79dc022f7ac59f95f3eb88ca0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/corporate-design-erstellen-lassen-lohnt-sich-featured-1080x675.webp",
+      "sha": "b0421f0c69c21bdd76ad608fce94d1b58989e8bb"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/corporate-design-markenauftritt-1024x687.webp",
+      "sha": "2c3d22ab41bee006fb78f0ba6905b9eb7d26935a"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/deutschsprachige-agentur-in-der-tuerkei-finden-featured-1080x675.webp",
+      "sha": "4d1624f2df17b6ac0ba9876e2796823915dc624d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/deutschsprachige-agentur-tuerkei-suchen-1024x687.webp",
+      "sha": "9926f9779e122cdba175054d8cd0464f63e6ee1e"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/deutschsprachige-beratung-agentur-tuerkei-1024x687.webp",
+      "sha": "2b0842341df00573a9c819f610e7d30512cfe4b0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/falsche-besucher-keine-kunden-1024x683.webp",
+      "sha": "b0618256e8d56e8827962f7c28ea4e4e8c66f376"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/firmennamen-entwickeln-lassen-lohnt-sich-das-featured-1080x675.webp",
+      "sha": "60c1fe43beb285ac9ebc1d350ca41cccf229af67"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/firmennamen-entwickeln-lassen-problem-1024x683.webp",
+      "sha": "ce02ecbc8edd7eb0e5c71083781f2d32ad68aebf"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/firmennamen-naming-prozess-agentur-1024x683.webp",
+      "sha": "64370caf452bc7f696f20778bac483a5a07e467e"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/firmennamen-vorschlaege-praxistest-1024x571.webp",
+      "sha": "47219435c9da74852a5b23374dd15e8472c390da"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/guenstige-webdesign-agentur-europa-beratung-1024x571.webp",
+      "sha": "2097428c308cafc7c71cc200bdc6fe5fbde497ff"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/guenstige-webdesign-agentur-europa-finden-featured-1080x675.webp",
+      "sha": "b83fcb3f7818f68a2b4f4ae4d37969f684b0dbbd"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/handwerker-prueft-website-smartphone-webdesign.jpg-1024x558.webp",
+      "sha": "91c2ed9078180b1f2cd115568cfea77c7efb36a2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/individuelle-webentwicklung-fuer-unternehmen-featured-1080x675.webp",
+      "sha": "d4e8334dd0cd815aeb1f8d244f990384ba747d37"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/individuelle-webentwicklung-prozess-automation-tablet-1024x558.webp",
+      "sha": "67459bd03273cb973e952508117a2be1b1e7a8b4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/logo-design-agentur-worauf-es-wirklich-ankommt-featured-1080x675.webp",
+      "sha": "7e515e4461d3d71125505e06e8fd2d41fa68a061"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/lokale-seo-prioritaeten-beratung-1024x687.webp",
+      "sha": "7fa9716247d3ca88b6c89af4e0311656e7f941c6"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/lokale-seo-unternehmensprofil-website-2-1024x687.webp",
+      "sha": "6d0f067c0a2779548bc375861738149797fd3771"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/marktplatz-plattform-entwickeln-so-gehts-featured-1080x675.webp",
+      "sha": "790697be8ac3e4a55f0078808a3f2e07eaa60251"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/mobile-website-fehler-smartphone-nutzer-1024x1024.webp",
+      "sha": "42a0cb1f8ff2dd1224d455c821dfd582f627a795"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/modernes-ecommerce-marktplatz-layout-desktop-ansicht-1024x558.webp",
+      "sha": "6f283d0a5f67727ac3e738b296fb840547341d58"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/onlineshop-erfolgreich-aufbauen-anleitung-featured-1080x675.webp",
+      "sha": "98209535cfd0970be7bf3bf8ce103ab5d7fde9ac"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/onlineshop-produktseite-checkout-1024x687.webp",
+      "sha": "0598a6995220f1f6bbd8be2a19216d8bfe593fa4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/onlineshop-verkaufssystem-aufbauen-1024x687.webp",
+      "sha": "c1e66fae048329621f3d2417681edc084bd58a02"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/produktfim-erstellen-lassen-lohnt-sich-das-featured-1080x675.webp",
+      "sha": "285b2508230afbf51d643a70fdc8ce119c19fca0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/professionelle-website-fuer-lokale-dienstleister-featured-1080x675.webp",
+      "sha": "5692b25792153c686cc2a4a5f8f1342639de8f63"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/schlechte-website-verbessern-in-7-schritten-featured-1080x675.webp",
+      "sha": "f7616cfbe0e192dc7f91802cd39d142925e6baf5"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/schlechte-website-verbessern-vorher-nachher-startseite-1024x559.webp",
+      "sha": "fe7e431d4d58ae76844837104dbd62c40d861de0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/schoene-website-ohne-conversion-1024x683.webp",
+      "sha": "0c83df65c1b91a89498cd743bcc4776789c2ef2e"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/seo-fuer-lokale-sichtbarkeit-die-kunden-bringt-featured-1080x675.webp",
+      "sha": "664dab09a71f5dc6d59fd24aa03c5c914d294760"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/seo-grundlagen-fuer-lokale-dienstleister-featured-1080x675.webp",
+      "sha": "c2088eedaa10466e1465ca66cf12740864cc1cde"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/seo-lokale-sichtbarkeit-website-anfragen-1024x687.webp",
+      "sha": "9924c8f8d289df0c5f807fb295fdc0d9446d9005"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/shopware-vs-wordpress-shop-im-vergleich-featured-1080x675.webp",
+      "sha": "85aa0725dcf9015b6c5c2b0ac393bdb48cc32ac1"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/social-media-betreuung-fuer-unternehmen-featured-1080x675.webp",
+      "sha": "0889a2b7084081600feb2dfc703ae459dea8464e"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/social-media-ohne-klares-ziel-1024x683.webp",
+      "sha": "fed34f525f0a967a8e09ec19ecaa45123e8084cf"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/social-media-strategie-redaktionsplanung-1024x683.webp",
+      "sha": "aeb51bb6e2aeb39241da0e50539536853ea2a854"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/social-media-strategie-redaktionsplanung-2-1024x683.png",
+      "sha": "82d676e3f8e3b7045d04d62f9a37084a1d6c0b15"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/veraltete-vs-moderne-handwerker-website-webdesign-1024x554.webp",
+      "sha": "4c7cff654c45a9b22ea4e22d0785e05d5f5aa7fb"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/vergleich-ux-design-wireframe-vs-clean-interface.jpg-1024x558.webp",
+      "sha": "1259acb29af9bf89013644dddaa6d2647b9c517d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/warum-bringt-meine-website-keine-kunden-featured-1080x675.webp",
+      "sha": "42dfb1a5ecbd7cf913fbd3078d484b694043551f"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-agentur-angebote-vergleichen-1024x687.webp",
+      "sha": "e5c520e513f62b57220dd7b62503517a649f8b53"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-agentur-fuer-handwerker-finden-featured-1080x675.webp",
+      "sha": "fe502bcd5c2442ec6102c1c41bdbff46acb77325"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-agentur-fuer-kleine-unternehmen-featured-1080x675.webp",
+      "sha": "424e213a5e91544e2ab38c42dbcafd159db907f8"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-fuer-arztpraxen-das-vertrauen-schafft-featured-1080x675.webp",
+      "sha": "4ac8651fefca12cf3a8e3d76e4a1b85c89fc232a"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-fuer-dachdecker-firma-das-verkauft-featured-1080x675.webp",
+      "sha": "da826f5dee7f16d0162c601d98a18af329977428"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-fuer-handwerker-das-auftraege-bringt-featured-1080x675.webp",
+      "sha": "62af729fbe0ba07c3a50ea57b023e16d549f59d0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-marke-lokale-dienstleister-arbeitsplatz-1024x571.webp",
+      "sha": "523305c3dc0bd204a12cdfb373f0df115d89533e"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-outsourcing-deutschland-richtig-nutzen-featured-1080x675.webp",
+      "sha": "283a4cf5840680da8c7eafff099291abbc034396"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-outsourcing-prozess-relaunch-1024x687.webp",
+      "sha": "f81706a67facc0c15628dc10dcccb001e762eda4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-outsourcing-risiken-briefing-1024x558.webp",
+      "sha": "c93e215da0515df96663c001ada3dfa00638a1ae"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-outsourcing-veraltete-website-1024x558.webp",
+      "sha": "28831b12950ce060eff446425a4ce4af37643910"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/webdesign-team-strategie-skalierbarkeit-zusammenarbeit-1024x558.webp",
+      "sha": "c0bbbf7749bca1563473b81aae478ea7c9c017c4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/website-botschaft-unklar-1024x683.webp",
+      "sha": "c7f55bda90baf8b827ecace2d54f8e2ea41f7172"
+    },
+    {
+      "path": "public/assets/blog/original/2026/04/website-lokale-dienstleister-mobile-nutzung-1-1024x1024.webp",
+      "sha": "f7c5659a1949d3397f077f5332f9ffee42ee355d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/05/dachdecker_drohnenaufnahme_steildach_skalierung-1024x687.webp",
+      "sha": "c2d9b35f890b8a426cdbdc094c6cbccf0eb37fb2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/05/dachdecker_team_portraet_augenhoehe-1024x687.webp",
+      "sha": "f3e406a779d4a1c467b5145b2af6a4bd4f85f44b"
+    },
+    {
+      "path": "public/assets/blog/original/2026/05/dachdecker_team_schraegansicht_baustelle-1024x687.webp",
+      "sha": "07d8c1ef02c77e0e0e1e5a5fcd755b0fdadee9dd"
+    },
+    {
+      "path": "public/assets/blog/original/2026/05/onlineshop-erstellen-lassen-lohnt-es-sich-featured-1080x675.webp",
+      "sha": "dde45a58fc9a9c7310d93ddae6439728c0a658f6"
+    },
+    {
+      "path": "public/assets/blog/original/2026/05/was-kostet-ein-imagefilm-wirklich-featured-1080x675.webp",
+      "sha": "7553d85c29383348ef562ab0f52ad72cbabe4493"
+    },
+    {
+      "path": "public/assets/blog/original/2026/05/website-wartung-fuer-firmen-richtig-planen-featured-1080x675.webp",
+      "sha": "466079c80b92751b91563ddaff1e87031f45106c"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/1-unklare-website-kleiner-handwerksbetrieb-1080x675.webp",
+      "sha": "144bba1964e91d30f52516d7909839af84ed2212"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/2-klare-startseite-kleine-unternehmen-1024x683.webp",
+      "sha": "1403085dc2a9ba9e09f73b65b61e59c0424735f3"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/4-mobile-landingpage-handwerker-smartphone-1024x683.webp",
+      "sha": "2d2e9abe29e99d567009c9452f33308ee6d800ff"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/Handwerker-sitzt-vor-seiner-Webseite-1080x675.webp",
+      "sha": "ef0226189bdfbf60a6e0f15eba9b4475c21b8101"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/kampagnen-landingpage-fokus-handwerker-1024x683.webp",
+      "sha": "c700fa289373c1f4cf0065b80571dc80d8675882"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/klarer-call-to-action-landingpage-1024x683.webp",
+      "sha": "70a374d0c0bd9f59056903d9ec481597b68d1bc5"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/landingpage-ab-test-conversion-pruefen-1024x683.webp",
+      "sha": "2ce8f308b8bb5411ef6e53a9cef44e73a29f21c4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/07/mobile-landingpage-handwerker-smartphone-1024x683.webp",
+      "sha": "3f973ff8efb09e5eace16b0f643600c98c013a1b"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/360-grad-rundgang-empfang-vorbereiten.webp",
+      "sha": "25f7c3a4c3f36349cba959e88772270e2840361a"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/b2b-bestellung-ausnahme-manuell-klaeren.webp",
+      "sha": "ee1be94f44bb2157f9049bae803ac8ac2feceef9"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/b2b-portal-artikelstammdaten-produktabgleich.webp",
+      "sha": "cd1b01b56458e3a9c1b8cf86bbd66fe8c826fece"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/b2b-portal-wiederkehrende-bestellung-lager.webp",
+      "sha": "deaba180b344b4c66280436cf85f537e9913bf50"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/branding-neugruendung-logo-materialprobe.webp",
+      "sha": "343dea121b62d8175c5366f52cbc70b6c2a9b457"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-gestaltungsleitfaden-materialmuster.webp",
+      "sha": "f218dd05fa32799b4e8dfe5f73ab4e34c0164243"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-kleine-bildschirmdarstellung-pruefen.webp",
+      "sha": "8c859c2dc90d1ebadc0a08201fd7160300336381"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-orientierung-eingang-und-hinweistafel.webp",
+      "sha": "c09505b9ef4e091340caeacbfb28d0f7ba9bcede"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-redesign-farbmuster-auswahl.webp",
+      "sha": "ff717ec4d753c79a740dde98f345da16c686a157"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-team-gemeinsame-vorlage.webp",
+      "sha": "f8087b6e1e1f4533a0a1db005f436e0e0d5e8fec"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-wiedererkennung-medien-abgleichen.webp",
+      "sha": "9bf90753f4a6368b92ca9c4522cc74e8c2a147a2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/corporate-design-wiederverwendbare-umschlagvorlagen.webp",
+      "sha": "d9e864009fd53097a634da1163c0d07fed556bfd"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/firmenwebsite-projektfoto-fahrradwerkstatt.webp",
+      "sha": "996ae4a8a155fedd8556f6cc8c1132c908592cdc"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/flyer-druckprobe-schnittkante-pruefen.webp",
+      "sha": "b8b05afeca68deb09ab73ddee991c993821761e1"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/flyer-format-einblatt-falz-vergleichen.webp",
+      "sha": "4f85d4d3d7e5a44ce2dcc9533aa4c14c4f0e79d5"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/flyer-verteilung-am-veranstaltungsort.webp",
+      "sha": "c0b23763f1ecc0dc8f1f24efaa19a7e155cc947b"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/google-ads-klicks-ohne-anfragen-kampagnenanalyse.webp",
+      "sha": "402c71825136c907863d884f7a77e102871121b1"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/google-unternehmensprofil-aussenfoto-eingang.webp",
+      "sha": "e18eb87fefc28c2cdc604c14d338b78e1399938d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/google-unternehmensprofil-ehrliche-kundenbewertung.webp",
+      "sha": "06245f9576b9b52647360639a53ed2a709505e53"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/handwerker-website-angaben-projektanfrage.webp",
+      "sha": "382f55c416532ac117e56467b55347fd88d0ca9d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/handwerker-website-projektfoto-tuerrahmen.webp",
+      "sha": "64dd33820deb87f2a8bdd44ac4d924fe51d073e0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/handwerksbetrieb-einsatzgebiet-website.webp",
+      "sha": "964c275d5532634d19d867e8783debc0cc35b2f5"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/handwerkswebsite-mobil-rufnummer-pruefen.webp",
+      "sha": "a3b109e4700bd832f9b0f967819921ce33437ed2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/handwerkswebsite-relaunch-bestand-pruefen.webp",
+      "sha": "430e40c9ddda82de1f000b61ec38f892b190d5fb"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/handwerkswebsite-relaunch-freigegebene-projektfotos.webp",
+      "sha": "ec319409b4af1fdbb29669ae3bf4d58582f6092d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/individuelle-webentwicklung-anfrage-uebergabe.webp",
+      "sha": "4e90409e0eb8f79f869439ad8451cf88d9ec6c44"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/ki-automatisierung-bearbeitungszeit-vergleichen.webp",
+      "sha": "fa857e37174c6eb92bb60d67e0e6f70fce73ce80"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/ki-automatisierung-unternehmen-menschliche-freigabe.webp",
+      "sha": "719230cfe777e6fb4713ac6f3e75d54a91298a9f"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/ki-workflow-ausnahme-manuell-pruefen.webp",
+      "sha": "35d0efacc6847c05bc0e820b86d11b42c6927b01"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/lokale-sichtbarkeit-eingang-und-wegweiser.webp",
+      "sha": "0cfbe0885ed740517c51cc94741dfd6f8c6f9d13"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/lokale-werbekampagne-aktionskarte-ladenbesuch.webp",
+      "sha": "f7c0b2a6457e255d98a3d362a6e61a98ca65c9d6"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenauftritt-aktuelle-gestaltungsvorlagen-ablegen.webp",
+      "sha": "1331aff617430418d914bf9ac3ff8e92d0336e2f"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenauftritt-kontaktpunkte-tasse-tuete-aufsteller.webp",
+      "sha": "28cfd4076ff03fee25888e22896816e768dc2da1"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenzeichen-agentur-material-und-format-briefing.webp",
+      "sha": "6b70435a9abe3e03c85b4ff23576963d4ded4dd1"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenzeichen-agenturauswahl-grosse-kleine-version.webp",
+      "sha": "ae880482fb87c675386bedaf725b6fe1a266e4a6"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenzeichen-dauerhafte-signatur-wechselnde-botschaft.webp",
+      "sha": "4965fa9a11ded118a4d39a7ae00e89f6dadb8fe2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenzeichen-slogan-fahrzeugfolie-formatprobe.webp",
+      "sha": "889320777398e02e894033921e585949a3840d20"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenzeichen-und-slogan-ideen-skizzieren.webp",
+      "sha": "e052a5089b1c0099fbc313d923c8f5670b1bf124"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/markenzeichen-vektordatei-folienprobe-agentur.webp",
+      "sha": "3ebc53574fb1ca5cdb249fe6ed818a0c327bf339"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/online-marktplatz-pilot-angebot-nachfrage.webp",
+      "sha": "d9cb9c386341b2309ff79840a9e1662b7ca11fac"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/onlineshop-probebestellung-versand-verpackung.webp",
+      "sha": "e1e849bc844f0ba4a53a30566d9cd10e553d2cf0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/produktfilm-bildausschnitt-hochformat-querformat.webp",
+      "sha": "5844c8ddd6f9472289503f9dbb8ae8012163a303"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/produktfilm-nutzung-stifthalter-detailaufnahme.webp",
+      "sha": "f4f7df73e7a836c05ed29328c44f55c4fa7a6fc0"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/produktfilm-storyboard-kernhandlung-planen.webp",
+      "sha": "d26e71cf2e48b7fe6ec38f5c073bd8501dce2c8c"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/webdesign-agentur-kmu-mobile-schaltflaeche-pruefen.webp",
+      "sha": "230ffb0e85f18d8ba7add68b0e54b1ba6ee5ed8d"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/webdesign-agentur-projektunterlagen-uebergabe.webp",
+      "sha": "5cc10ab207bd1bb137de2521461a0af579c40753"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/webdesign-angebot-kmu-seitenumfang-visualisieren.webp",
+      "sha": "181fd9ae502d165f16b84a6621b893b2ae93686e"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/webdesign-handwerk-briefing-leistungsseiten-pruefen.webp",
+      "sha": "7c106753f507d1dcca8f3c11e8313f4ff1614e4b"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/webdesign-kmu-team-pflege-uebergabe.webp",
+      "sha": "7c9495310d0234c0b780a419366e8a91514b10a4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/website-kontaktformular-bestaetigung-smartphone.webp",
+      "sha": "2b9fec8d866ad916c96e19d3a643226aea85b6ce"
+    },
+    {
+      "path": "public/assets/blog/original/2026/11/website-lokaler-dienstleister-telefon-empfang.webp",
+      "sha": "3315e99b10cad61c3460b01c244fe102dabeb2a2"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/corporate-design-wirkung-kontaktpunkte.webp",
+      "sha": "870b93d1ed9077e85a03ae74130f2336d8f2292c"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/google-ads-landingpage-anzeige-abgleichen.webp",
+      "sha": "7a46e4769424a37bfb5270e27542492b781a4569"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/google-ads-landingpage-eine-aenderung-vergleichen.webp",
+      "sha": "2ec12ff30ae47af2fbe48e1e6a9d845a62ba2f74"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/google-ads-probeanfrage-eingang-pruefen.webp",
+      "sha": "1c0bdbbed2f612cf778f7cd0ae961e836d5cf4f5"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/lokale-kampagne-nachbarschaft-aktionsplakat.webp",
+      "sha": "a3c2b02e489be06c4b1764d4823c2f01937a100a"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/lokale-kampagne-wiedererkennung-ladenfenster.webp",
+      "sha": "25bd1c8ae4ad348542e9b9ff084950470fac63a4"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/lokale-seo-kundenfeedback-rueckmeldung.webp",
+      "sha": "059867ffe2221c23e4a74bff1908541c38d11b02"
+    },
+    {
+      "path": "public/assets/blog/original/2026/12/lokale-seo-leistung-und-einsatzort-abgleichen.webp",
+      "sha": "483fe71b7c8cb5190dba9ea35fc3e68dae07d93c"
+    },
+    {
+      "path": "public/assets/blog/seo-local.webp",
+      "sha": "664dab09a71f5dc6d59fd24aa03c5c914d294760"
+    },
+    {
+      "path": "public/assets/blog/webdesign-crafts.webp",
+      "sha": "da826f5dee7f16d0162c601d98a18af329977428"
+    },
+    {
+      "path": "public/assets/blog/website-before-after.webp",
+      "sha": "fe7e431d4d58ae76844837104dbd62c40d861de0"
+    },
+    {
+      "path": "public/assets/blog/website-feature.webp",
+      "sha": "f7616cfbe0e192dc7f91802cd39d142925e6baf5"
+    },
+    {
+      "path": "public/assets/blog/website-mobile.webp",
+      "sha": "42a0cb1f8ff2dd1224d455c821dfd582f627a795"
+    },
+    {
+      "path": "public/assets/blog/wp-import/360-grad-rundgang-aufnahmestandpunkt-im-showroom.webp",
+      "sha": "2734f7b6e6e9aa55c1b2f460098c2db958906ee6"
+    },
+    {
+      "path": "public/assets/blog/wp-import/360-grad-rundgang-erstellen-lassen-oder-selbst-featured.webp",
+      "sha": "1474061f2d3ccabe3f06b0c28b9870375b2b8334"
+    },
+    {
+      "path": "public/assets/blog/wp-import/360-grad-rundgang-showroom-von-zuhause.webp",
+      "sha": "b74bc7500d4d121330b96c8f910f1dbb3b39ba9e"
+    },
+    {
+      "path": "public/assets/blog/wp-import/7-branding-fehler-bei-neugruendung-featured.webp",
+      "sha": "6827221c70e1ede03466a0b5e5e5f6cb9138ed8b"
+    },
+    {
+      "path": "public/assets/blog/wp-import/branding-handwerk-angebot-im-kundengespraech.webp",
+      "sha": "c66bd50e7ee5e483f583e50e647dea0a285a421f"
+    },
+    {
+      "path": "public/assets/blog/wp-import/branding-wiedererkennung-auf-karte-und-smartphone.webp",
+      "sha": "89dfec35e315097919b0cb3b6d446d309511fa9e"
+    },
+    {
+      "path": "public/assets/blog/wp-import/seo-handwerk-auftraege-kalkulieren.webp",
+      "sha": "ce614dcfecaf4b5883e74f8fd48397d777fa4762"
+    },
+    {
+      "path": "public/assets/blog/wp-import/seo-handwerk-kundenanfrage-in-der-werkstatt.webp",
+      "sha": "7013656288af3423b63be5ac2ff2858d8de2d704"
+    },
+    {
+      "path": "public/assets/blog/wp-import/wann-lohnt-sich-seo-wirklich-fuer-handwerker-featured.webp",
+      "sha": "e3319888d89aefa0ba728e2a8d42ae31001e1cb3"
+    },
+    {
+      "path": "public/assets/blog/wp-import/website-audit-fuer-unternehmen-richtig-nutzen-featured.webp",
+      "sha": "dda295a19c67e32235dd94a0d8d0854c667761f3"
+    },
+    {
+      "path": "public/assets/blog/wp-import/website-audit-kontaktbereich-priorisieren.webp",
+      "sha": "5f6d2353f1da443bad80d3c6e5cbb6859a7dcb98"
+    },
+    {
+      "path": "public/assets/blog/wp-import/website-audit-mobiles-kontaktformular-pruefen.webp",
+      "sha": "3a30a6ec3c526d9a68fcdb97989b8710d9ff83c6"
+    },
+    {
+      "path": "public/assets/blog/wp-original/barrierefreie-website-fuer-unternehmen.webp",
+      "sha": "41d4a7da8fd8387f3ee6a205b3410da67e7b7e33"
+    },
+    {
+      "path": "public/assets/blog/wp-original/beste-ecommerce-loesungen-mittelstand.webp",
+      "sha": "3b232afb88bd70948766c597c749b48c06fc52a2"
+    },
+    {
+      "path": "public/assets/blog/wp-original/corporate-naming-fuer-startups.webp",
+      "sha": "951a83da3294e4dcff2b1eac0e1fd21f664c5be6"
+    },
+    {
+      "path": "public/assets/blog/wp-original/fehler-beim-online-shop-start-vermeiden.webp",
+      "sha": "e70aa8a3762863302fecf8718035f4ebf13055d3"
+    },
+    {
+      "path": "public/assets/blog/wp-original/freelancer-oder-full-service-agentur.webp",
+      "sha": "69982760bdc3af5e2b66acd37d9d4d52f5e2f537"
+    },
+    {
+      "path": "public/assets/blog/wp-original/full-service-werbeagentur-b2b.webp",
+      "sha": "d3dc5439533b807dad8ebc491180ce9fb8211661"
+    },
+    {
+      "path": "public/assets/blog/wp-original/google-maps-eintrag-optimieren.webp",
+      "sha": "a632bb6bae5ebc0a03cb7c578f321d38494756ae"
+    },
+    {
+      "path": "public/assets/blog/wp-original/guide-ui-ux-fuer-firmenwebsites.webp",
+      "sha": "0c8de4438d1db0d7957414c49c19c97850e80ac7"
+    },
+    {
+      "path": "public/assets/blog/wp-original/hosting-anbieter-fuer-firmenwebsites-waehlen.webp",
+      "sha": "a45ea5ed03cbdb9d89e74cdeb5afe442060f07e4"
+    },
+    {
+      "path": "public/assets/blog/wp-original/leitfaden-website-relaunch-unternehmen.webp",
+      "sha": "4b3ced867b6206af255ae91d825b4dbfdec05945"
+    },
+    {
+      "path": "public/assets/blog/wp-original/print-design-fuer-unternehmen.webp",
+      "sha": "a9167358b7671ef03690e8900ec8005fa683557d"
+    },
+    {
+      "path": "public/assets/blog/wp-original/produktfotografie-fuer-onlineshop.webp",
+      "sha": "10dbf98a592bcf04cd346bb5b9edc970f4befff8"
+    },
+    {
+      "path": "public/assets/blog/wp-original/social-media-content-plan-mit-wirkung.webp",
+      "sha": "d0635c9099b1403b26d6768e0d3f53665e8fe080"
+    },
+    {
+      "path": "public/assets/blog/wp-original/webdesign-fuer-immobilienmakler-berlin.webp",
+      "sha": "53c9a6b75625d36083f5bf3b22d428f318525c07"
+    },
+    {
+      "path": "public/assets/blog/wp-original/webdesign-fuer-lokale-dienstleister.webp",
+      "sha": "fba44d8055d539a6d77877f25ecbe6c4b3d1cada"
+    },
+    {
+      "path": "public/assets/blog/wp-original/webdesign-fuer-unternehmen.webp",
+      "sha": "ad92c550e761fcd4c1aee1826534cee342b3b601"
+    },
+    {
+      "path": "public/assets/blog/wp-original/webdesign-trends-2026-fuer-unternehmen.webp",
+      "sha": "102241456909e8dff29c938b1b0a3bee9b1d063d"
+    },
+    {
+      "path": "public/assets/blog/wp-original/webseite-fuer-handwerker.webp",
+      "sha": "79e098d5c7fa6c08adae97fab091aa0e6271c755"
+    },
+    {
+      "path": "public/assets/blog/wp-original/wordpress-website-erstellen-lassen.webp",
+      "sha": "ff725194f1a8688f914a803d7a08b200c9cf94aa"
+    },
+    {
+      "path": "public/assets/brand-motion.css",
+      "sha": "49687a24567af3250d48451fa6362a2be782d8cc"
+    },
+    {
+      "path": "public/assets/content-phase3.css",
+      "sha": "ed84f87ba0c445cdd4a22ac0342c475f12566c25"
+    },
+    {
+      "path": "public/assets/creaid-favicon.png",
+      "sha": "867a279ad722b62173c8b7574aefeb9fd6599f66"
+    },
+    {
+      "path": "public/assets/creaid-media-logo.webp",
+      "sha": "45957d46699e9d94a84a2e912f2f543377e19254"
+    },
+    {
+      "path": "public/assets/creaid-social-thumbnail.png",
+      "sha": "7382fc6acf57a1e62a9501d733ccf29e7e9d3c43"
+    },
+    {
+      "path": "public/assets/demos/cookie-consent-v4.html",
+      "sha": "d0cec5a3f78d534441d5d78502b461bcd156059d"
+    },
+    {
+      "path": "public/assets/design-system.css",
+      "sha": "fe2a1cf1c6b0d7e1abc13a102ee91341b02984a8"
+    },
+    {
+      "path": "public/assets/fonts.css",
+      "sha": "5c47d034a3b34c0eeb4a5d7333f06c0111550a75"
+    },
+    {
+      "path": "public/assets/global-shell.css",
+      "sha": "a7ce7c400b8bcf5f689b21de098002ab68102551"
+    },
+    {
+      "path": "public/assets/global-shell.js",
+      "sha": "975eb927648e12f3d5a6ed02487269e43c501447"
+    },
+    {
+      "path": "public/assets/heading-semantics.css",
+      "sha": "6c0a53600412ac76fa71316ecaf191abc0feea86"
+    },
+    {
+      "path": "public/assets/hero-balance.css",
+      "sha": "257073944eb2f020562d380e31f685a19bd2219f"
+    },
+    {
+      "path": "public/assets/home-motion-v5.css",
+      "sha": "27b6ec6283cd47fa29d30cfec762342124554d58"
+    },
+    {
+      "path": "public/assets/home-motion-v5.js",
+      "sha": "8a018ea34e232422d5dce7f31389cb0021695bc8"
+    },
+    {
+      "path": "public/assets/home.css",
+      "sha": "54dafe08b2994673e33761962e3067c1819169ea"
+    },
+    {
+      "path": "public/assets/journal-batch-01.css",
+      "sha": "1e33a099a304ab3944a7650fce3f90d9f3be3889"
+    },
+    {
+      "path": "public/assets/journal-v9.css",
+      "sha": "08f008abef0d0d39dd4860ade0888b45fea3a33d"
+    },
+    {
+      "path": "public/assets/journal.css",
+      "sha": "d449bb6975e038daa27e8385c4dcde5b371c0079"
+    },
+    {
+      "path": "public/assets/journal.js",
+      "sha": "5d3a750f2bffdd848a64fb36b6494b495659ae9d"
+    },
+    {
+      "path": "public/assets/legal-pages.css",
+      "sha": "ac2cd87835328888c168dd0615207eb6ac3d26a6"
+    },
+    {
+      "path": "public/assets/legal-pages.js",
+      "sha": "97fd88cd0838d92c9f811ac7dfcc22b5314796ca"
+    },
+    {
+      "path": "public/assets/motion-v3.css",
+      "sha": "1beb9fbcad1934eef3d2870e20dbf0def984eb16"
+    },
+    {
+      "path": "public/assets/motion-v3.js",
+      "sha": "0f9896ad0520985b99110e6f4d7420c156be94d6"
+    },
+    {
+      "path": "public/assets/motion-v4.css",
+      "sha": "fbc16839b51a6696db6ed0456873a343f7d143c6"
+    },
+    {
+      "path": "public/assets/motion-v4.js",
+      "sha": "7e8a2cc914b3e4c5fe93a37127d708a7f6d9f8e5"
+    },
+    {
+      "path": "public/assets/navigation.js",
+      "sha": "23cfb38acf9f67af8499463497c9b0c2f0d1839d"
+    },
+    {
+      "path": "public/assets/no-script.css",
+      "sha": "a3a8a6883418261bf608a166888d4527220477a2"
+    },
+    {
+      "path": "public/assets/portfolio.css",
+      "sha": "33412246a38227f307c5924eeb0f848ad0852b5e"
+    },
+    {
+      "path": "public/assets/portfolio.js",
+      "sha": "da1ccce87643cab5af18584fc658b964c84ad8bb"
+    },
+    {
+      "path": "public/assets/portfolio/bauhaus-responsive-640.webp",
+      "sha": "8d38d04fb24ab67ff16035764b11c4a466f46a85"
+    },
+    {
+      "path": "public/assets/portfolio/bauhaus-responsive-detail.webp",
+      "sha": "267ab687a70738bfcddc2b9b3e512104190ad8e1"
+    },
+    {
+      "path": "public/assets/portfolio/billboard-berlin-640.webp",
+      "sha": "1e5f33f8a330b0c155eb4053467fd085ec37b673"
+    },
+    {
+      "path": "public/assets/portfolio/billboard-berlin-detail.webp",
+      "sha": "287f8e143d9fd397f11bc17ca2c960b8977f3a75"
+    },
+    {
+      "path": "public/assets/portfolio/blowup-pflege-1-640.webp",
+      "sha": "5837f0f7823b35bfc0ecbe6b4f8198cab62a2a3b"
+    },
+    {
+      "path": "public/assets/portfolio/blowup-pflege-1-detail.webp",
+      "sha": "3fe77cbac9ed83872d8106f4212e7e5e12723039"
+    },
+    {
+      "path": "public/assets/portfolio/blowup-pflege-2-640.webp",
+      "sha": "c11b1bbfa55a063140358ab16db17d3f069ade84"
+    },
+    {
+      "path": "public/assets/portfolio/blowup-pflege-2-detail.webp",
+      "sha": "6db4ec2f4a62775c864093d5e42cc3dc55292ccf"
+    },
+    {
+      "path": "public/assets/portfolio/fly2change-640.webp",
+      "sha": "25ee597a50baed88f4fc30162fe6f3a98d39e3be"
+    },
+    {
+      "path": "public/assets/portfolio/fly2change-detail.webp",
+      "sha": "641b83bd23635a6e2dffe1b38618ac49619048e9"
+    },
+    {
+      "path": "public/assets/portfolio/food-fotografie-640.webp",
+      "sha": "05bf108ad39398f084c825fe3d1e27066daca9fe"
+    },
+    {
+      "path": "public/assets/portfolio/food-fotografie-detail.webp",
+      "sha": "ccc91d7fbcde543338c87d8579f256bd735487a7"
+    },
+    {
+      "path": "public/assets/portfolio/gaza-billboard-640.webp",
+      "sha": "9e2045a9fa461aba277ac92ce8f0d59c8250b3a4"
+    },
+    {
+      "path": "public/assets/portfolio/gaza-billboard-detail.webp",
+      "sha": "611da68166a8f8a5b45b9f2d46ebc315bfebb33a"
+    },
+    {
+      "path": "public/assets/portfolio/kueart-640.webp",
+      "sha": "505a5f86cf98b00ad836edf336cb3172124221c8"
+    },
+    {
+      "path": "public/assets/portfolio/kueart-detail.webp",
+      "sha": "043a78223bcc4fd27ebab1e7e23152c184a1537e"
+    },
+    {
+      "path": "public/assets/portfolio/mass-640.webp",
+      "sha": "29e7bced669afea7e66cf13b528cf393697b32a4"
+    },
+    {
+      "path": "public/assets/portfolio/mass-detail.webp",
+      "sha": "ed48cd0118c4ec420943ea2578baf11568498d36"
+    },
+    {
+      "path": "public/assets/portfolio/print-anzeige-640.webp",
+      "sha": "bf0cb65bc2879027abba6c8bdf4625429719632a"
+    },
+    {
+      "path": "public/assets/portfolio/print-anzeige-detail.webp",
+      "sha": "631063d28fc1033822de39c88444cc9175995092"
+    },
+    {
+      "path": "public/assets/portfolio/raetselmagazin-640.webp",
+      "sha": "02f6ea85d5c6e353dc1c8f989ec966ab701df39e"
+    },
+    {
+      "path": "public/assets/portfolio/raetselmagazin-detail.webp",
+      "sha": "c994f05e3928d116c2cea708afc1cd50ab5e99e7"
+    },
+    {
+      "path": "public/assets/portfolio/ratgeber-oktober-640.webp",
+      "sha": "d2fedd22402edd0d2849bddaf42831cfca1eb695"
+    },
+    {
+      "path": "public/assets/portfolio/ratgeber-oktober-detail.webp",
+      "sha": "a6c7618ceb19336e2f360fba1cfa3a98409d697c"
+    },
+    {
+      "path": "public/assets/portfolio/restaurant-interieur-640.webp",
+      "sha": "53338d195365718f2991eac1eb70cb02099ae705"
+    },
+    {
+      "path": "public/assets/portfolio/restaurant-interieur-detail.webp",
+      "sha": "9a5f1a35be89c2ae6a192f033c0e5451a60dee2e"
+    },
+    {
+      "path": "public/assets/portfolio/restaurant-koeln-640.webp",
+      "sha": "ea30f6411fee2049f34cbcc198ef9495a27b1f94"
+    },
+    {
+      "path": "public/assets/portfolio/restaurant-koeln-detail.webp",
+      "sha": "b31b8c0da7793ef1162574690c78e5e5eb6293a6"
+    },
+    {
+      "path": "public/assets/portfolio/rheinautoglas-640.webp",
+      "sha": "68f6c40b7e50725d383258f9aa13e7756300fc14"
+    },
+    {
+      "path": "public/assets/portfolio/rheinautoglas-detail.webp",
+      "sha": "6d680363ca162db8c3a4cc1398725ed8c16b6f94"
+    },
+    {
+      "path": "public/assets/portfolio/xpress-billboard-640.webp",
+      "sha": "34e3d25e5561fdab31b8b31c1dc56685e990ac02"
+    },
+    {
+      "path": "public/assets/portfolio/xpress-billboard-detail.webp",
+      "sha": "c0c5c0c02ecbf267a47a8ba29eb62a732fa3e80d"
+    },
+    {
+      "path": "public/assets/pricing.css",
+      "sha": "77e74b2d5a330f57c38d53b591f606e077d49114"
+    },
+    {
+      "path": "public/assets/qa-phase4.css",
+      "sha": "378647b6e1358af273377eb415f6c71a4c97b96f"
+    },
+    {
+      "path": "public/assets/quick-tweaks.css",
+      "sha": "64bfd487cde153dc40c9fc25042b4e7f5b444dd7"
+    },
+    {
+      "path": "public/assets/quick-tweaks.js",
+      "sha": "52fb98167a5b24e94a27d73045a0251deaf73c56"
+    },
+    {
+      "path": "public/assets/scrollstory-base.css",
+      "sha": "e7eeb6bcb8a18e012a36765305ae34be8ff2fc4e"
+    },
+    {
+      "path": "public/assets/scrollstory.js",
+      "sha": "7358385e82cf2b1ae47718d695ccc891470afd53"
+    },
+    {
+      "path": "public/assets/service-crosshair.js",
+      "sha": "e4ace83a9a6e461a3b46588128a39d37e5e1d4ec"
+    },
+    {
+      "path": "public/assets/service.css",
+      "sha": "690e81c05587790193ad906fe6711c2f789e9612"
+    },
+    {
+      "path": "public/assets/signatur/creaid-media-signatur-2026.png",
+      "sha": "780b6bec1dd1412acd742171c243aabee02178cf"
+    },
+    {
+      "path": "public/assets/signatur/logo-wordmark.png",
+      "sha": "9b79a429367e6cb809a89593e06e5ada2d692c33"
+    },
+    {
+      "path": "public/assets/signatur/logo.png",
+      "sha": "780b6bec1dd1412acd742171c243aabee02178cf"
+    },
+    {
+      "path": "public/assets/social/addon-theme-entwicklung.png",
+      "sha": "b03a191bf40e9af39ac0ecc23f0031fd491c4bf1"
+    },
+    {
+      "path": "public/assets/social/animation.png",
+      "sha": "41268ddcffe9d60c3ab75745355d7dccd4dc4e8b"
+    },
+    {
+      "path": "public/assets/social/b2b-portal-entwicklung.png",
+      "sha": "51e6cd586c8948047db229d3c59d0de11653dc96"
+    },
+    {
+      "path": "public/assets/social/cloud-hosting-3.png",
+      "sha": "ac91d1ba407a35f903630911e2558c8b36c75d91"
+    },
+    {
+      "path": "public/assets/social/code-ueberpruefung.png",
+      "sha": "178d1fb1ea0b026a22466aaae54d60d3afb3fc80"
+    },
+    {
+      "path": "public/assets/social/creaid-blog.png",
+      "sha": "8394be55746e7c40385df1fee83d700c9f4e4a56"
+    },
+    {
+      "path": "public/assets/social/cs-cart-konfiguration-einrichtung.png",
+      "sha": "a6903bda98834d053e880020e962a62eb6ee41f8"
+    },
+    {
+      "path": "public/assets/social/cs-cart-lizenz-reseller.png",
+      "sha": "c087ff8e6df83e12a28c584b466c39d2a53c589b"
+    },
+    {
+      "path": "public/assets/social/digitales-marketing.png",
+      "sha": "4ac25b6a9b53e124d802bffc109028309254a527"
+    },
+    {
+      "path": "public/assets/social/e-commerce.png",
+      "sha": "c989e716eeea14a5e1bd10af3df8320671c498a8"
+    },
+    {
+      "path": "public/assets/social/google-ads-social-media.png",
+      "sha": "853ce9a0409713db951c8171f6779f57851b4de4"
+    },
+    {
+      "path": "public/assets/social/grafikdesign-2.png",
+      "sha": "0d2c395768eb270139028ffb96eb698b4a565b4f"
+    },
+    {
+      "path": "public/assets/social/ki-automatisierung.png",
+      "sha": "8ce2fa63ebd4bda727b2124943c256d2f03119b2"
+    },
+    {
+      "path": "public/assets/social/ki-workflows-crm.png",
+      "sha": "7630808e7c3035efdda6bad8121566067905f6ea"
+    },
+    {
+      "path": "public/assets/social/kundenspezifische-entwicklung.png",
+      "sha": "91b53882af312769536ec98d59d9eb603372d319"
+    },
+    {
+      "path": "public/assets/social/leistungen.png",
+      "sha": "313a7e352138c608228946dfb54ca537c413a1b8"
+    },
+    {
+      "path": "public/assets/social/load-testing-3.png",
+      "sha": "f4000490dcd3ae493c6f10a3c288b549168b965a"
+    },
+    {
+      "path": "public/assets/social/marktplatz-entwicklung.png",
+      "sha": "60c9293db35238dee4285f52c134f3186c5ea599"
+    },
+    {
+      "path": "public/assets/social/online-shop-entwicklung.png",
+      "sha": "2b20254e09102b313a71f599a6f3bc8644022e12"
+    },
+    {
+      "path": "public/assets/social/performance-audit-3.png",
+      "sha": "506849f8ad6a9072e730a88b16c169e33d0fe474"
+    },
+    {
+      "path": "public/assets/social/performance-optimization-3.png",
+      "sha": "99ef90fa7fd335bdba9533de6b8fd6e788cd90d8"
+    },
+    {
+      "path": "public/assets/social/print-design.png",
+      "sha": "7d532e787b9d47f3b3d5562706b7e5955a71d8e5"
+    },
+    {
+      "path": "public/assets/social/referenzen.png",
+      "sha": "bedf1cd2bfe140c25e394b1f2448e783be6f084a"
+    },
+    {
+      "path": "public/assets/social/seo-3.png",
+      "sha": "1552dea154b73bde1999b2e8dd5763b8a1a2f08b"
+    },
+    {
+      "path": "public/assets/social/server-wartung.png",
+      "sha": "4054008fd12860ef237621df2c380659ba8ee88c"
+    },
+    {
+      "path": "public/assets/social/store-builder-standardlizenzen.png",
+      "sha": "eb22f227acbed3d76f2df94ab73b2ce23154fa5c"
+    },
+    {
+      "path": "public/assets/social/systemintegration.png",
+      "sha": "9bba775fadc950a9297420d6609c25c54539e57b"
+    },
+    {
+      "path": "public/assets/social/ueber-uns.png",
+      "sha": "b77575f9a034350fd46d90df8c87afd4532980d9"
+    },
+    {
+      "path": "public/assets/social/ui-ux-entwicklung.png",
+      "sha": "0027da707f4f4e892794c5b0113586461f7aff67"
+    },
+    {
+      "path": "public/assets/social/upgrades-wartung.png",
+      "sha": "6c276c15cd52662a5cd539a5572ee4e714651df9"
+    },
+    {
+      "path": "public/assets/social/webdesign-fuer-immobilienmakler-moderne-immobilien-websites.png",
+      "sha": "24cbbca4642e174b85bfdc63e56d3ece3f27732d"
+    },
+    {
+      "path": "public/assets/social/webdesign-webdesign-fuer-aerzte.png",
+      "sha": "568d8fdec2120f1224c44765691099aecb45cf17"
+    },
+    {
+      "path": "public/assets/social/webdesign-webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen.png",
+      "sha": "62ec11f2bbc4b44302b0ddea77dacaddd3a79c79"
+    },
+    {
+      "path": "public/assets/social/webdesign.png",
+      "sha": "2962f3dabe1b91165083ce46383b7eaa292a134c"
+    },
+    {
+      "path": "public/assets/specialty-pages.css",
+      "sha": "de91ec64c09dff04a29ad02d0433630d658996f8"
+    },
+    {
+      "path": "public/assets/specialty-pages.js",
+      "sha": "7f12413afa49c60a6e103ebcda6704a523e36e30"
+    },
+    {
+      "path": "public/assets/tracking-engine.js",
+      "sha": "ae218f2d308674922e5a0606bcf2285086c1935e"
+    },
+    {
+      "path": "public/assets/ux-phase1.css",
+      "sha": "f840a7e5a95d013c404a786f99add7abf8ecd12a"
+    },
+    {
+      "path": "public/assets/ux-phase1.js",
+      "sha": "39ddf486d7811a0f3e9e122740cfb17bc49f5ab0"
+    },
+    {
+      "path": "public/robots.txt",
+      "sha": "2e2e4fdf4e9479aa515be2dda9637b3435724380"
+    },
+    {
+      "path": "scripts/audit-journal-v23.py",
+      "sha": "23e695b1bb78132af52ae6702fae4e2deac28603"
+    },
+    {
+      "path": "scripts/canonical-page-links.mjs",
+      "sha": "28d6d581452d728fc6900f4b61537dfbd6c9fc47"
+    },
+    {
+      "path": "scripts/check-brand-motion.mjs",
+      "sha": "1b6d3ad034540e7dffed7fb711fe6462c6c2fa3a"
+    },
+    {
+      "path": "scripts/check-brand-share-assets.mjs",
+      "sha": "42d308194995563bf100fb32233d782549876023"
+    },
+    {
+      "path": "scripts/check-browser.mjs",
+      "sha": "1df34af9f8eac142dae987d01374d96d441095bc"
+    },
+    {
+      "path": "scripts/check-contact-browser.mjs",
+      "sha": "57b189c14fdf89433d33d583732ed7f15ef746b6"
+    },
+    {
+      "path": "scripts/check-contact-cleanup.mjs",
+      "sha": "ff430fd426477d9530c262f2489254b93fcb1532"
+    },
+    {
+      "path": "scripts/check-global-shell.mjs",
+      "sha": "44bca1e68078c6aefa617146dc6e74c0e2f32046"
+    },
+    {
+      "path": "scripts/check-heading-dot.mjs",
+      "sha": "d790dbf29e60c9cad19a6e0eebd1d7def34b3bcf"
+    },
+    {
+      "path": "scripts/check-hero-experience.mjs",
+      "sha": "5ec89043a3505ed90b67fac02708738fbc6367da"
+    },
+    {
+      "path": "scripts/check-home-approach-browser.mjs",
+      "sha": "530ce232ab17d884efbdf7938236bfadab5ccd24"
+    },
+    {
+      "path": "scripts/check-home-motion.mjs",
+      "sha": "1394f65c7f59e7c3aba7b7ec4cd70f3b7b37307a"
+    },
+    {
+      "path": "scripts/check-home-scroll-easing.mjs",
+      "sha": "5956d98fedd659cb0e12c48abacdc1862a327148"
+    },
+    {
+      "path": "scripts/check-keyword-strategy.mjs",
+      "sha": "ff0d8d33efe715f6f6351f0c60f6fe13993f7c02"
+    },
+    {
+      "path": "scripts/check-onpage-seo.py",
+      "sha": "9f27f9b57e570c2c03282b7fe4e7450cefa70928"
+    },
+    {
+      "path": "scripts/check-optimization-phase3.mjs",
+      "sha": "9f1daab35d3d1f4ce754ed202e75a1aedaf5631b"
+    },
+    {
+      "path": "scripts/check-portfolio-browser.mjs",
+      "sha": "e2d557eb677df7c1e853c7dd90a1e91aaac3d4ac"
+    },
+    {
+      "path": "scripts/check-portfolio.mjs",
+      "sha": "69c25310daf6ccfad1d970b81532dcbb729a31d3"
+    },
+    {
+      "path": "scripts/check-pricing.mjs",
+      "sha": "e54006d8450c81c323fcb38cd33773f447c2a75e"
+    },
+    {
+      "path": "scripts/check-production-seo.mjs",
+      "sha": "3ca388eb7282180d02f3f48507df8f6126410b23"
+    },
+    {
+      "path": "scripts/check-quality.mjs",
+      "sha": "27baf07e4d875f83ff59815792dacbfcfa6299f2"
+    },
+    {
+      "path": "scripts/check-quick-tweaks.mjs",
+      "sha": "6b209b84dc6287e0281835ae0ea7319c44d2a556"
+    },
+    {
+      "path": "scripts/check-routes.mjs",
+      "sha": "c8d9cff94cf4907d6810cbadc4dcb80a29e14d03"
+    },
+    {
+      "path": "scripts/check-technical-seo.py",
+      "sha": "0207b3c0088ad1955f1a3e61641f7ecd1180643a"
+    },
+    {
+      "path": "scripts/check-tracking-engine.mjs",
+      "sha": "fc90c9f8cd67f446613abb7ad7cfd076985f5d98"
+    },
+    {
+      "path": "scripts/diagnose-live-contact.mjs",
+      "sha": "50d457f2b138f612f9f7c6a20b83aafc5b406baf"
+    },
+    {
+      "path": "scripts/diagnose-turnstile-live.mjs",
+      "sha": "09d884534e274098fda09bc2f1a8829fc2447c4f"
+    },
+    {
+      "path": "scripts/heading-dot.mjs",
+      "sha": "f691655bc361fb0632a88d3897057ba9facb0dcc"
+    },
+    {
+      "path": "scripts/heading-semantics.mjs",
+      "sha": "4dc19c96f431452bf4d7ccfa27ea261cf308fb9c"
+    },
+    {
+      "path": "scripts/import-portfolio.py",
+      "sha": "e30ab44dfcc2f418a129cc71bd3eef954f6ffa26"
+    },
+    {
+      "path": "scripts/journal-editorial.mjs",
+      "sha": "80ace14461c30152c58315c862fff76e77612b81"
+    },
+    {
+      "path": "scripts/optimize-preview-images.py",
+      "sha": "9068274b58d6d2560ede9ed960bece4dd09c4795"
+    },
+    {
+      "path": "scripts/performance/accept-preview.mjs",
+      "sha": "017acdb0b4c1de4716f4ee1fd33d219b46f0d0c6"
+    },
+    {
+      "path": "scripts/performance/audit.mjs",
+      "sha": "f743554074b58c22b9d05a9b4a2f40a43fcf1a2f"
+    },
+    {
+      "path": "scripts/performance/benchmark.mjs",
+      "sha": "c4d385dd95298152de07833b3bdf638abe82130f"
+    },
+    {
+      "path": "scripts/performance/browser-coverage.mjs",
+      "sha": "5f22d7b9e1a5f7fe5f627a583e9254a8058aeb47"
+    },
+    {
+      "path": "scripts/performance/cache-warmup.mjs",
+      "sha": "7e417f461e61f1a850532acbc8b9708abeb68f88"
+    },
+    {
+      "path": "scripts/performance/compare-lighthouse.mjs",
+      "sha": "2217ae3d07f325bff8ca6e67156692e2ca92fe7e"
+    },
+    {
+      "path": "scripts/performance/engine.mjs",
+      "sha": "eee191d7acd2f153ad7d28a4e5928d70a532d691"
+    },
+    {
+      "path": "scripts/performance/evaluate-balanced.mjs",
+      "sha": "15024b6d53fdc608ce956936f6e2e14e7bd0e1ad"
+    },
+    {
+      "path": "scripts/performance/integrate-responsive.mjs",
+      "sha": "202aac76f0c24082876c58040bd6774cd45f8643"
+    },
+    {
+      "path": "scripts/performance/measure-lighthouse.mjs",
+      "sha": "4f992870fd65ca6de7df771847c622d3365f3143"
+    },
+    {
+      "path": "scripts/performance/optimize-input.mjs",
+      "sha": "1967a9fd4af394e24a5adeda8e630e5e583cfa07"
+    },
+    {
+      "path": "scripts/performance/pipeline.mjs",
+      "sha": "39f2af69cdc6cd34826c499a8bc43b853afb0cda"
+    },
+    {
+      "path": "scripts/performance/prepare-candidate.mjs",
+      "sha": "cf5381338e92842380f5f30c4505552e30d5268e"
+    },
+    {
+      "path": "scripts/performance/preview-hosting.mjs",
+      "sha": "8761674824560fe12726c96b4c6f85e0ff3d0c3f"
+    },
+    {
+      "path": "scripts/performance/prioritize-audit.mjs",
+      "sha": "ca6e7c51461ccd9dff9bc729dfca544d757a1821"
+    },
+    {
+      "path": "scripts/performance/release-plan.mjs",
+      "sha": "5cc3a7aa7bcb48a3702075c7c1d16397075cd9dc"
+    },
+    {
+      "path": "scripts/performance/resource-hints.mjs",
+      "sha": "36148efd95f5937f92b1b86d6d1e7f679ae31d4d"
+    },
+    {
+      "path": "scripts/performance/responsive-images.mjs",
+      "sha": "2f411c8f33b6a7969f1cf81897dea73055a47ec8"
+    },
+    {
+      "path": "scripts/performance/snapshot.mjs",
+      "sha": "aaa44647809ba2db138ed937246a611feca49b60"
+    },
+    {
+      "path": "scripts/performance/studio-local.mjs",
+      "sha": "594233ea6ea0dede893952ac0ebc643467470906"
+    },
+    {
+      "path": "scripts/performance/studio.html",
+      "sha": "fd417c4ae182fb2ae1dccece546ff8c75a4a336b"
+    },
+    {
+      "path": "scripts/performance/suggest-balanced.mjs",
+      "sha": "f6ddea450ca9b572adabd41061036665569b96ab"
+    },
+    {
+      "path": "scripts/performance/test-accept-preview.mjs",
+      "sha": "6b4ed918cdd02c1996a1a1eeb4ebe9e23aa41349"
+    },
+    {
+      "path": "scripts/performance/test-apache-http.mjs",
+      "sha": "e28529729ba07f8eb4678b78ab5975692f75d5d5"
+    },
+    {
+      "path": "scripts/performance/test-audit.mjs",
+      "sha": "f67d08907a02af4c28fa69821988dc6647d9d762"
+    },
+    {
+      "path": "scripts/performance/test-browser-measurement.mjs",
+      "sha": "89432fd355ce16a1c3be2a85750538bbd6184dc4"
+    },
+    {
+      "path": "scripts/performance/test-cache-warmup.mjs",
+      "sha": "c6c8df8bbee9bbf14a1b9c0f1eeffc93caa32de3"
+    },
+    {
+      "path": "scripts/performance/test-compare-lighthouse.mjs",
+      "sha": "d167e39cdf7f15b0650c4813b1b5c4dd108f3f1d"
+    },
+    {
+      "path": "scripts/performance/test-engine.mjs",
+      "sha": "3112ea308319b96822e8e8d5670298c6938779c0"
+    },
+    {
+      "path": "scripts/performance/test-optimize-input.mjs",
+      "sha": "5915b0bda461e03d965339c3f1b0831af27775ed"
+    },
+    {
+      "path": "scripts/performance/test-pipeline.mjs",
+      "sha": "d2b8b65dc9c3aabab5467b43faccae42ec5bc56b"
+    },
+    {
+      "path": "scripts/performance/test-prepare-candidate.mjs",
+      "sha": "4bbd4faa8577bc6632ae26bbbbef3f2a477781ff"
+    },
+    {
+      "path": "scripts/performance/test-release-plan.mjs",
+      "sha": "115d9e437131713eacc3028e0d7e33905ce1ef49"
+    },
+    {
+      "path": "scripts/performance/test-responsive-browser.mjs",
+      "sha": "7d8df6b48804a2c676e2efcfdf5c04546d69175a"
+    },
+    {
+      "path": "scripts/performance/test-responsive-images.mjs",
+      "sha": "5f2bfbed6a697d5bf4b24d173cdd8957b2a33f58"
+    },
+    {
+      "path": "scripts/performance/test-snapshot.mjs",
+      "sha": "fa7705bc103aaf67902cb6b2b500bcba01ab7122"
+    },
+    {
+      "path": "scripts/performance/test-studio-local.mjs",
+      "sha": "a4dbe4ebb3e2fd0c068c66aee186705e35533c5c"
+    },
+    {
+      "path": "scripts/performance/test-studio-visual.mjs",
+      "sha": "3c39e9c4b7e8d9c14f5df56518e9dd2514ad3443"
+    },
+    {
+      "path": "scripts/performance/test-suggest-balanced.mjs",
+      "sha": "a834a020a31978ba2a5eb9675257dbbf358eb616"
+    },
+    {
+      "path": "scripts/performance/visual-regression.mjs",
+      "sha": "1c5355fb613c7579d6586604b1307f5ceda3f309"
+    },
+    {
+      "path": "scripts/prepare-pages.mjs",
+      "sha": "31ac1b425ffbaee57f01d581aa12cd82a65afd9d"
+    },
+    {
+      "path": "scripts/prepare-production-review.mjs",
+      "sha": "278a2788a2552f1bf138afd231edf639fb43fbcb"
+    },
+    {
+      "path": "scripts/preview.mjs",
+      "sha": "62436ff8a679f3c5b607374a532e8474f37dd86e"
+    },
+    {
+      "path": "scripts/routes.mjs",
+      "sha": "f8088d9604c98cd68dcd020e51657bc26ad27a5f"
+    },
+    {
+      "path": "scripts/test-canonical-page-links.mjs",
+      "sha": "d02b19d40d59d43dd8ae5ac2ba4f6b68062d5366"
+    },
+    {
+      "path": "scripts/test-live-contact-send.mjs",
+      "sha": "ff834273409f4c4af87cd28a2cb6a0e7ff6d6409"
+    },
+    {
+      "path": "scripts/test-production-hosts.py",
+      "sha": "ca871221f3f91f06527339f8e7b1233cbd6f55ec"
+    },
+    {
+      "path": "scripts/test-turnstile-transition.mjs",
+      "sha": "7df48a9e000beb16f9365a5227ac04e937e78896"
+    },
+    {
+      "path": "src/_data/aliases.json",
+      "sha": "2b0b83371a2c776ae7534748922f8f8565ffe6aa"
+    },
+    {
+      "path": "src/_data/apacheRoutes.js",
+      "sha": "b8e7cb5f549e1a1551bc9f6334338689028d3a66"
+    },
+    {
+      "path": "src/_data/editorialLinks.json",
+      "sha": "a5df243684be3db70050974f801328dd69f3a8e2"
+    },
+    {
+      "path": "src/_data/headingPlan.json",
+      "sha": "a95e8dc74b059222fc99d9402c23d49ac7ac12fd"
+    },
+    {
+      "path": "src/_data/journalEditorial.json",
+      "sha": "7e292aafe63ffe4cb650cc719271e4c6b6247788"
+    },
+    {
+      "path": "src/_data/legacySitemapCoverage.json",
+      "sha": "97b8cd56063aeb3642d855bc8ea6bbf777ca1f94"
+    },
+    {
+      "path": "src/_data/pages.json",
+      "sha": "688d0e0d59463d44bff5609ca28b83f30a814f83"
+    },
+    {
+      "path": "src/_data/pillars.json",
+      "sha": "96d6aad3d075cdde06ae7ec43e90b08d3f0f4e6f"
+    },
+    {
+      "path": "src/_data/portfolio.json",
+      "sha": "7a41ef20790e2b535358ea48c9af4776c43d943f"
+    },
+    {
+      "path": "src/_data/postsIndex.json",
+      "sha": "8aa0554c3f03f16fea60353c44315c03ec36ce14"
+    },
+    {
+      "path": "src/_data/pricing.json",
+      "sha": "2b84a55a1ee5c78708b3950d94aec62d03dcea2c"
+    },
+    {
+      "path": "src/_data/pricingBindings.json",
+      "sha": "f90295b659b12c60ffa89c534f6983a014396b1d"
+    },
+    {
+      "path": "src/_data/routes.json",
+      "sha": "dc179bdadc76ee6eb2efec531a91090fe62895ac"
+    },
+    {
+      "path": "src/_data/serviceDepth.json",
+      "sha": "f1c98a1473c5f3e0c4749dd31ec0d71cdfbc167d"
+    },
+    {
+      "path": "src/_data/site.json",
+      "sha": "3e9dc6f309d5fe94e26ad252b80d666e3dc6e2c7"
+    },
+    {
+      "path": "src/_data/socialCards.json",
+      "sha": "1fabca0f670a98c03d4b4840f50cd85b601f67f0"
+    },
+    {
+      "path": "src/_data/wordpressPreviewArticles.json",
+      "sha": "ca8f3468a3417069fc53146f6f08f9984718b9f5"
+    },
+    {
+      "path": "src/_data/wordpressPreviewDrafts.json",
+      "sha": "ac699547a7dabb445a35c5c764b25ee42d50b97d"
+    },
+    {
+      "path": "src/_includes/layouts/article-markdown.njk",
+      "sha": "84c0c2fc22237aae632562b9d361d4376d29f958"
+    },
+    {
+      "path": "src/_includes/layouts/base.njk",
+      "sha": "cd357f7260dc181ca98bd28ef23c64ed99babe46"
+    },
+    {
+      "path": "src/_includes/partials/editorial-links.njk",
+      "sha": "c033be2ae244898cf7dab9edaa3836ed24674e6d"
+    },
+    {
+      "path": "src/_includes/partials/footer-agency.njk",
+      "sha": "916be0a0eec64ff209a35889a169add5a871f2da"
+    },
+    {
+      "path": "src/_includes/partials/footer-global.njk",
+      "sha": "81de12cc30db94c070ec1eb5bfe5130cb2e6ddc6"
+    },
+    {
+      "path": "src/_includes/partials/footer-home.njk",
+      "sha": "916be0a0eec64ff209a35889a169add5a871f2da"
+    },
+    {
+      "path": "src/_includes/partials/footer-journal.njk",
+      "sha": "916be0a0eec64ff209a35889a169add5a871f2da"
+    },
+    {
+      "path": "src/_includes/partials/footer-service.njk",
+      "sha": "916be0a0eec64ff209a35889a169add5a871f2da"
+    },
+    {
+      "path": "src/_includes/partials/header-agency.njk",
+      "sha": "3d6b897d8de341189a5d6ba830d6fd4e9eff6a7c"
+    },
+    {
+      "path": "src/_includes/partials/header-global.njk",
+      "sha": "dadeb0800414b60c043865ba95000098510d337e"
+    },
+    {
+      "path": "src/_includes/partials/header-home.njk",
+      "sha": "3d6b897d8de341189a5d6ba830d6fd4e9eff6a7c"
+    },
+    {
+      "path": "src/_includes/partials/header-journal.njk",
+      "sha": "3d6b897d8de341189a5d6ba830d6fd4e9eff6a7c"
+    },
+    {
+      "path": "src/_includes/partials/header-service.njk",
+      "sha": "3d6b897d8de341189a5d6ba830d6fd4e9eff6a7c"
+    },
+    {
+      "path": "src/_includes/partials/journal-card.njk",
+      "sha": "dc9c45cf8b546fdb17bd2be12a4139c7cebe8d67"
+    },
+    {
+      "path": "src/_includes/partials/journal-editorial.njk",
+      "sha": "3fc88a350da9f735aeaa32b5b820668d19e8f113"
+    },
+    {
+      "path": "src/_includes/partials/pillar-overview.njk",
+      "sha": "25d9191bf213cb259a787ad64dd39e78a4ac5cd0"
+    },
+    {
+      "path": "src/_includes/partials/portfolio-gallery.njk",
+      "sha": "21727c5fdab9d4a78224af5dcef2ec1b292a01dd"
+    },
+    {
+      "path": "src/_includes/partials/pricing-modules.njk",
+      "sha": "ec3d549bbb299d39a6644ce6f697921d4bdb19d5"
+    },
+    {
+      "path": "src/_includes/partials/pricing-table.njk",
+      "sha": "ff240f201aa486e4850bb89d080673de542fe0f6"
+    },
+    {
+      "path": "src/_includes/partials/service-depth.njk",
+      "sha": "e21ff3cd2629f0d37c443a6ff471aff775987552"
+    },
+    {
+      "path": "src/_includes/partials/wordpress-preview-article.njk",
+      "sha": "fe4fe8421d7f82de16c1ce2f4f7eb1d903d607a9"
+    },
+    {
+      "path": "src/_includes/partials/wordpress-preview-draft.njk",
+      "sha": "7a668a661a5bf0db4c943cbca5e4a6a3369b4527"
+    },
+    {
+      "path": "src/apache.njk",
+      "sha": "d209ea074c150171c06e29f39028f6bc047e421c"
+    },
+    {
+      "path": "src/assets/pricing-live.js",
+      "sha": "95745e879581535c73d7b1de00a84f25dd193d79"
+    },
+    {
+      "path": "src/pages/addon-theme-entwicklung.njk",
+      "sha": "9bf4b4197fde35d030c66d94f7d66f8c0f82ebf7"
+    },
+    {
+      "path": "src/pages/animation.njk",
+      "sha": "b1dfedea0e8a838fb126c07a84cf9abaa7d8939b"
+    },
+    {
+      "path": "src/pages/archiv-branding.njk",
+      "sha": "cfa4cba2e4bdaef5cf0f4e76931b73805da7364c"
+    },
+    {
+      "path": "src/pages/archiv-corporate-design.njk",
+      "sha": "3b77e3f3ff2f9e5433cdfc30780c76be1539a0ef"
+    },
+    {
+      "path": "src/pages/archiv-digitales-marketing.njk",
+      "sha": "a5b69d16cf570fc39ec492a9cb3cd9afa7157778"
+    },
+    {
+      "path": "src/pages/archiv-digitalisierung.njk",
+      "sha": "773c7bb7fa828fb1487998156b85f1642e6eab18"
+    },
+    {
+      "path": "src/pages/archiv-e-commerce.njk",
+      "sha": "7a80423998a1b182e6b605cb784684bb5ef8a7d9"
+    },
+    {
+      "path": "src/pages/archiv-google-ads.njk",
+      "sha": "2d867551207fb848f7e993ecf01397168a28e932"
+    },
+    {
+      "path": "src/pages/archiv-handwerk-handwerk-handwerk.njk",
+      "sha": "321ff29079937494ddbe6edb49e27c85f510d51e"
+    },
+    {
+      "path": "src/pages/archiv-handwerk-seo-handwerk.njk",
+      "sha": "f57e167ac3c84605c1c463ba311f60084b6724d0"
+    },
+    {
+      "path": "src/pages/archiv-handwerk-webdesign-handwerk.njk",
+      "sha": "94684122375817dd67ed0ee8dbcf27a5cfbee311"
+    },
+    {
+      "path": "src/pages/archiv-handwerk.njk",
+      "sha": "acab19b6d655ed00c9fbcb247b70f12e26f99e6a"
+    },
+    {
+      "path": "src/pages/archiv-kundengewinnung.njk",
+      "sha": "edf13507704bec4af18de9854e71da38086d24c2"
+    },
+    {
+      "path": "src/pages/archiv-lokal.njk",
+      "sha": "a353a7fa5a054d560d5b74092df703a8e7e5ca7c"
+    },
+    {
+      "path": "src/pages/archiv-lokales-marketing.njk",
+      "sha": "8e3ca59f6b95192d94526ddf406f2d370ca9ceab"
+    },
+    {
+      "path": "src/pages/archiv-marketing.njk",
+      "sha": "147baf72ce5e9b7b17603d82e028fd1ad5c802e7"
+    },
+    {
+      "path": "src/pages/archiv-online-shop.njk",
+      "sha": "a883efe1a2b6e4e152a598a64c3d55465cbd13ac"
+    },
+    {
+      "path": "src/pages/archiv-plattform-konzeption.njk",
+      "sha": "844337d0a9b2f4afee09c740e97f848905aa6368"
+    },
+    {
+      "path": "src/pages/archiv-seo.njk",
+      "sha": "fedd003e3de331fa527988d4a532775095a333f4"
+    },
+    {
+      "path": "src/pages/archiv-suchmaschinenoptimierung.njk",
+      "sha": "97c6f5e5ffff3d10b1b74f620332a91edd6178b6"
+    },
+    {
+      "path": "src/pages/archiv-webdesign-conversion.njk",
+      "sha": "9de665c7273ed5066ca0db13a05f870541d6a726"
+    },
+    {
+      "path": "src/pages/archiv-webdesign.njk",
+      "sha": "9fc8f7c936d373aea961a7ff6f531a4bd15028ea"
+    },
+    {
+      "path": "src/pages/b2b-portal-entwicklung.njk",
+      "sha": "ee57552c6983e13251ed4f6da666650cae04085f"
+    },
+    {
+      "path": "src/pages/blog.njk",
+      "sha": "889d9c7acafdcff0312d9405f2c15e22509e2f0b"
+    },
+    {
+      "path": "src/pages/branding.njk",
+      "sha": "d3165a265b068bf63c0d8eefde47bdc757ce6ddc"
+    },
+    {
+      "path": "src/pages/cloud-hosting-3.njk",
+      "sha": "6fe15e46b892f10e0e146c339b06190ad5a3c646"
+    },
+    {
+      "path": "src/pages/code-ueberpruefung.njk",
+      "sha": "d8b074332012f8ed048dc6ea58e0af60b54e121e"
+    },
+    {
+      "path": "src/pages/cookie-einstellungen.njk",
+      "sha": "9f46c6e6be9c6b0f56e5713306a32f823155cbfd"
+    },
+    {
+      "path": "src/pages/cs-cart-konfiguration-einrichtung.njk",
+      "sha": "e9e6cd10afd0d2e7b6add8782fdd399a13ec447d"
+    },
+    {
+      "path": "src/pages/cs-cart-lizenz-reseller.njk",
+      "sha": "22d6855135bad23a4e2f6e95dd2dfb7a2ca43805"
+    },
+    {
+      "path": "src/pages/datenschutz.njk",
+      "sha": "1de2a03b6f306fefb3a972d347a958e134f31264"
+    },
+    {
+      "path": "src/pages/e-commerce.njk",
+      "sha": "856046fbaed3464ee88e24fc761ef5f98f2b1fea"
+    },
+    {
+      "path": "src/pages/google-ads-social-media.njk",
+      "sha": "8025f1c4a5e1fe85af03480e5e06f6d795729565"
+    },
+    {
+      "path": "src/pages/impressum.njk",
+      "sha": "cd369af4bfabe533e92fc0926d1f7d7b1262e479"
+    },
+    {
+      "path": "src/pages/index.njk",
+      "sha": "5586b1c6ceba68f1cd5a3d551c9a03c10291ea8c"
+    },
+    {
+      "path": "src/pages/ki-automatisierung-fuer-unternehmen.njk",
+      "sha": "19ec591068a6fe73bdbe36d86a0a48ae8d687a46"
+    },
+    {
+      "path": "src/pages/ki-automatisierung.njk",
+      "sha": "fb578685f639f74fc8703a159603420739578d3f"
+    },
+    {
+      "path": "src/pages/ki-workflows-crm.njk",
+      "sha": "c1de44e0f702cd4f9523dbabab69d5f56b00a6af"
+    },
+    {
+      "path": "src/pages/kontakt.njk",
+      "sha": "77f8c6a336f94ef620b6dca084799c7ead639692"
+    },
+    {
+      "path": "src/pages/kundenspezifische-entwicklung.njk",
+      "sha": "78ec5a11dd87df5f0ee3b810b56105686fcee264"
+    },
+    {
+      "path": "src/pages/leistungen.njk",
+      "sha": "ecdff06fa0534bb660bb2b02b821f9c8b08aa68e"
+    },
+    {
+      "path": "src/pages/load-testing-3.njk",
+      "sha": "49e77c10b3496fcde80ee6766f1342ad0564f137"
+    },
+    {
+      "path": "src/pages/marketing.njk",
+      "sha": "c575092619459f3f1fef823811456de22511c2b5"
+    },
+    {
+      "path": "src/pages/marktplatz-entwicklung.njk",
+      "sha": "1c0b841a8c280d246eafc0a88dd83948a729da4d"
+    },
+    {
+      "path": "src/pages/onlineshops-ecommerce.njk",
+      "sha": "dbb7786e6d556d24fc54c87eff28cac5884676fb"
+    },
+    {
+      "path": "src/pages/performance-audit-3.njk",
+      "sha": "bcea39dc28e8207895c1c7917f8c723125044891"
+    },
+    {
+      "path": "src/pages/performance-optimization-3.njk",
+      "sha": "7594c0e05214fea858aecd3b1cefda0354d620f9"
+    },
+    {
+      "path": "src/pages/printdesign-editorial.njk",
+      "sha": "8d3fddd5407e4d5fea096a50165ffb819f8a29ee"
+    },
+    {
+      "path": "src/pages/projekt-detail.njk",
+      "sha": "b2583ddca02258b173c6084d9de120c03ec9159e"
+    },
+    {
+      "path": "src/pages/referenzen.njk",
+      "sha": "c5cddfc6b3d8ada16531b685f47c94ff77784a00"
+    },
+    {
+      "path": "src/pages/seo-content-marketing.njk",
+      "sha": "03f557ba16b3a48ad5a08ce8a48bad826bbf79b5"
+    },
+    {
+      "path": "src/pages/server-wartung.njk",
+      "sha": "85119d90e32d19023feacbcacac2d38c681b542b"
+    },
+    {
+      "path": "src/pages/store-builder-standardlizenzen.njk",
+      "sha": "2dc169c4676762e67aad8cc4edb2147a5dabb7d2"
+    },
+    {
+      "path": "src/pages/systemintegration.njk",
+      "sha": "c0ad6d8c81955907e057c90b5b59f1b4a6158788"
+    },
+    {
+      "path": "src/pages/ueber-uns.njk",
+      "sha": "95e8d2f1aba9f102cf44ac7bd6e5b36333aa1366"
+    },
+    {
+      "path": "src/pages/ui-ux-entwicklung.njk",
+      "sha": "ebe8f95d648845d37e9d4982298ea6c66a6d3eeb"
+    },
+    {
+      "path": "src/pages/upgrades-wartung.njk",
+      "sha": "fbbf5e40fe1766c578cd184ba92d943e2ff3105e"
+    },
+    {
+      "path": "src/pages/webdesign-aerzte.njk",
+      "sha": "6daa7f195ff5dbe665efd2ab8da71170c49c6c84"
+    },
+    {
+      "path": "src/pages/webdesign-handwerker.njk",
+      "sha": "49b8be351e366ef1ae512e1b404fd9fb10493947"
+    },
+    {
+      "path": "src/pages/webdesign-immobilienmakler.njk",
+      "sha": "05d0f97c4568f59875bbfe13f43e666c0169ff81"
+    },
+    {
+      "path": "src/pages/webdesign.njk",
+      "sha": "eee2563bc1974c62ab880a1ba8f7203f2c8017b9"
+    },
+    {
+      "path": "src/posts/360-grad-rundgang-erstellen.njk",
+      "sha": "e5c7f8d64e2195bcb9caa7e01a72e95bc813118b"
+    },
+    {
+      "path": "src/posts/7-branding-fehler-bei-neugruendung.njk",
+      "sha": "c17413697fe333006a4e6919fe88f24baf4e7296"
+    },
+    {
+      "path": "src/posts/b2b-portal-entwickeln-lassen.njk",
+      "sha": "50ca987a2f4fc2c12c30255ca95d72219e5d202b"
+    },
+    {
+      "path": "src/posts/barrierefreie-website-fuer-unternehmen.njk",
+      "sha": "301a54f2f526194af3bea9eff978fdc136de077e"
+    },
+    {
+      "path": "src/posts/beste-ecommerce-loesungen-mittelstand.njk",
+      "sha": "9ba53054e78f5cff9d266fc580e5df90791c3cbc"
+    },
+    {
+      "path": "src/posts/beste-landingpage-elemente-fuer-kampagnen.njk",
+      "sha": "0d83c8e9a0f13cb5915d075d2027871546cdab0c"
+    },
+    {
+      "path": "src/posts/corporate-design-erstellen-lassen.njk",
+      "sha": "3778348f44c71d73505ae993bea6b1bcf4366056"
+    },
+    {
+      "path": "src/posts/corporate-naming-fuer-startups.njk",
+      "sha": "f0bea358f1c731a29129161b868b9a5e1da2202f"
+    },
+    {
+      "path": "src/posts/deutschsprachige-agentur-in-der-tuerkei-finden.njk",
+      "sha": "c1721eb5fd9b7190df746cf9ffe7e9ea1e42a201"
+    },
+    {
+      "path": "src/posts/fehler-beim-online-shop-start-vermeiden.njk",
+      "sha": "2c87572f436bb7a8870d4d7a3628ba482239fb61"
+    },
+    {
+      "path": "src/posts/firmennamen-entwickeln-lassen.njk",
+      "sha": "a93b3bb73e4490a389d2c525a433492b6c750c09"
+    },
+    {
+      "path": "src/posts/flyer-design-fuer-unternehmen.njk",
+      "sha": "590584b21353a03bee2361661ab32a9f6517d2e3"
+    },
+    {
+      "path": "src/posts/freelancer-oder-full-service-agentur.njk",
+      "sha": "afb48f0d7c53fdd6695b2cc2547fc165e359ef22"
+    },
+    {
+      "path": "src/posts/full-service-werbeagentur-b2b.njk",
+      "sha": "c2a3650580affaba88ff5d1bf461016be2678e8b"
+    },
+    {
+      "path": "src/posts/google-ads-aber-keine-anfragen.njk",
+      "sha": "aa3ad995481a87f6d8e6e7e106e5cedfded219c4"
+    },
+    {
+      "path": "src/posts/google-maps-auffindbarkeit-verbessern.njk",
+      "sha": "30aaea5a5b021a711a86cb8b1f645f34360d46fa"
+    },
+    {
+      "path": "src/posts/google-maps-eintrag-optimieren.njk",
+      "sha": "ea3b23b7c168cf7b480451cc531cafc39b3849fa"
+    },
+    {
+      "path": "src/posts/guenstige-webdesign-agentur-europa-finden.njk",
+      "sha": "208fc651ef8bc5b3ab218a9ba84f21c73d1c57be"
+    },
+    {
+      "path": "src/posts/guide-ui-ux-fuer-firmenwebsites.njk",
+      "sha": "8ab86acf8145d856b417a247e7f1e180a8cfad54"
+    },
+    {
+      "path": "src/posts/hosting-anbieter-fuer-firmenwebsites-waehlen.njk",
+      "sha": "7ea4952b4ec095f0811d3d035645d8fe2fb7a07a"
+    },
+    {
+      "path": "src/posts/individuelle-webentwicklung-fuer-unternehmen.njk",
+      "sha": "5cbf9562782912347994debd98ac977dc00e023a"
+    },
+    {
+      "path": "src/posts/kampagne-fuer-lokale-unternehmen.njk",
+      "sha": "cacc64e64acaa1ffc99754ad5fd2ef50f195c3e5"
+    },
+    {
+      "path": "src/posts/leitfaden-website-relaunch-unternehmen.njk",
+      "sha": "e1048990e1acedb0db79570fd8ba708c7e1ba8ba"
+    },
+    {
+      "path": "src/posts/logo-design-agentur.njk",
+      "sha": "2dd2c1de08f3071756b232694f98dfc8553e67b7"
+    },
+    {
+      "path": "src/posts/logo-und-slogan-entwickeln.njk",
+      "sha": "6953d3c4dccabc4bf2a5e445dedaa42e717b3893"
+    },
+    {
+      "path": "src/posts/markenauftritt-fuer-kleine-unternehmen.njk",
+      "sha": "f491c6e55a452ff0311b18aeeb34acb302db5b3b"
+    },
+    {
+      "path": "src/posts/marktplatz-plattform-entwickeln.njk",
+      "sha": "6f0a6b2aeae84e99d8a328100a860795d3be49d1"
+    },
+    {
+      "path": "src/posts/messeauftritt-gestalten-lassen.njk",
+      "sha": "7dda61a2d1b021fd55981a78e8f835b3105f8d7a"
+    },
+    {
+      "path": "src/posts/onlineshop-erfolgreich-aufbauen-anleitung.njk",
+      "sha": "55d9af5999c6b61f3974ee01e02c0b78d4ee1ce6"
+    },
+    {
+      "path": "src/posts/onlineshop-erstellen-lassen.njk",
+      "sha": "0d98e0dd4823145b10de568fbcf3b5c30bd344c0"
+    },
+    {
+      "path": "src/posts/print-design-fuer-unternehmen.njk",
+      "sha": "886783afe41003907124727e8c9e97cef25f3a02"
+    },
+    {
+      "path": "src/posts/produktfim-erstellen-lassen.njk",
+      "sha": "675804bec69f50fd460d277d0198a7bd283866fb"
+    },
+    {
+      "path": "src/posts/produktfotografie-fuer-onlineshop.njk",
+      "sha": "ba88274ef2a3b5405d3dd2236cffd7a1bd4c18c9"
+    },
+    {
+      "path": "src/posts/professionelle-website-fuer-lokale-dienstleister.njk",
+      "sha": "63bb4b173ed50d410136b6e65328fa802424d8c8"
+    },
+    {
+      "path": "src/posts/schlechte-website-verbessern.njk",
+      "sha": "93742db7a413ddbe804151703848cf9bd6b684bb"
+    },
+    {
+      "path": "src/posts/seo-fuer-lokale-sichtbarkeit.njk",
+      "sha": "ce8f6fb478865d6c840b00a4623c0cc4f6a92070"
+    },
+    {
+      "path": "src/posts/seo-grundlagen-lokale-dienstleister.njk",
+      "sha": "dc3079f0743eab053083c5bb57fcad64f4843607"
+    },
+    {
+      "path": "src/posts/shopware-vs-wordpress-shop.njk",
+      "sha": "9073194f625422eea528af8b77d2e683f1b3c304"
+    },
+    {
+      "path": "src/posts/social-media-betreuung-unternehmen.njk",
+      "sha": "7647ef8a64fd2c25c69b80ad5c6da1cf55e6b361"
+    },
+    {
+      "path": "src/posts/social-media-content-plan-mit-wirkung.njk",
+      "sha": "cac3fded04706a3040e6ae70b3f2aec31bbd797e"
+    },
+    {
+      "path": "src/posts/wann-lohnt-sich-seo.njk",
+      "sha": "54b82ee97234644294e387d4b54cf73395db27fc"
+    },
+    {
+      "path": "src/posts/warum-bringt-meine-website-keine-kunden.njk",
+      "sha": "fb0426f7d6cfdf4f464689dff7af422f7c2912cf"
+    },
+    {
+      "path": "src/posts/warum-corporate-design-wichtig-ist.njk",
+      "sha": "1d133b726db68a818864dde4bc611f3115326bd4"
+    },
+    {
+      "path": "src/posts/was-kostet-ein-imagefilm.njk",
+      "sha": "62a7fa65243864fe82eb89493d84ab72c2643c08"
+    },
+    {
+      "path": "src/posts/webdesign-agentur-fuer-handwerker.njk",
+      "sha": "a028488816cf4916b1f8139b4bd9f1f6398eef15"
+    },
+    {
+      "path": "src/posts/webdesign-agentur-fuer-kleine-unternehmen.njk",
+      "sha": "6f8e605e747681d50b9ce8a8fac5d59db5aa5fe2"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-arztpraxen.njk",
+      "sha": "7c5ef076a69475a8bb4f3d9e0acde84ad5a3fba6"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-dachdecker-firma.njk",
+      "sha": "9bad6f8bb9b821caad5608a77a65cd8d77936456"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-handwerker.njk",
+      "sha": "f9fe28368e07301e2163ed1d0b446803a30a28a0"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-handwerksbetriebe.njk",
+      "sha": "87c4c3f339a1a857f2adceeb92fb96027f11058c"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-immobilienmakler-berlin.njk",
+      "sha": "e052a5247dcc2a484e51fecf2e234ede5f8437e1"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-kleine-unternehmen.njk",
+      "sha": "12608daf932b3d33ec1d1bab7c4ae497e028d178"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-lokale-dienstleister.njk",
+      "sha": "d496edd0179b4ccff8c1be7a33e90a75aa3dcb8e"
+    },
+    {
+      "path": "src/posts/webdesign-fuer-unternehmen.njk",
+      "sha": "19ab2c49c274cb5148c42f7342e058eb1f3d1911"
+    },
+    {
+      "path": "src/posts/webdesign-outsourcing-deutschland.njk",
+      "sha": "d4e059c95fc7f69a6650306cc2a5a1ad8880fd38"
+    },
+    {
+      "path": "src/posts/webdesign-trends-2026-fuer-unternehmen.njk",
+      "sha": "d37ce231d4e76ae5265e5fbfa496fb069d25ae29"
+    },
+    {
+      "path": "src/posts/webseite-fuer-handwerker.njk",
+      "sha": "ff81ae6cb0f90df03be1e3a35adb022c6afaacf0"
+    },
+    {
+      "path": "src/posts/website-audit-unternehmen.njk",
+      "sha": "10f797e055152fe2e8ca6de3ff78222e758a5094"
+    },
+    {
+      "path": "src/posts/website-wartung-fuer-firmen.njk",
+      "sha": "b792b90dcce8d7008137600ea677b33f775273e6"
+    },
+    {
+      "path": "src/posts/wie-wirkt-corporate-design.njk",
+      "sha": "f592ca9e06d1aa9b1a30ef7fbf0103309e3ae4c3"
+    },
+    {
+      "path": "src/posts/wordpress-website-erstellen-lassen.njk",
+      "sha": "722212ab870150f1e6e3b02ef5d469ad07a6cf83"
+    }
+  ]
+}

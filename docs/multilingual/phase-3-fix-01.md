@@ -1,0 +1,3 @@
+# Browser QA correction
+
+Run 47679926445 reported 180 browser errors with the same JavaScript syntax symptom, no visual differences. The locale dictionary was accidentally inserted into the middle of `return false` in agency-pages.js. Move it to the initial IIFE after strict mode; restore the original return statement. Add node --check to multilingual QA before builds. Full browser rerun required. No deployment.
