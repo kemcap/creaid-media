@@ -853,6 +853,12 @@
       "h1": "İşletmeler için web tasarımı: etkili site gereksinimleri",
       "h2": [],
       "h3": []
+    },
+    "guide-ui-ux-fuer-firmenwebsites": {
+      "mode": "plain",
+      "h1": "İşletme web sitelerinde UI/UX: kullanıcı yönlendirmesi rehberi",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1707,6 +1713,12 @@
     "webdesign-fuer-unternehmen": {
       "mode": "plain",
       "h1": "Web design for businesses: requirements for an effective website",
+      "h2": [],
+      "h3": []
+    },
+    "guide-ui-ux-fuer-firmenwebsites": {
+      "mode": "plain",
+      "h1": "UI/UX for business websites: a guide to user journeys",
       "h2": [],
       "h3": []
     }
