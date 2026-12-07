@@ -40,6 +40,11 @@ globalThis.results={
   priceLabel({priceCents:9500,priceMode:'quantity',billingMode:'unit',showPrice:true,quantity:{unit:''}}),
   priceLabel({priceCents:9500,priceMode:'from',billingMode:'unit',showPrice:true,quantity:{unit:'Artikel'}})
  ],
+ unitInfo:[
+  averageUnitInfo({serviceId:'seo',serviceName:'SEO & GEO',priceCents:15600,priceMode:'fixed',billingMode:'flat',showPrice:true,features:['4 Blogartikel pro Monat']}),
+  averageUnitInfo({serviceId:'social',serviceName:'Social Media',priceCents:35200,priceMode:'fixed',billingMode:'flat',showPrice:true,features:['8 Posts und 8 Stories pro Monat','Reporting']}),
+  averageUnitInfo({serviceId:'social',serviceName:'Social Media',priceCents:45600,priceMode:'fixed',billingMode:'flat',showPrice:true,features:['12 Posts und 12 Stories pro Monat','2 Reels aus bereitgestelltem Material']})
+ ],
  length:items.length,valid:validateSelection(selected,idx),included:[...includedKeys(selected,idx)],
  withoutBase:validateSelection(new Map([[key('extra','x'),3]]),idx),
  badQuantity:validateSelection(new Map([[key('base','a'),1],[key('extra','x'),6]]),idx),
@@ -58,6 +63,9 @@ const r=JSON.parse(JSON.stringify(ctx.results));
 assert.ok(r.priceLabels[0].includes('/ Artikel'));
 assert.ok(r.priceLabels[1].includes('/ Einheit'));
 assert.ok(r.priceLabels[2].includes('ab ')&&r.priceLabels[2].includes('/ Artikel'));
+assert.ok(r.unitInfo[0].label.includes('39,00')&&r.unitInfo[0].label.includes('Blogartikel'));
+assert.ok(r.unitInfo[1].label.includes('22,00')&&r.unitInfo[1].label.includes('Post/Story'));
+assert.ok(r.unitInfo[2].label.includes('19,00')&&r.unitInfo[2].extras[0].includes('2 Reels'));
 assert.equal(r.length,5);
 assert.deepEqual(r.valid,[]);
 assert.deepEqual(r.included,['["incl","i"]']);
