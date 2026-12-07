@@ -9,6 +9,12 @@ Vor jeder Änderung an der eigenen CreAid-Media-Marke zuerst [Living Style Guide
 - Bei CreAid-Media-Aufträgen gelten die komponentenspezifischen Designparameter und Einsatzregeln des Guides. Bestehende operative Freigaben werden dadurch nicht aufgehoben.
 - Bei nicht vorliegendem Workflow oder fehlender Referenz den konkreten Mangel dokumentieren, nicht raten.
 
+## Individuelle Kundenangebote (verbindlich)
+- Bei **jedem** neuen individuellen Angebot zuerst [CreAid-Media Angebotsvorlage V1.0](templates/angebote/README.md), [Master-HTML](templates/angebote/master-template.html) und [Konfigurationsschema](templates/angebote/config.example.json) lesen. Dem Auftraggeber vor der Umsetzung mitteilen, dass die zentrale Vorlage verwendet wird. Kein neues Layout ohne ausdrückliche Freigabe.
+- Freigegebenes V16-Design, volle Leistungsbeschreibungen und Funktionen erhalten. Aktuelle Preise aus dem veröffentlichten Preiskatalog und Leistungen aus dem internen Leistungskatalog beziehen; niemals die kundenindividuellen Pflegedienst-MITTE-Preise oder Sonderrabatte kopieren.
+- Kundendaten separat konfigurieren, persönliche Rabatte standardmäßig 0 %, Steuerbehandlung ausdrücklich prüfen, Gültigkeit standardmäßig 30 Tage. Preis- und Browserprüfung vor Versand. Generierte Angebote als unveränderliche Snapshots behandeln; nur mit Freigabe veröffentlichen, bestehende serverseitige Ablauf-/Löschfunktion verwenden. Keine privaten Kundenangebote ohne ausdrückliche Freigabe in diesem öffentlichen Repo speichern.
+- Bei Arbeiten an der internen Angebotserstellung (Internal Systems) diese Vorlage als verbindliche Design- und Funktionsreferenz einbeziehen.
+
 ## Umsetzung
 Aktuellen Branch, offene PRs, betroffene Quellen und Vorschau prüfen. Bestehendes freigegebenes Design und Funktionen erhalten; nur beauftragte Änderungen vornehmen. Bereits entschiedene Punkte direkt umsetzen, wesentliche offene Entscheidungen einzeln abstimmen. SEO-Metadaten, Canonicals, Weiterleitungen, Barrierefreiheit, Performance und Kontaktfunktionen schützen. Keine echten Testanfragen ohne Freigabe. Nach Deployment die tatsächliche Vorschau prüfen; Ergebnisse und offene Punkte dokumentieren.
 

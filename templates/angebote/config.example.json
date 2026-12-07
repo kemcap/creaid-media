@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "approved": false,
+  "company": "",
+  "contact": "",
+  "offerDate": "",
+  "priceSource": "",
+  "validDays": 30,
+  "enabledServices": [
+    "seo",
+    "social"
+  ],
+  "defaultSelection": {
+    "seo": "Plus",
+    "social": "Plus"
+  },
+  "defaultTerm": 12,
+  "defaultPayment": "monthly",
+  "rules": {
+    "combo": 5,
+    "term": {
+      "6": 0,
+      "12": 5
+    },
+    "payment": {
+      "monthly": 0,
+      "once": 5
+    },
+    "personal": 0
+  },
+  "personalLabel": "persönlicher Rabatt",
+  "reverseCharge": false,
+  "taxNote": "Die gegebenenfalls anfallende Umsatzsteuer richtet sich nach den steuerlichen Verhältnissen.",
+  "packages": {
+    "seo": {
+      "Kompakt": {
+        "priceCents": null,
+        "quantity": 4,
+        "quantityLabel": "4 Blogartikel pro Monat",
+        "features": [
+          "Themen- und Keyword-Recherche",
+          "SEO-/GEO-Aufbereitung",
+          "Bildauswahl & Veröffentlichung"
+        ]
+      },
+      "Plus": {
+        "priceCents": null,
+        "quantity": 8,
+        "quantityLabel": "8 Blogartikel pro Monat",
+        "features": [
+          "Themen- und Keyword-Recherche",
+          "SEO-/GEO-Aufbereitung",
+          "Bildauswahl & Veröffentlichung"
+        ]
+      },
+      "Premium": {
+        "priceCents": null,
+        "quantity": 12,
+        "quantityLabel": "12 Blogartikel pro Monat",
+        "features": [
+          "Themen- und Keyword-Recherche",
+          "SEO-/GEO-Aufbereitung",
+          "Bildauswahl & Veröffentlichung"
+        ]
+      }
+    },
+    "social": {
+      "Kompakt": {
+        "priceCents": null,
+        "quantity": 8,
+        "quantityLabel": "4 Posts + 4 Stories",
+        "features": [
+          "Instagram & Facebook",
+          "Redaktionsplanung",
+          "Grafiken & Texte"
+        ]
+      },
+      "Plus": {
+        "priceCents": null,
+        "quantity": 16,
+        "quantityLabel": "8 Posts + 8 Stories",
+        "features": [
+          "Instagram & Facebook",
+          "Redaktionsplanung",
+          "Grafiken, Texte & Reporting"
+        ]
+      },
+      "Premium": {
+        "priceCents": null,
+        "quantity": 24,
+        "quantityLabel": "12 Posts + 12 Stories + 2 Reels",
+        "features": [
+          "Instagram & Facebook",
+          "Redaktionsplanung & Reporting",
+          "Grafiken, Texte + 2 Reels*"
+        ]
+      }
+    }
+  }
+}
