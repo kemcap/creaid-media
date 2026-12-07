@@ -991,6 +991,12 @@
       "h1": "Web sitenizi iyileştirin: Mevcut siteler için 7 adım",
       "h2": [],
       "h3": []
+    },
+    "warum-bringt-meine-website-keine-kunden": {
+      "mode": "plain",
+      "h1": "Web siteniz talep getirmiyor: Nedenlerini belirleyin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1983,6 +1989,12 @@
     "schlechte-website-verbessern": {
       "mode": "plain",
       "h1": "Improve your website: 7 steps for existing sites",
+      "h2": [],
+      "h3": []
+    },
+    "warum-bringt-meine-website-keine-kunden": {
+      "mode": "plain",
+      "h1": "Website not generating enquiries: identify the causes",
       "h2": [],
       "h3": []
     }
