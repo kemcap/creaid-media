@@ -1085,7 +1085,7 @@
     "Laptop mit einer Dachdecker-Website, Schutzhelm und Werkzeug auf dem Schreibtisch.": "Masada çatı firması web sitesini gösteren dizüstü bilgisayar, baret ve aletler.",
     "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.": "Biri sarı baretli iki kişi dizüstü bilgisayarda web sitesi taslağını görüşüyor.",
     "Laptop mit Online-Marktplatz und darüber angeordneten Symbolen für Einkauf, Zahlung und Versand.": "Alışveriş, ödeme ve kargo sembolleri bulunan online pazaryeri gösteren dizüstü bilgisayar.",
-    "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.": "Büyüteç ve küçük ev maketinin yanında harita ve konum işaretleri gösteren dizüstü bilgisayar.",
+    "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.": "Büyüteç ve küçük ev maketi yanında harita ve konum işaretleri gösteren dizüstü bilgisayar.",
     "Zwei Personen besprechen eine Webanwendung mit Diagrammen und Code auf mehreren Bildschirmen.": "İki kişi birden fazla ekrandaki grafikler ve kodlarla web uygulamasını görüşüyor.",
     "Bildschirm mit einer Praxiswebsite auf einem Schreibtisch, im Hintergrund zwei Personen in medizinischer Kleidung.": "Masada muayenehane web sitesi gösteren ekran; arka planda sağlık kıyafetli iki kişi.",
     "Laptop und Smartphone zeigen eine Handwerker-Website mit Projektfotos auf einer Werkbank.": "Çalışma tezgâhındaki dizüstü bilgisayar ve telefon, proje fotoğraflı usta web sitesini gösteriyor.",
@@ -1229,7 +1229,9 @@
     "UI und UX für Firmenwebsites: Nutzerführung prüfen": "İşletme web sitelerinde UI ve UX: kullanıcı yolunu değerlendirin",
     "Webdesign für Unternehmen: Anforderungen definieren": "İşletmeler için web tasarımı: gereksinimleri belirleyin",
     "Webdesign-Agentur für Handwerker: Auswahl und Briefing": "Ustalık işletmeleri için web tasarım ajansı: seçim ve brif",
-    "Woran erkennen Handwerksbetriebe einen passenden Webdesign-Partner? Prüfen Sie Beispiele, Leistungsumfang, Kontaktwege und Übergabe.": "Ustalık işletmeleri uygun web tasarım ortağını nasıl seçebilir? Örnekleri, kapsamı, iletişim yollarını ve teslimi inceleyin."
+    "Woran erkennen Handwerksbetriebe einen passenden Webdesign-Partner? Prüfen Sie Beispiele, Leistungsumfang, Kontaktwege und Übergabe.": "Ustalık işletmeleri uygun web tasarım ortağını nasıl seçebilir? Örnekleri, kapsamı, iletişim yollarını ve teslimi inceleyin.",
+    "Lokale SEO: Checkliste für Dienstleister": "Yerel SEO: hizmet işletmeleri için kontrol listesi",
+    "Die ersten Schritte für lokale Dienstleister: Profil und Kontaktdaten prüfen, Leistungsseiten strukturieren und Bewertungsprozesse vorbereiten.": "Yerel hizmet işletmeleri için ilk adımlar: profil ve iletişim bilgilerini kontrol edin, hizmet sayfalarını yapılandırın ve yorum süreçlerini planlayın."
   },
   "en": {
     "Schnellkontakt": "Quick contact",
@@ -2317,7 +2319,7 @@
     "Laptop mit einer Dachdecker-Website, Schutzhelm und Werkzeug auf dem Schreibtisch.": "Laptop displaying a roofing website, hard hat and tools on a desk.",
     "Zwei Männer, einer mit gelbem Schutzhelm, besprechen einen Website-Entwurf am Laptop.": "Two men, one wearing a yellow hard hat, discuss a website design on a laptop.",
     "Laptop mit Online-Marktplatz und darüber angeordneten Symbolen für Einkauf, Zahlung und Versand.": "Laptop displaying an online marketplace with symbols for shopping, payment and shipping above it.",
-    "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.": "A laptop showing a map and location markers beside a magnifying glass and small house model.",
+    "Laptop mit Karte und Standortmarkierungen neben einer Lupe und einem kleinen Hausmodell.": "Laptop showing a map with location markers beside a magnifying glass and a small model house.",
     "Zwei Personen besprechen eine Webanwendung mit Diagrammen und Code auf mehreren Bildschirmen.": "Two people discuss a web application with charts and code on several screens.",
     "Bildschirm mit einer Praxiswebsite auf einem Schreibtisch, im Hintergrund zwei Personen in medizinischer Kleidung.": "Screen displaying a medical practice website on a desk, with two people in medical clothing in the background.",
     "Laptop und Smartphone zeigen eine Handwerker-Website mit Projektfotos auf einer Werkbank.": "A laptop and smartphone on a workbench display a trade business website with project photos.",
@@ -2461,6 +2463,8 @@
     "UI und UX für Firmenwebsites: Nutzerführung prüfen": "UI and UX for business websites: review user journeys",
     "Webdesign für Unternehmen: Anforderungen definieren": "Web design for businesses: define requirements",
     "Webdesign-Agentur für Handwerker: Auswahl und Briefing": "Web design agency for tradespeople: selection and briefing",
-    "Woran erkennen Handwerksbetriebe einen passenden Webdesign-Partner? Prüfen Sie Beispiele, Leistungsumfang, Kontaktwege und Übergabe.": "How can trade businesses recognise a suitable web design partner? Review examples, scope, contact routes and handover."
+    "Woran erkennen Handwerksbetriebe einen passenden Webdesign-Partner? Prüfen Sie Beispiele, Leistungsumfang, Kontaktwege und Übergabe.": "How can trade businesses recognise a suitable web design partner? Review examples, scope, contact routes and handover.",
+    "Lokale SEO: Checkliste für Dienstleister": "Local SEO: checklist for service providers",
+    "Die ersten Schritte für lokale Dienstleister: Profil und Kontaktdaten prüfen, Leistungsseiten strukturieren und Bewertungsprozesse vorbereiten.": "First steps for local service providers: review profile and contact details, structure service pages and prepare review processes."
   }
 }

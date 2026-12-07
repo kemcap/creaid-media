@@ -967,6 +967,12 @@
       "h1": "Özel web geliştirme: standart çözüm mü, ihtiyaca özel uygulama mı?",
       "h2": [],
       "h3": []
+    },
+    "seo-grundlagen-lokale-dienstleister": {
+      "mode": "plain",
+      "h1": "Yerel SEO: hizmet işletmeleri için kontrol listesi",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1935,6 +1941,12 @@
     "individuelle-webentwicklung-fuer-unternehmen": {
       "mode": "plain",
       "h1": "Custom web development: standard solution or bespoke build?",
+      "h2": [],
+      "h3": []
+    },
+    "seo-grundlagen-lokale-dienstleister": {
+      "mode": "plain",
+      "h1": "Local SEO: checklist for service providers",
       "h2": [],
       "h3": []
     }
