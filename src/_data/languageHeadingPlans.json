@@ -913,6 +913,12 @@
       "h1": "Google Ads: tıklama var ama talep yok mu? Nedenleri inceleyin",
       "h2": [],
       "h3": []
+    },
+    "webdesign-fuer-handwerksbetriebe": {
+      "mode": "plain",
+      "h1": "Ustalık işletmesinin web sitesini yenilemek: kontrol listesi",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1827,6 +1833,12 @@
     "google-ads-aber-keine-anfragen": {
       "mode": "plain",
       "h1": "Google Ads: clicks but no enquiries? Identify the causes",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-handwerksbetriebe": {
+      "mode": "plain",
+      "h1": "Modernise a trade business website: relaunch checklist",
       "h2": [],
       "h3": []
     }
