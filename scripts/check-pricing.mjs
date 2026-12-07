@@ -13,7 +13,7 @@ for(const [page,groups] of Object.entries(pages)){
  assert.ok(html.includes('/assets/pricing.css')&&html.includes('/assets/pricing-live.js'),page+' pricing assets');
  if(groups.some(k=>['webdesign','conversion','ads','seo','social'].includes(k)))assert.ok(html.includes('data-pricing-service='),page+' live binding');
 }
-const prices={webdesign:'790,1145,1745',conversion:'345,645,1095',ads:'445,695,995',seo:'156,312,468',social:'199,349,549',praxis:'1490,2290,3490',immo:'1490,2290,3490',monthlyAds:'390,690,1090',maintenance:'99,299'};
+const prices={webdesign:'790,1145,1745',conversion:'345,645,1095',ads:'445,695,995',seo:'156,312,468',social:'200,352,456',praxis:'1490,2290,3490',immo:'1490,2290,3490',monthlyAds:'390,690,1090',maintenance:'99,299'};
 for(const [k,v] of Object.entries(prices))assert.equal(data.groups[k].packages.map(p=>p.price).join(','),v,k+' source prices');
 const expected={webdesign:[['web','web:package:0'],['web','web:package:1'],['web','web:package:2']],conversion:[['conversion','conversion:package:0'],['conversion','conversion:package:1'],['conversion','conversion:package:2']],ads:[['ads-setup','ads-setup:package:0'],['ads-setup','ads-setup:package:1'],['ads-setup','ads-setup:package:2']],seo:[['seo','seo:package:0'],['seo','seo:package:1'],['seo','seo:package:2']],social:[['social','social:package:0'],['social','social:package:1'],['social','social:package:2']]};
 for(const [k,v] of Object.entries(expected)){const map=bindings.groups[data.groups[k].heading]||{};assert.deepEqual(data.groups[k].packages.map(p=>{const b=map[p.name];return [b?.serviceId,b?.packageId]}),v,k+' manager bindings');}
