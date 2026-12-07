@@ -9,6 +9,7 @@ on:
       - 'backend/pricing-manager/catalog.php'
       - '.github/scripts/install-pricing-catalog.py'
       - '.github/scripts/update-pricing-manager.py'
+      - '.github/scripts/update-social-prices.py'
   workflow_dispatch:
 permissions:
   contents: read
@@ -39,7 +40,8 @@ jobs:
           python3 -m py_compile .github/scripts/install-pricing-catalog.py
           python3 -c "from pathlib import Path; s=Path('backend/pricing-manager/app.php').read_text(); Path('/tmp/pricing-ui.js').write_text(s.rsplit('<script>',1)[1].split('</script>',1)[0])"
           node --check /tmp/pricing-ui.js
-          python3 -m py_compile .github/scripts/update-pricing-manager.py
+          python3 -m py_compile .github/scripts/update-pricing-manager.py .github/scripts/update-social-prices.py
+          python3 .github/scripts/update-social-prices.py --self-test
       - name: Install SFTP client
         run: |
           if ! /usr/bin/python3 -c 'import paramiko'; then
@@ -70,3 +72,10 @@ jobs:
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: /usr/bin/python3 .github/scripts/update-pricing-manager.py
+      - name: Update Social Media package prices in protected draft and live catalog
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: /usr/bin/python3 .github/scripts/update-social-prices.py
