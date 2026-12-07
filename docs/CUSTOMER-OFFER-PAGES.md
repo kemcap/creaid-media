@@ -39,3 +39,8 @@ Die Vorlage speichert Preis-Snapshots beim Erstellen des Links. Änderungen an s
 Der Installer aktualisiert ausschließlich die zwei Angebots-Endpunkte, die Angebots-.htaccess und die private Verzeichnisregel. Bestehende Kundendatensätze werden nicht überschrieben. Vorhandene unbekannte Dateien oder unerwartete Zielinhalte führen zum Abbruch.
 
 Die tägliche Bereinigung entfernt ausschließlich reguläre Dateien mit 64-stelligem Hashnamen und gültigem, abgelaufenem expiresAt. Fehlerhafte Datensätze bleiben unangetastet und werden gezählt, nicht ausgegeben.
+## Integrierte Angebotsverwaltung
+
+Neue modulare Kundenlinks werden aus einer freigegebenen Version in **Angebotsverwaltung** erzeugt und als Schema-2-HTML ausgeliefert. Das bestehende Angebotssystem verwaltet den abgeleiteten Kundensnapshot. Das interne Angebot bleibt in `offers-v1.php` der führende Datensatz. Die Installationsprüfung liefert die Mastervorlage und das PHP-Modul geschützt aus.
+
+Die Integration nutzt das bestehende Datenformat mit optionalen neuen Feldern. Frühere Datensätze bleiben lesbar. Vor einer Freischaltung sind eine verfügbare Sicherung und Rücksicherung der Angebotsdaten, Testfälle mit realistischen Projekt- und Jahrespositionen sowie die Prüfung des geplanten Bereinigungslaufs im Zielhosting erforderlich. Die Abschaltung eines aktiven Kundensnapshots entfernt dessen Zugriff, während die interne Version erhalten bleibt.

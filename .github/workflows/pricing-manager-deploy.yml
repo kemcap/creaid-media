@@ -1,10 +1,18 @@
 name: Pricing Manager - geschützter Schnellupload
 on:
+  pull_request:
+    paths:
+      - 'backend/pricing-manager/**'
+      - 'templates/angebote/**'
+      - '.github/scripts/install-pricing-offers.py'
+      - '.github/workflows/pricing-manager-deploy.yml'
   push:
     branches: [main]
     paths:
       - 'backend/pricing-manager/app.php'
       - 'backend/pricing-manager/quotes.php'
+      - 'backend/pricing-manager/offers-modular.php'
+      - 'templates/angebote/**'
       - '.github/scripts/install-pricing-offers.py'
       - 'backend/pricing-manager/catalog.php'
       - '.github/scripts/install-pricing-catalog.py'
@@ -18,7 +26,22 @@ concurrency:
   group: ionos-preview-deployment
   cancel-in-progress: false
 jobs:
+  validate-offer-integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test local offer integration
+        run: |
+          php -l backend/pricing-manager/offers-modular.php
+          php backend/pricing-manager/quotes.php --self-test
+          php backend/pricing-manager/catalog.php --self-test
+          node backend/pricing-manager/test-configurator.mjs
+          python3 templates/angebote/render.py --self-test
+          python3 -m py_compile .github/scripts/install-pricing-offers.py
   update:
+    needs: validate-offer-integration
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8

@@ -19,3 +19,9 @@
 
 ## Wiederfinden
 Diese Datei ist über die Root-AGENTS.md verbindlich registriert. GitHub benachrichtigt keine beliebigen neuen ChatGPT-Chats automatisch. In neuen Chats das Projekt „Werbeagentur“ verwenden oder ausdrücklich diese Repository-URL angeben.
+
+## Modulare Angebote in der Angebotsverwaltung
+
+Im Pricing Manager unter **Angebotsverwaltung** ein Angebot erstellen und Positionen aus dem Katalog hinzufügen. Positionen mit demselben Namen im Feld **Paketgruppe** werden als Alternativen angezeigt. Bei leerer Gruppe ist die Position enthalten. Projektbezogene Positionen unterstützen eine eigene Fälligkeit oder einen Meilenstein. Im Entwurf lassen sich Zahlungsrhythmus, Laufzeit, Zahlungsbedingungen, Positionsrabatte und Angebotsrabatt einstellen.
+
+Der geschützte PHP-Endpunkt rendert Schema 2 aus derselben Master-HTML. V16-Kundenvorschau prüfen, den Entwurf intern freigeben und anschließend den Kundenlink ausdrücklich veröffentlichen. Der Link wird einmal zur Übernahme ausgegeben. Preis- oder Inhaltsänderungen erfordern einen neuen Entwurf. Eine Linkverlängerung ändert die Konditionen des Angebots nicht und ist auf dessen Gültigkeitsdatum begrenzt. Freigegebene HTML-Snapshots werden in der vorhandenen privaten Linkablage verwaltet. Der Python-Renderer unterstützt weiterhin den bisherigen Schema-1-Dateiablauf.

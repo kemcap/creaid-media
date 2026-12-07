@@ -73,6 +73,10 @@
     return amount;
   }
 
+  function showUnavailablePrices() {
+    nodes.forEach(node => { node.textContent = 'Auf Anfrage'; });
+  }
+
   const controller = new AbortController();
   const timeout = window.setTimeout(() => controller.abort(), 10000);
 
@@ -94,6 +98,7 @@
         catalog?.schemaVersion !== 3 ||
         !Array.isArray(catalog.services)
       ) {
+        showUnavailablePrices();
         return;
       }
 
@@ -126,7 +131,7 @@
       }
     })
     .catch(() => {
-      // If the endpoint is unavailable, reveal the authored fallback prices.
+      showUnavailablePrices();
     })
     .finally(() => {
       window.clearTimeout(timeout);
