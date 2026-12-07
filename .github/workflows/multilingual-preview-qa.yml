@@ -11,6 +11,7 @@ on:
       - 'scripts/test-multilingual.mjs'
       - 'scripts/check-multilingual-browser.mjs'
       - 'scripts/check-multilingual-contact.mjs'
+      - 'scripts/prepare-multilingual-release-review.mjs'
       - 'scripts/preview.mjs'
       - 'scripts/test-multilingual-pricing.mjs'
       - 'src/assets/pricing-live.js'
@@ -84,4 +85,13 @@ jobs:
           name: multilingual-browser-qa
           path: qa-multilingual/
           if-no-files-found: warn
+          retention-days: 7
+      - name: Assemble offline multilingual release review
+        run: node scripts/prepare-multilingual-release-review.mjs
+      - name: Upload offline-only multilingual release review
+        uses: actions/upload-artifact@v4
+        with:
+          name: multilingual-release-review-NOT-DEPLOYABLE
+          path: multilingual-release-review/
+          if-no-files-found: error
           retention-days: 7
