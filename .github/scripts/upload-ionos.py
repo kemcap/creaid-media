@@ -46,6 +46,7 @@ def enter_preview(sftp):
     require(not any(n in sftp.listdir(".") for n in ("wp-admin", "wp-content", "wp-includes", "wp-config.php")), "WordPress detected.")
 
 def release_files(dist, manifest):
+    require(not (dist / "creaid-ssi-parts").exists(), "Isolated SSI candidates cannot use this deployment target.")
     pages = [dist / name for name in manifest["pages"]]
     require(len(pages) == len(set(pages)) and dist / "index.html" in pages, "Invalid manifest.")
     assets = []
@@ -103,7 +104,21 @@ def main():
             rules = incremental.read(sftp, ".htaccess", 1024 * 1024)
             dist = Path("preview-cache-package/site") if incremental.cache_enabled(rules) else Path("dist")
             files = release_files(dist, manifest)
-            incremental.deploy(sftp, files, dist, manifest, os.environ.get("CREAID_INCREMENTAL_MODE", "apply"))
+            def open_worker():
+                worker = client.open_sftp()
+                try:
+                    worker.get_channel().settimeout(120)
+                    enter_preview(worker)
+                    return worker
+                except Exception:
+                    worker.close()
+                    raise
+
+            parallel_assets = os.environ.get("CREAID_IONOS_PARALLEL_ASSETS") == "1"
+            incremental.deploy(
+                sftp, files, dist, manifest, os.environ.get("CREAID_INCREMENTAL_MODE", "apply"),
+                open_worker=open_worker if parallel_assets else None,
+            )
     finally:
         client.close()
 if __name__ == "__main__":

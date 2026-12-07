@@ -6,8 +6,7 @@
         <h2>{{ "Ideen verdienen" | localeText(localeCode) }} <em>{{ "Wirkung" | localeText(localeCode) }}&#8288;<span class="cm-heading-dot" aria-hidden="true">.</span></em></h2>
         <p>{{ "Von der ersten Idee zum überzeugenden Auftritt." | localeText(localeCode) }}</p>
       </div>
-      <a class="cm-footer__lead-cta" href="{{ "/kontakt" | localeHref(localeCode) | escape }}">{{ "Projekt besprechen" | localeLinkText("/kontakt", localeCode) }} <span aria-hidden="true">↗</span></a>
-    </div>
+{% include "partials/cta-global-footer.njk" %}    </div>
     <div class="cm-footer__grid">
       <div class="cm-footer__company">
         <a class="cm-footer__logo" href="{{ "/" | localeHref(localeCode) | escape }}" aria-label="{{ "CreAid-Media – zur Startseite" | localeText(localeCode) }}">

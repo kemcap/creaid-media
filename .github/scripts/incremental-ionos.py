@@ -3,6 +3,7 @@ The protected state accelerates subsequent runs; a missing/changed state entry i
 verified against actual bytes. Only the dedicated preview is writable.
 """
 import concurrent.futures
+from contextlib import ExitStack
 import hashlib
 import json
 import os
@@ -133,7 +134,30 @@ def put(sftp,path,data,exists,mode=None,verify=True):
         if not renamed:
             try:sftp.remove(temp)
             except OSError:pass
-def deploy(sftp,files,dist,manifest,mode='apply'):
+def put_new_immutable(paths, expected, open_worker):
+    """Pre-stage new fingerprinted assets with one SFTP channel per worker."""
+    if len(paths) < 2 or open_worker is None:
+        return set()
+    count = min(3, len(paths))
+    with ExitStack() as stack:
+        try:
+            workers = [stack.enter_context(open_worker()) for _ in range(count)]
+        except Exception as error:
+            print(f"Parallel SFTP setup unavailable ({type(error).__name__}); using the existing channel.", flush=True)
+            return set()
+
+        def write_batch(worker, batch):
+            for path in batch:
+                put(worker, path, expected[path].read_bytes(), False, 0o644, verify=True)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=count) as pool:
+            futures = [pool.submit(write_batch, worker, paths[index::count]) for index, worker in enumerate(workers)]
+            for future in futures:
+                future.result()
+    return set(paths)
+
+
+def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None):
     started=perf_counter()
     require(mode in ('apply','audit'),'Invalid incremental mode.')
     expected={p.relative_to(dist).as_posix():p for p in files}
@@ -232,7 +256,16 @@ def deploy(sftp,files,dist,manifest,mode='apply'):
     verified_new_assets=set()
     planning_done=perf_counter()
     try:
+        if open_worker:
+            # New immutable assets have no consumers yet. Finish them before touching live pages.
+            new_immutable = [rel for rel in changed if rel in immutable_assets and rel not in rows]
+            if len(new_immutable) >= 2:
+                for rel in new_immutable:
+                    ensure_dirs(sftp, posixpath.dirname(rel), dirs)
+                verified_new_assets.update(put_new_immutable(new_immutable, expected, open_worker))
         for rel in changed:
+            if rel in verified_new_assets:
+                continue
             path=expected[rel]
             ensure_dirs(sftp,posixpath.dirname(rel) or '.',dirs)
             a=rows.get(rel)

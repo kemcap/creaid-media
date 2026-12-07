@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Isolated HTTP + TLS Apache fixture using the actual generated IONOS rules."""
 from pathlib import Path
-import http.client, ssl, socket, subprocess, tempfile, time, shutil
+import http.client, ssl, socket, subprocess, tempfile, time, shutil, os
 
 HOST='creaid-media.de'
-MODULES=Path('/usr/lib/apache2/modules')
+MODULES=Path(os.environ.get('CREAID_APACHE_MODULES','/usr/lib/apache2/modules'))
+APACHE=os.environ.get('CREAID_APACHE_BINARY','/usr/sbin/apache2')
 def port():
     with socket.socket() as s:
         s.bind(('127.0.0.1',0))
@@ -41,7 +42,7 @@ def check(source):
                   f'<VirtualHost 127.0.0.1:{http}>','ServerName localhost','</VirtualHost>',
                   f'<VirtualHost 127.0.0.1:{https}>','ServerName localhost','SSLEngine on',f'SSLCertificateFile "{root}/cert.pem"',f'SSLCertificateKeyFile "{root}/key.pem"','</VirtualHost>']
         conf=root/'httpd.conf';conf.write_text('\n'.join(lines)+'\n')
-        proc=subprocess.Popen(['/usr/sbin/apache2','-f',str(conf),'-DFOREGROUND'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+        proc=subprocess.Popen([APACHE,'-f',str(conf),'-DFOREGROUND'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         try:
             for _ in range(50):
                 if proc.poll() is not None: raise RuntimeError('Apache exited')

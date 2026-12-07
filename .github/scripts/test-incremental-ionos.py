@@ -1,4 +1,5 @@
 import importlib.util,unittest
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -89,5 +90,24 @@ class UploadVerificationTests(unittest.TestCase):
         with patch.object(m,'read',side_effect=[b'new-image',b'new-image']) as remote_read:
             m.put(sftp,'assets/test.webp',b'new-image',False,0o644)
         self.assertEqual(remote_read.call_count,2)
+
+class ParallelAssetTests(unittest.TestCase):
+    def test_new_assets_use_independent_channels_and_verified_writes(self):
+        paths = [f"assets/fingerprint-{index}.css" for index in range(5)]
+        workers = [object() for _ in range(3)]
+        expected = {path: SimpleNamespace(read_bytes=lambda: b"data") for path in paths}
+        channels = iter(workers)
+        with patch.object(m, "put") as write:
+            result = m.put_new_immutable(paths, expected, lambda: nullcontext(next(channels)))
+        self.assertEqual(result, set(paths))
+        for index, path in enumerate(paths):
+            write.assert_any_call(workers[index % 3], path, b"data", False, 0o644, verify=True)
+
+    def test_channel_setup_failure_falls_back_before_writes(self):
+        def unavailable():
+            raise OSError("test")
+        with patch.object(m, "put") as write:
+            self.assertEqual(m.put_new_immutable(["a", "b"], {}, unavailable), set())
+        write.assert_not_called()
 
 if __name__=='__main__':unittest.main()
