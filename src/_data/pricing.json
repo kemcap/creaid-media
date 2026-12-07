@@ -1,5 +1,5 @@
 {
-  "sourceDate": "2026-12-05",
+  "sourceDate": "2026-12-07",
   "groups": {
     "seo": {
       "heading": "SEO- & GEO-Content-Pakete",
@@ -1354,8 +1354,8 @@
       "packages": [
         {
           "name": "Kompakt",
-          "price": 199,
-          "displayPrice": "199 €",
+          "price": 200,
+          "displayPrice": "200 €",
           "interval": "pro Monat · netto",
           "term": "",
           "featured": false,
@@ -1381,8 +1381,8 @@
         },
         {
           "name": "Plus",
-          "price": 349,
-          "displayPrice": "349 €",
+          "price": 352,
+          "displayPrice": "352 €",
           "interval": "pro Monat · netto",
           "term": "",
           "featured": true,
@@ -1409,8 +1409,8 @@
         },
         {
           "name": "Premium",
-          "price": 549,
-          "displayPrice": "549 €",
+          "price": 456,
+          "displayPrice": "456 €",
           "interval": "pro Monat · netto",
           "term": "",
           "featured": false,
