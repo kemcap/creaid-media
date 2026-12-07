@@ -895,6 +895,18 @@
       "h1": "Kurumsal kimlik tasarımını değerlendirmek: etki ve tutarlılık",
       "h2": [],
       "h3": []
+    },
+    "b2b-portal-entwickeln-lassen": {
+      "mode": "plain",
+      "h1": "B2B portal geliştirmek: işlevler ve proje kapsamı",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-handwerker": {
+      "mode": "plain",
+      "h1": "Ustalık işletmesi web sitesi: hangi içerikler gerekli?",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1791,6 +1803,18 @@
     "wie-wirkt-corporate-design": {
       "mode": "plain",
       "h1": "Evaluate corporate design: impact and consistency",
+      "h2": [],
+      "h3": []
+    },
+    "b2b-portal-entwickeln-lassen": {
+      "mode": "plain",
+      "h1": "Commission a B2B portal: features and project scope",
+      "h2": [],
+      "h3": []
+    },
+    "webdesign-fuer-handwerker": {
+      "mode": "plain",
+      "h1": "Trade business website: what content does it need?",
       "h2": [],
       "h3": []
     }

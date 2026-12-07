@@ -4,8 +4,8 @@
   "description": "body-translated = full page body plus localized metadata written, pending rendered/function/market review; pilot is not translated",
   "routes": {
     "b2b-portal-entwickeln-lassen": {
-      "tr": "pending",
-      "en": "pending"
+      "tr": "body-translated",
+      "en": "body-translated"
     },
     "beste-landingpage-elemente-fuer-kampagnen": {
       "tr": "body-translated",
@@ -208,8 +208,8 @@
       "en": "pending"
     },
     "webdesign-fuer-handwerker": {
-      "tr": "pending",
-      "en": "pending"
+      "tr": "body-translated",
+      "en": "body-translated"
     },
     "webdesign-fuer-handwerksbetriebe": {
       "tr": "pending",
