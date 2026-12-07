@@ -26,7 +26,15 @@
     return;
   }
 
-  const money = new Intl.NumberFormat('de-DE', {
+  const lang = document.documentElement.lang;
+  const locale = lang === 'tr' ? 'tr-TR' : lang === 'en' ? 'en-GB' : 'de-DE';
+  const labels = lang === 'tr'
+    ? {request:'Teklif üzerine',from:'başlangıç ',units:{Artikel:'yazı',Seite:'sayfa',Seiten:'sayfa',Stück:'adet',Einheit:'birim',Stunde:'saat',Monat:'ay',Jahr:'yıl',Bild:'görsel',Minute:'dakika',Produkt:'ürün'}}
+    : lang === 'en'
+    ? {request:'On request',from:'from ',units:{Artikel:'article',Seite:'page',Seiten:'pages',Stück:'item',Einheit:'unit',Stunde:'hour',Monat:'month',Jahr:'year',Bild:'image',Minute:'minute',Produkt:'product'}}
+    : {request:'Auf Anfrage',from:'ab ',units:{}};
+
+  const money = new Intl.NumberFormat(locale, {
     style: 'currency',
     currency: 'EUR',
     minimumFractionDigits: 0,
@@ -59,22 +67,22 @@
       pkg.priceCents < 0 ||
       pkg.priceMode === 'request'
     ) {
-      return 'Auf Anfrage';
+      return labels.request;
     }
 
     const amount = money.format(pkg.priceCents / 100);
-    if (pkg.priceMode === 'from') return 'ab ' + amount;
+    if (pkg.priceMode === 'from') return lang === 'tr' ? amount + '’dan başlayan' : labels.from + amount;
     if (pkg.priceMode === 'quantity') {
       const unit = typeof pkg.quantity?.unit === 'string'
         ? pkg.quantity.unit.trim()
         : '';
-      return amount + (unit ? ' / ' + unit : '');
+      return amount + (unit ? ' / ' + (labels.units[unit] || unit) : '');
     }
     return amount;
   }
 
   function showUnavailablePrices() {
-    nodes.forEach(node => { node.textContent = 'Auf Anfrage'; });
+    nodes.forEach(node => { node.textContent = labels.request; });
   }
 
   const controller = new AbortController();
