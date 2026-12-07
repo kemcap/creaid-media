@@ -3,6 +3,15 @@ import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
+// Keep strict byte-for-byte checks while printing useful bounded context.
+function assertSameHtml(actual, expected, label) {
+  if (actual === expected) return;
+  let at = 0;
+  const limit = Math.min(actual.length, expected.length);
+  while (at < limit && actual[at] === expected[at]) at++;
+  assert.fail(label + ' at offset ' + at + '\nActual: ' + JSON.stringify(actual.slice(Math.max(0,at-80),at+180)) + '\nExpected: ' + JSON.stringify(expected.slice(Math.max(0,at-80),at+180)));
+}
+
 const routes=JSON.parse(read('src/_data/routes.json'));
 assert.equal(Object.keys(pairs).length,Object.keys(routes).length);
 for(const [key,path] of Object.entries(routes)){assert.equal(pairs[key].de,path,key);assert.ok(Object.hasOwn(pairs[key],'tr')&&Object.hasOwn(pairs[key],'en'));}
@@ -50,13 +59,13 @@ if(process.argv.includes('--built')){
   for(const key of Object.keys(routes)){
     const name=key+'.html';
     const normal=read(join('dist',name));
-    assert.equal(normal,read(join(baseline,name)),'German baseline changed: '+name);
+    assertSameHtml(normal,read(join(baseline,name)),'German baseline changed: '+name);
     const preview=read(join('dist-multilingual-preview',name));
     const switches=[...preview.matchAll(/<a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g)];
     const expected=localeSwitchLinks(key,'de').length;
     assert.equal(switches.length,expected,'Unexpected DE switch count '+key);
     const without=preview.replace(/      <a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g,'');
-    assert.equal(without,normal,'German preview changed beyond switch: '+name);
+    assertSameHtml(without,normal,'German preview changed beyond switch: '+name);
   }
   for(const pair of active){
     const html=read('dist-multilingual-preview'+pair.href+'index.html');

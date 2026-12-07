@@ -30,9 +30,18 @@ jobs:
       - name: Check shared JavaScript syntax
         run: |
           for file in public/assets/agency-pages.js public/assets/journal.js public/assets/portfolio.js public/assets/localized-consent-preview.js; do node --check "$file"; done
-      - name: Build immutable German baseline
+      - name: Build matching German baseline
         run: |
-          git worktree add --detach "$RUNNER_TEMP/de-baseline" a52fccdb9c741e4e664c31f6bd37d82636b652ba
+          # A PR checks the synthetic merge, not the original feature branch.
+          # Compare to its exact first parent to preserve unrelated main changes.
+          # Manual branch tests retain the immutable Phase 1 baseline.
+          BASELINE=a52fccdb9c741e4e664c31f6bd37d82636b652ba
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            BASELINE=$(git rev-parse HEAD^1)
+            test "$(git rev-parse HEAD^2)" = "${{ github.event.pull_request.head.sha }}"
+          fi
+          echo "German baseline: $BASELINE"
+          git worktree add --detach "$RUNNER_TEMP/de-baseline" "$BASELINE"
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/de-baseline/node_modules"
           cd "$RUNNER_TEMP/de-baseline"
           npm run build
