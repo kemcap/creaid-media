@@ -10,6 +10,7 @@ on:
       - '.github/scripts/install-pricing-catalog.py'
       - '.github/scripts/update-pricing-manager.py'
       - '.github/scripts/update-social-prices.py'
+      - '.github/workflows/pricing-manager-deploy.yml'
   workflow_dispatch:
 permissions:
   contents: read
