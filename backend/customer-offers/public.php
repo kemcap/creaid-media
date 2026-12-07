@@ -34,19 +34,32 @@ function offerCard(string $service, string $key, array $package): string {
     $quantity = trim((string)($package['quantityLabel'] ?? ''));
     $features = '';
     foreach (($package['features'] ?? []) as $feature) {
-        $features .= '<li>' . offerEsc((string)$feature) . '</li>';
+        $features .= '<span class="cm-offer__feature">' . offerEsc((string)$feature) . '</span>';
+    }
+    $extras = '';
+    foreach (($package['extras'] ?? []) as $extra) {
+        $extras .= '<span class="cm-offer__extras">Zusätzlich: ' . offerEsc((string)$extra) . '</span>';
     }
     $recommended = ($package['recommended'] ?? false) === true;
     $classes = 'cm-offer__card' . ($recommended ? ' is-recommended' : '');
     $pressed = $key === 'Plus' ? 'true' : 'false';
     $badges = ($recommended ? '<span class="cm-offer__pill cm-offer__pill--recommend">Unsere Empfehlung</span>' : '') . ($badge !== '' ? '<span class="cm-offer__pill">' . offerEsc($badge) . '</span>' : '');
-    $topBadge = $badges;
-    $savingHtml = $saving !== '' ? '<p class="cm-offer__saving">' . offerEsc($saving) . '</p>' : '';
-    return '<button type="button" class="' . $classes . '" data-service="' . offerEsc($service) . '" data-package="' . $name . '" aria-pressed="' . $pressed . '"><span class="cm-offer__card-top"><span class="cm-offer__eyebrow">' . offerEsc($service === 'seo' ? 'SEO & GEO' : 'SOCIAL MEDIA') . '</span>' . $topBadge . '</span><span class="cm-offer__card-name">' . $name . '</span><span class="cm-offer__quantity">' . offerEsc($quantity) . '</span><span class="cm-offer__price">' . $price . '<small>/ Monat</small></span><span class="cm-offer__unit">' . offerEsc($unit) . '</span>' . $savingHtml . '<span class="cm-offer__card-rule"></span><ul>' . $features . '</ul><span class="cm-offer__select-label">Paket auswählen <b>↗</b></span></button>';
+    $savingHtml = $saving !== '' ? '<span class="cm-offer__saving">' . offerEsc($saving) . '</span>' : '';
+    return '<button type="button" class="' . $classes . '" data-service="' . offerEsc($service) . '" data-package="' . $name . '" aria-pressed="' . $pressed . '"><span class="cm-offer__card-top"><span class="cm-offer__eyebrow">' . offerEsc($service === 'seo' ? 'SEO & GEO' : 'SOCIAL MEDIA') . '</span>' . $badges . '</span><span class="cm-offer__card-name">' . $name . '</span><span class="cm-offer__quantity">' . offerEsc($quantity) . '</span><span class="cm-offer__price">' . $price . '<small>/ Monat</small></span><span class="cm-offer__unit">' . offerEsc($unit) . '</span>' . $savingHtml . $extras . '<span class="cm-offer__card-rule"></span><span class="cm-offer__feature-list">' . $features . '</span><span class="cm-offer__select-label">Paket auswählen <b>↗</b></span></button>';
 }
 function renderOffer(array $record): string {
     $customer = offerEsc((string)($record['customer']['displayName'] ?? ''));
     $expires = offerEsc(offerDate((string)$record['expiresAt']));
+    $defaultSeoCents = (int)($record['packages']['seo']['Plus']['priceCents'] ?? 0);
+    $defaultSocialCents = (int)($record['packages']['social']['Plus']['priceCents'] ?? 0);
+    $defaultSubtotalCents = $defaultSeoCents + $defaultSocialCents;
+    $defaultDiscountCents = $defaultSeoCents > 0 && $defaultSocialCents > 0 ? (int)round($defaultSubtotalCents * (int)$record['comboDiscountPercent'] / 100) : 0;
+    $defaultTotalCents = $defaultSubtotalCents - $defaultDiscountCents;
+    $defaultSeoPrice = offerMoney($defaultSeoCents);
+    $defaultSocialPrice = offerMoney($defaultSocialCents);
+    $defaultSubtotal = offerMoney($defaultSubtotalCents);
+    $defaultDiscount = '−' . offerMoney($defaultDiscountCents);
+    $defaultTotal = offerMoney($defaultTotalCents);
     $seoCards = '';
     foreach ($record['packages']['seo'] as $key => $package) $seoCards .= offerCard('seo', (string)$key, $package);
     $socialCards = '';
@@ -75,6 +88,39 @@ function renderOffer(array $record): string {
 @media(max-width:850px){.cm-offer__shell{width:min(100% - 40px,680px)}.cm-offer__hero-grid{grid-template-columns:1fr;gap:32px}.cm-offer__hero-aside{border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.cm-offer__section-head{display:block}.cm-offer__section-head p{margin-top:14px}.cm-offer__grid{grid-template-columns:1fr}.cm-offer__card{padding:24px}.cm-offer__card-name{margin-top:16px}.cm-offer__combo-grid{grid-template-columns:1fr;gap:28px}}
 @media(max-width:520px){.cm-offer__shell{width:calc(100% - 34px)}.cm-offer__topline .cm-offer__shell{font-size:8px}.cm-offer__header{height:70px}.cm-offer__logo{width:185px}.cm-offer__header-label{font-size:8px}.cm-offer__hero{padding:67px 0 85px}.cm-offer__hero h1{font-size:clamp(51px,14vw,76px)}.cm-offer__lead{font-size:14px}.cm-offer__hero-bottom .cm-offer__shell{font-size:8px}.cm-offer__section{padding:58px 0}.cm-offer__section-head h2{font-size:48px}.cm-offer__card{padding:21px}.cm-offer__combo{padding:58px 0}.cm-offer__summary{padding:21px}.cm-offer__summary-row{font-size:12px}.cm-offer__summary-actions,.cm-offer__cta{width:100%}.cm-offer__footer-inner{display:grid;gap:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cm-offer__card,.cm-offer__cta{transition:none}}
+
+/* UX refresh: lighter package comparison, explicit extras and mobile summary */
+.cm-offer__section{padding:clamp(44px,6vw,76px) 0}
+.cm-offer__section-head{margin-bottom:22px}
+.cm-offer__grid{gap:10px}
+.cm-offer__card{border:0;border-top:2px solid #d7d0ca;padding:22px 20px;background:#fff;transition:border-color .2s,background .2s}
+.cm-offer__card:hover{transform:none}
+.cm-offer__card[aria-pressed=true]{border-top:4px solid var(--pink);box-shadow:inset 0 0 0 1px rgba(250,34,91,.12);padding-top:20px}
+.cm-offer__card-name{margin:15px 0 4px}
+.cm-offer__price{margin-top:10px;font-size:clamp(30px,3vw,40px)}
+.cm-offer__saving{display:block;align-self:auto;margin:9px 0 0;padding:0;background:transparent;color:#9a1d43;font-size:11px}
+.cm-offer__card-rule{margin:15px 0 10px}
+.cm-offer__feature-list{display:grid;gap:6px;margin:0 0 14px;color:#514b50;font-size:12px;line-height:1.45}
+.cm-offer__feature{position:relative;display:block;padding-left:16px}
+.cm-offer__feature:before{content:"+";position:absolute;left:0;top:-1px;color:var(--pink);font-weight:800}
+.cm-offer__extras{display:block;margin-top:8px;padding:7px 9px;background:#fbe7ed;color:#8e2040;font-size:11px;font-weight:750}
+.cm-offer__summary{padding:clamp(22px,3vw,34px);scroll-margin-top:24px}
+.cm-offer__cta[hidden],.cm-offer__mobile-summary[hidden]{display:none!important}
+.cm-offer__mobile-summary{display:none}
+@media(max-width:850px){
+ .cm-offer__section{padding:42px 0}
+ .cm-offer__grid{grid-template-columns:1fr;gap:8px}
+ .cm-offer__card{padding:18px}
+ .cm-offer__card[aria-pressed=true]{padding-top:16px}
+ .cm-offer__card-name{font-size:29px}
+ .cm-offer__mobile-summary{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#121315;color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 30px rgba(0,0,0,.28)}
+ .cm-offer__mobile-summary div{display:grid;gap:2px;min-width:0}
+ .cm-offer__mobile-summary small{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#b3b1b0}
+ .cm-offer__mobile-summary strong{font-size:17px;color:var(--pink);font-variant-numeric:tabular-nums}
+ .cm-offer__mobile-summary a{flex:0 0 auto;padding:10px 12px;background:var(--pink);color:#fff;font-size:11px;font-weight:750}
+ body{padding-bottom:82px}
+}
+
 </style>
 </head>
 <body>
@@ -82,11 +128,11 @@ function renderOffer(array $record): string {
 <header class="cm-offer__header"><div class="cm-offer__shell cm-offer__header-inner"><a class="cm-offer__logo" href="/" aria-label="CreAid-Media Startseite"><img src="/assets/signatur/logo-wordmark.png" alt="CreAid-Media"></a><div class="cm-offer__header-label">Individuelles Marketingangebot</div></div></header>
 <main>
 <section class="cm-offer__hero"><div class="cm-offer__shell cm-offer__hero-grid"><div><p class="cm-offer__micro">Ihre Marke / Ihr nächster Schritt</p><h1>Mehr Sichtbarkeit.<em>Mehr Wachstum.</em></h1><p class="cm-offer__lead">Ein persönlicher Vorschlag für Ihren digitalen Markenauftritt – mit professioneller Suchmaschinenoptimierung und kontinuierlicher Social-Media-Betreuung.</p></div><aside class="cm-offer__hero-aside"><small>Persönliches Angebot für</small><strong>{$customer}</strong><small>Dieses Angebot ist gültig bis</small><span>{$expires}</span></aside></div><div class="cm-offer__hero-bottom"><div class="cm-offer__shell"><span>CreAid-Media · Strategie & Umsetzung</span><span>SEO / GEO · Social Media</span></div></div></section>
-<section class="cm-offer__section" id="seo"><div class="cm-offer__shell"><div class="cm-offer__section-head"><div><span class="cm-offer__section-index">01 / Sichtbarkeit & Content</span><h2>SEO & GEO</h2></div><p>Strategisch geplante Blogbeiträge stärken Ihre Auffindbarkeit in Suchmaschinen und KI-gestützten Suchsystemen – Monat für Monat.</p></div><label class="cm-offer__service-toggle"><input type="checkbox" data-service-toggle="seo" checked> SEO & GEO in die Auswahl aufnehmen</label><div class="cm-offer__grid">{$seoCards}</div><p class="cm-offer__fineprint">Die ausgewiesenen SEO-Mengenrabatte werden gegenüber dem Kompakt-Stückpreis von 39 € pro Artikel berechnet.</p><p class="cm-offer__disabled-note">SEO & GEO ist aktuell nicht in Ihrer Auswahl enthalten.</p></div></section>
-<section class="cm-offer__section cm-offer__section--social" id="social"><div class="cm-offer__shell"><div class="cm-offer__section-head"><div><span class="cm-offer__section-index">02 / Markenauftritt & Kommunikation</span><h2>Social Media</h2></div><p>Ein konsistenter Auftritt auf Instagram und Facebook – mit durchdachter Redaktionsplanung, passenden Grafiken und professionellen Texten.</p></div><label class="cm-offer__service-toggle"><input type="checkbox" data-service-toggle="social" checked> Social Media in die Auswahl aufnehmen</label><div class="cm-offer__grid">{$socialCards}</div><p class="cm-offer__fineprint">Social-Media-Preisvorteile werden gegenüber dem durchschnittlichen Stückpreis des Kompakt-Pakets berechnet. Premium enthält zusätzlich zwei Reels aus bereitgestelltem Material.</p><p class="cm-offer__disabled-note">Social Media ist aktuell nicht in Ihrer Auswahl enthalten.</p></div></section>
-<section class="cm-offer__combo"><div class="cm-offer__shell cm-offer__combo-grid"><div><span class="cm-offer__combo-pill">ZUSÄTZLICHER KOMBINATIONSVORTEIL</span><h2>Beides zusammen.<br><span>5 % günstiger.</span></h2><p class="cm-offer__combo-copy">Wenn Sie SEO & GEO und Social Media gemeinsam beauftragen, erhalten Sie zusätzlich 5 % Kombi-Rabatt auf die ausgewählten monatlichen Paketpreise. Der SEO-Mengenrabatt ist bereits in den Paketpreisen berücksichtigt.</p><p class="cm-offer__combo-inactive" id="combo-inactive">Der Kombi-Rabatt wird aktiviert, sobald beide Leistungsbereiche ausgewählt sind.</p></div><div class="cm-offer__summary"><span class="cm-offer__summary-kicker">Ihre persönliche Auswahl</span><div class="cm-offer__summary-row"><span id="seo-summary-label">SEO & GEO · Plus</span><strong id="seo-summary-price">280,00 €</strong></div><div class="cm-offer__summary-row"><span id="social-summary-label">Social Media · Plus</span><strong id="social-summary-price">349,00 €</strong></div><div class="cm-offer__summary-row"><span>Zwischensumme</span><strong id="subtotal">629,00 €</strong></div><div class="cm-offer__summary-row cm-offer__summary-row--discount" id="combo-row"><span>5 % Kombi-Rabatt</span><strong id="combo-saving">−31,45 €</strong></div><div class="cm-offer__summary-total"><small>Ihr monatlicher Gesamtpreis · netto</small><strong id="total">597,55 €</strong></div><p class="cm-offer__summary-note">Alle Preise verstehen sich netto, zuzüglich gesetzlich anfallender Umsatzsteuer. Die Auswahl ist unverbindlich und dient der gemeinsamen Abstimmung.</p><div class="cm-offer__summary-actions"><a class="cm-offer__cta" id="contact-cta" href="mailto:info@creaid-media.de">Angebot besprechen <span>↗</span></a></div></div></div></section>
+<section class="cm-offer__section" id="seo"><div class="cm-offer__shell"><div class="cm-offer__section-head"><div><span class="cm-offer__section-index">01 / Sichtbarkeit & Content</span><h2>SEO & GEO</h2></div><p>Professionelle Blogartikel verbessern Ihre Auffindbarkeit bei Suchmaschinen und in KI-gestützten Antworten – Monat für Monat.</p></div><label class="cm-offer__service-toggle"><input type="checkbox" data-service-toggle="seo" checked> SEO & GEO in die Auswahl aufnehmen</label><div class="cm-offer__grid">{$seoCards}</div><p class="cm-offer__fineprint">Der durchschnittliche Preis je Blogartikel wird automatisch aus dem gewählten Paketpreis und der enthaltenen Artikelmenge berechnet.</p><p class="cm-offer__disabled-note">SEO & GEO ist aktuell nicht in Ihrer Auswahl enthalten.</p></div></section>
+<section class="cm-offer__section cm-offer__section--social" id="social"><div class="cm-offer__shell"><div class="cm-offer__section-head"><div><span class="cm-offer__section-index">02 / Markenauftritt & Kommunikation</span><h2>Social Media</h2></div><p>Ein konsistenter Auftritt auf Instagram und Facebook – mit durchdachter Redaktionsplanung, passenden Grafiken und professionellen Texten.</p></div><label class="cm-offer__service-toggle"><input type="checkbox" data-service-toggle="social" checked> Social Media in die Auswahl aufnehmen</label><div class="cm-offer__grid">{$socialCards}</div><p class="cm-offer__fineprint">Der durchschnittliche Preis je Post oder Story wird aus Paketpreis und Veröffentlichungsmenge berechnet. Zusätzliche Reels werden separat ausgewiesen.</p><p class="cm-offer__disabled-note">Social Media ist aktuell nicht in Ihrer Auswahl enthalten.</p></div></section>
+<section class="cm-offer__combo"><div class="cm-offer__shell cm-offer__combo-grid"><div><span class="cm-offer__combo-pill">ZUSÄTZLICHER KOMBINATIONSVORTEIL</span><h2>Gemeinsam mehr erreichen.</h2><p class="cm-offer__combo-copy">Wenn Sie SEO & GEO und Social Media gemeinsam auswählen, wird der zusätzliche Kombinationsvorteil direkt in Ihrer persönlichen Kalkulation berücksichtigt. Alle Preisvorteile erscheinen transparent in der Übersicht.</p><p class="cm-offer__combo-inactive" id="combo-inactive">Der Kombi-Rabatt wird aktiviert, sobald beide Leistungsbereiche ausgewählt sind.</p></div><div class="cm-offer__summary" id="offer-summary"><span class="cm-offer__summary-kicker">Ihre persönliche Auswahl</span><div class="cm-offer__summary-row"><span id="seo-summary-label">SEO & GEO · Plus</span><strong id="seo-summary-price">{$defaultSeoPrice}</strong></div><div class="cm-offer__summary-row"><span id="social-summary-label">Social Media · Plus</span><strong id="social-summary-price">{$defaultSocialPrice}</strong></div><div class="cm-offer__summary-row"><span>Zwischensumme</span><strong id="subtotal">{$defaultSubtotal}</strong></div><div class="cm-offer__summary-row cm-offer__summary-row--discount" id="combo-row"><span>5 % Kombi-Rabatt</span><strong id="combo-saving">{$defaultDiscount}</strong></div><div class="cm-offer__summary-total"><small>Ihr monatlicher Gesamtpreis · netto</small><strong id="total">{$defaultTotal}</strong></div><p class="cm-offer__summary-note">Alle Preise verstehen sich netto, zuzüglich gesetzlich anfallender Umsatzsteuer. Die Auswahl ist unverbindlich und dient der gemeinsamen Abstimmung.</p><div class="cm-offer__summary-actions"><a class="cm-offer__cta" id="contact-cta" href="mailto:info@creaid-media.de">Angebot besprechen <span>↗</span></a><span id="contact-disabled" class="cm-offer__summary-note" hidden>Bitte wählen Sie mindestens einen Leistungsbereich aus.</span></div></div></div></section>
 </main>
-<footer class="cm-offer__footer"><div class="cm-offer__shell cm-offer__footer-inner"><span><strong>CreAid-Media</strong> · Erste Hilfe für Ihre Marke</span><span>Dieses Angebot ist persönlich adressiert und nicht öffentlich indexiert.</span><span>Gültig bis {$expires}</span></div></footer>
+<footer class="cm-offer__footer"><div class="cm-offer__shell cm-offer__footer-inner"><span><strong>CreAid-Media</strong> · Erste Hilfe für Ihre Marke</span><span>Dieses Angebot ist persönlich adressiert und nicht öffentlich indexiert.</span><span>Gültig bis {$expires}</span></div></footer><div class="cm-offer__mobile-summary" aria-live="polite"><div><small>Ihr monatlicher Gesamtpreis · netto</small><strong id="mobile-total">{$defaultTotal}</strong></div><a href="#offer-summary">Angebot ansehen</a></div>
 <script type="application/json" id="offer-data">{$json}</script>
 <script>
 'use strict';
@@ -122,6 +168,10 @@ function updateOffer(){
   document.getElementById('combo-saving').textContent='−'+money(combo);
   document.getElementById('combo-inactive').style.display=seo&&social?'none':'block';
   document.getElementById('total').textContent=money(total);
+  document.getElementById('mobile-total').textContent=money(total);
+  const hasSelection=Boolean(seo||social);
+  document.getElementById('contact-cta').hidden=!hasSelection;
+  document.getElementById('contact-disabled').hidden=hasSelection;
   const subject='Persönliches Marketingangebot für '+data.customer;
   const body='Guten Tag,\\n\\nich möchte mein persönliches Marketingangebot besprechen.\\n\\nAuswahl: '+(seo?'SEO & GEO '+selected.seo:'kein SEO-Paket')+' / '+(social?'Social Media '+selected.social:'kein Social-Media-Paket')+'\\nMonatlicher Gesamtpreis netto: '+money(total)+'\\n\\nViele Grüße';
   document.getElementById('contact-cta').href='mailto:info@creaid-media.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
@@ -148,21 +198,22 @@ if (PHP_SAPI === 'cli' && ($argv[1] ?? '') === '--self-test') {
         'comboDiscountPercent' => 5,
         'packages' => [
             'seo' => [
-                'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'39 € pro Artikel','features'=>['4 Blogartikel pro Monat']],
-                'Plus' => ['priceCents'=>28000,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'35 € pro Artikel','features'=>['8 Blogartikel pro Monat'],'recommended'=>true],
-                'Premium' => ['priceCents'=>36000,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'30 € pro Artikel','features'=>['12 Blogartikel pro Monat']]
+                'Kompakt' => ['priceCents'=>15600,'quantityLabel'=>'4 Blogartikel pro Monat','unitLabel'=>'Ø 39 € je Blogartikel','features'=>['4 Blogartikel pro Monat']],
+                'Plus' => ['priceCents'=>28000,'quantityLabel'=>'8 Blogartikel pro Monat','unitLabel'=>'Ø 35 € je Blogartikel','features'=>['8 Blogartikel pro Monat'],'recommended'=>true],
+                'Premium' => ['priceCents'=>36000,'quantityLabel'=>'12 Blogartikel pro Monat','unitLabel'=>'Ø 30 € je Blogartikel','features'=>['12 Blogartikel pro Monat']]
             ],
             'social' => [
-                'Kompakt' => ['priceCents'=>19900,'quantityLabel'=>'4 Posts + 4 Stories','unitLabel'=>'Ø 25 € je Inhalt','features'=>['Instagram & Facebook']],
-                'Plus' => ['priceCents'=>34900,'quantityLabel'=>'8 Posts + 8 Stories','unitLabel'=>'Ø 22 € je Inhalt','features'=>['Reporting'],'recommended'=>true],
-                'Premium' => ['priceCents'=>54900,'quantityLabel'=>'12 Posts + 12 Stories + 2 Reels','unitLabel'=>'Ø 23 € je Post/Story','features'=>['2 Reels inklusive']]
+                'Kompakt' => ['priceCents'=>19900,'quantityLabel'=>'4 Posts + 4 Stories','unitLabel'=>'Ø 25 € je Post/Story','features'=>['Instagram & Facebook']],
+                'Plus' => ['priceCents'=>34900,'quantityLabel'=>'8 Posts + 8 Stories','unitLabel'=>'Ø 22 € je Post/Story','features'=>['Reporting'],'recommended'=>true],
+                'Premium' => ['priceCents'=>54900,'quantityLabel'=>'12 Posts + 12 Stories + 2 Reels','unitLabel'=>'Ø 23 € je Post/Story','features'=>['Reporting'],'extras'=>['2 Reels aus bereitgestelltem Material']]
             ]
         ]
     ];
     $html = renderOffer($test);
-    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','280,00 €','349,00 €','noindex,nofollow'] as $needle) {
+    foreach (['Testkunde','Unsere Empfehlung','5 % Kombi-Rabatt','280,00 €','349,00 €','Ø 35 € je Blogartikel','2 Reels aus bereitgestelltem Material','mobile-total','noindex,nofollow'] as $needle) {
         if (!str_contains($html, $needle)) throw new RuntimeException('Public offer self-test failed: ' . $needle);
     }
+    if (str_contains($html, '<ul>')) throw new RuntimeException('Offer selection button must not contain list markup.');
     echo "Customer offer page self-test passed.\n";
     exit;
 }

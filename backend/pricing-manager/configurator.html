@@ -57,7 +57,47 @@
  #printSummary .print-legal{margin:5mm 0 0;color:#aeb2a9;font-size:7.5pt}
  #printSummary .print-footer{position:fixed;z-index:2;left:15mm;right:15mm;bottom:7mm;display:flex;justify-content:space-between;border-top:1px solid #fa225b;padding-top:2mm;color:#aeb2a9;font-size:7.5pt}
 }
-.request-panel{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.request-fields label{display:grid;gap:4px}.request-fields input{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:4px}@media(max-width:550px){.request-fields{grid-template-columns:1fr}}</style>
+.request-panel{border-top:1px solid var(--line);margin-top:24px;padding-top:20px}.request-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.request-fields label{display:grid;gap:4px}.request-fields input{width:100%;min-width:0;padding:9px;border:1px solid var(--line);border-radius:4px}@media(max-width:550px){.request-fields{grid-template-columns:1fr}}
+/* UI/UX refresh: clearer package comparison and a compact mobile selection bar */
+.layout{grid-template-columns:minmax(0,1fr) minmax(270px,310px);gap:28px}
+.layout>.panel:not(.sidebar){background:transparent;border:0;border-radius:0;padding:24px 0}
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.package{border:0;border-top:2px solid #ded9d5;border-radius:0;padding:18px 16px;background:#fff;gap:9px}
+.package.selected{border:0;border-top:3px solid var(--pink);padding:17px 16px;background:#fff5f8;box-shadow:inset 0 0 0 1px rgba(250,34,91,.12)}
+.package.included{border-top-color:#aaa;background:#f1f1f1}
+.package h4{font-size:18px}
+.package .tag{align-self:flex-start;padding:4px 8px;background:#fbe7ed;color:#9a1d43}
+.unit-price{font-size:12px;font-weight:750;color:#8e2040}
+.package-extra{font-size:11px;color:#656368}
+.service-description{max-width:720px;margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.65}
+.sidebar{border-radius:0;box-shadow:none}
+.sidebar-head{display:block}
+.sidebar-mobile-toggle,.mobile-summary-preview{display:none}
+.sidebar .row strong{font-variant-numeric:tabular-nums}
+@media(max-width:850px){
+ .layout{display:block;padding-bottom:118px}
+ .layout>.panel:not(.sidebar){padding:18px 0}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sidebar{position:fixed;left:12px;right:12px;top:auto;bottom:12px;z-index:1000;max-height:calc(100dvh - 24px);overflow:auto;padding:12px 16px;border-radius:10px;box-shadow:0 8px 32px rgba(0,0,0,.22)}
+ .sidebar-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .sidebar .eyebrow{display:none}
+ .sidebar h2{margin:0;font-size:17px}
+ .sidebar-mobile-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 10px;background:transparent;color:#fff;border:1px solid #666;border-radius:4px;font-size:12px}
+ .mobile-summary-preview{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;font-size:11px;color:#c8c8ca}
+ .mobile-summary-preview strong{color:var(--pink);font-size:12px;font-variant-numeric:tabular-nums;text-align:right;max-width:62%}
+ .sidebar:not(.is-expanded) .sidebar-details{display:none}
+ .sidebar.is-mobile-hidden{display:none}
+}
+@media(max-width:600px){
+ .cards{grid-template-columns:1fr}
+ .package{padding:16px 14px}
+ .package.selected{padding:15px 14px}
+ .steps{gap:6px}
+ .step{font-size:11px}
+ .step span{font-size:10px}
+ .sidebar{left:8px;right:8px;bottom:8px}
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="shell"><a class="brand" href="/" aria-label="CreAid-Media Startseite"><img class="brand-logo" src="/assets/signatur/logo-wordmark.png" alt="CreAid-Media" width="230" height="26"></a><a class="back" href="/">Zur Website ↗</a></div></header>
@@ -65,7 +105,7 @@
 <main class="shell" id="main">
 <nav class="steps" aria-label="Konfigurationsschritte"><button type="button" class="step" data-step="0"><span>01</span> Leistungen &amp; Pakete</button><button type="button" class="step" data-step="1"><span>02</span> Erweiterungen</button><button type="button" class="step" data-step="2"><span>03</span> Kalkulation</button></nav>
 <div class="layout"><section class="panel" aria-labelledby="sectionTitle"><h2 id="sectionTitle" tabindex="-1">Projekt konfigurieren</h2><p id="intro" class="muted"></p><div id="message" class="notice" role="status" aria-live="polite"></div><div id="content"><p>Freigegebene Leistungen werden geladen …</p></div><div id="actions" class="actions"></div></section>
-<aside class="panel sidebar" aria-label="Projektübersicht"><div class="eyebrow"><span>+</span> Ihre Auswahl</div><h2>Projektübersicht<span class="dot">.</span></h2><div id="selection" class="small"></div><div id="totals" aria-live="polite"></div><p class="small muted" style="margin-top:16px">Für Geschäftskunden. Nettopreise in EUR, ggf. zzgl. gesetzlich anfallender Steuern. Keine Bestellung und kein verbindliches Angebot.</p></aside></div>
+<aside class="panel sidebar" id="projectSidebar" aria-label="Projektübersicht"><div class="sidebar-head"><div><div class="eyebrow"><span>+</span> Ihre Auswahl</div><h2>Projektübersicht<span class="dot">.</span></h2></div><button type="button" id="mobileSummaryToggle" class="sidebar-mobile-toggle" aria-expanded="false">Auswahl ansehen</button></div><div class="mobile-summary-preview"><span id="mobileSummaryCount">Noch keine Auswahl</span><strong id="mobileSummaryTotal">—</strong></div><div class="sidebar-details"><div id="selection" class="small"></div><div id="totals" aria-live="polite"></div><p class="small muted" style="margin-top:16px">Für Geschäftskunden. Nettopreise in EUR, ggf. zzgl. gesetzlich anfallender Steuern. Keine Bestellung und kein verbindliches Angebot.</p></div></aside></div>
 </main>
 <footer class="footer"><div class="shell"><span>© CreAid-Media · Erste Hilfe für Ihre Marke</span><span><a href="/kontakt">Kontakt</a><a href="/impressum">Impressum</a><a href="/datenschutz">Datenschutz</a></span></div></footer>
 <section id="printSummary" aria-hidden="true"></section>
@@ -86,6 +126,24 @@ function validateSelection(selected,index){const included=includedKeys(selected,
 function canShowAddon(p,selected,index){const effective=new Set([...selected.keys(),...includedKeys(selected,index)]);const required=[...(p.requires||[]),...(p.requiresAny||[])].filter(r=>index.get(refKey(r))?.role==='base');return selected.has(p.k)||effective.has(p.k)||required.some(r=>effective.has(refKey(r)))}
 function requestItems(selected,index){return [...selected].map(([k,quantity])=>{const p=index.get(k);return {serviceId:p.serviceId,packageId:p.id,quantity}})}
 function priceLabel(p){if(p.priceCents===null||p.priceMode==='request'||!p.showPrice)return 'Auf Anfrage';const unit=typeof p.quantity?.unit==='string'?p.quantity.unit.trim():'';return (p.priceMode==='from'?'ab ':'')+money(p.priceCents)+(unitMode(p)?' / '+(unit||'Einheit'):'')}
+function averageUnitInfo(p){
+ if(!p||p.priceCents===null||!Number.isInteger(p.priceCents)||p.priceCents<0||p.priceMode==='request'||p.showPrice===false||unitMode(p))return null;
+ const service=(p.serviceName||'').toLowerCase();
+ const features=Array.isArray(p.features)?p.features.map(String):[];
+ const text=features.join(' ');
+ let count=0,unit='';
+ if(p.serviceId==='seo'||(/seo/i.test(service)&&/geo/i.test(service))){
+  const match=text.match(/(\d+)\s+Blogartikel(?:\s+pro\s+Monat)?/i);
+  if(match){count=Number(match[1]);unit='Blogartikel'}
+ }else if(p.serviceId==='social'||/social\s*media/i.test(service)){
+  const match=text.match(/(\d+)\s+Posts?\s+(?:und|&|\+)\s+(\d+)\s+Stories/i);
+  if(match){count=Number(match[1])+Number(match[2]);unit='Post/Story'}
+ }
+ if(!Number.isInteger(count)||count<1||!unit)return null;
+ const averageCents=Math.round(p.priceCents/count);
+ const extras=features.filter(feature=>/\b\d+\s+Reels?\b/i.test(feature));
+ return {count,unit,averageCents,label:'Ø '+money(averageCents)+' je '+unit,extras};
+}
 const TERMS={monthly:{months:1,label:'Monatlich'},halfYear:{months:6,label:'Halbjährliche Vorauszahlung'},year:{months:12,label:'Jährliche Vorauszahlung'}};
 const DISCOUNTS={packageBooking:'Paketbuchungsrabatt',volume:'Mengenbonus',seoSocial:'SEO- und Social-Media-Rabatt',prepayment:'Vorauszahlungsrabatt'};
 const billingLabel=line=>line.periodMonths===6?TERMS.halfYear.label:line.periodMonths===12?TERMS.year.label:line.cycle;
@@ -187,19 +245,58 @@ function selectPackage(p){if(busy)return;invalidate();message();if(selected.has(
 for(const k of [...selected.keys()]){const q=index.get(k);if(q.role==='addon'&&!canShowAddon(q,new Map([...selected].filter(([x])=>x!==k)),index))selected.delete(k)}
 if(!canPrepay(selected,index,catalog))paymentTerm='monthly';
 render()}
-function packageCard(p,included){const inc=included.has(p.k),checked=selected.has(p.k);const card=el('article','package'+(checked?' selected':'')+(inc?' included':''));if(p.recommended)card.append(el('div','tag','Empfohlen'));card.append(el('h4','',p.name),el('p','price',inc?'Enthalten':priceLabel(p)),el('p','small muted',p.cycle));
-const volume=volumeRate(p,catalog);
-if(!inc&&volume>0){
- const savings=p.priceCents===null?null:roundedDiscount(p.priceCents,volume);
- const after=savings===null?'':': '+(p.priceMode==='from'?'ab ':'')+money(p.priceCents-savings)+(unitMode(p)?' je '+(p.quantity?.unit||'Einheit'):'');
- card.append(el('p','discount-hint',volume.toLocaleString('de-DE')+' % Mengenbonus'+after));
+function packageCard(p,included,recommended=false){
+ const inc=included.has(p.k),checked=selected.has(p.k);
+ const card=el('article','package'+(checked?' selected':'')+(inc?' included':''));
+ if(recommended)card.append(el('div','tag','Unsere Empfehlung'));
+ card.append(el('h4','',p.name),el('p','price',inc?'Enthalten':priceLabel(p)),el('p','small muted',p.cycle));
+ const unitInfo=averageUnitInfo(p);
+ if(!inc&&unitInfo){
+  card.append(el('p','unit-price',unitInfo.label));
+  unitInfo.extras.forEach(extra=>card.append(el('p','package-extra','Zusätzlich: '+extra)));
+ }
+ const volume=volumeRate(p,catalog);
+ if(!inc&&volume>0){
+  const savings=p.priceCents===null?null:roundedDiscount(p.priceCents,volume);
+  const after=savings===null?'':': '+(p.priceMode==='from'?'ab ':'')+money(p.priceCents-savings)+(unitMode(p)?' je '+(p.quantity?.unit||'Einheit'):'');
+  card.append(el('p','discount-hint',volume.toLocaleString('de-DE')+' % Mengenbonus'+after));
+ }
+ if(p.description)card.append(el('p','small',p.description));
+ const detailFeatures=Array.isArray(p.features)?p.features.filter(feature=>!unitInfo?.extras.includes(String(feature))):[];if(detailFeatures.length){const d=el('details');d.append(el('summary','','Leistungsumfang ('+detailFeatures.length+')'));const ul=el('ul','features');detailFeatures.forEach(f=>ul.append(el('li','',f)));d.append(ul);card.append(d)}
+ if(checked&&!inc&&unitMode(p)&&p.quantity?.customerSelectable!==false){const label=el('label','qty',p.quantity.unit?'Menge ('+p.quantity.unit+')':'Menge');const input=el('input');input.type='number';input.min=p.quantity.min;input.max=p.quantity.max??100000;input.step='1';input.value=selected.get(p.k);input.addEventListener('change',()=>{selected.set(p.k,input.valueAsNumber);invalidate();message();render()});label.append(input);card.append(label)}
+ const b=button(inc?'Bereits enthalten':checked?'Auswahl entfernen':'Auswählen','pkg-select',()=>selectPackage(p));b.disabled=inc||busy;b.setAttribute('aria-pressed',String(checked||inc));b.setAttribute('aria-label',(inc?'Enthalten: ':checked?'Entfernen: ':'Auswählen: ')+p.serviceName+' – '+p.name);card.append(b);return card
 }
-if(p.description)card.append(el('p','small',p.description));if(p.features?.length){const d=el('details');d.append(el('summary','','Leistungsumfang ('+p.features.length+')'));const ul=el('ul','features');p.features.forEach(f=>ul.append(el('li','',f)));d.append(ul);card.append(d)}
-if(checked&&!inc&&unitMode(p)&&p.quantity?.customerSelectable!==false){const label=el('label','qty',p.quantity.unit?'Menge ('+p.quantity.unit+')':'Menge');const input=el('input');input.type='number';input.min=p.quantity.min;input.max=p.quantity.max??100000;input.step='1';input.value=selected.get(p.k);input.addEventListener('change',()=>{selected.set(p.k,input.valueAsNumber);invalidate();message();render()});label.append(input);card.append(label)}
-const b=button(inc?'Bereits enthalten':checked?'Auswahl entfernen':'Auswählen','pkg-select',()=>selectPackage(p));b.disabled=inc||busy;b.setAttribute('aria-pressed',String(checked||inc));b.setAttribute('aria-label',(inc?'Enthalten: ':checked?'Entfernen: ':'Auswählen: ')+p.serviceName+' – '+p.name);card.append(b);return card}
-function showPackages(role){const content=$('content'),included=includedKeys(selected,index);let list=items.filter(p=>p.role===role&&(role!=='addon'||canShowAddon(p,selected,index)));if(role==='base'){const cats=[...new Set(list.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,'de'));if(cats.length>1){const f=el('div','filters'),label=el('label','','Leistungsbereich'),sel=el('select');sel.id='category';label.htmlFor=sel.id;for(const c of ['',...cats]){const option=el('option','',c||'Alle Bereiche');option.value=c;sel.append(option)}sel.value=category;sel.addEventListener('change',()=>{category=sel.value;render()});f.append(label,sel);content.append(f)}if(category)list=list.filter(p=>p.category===category)}
-if(!list.length){content.append(el('p','empty muted',role==='addon'?'Für Ihre Auswahl sind keine weiteren Module verfügbar.':'Aktuell sind keine Basispakete freigegeben.'));return}
-const cats=[...new Set(list.map(p=>p.category))];for(const c of cats){content.append(el('div','category',c));const group=list.filter(p=>p.category===c);for(const sid of [...new Set(group.map(p=>p.serviceId))]){const ps=group.filter(p=>p.serviceId===sid),section=el('section','service');section.append(el('h3','',ps[0].serviceName));const cards=el('div','cards');ps.forEach(p=>cards.append(packageCard(p,included)));section.append(cards);content.append(section)}}}
+function showPackages(role){
+ const content=$('content'),included=includedKeys(selected,index);
+ let list=items.filter(p=>p.role===role&&(role!=='addon'||canShowAddon(p,selected,index)));
+ if(role==='base'){
+  const cats=[...new Set(list.map(p=>p.category))].sort((a,b)=>a.localeCompare(b,'de'));
+  if(cats.length>1){
+   const f=el('div','filters'),label=el('label','','Leistungsbereich'),sel=el('select');sel.id='category';label.htmlFor=sel.id;
+   for(const c of ['',...cats]){const option=el('option','',c||'Alle Bereiche');option.value=c;sel.append(option)}
+   sel.value=category;sel.addEventListener('change',()=>{category=sel.value;render()});f.append(label,sel);content.append(f)
+  }
+  if(category)list=list.filter(p=>p.category===category)
+ }
+ if(!list.length){content.append(el('p','empty muted',role==='addon'?'Für Ihre Auswahl sind keine weiteren Module verfügbar.':'Aktuell sind keine Basispakete freigegeben.'));return}
+ const cats=[...new Set(list.map(p=>p.category))];
+ for(const c of cats){
+  content.append(el('div','category',c));
+  const group=list.filter(p=>p.category===c);
+  for(const sid of [...new Set(group.map(p=>p.serviceId))]){
+   const ps=group.filter(p=>p.serviceId===sid),section=el('section','service');
+   section.append(el('h3','',ps[0].serviceName));
+   if(ps[0].serviceId==='seo'||/SEO\s*&\s*GEO/i.test(ps[0].serviceName)){
+    section.append(el('p','service-description','Professionelle Blogartikel zur Verbesserung Ihrer Auffindbarkeit bei Suchmaschinen und in KI-gestützten Antworten.'))
+   }
+   const candidates=ps.filter(p=>p.recommended);
+   const recommended=candidates.length>1?(candidates.find(p=>p.name.toLowerCase()==='plus')||candidates[0]):candidates[0];
+   const cards=el('div','cards');
+   ps.forEach(p=>cards.append(packageCard(p,included,p.k===recommended?.k)));
+   section.append(cards);content.append(section)
+  }
+ }
+}
 function discountHint(d){
  if(!d)return '';
  if(d.nextRate>0&&d.nextCount){const left=Math.max(1,d.nextCount-d.eligibleCount);return left===1?'Noch 1 weitere Hauptleistung auswählen und '+d.nextRate.toLocaleString('de-DE')+' % Paketbuchungsrabatt erhalten.':'Noch '+left+' Hauptleistungen bis zu '+d.nextRate.toLocaleString('de-DE')+' % Paketbuchungsrabatt.'}
@@ -406,13 +503,14 @@ function renderPaymentOptions(parent){
  label.append(select);parent.append(label);
 }
 function renderSidebar(){
- const s=$('selection'),t=$('totals');s.replaceChildren();t.replaceChildren();
+ const s=$('selection'),t=$('totals'),sidebar=$('projectSidebar');
+ s.replaceChildren();t.replaceChildren();
  if(!selected.size){
   s.append(el('p','muted','Noch keine Pakete ausgewählt.'));
   const schedule=catalog?.discounts?.packageBooking?.combination;
   if(Array.isArray(schedule)&&schedule.length===6){
    const tiers=schedule.slice(1).map((rate,i)=>(i+2)+' Hauptleistungen: '+Number(rate).toLocaleString('de-DE')+' %').join(' · ');
-   t.append(el('p','discount-hint','Paketbuchungsrabatt bei Kombination: '+tiers+'. Zusatzmodule sind ausgenommen.'));
+   t.append(el('p','discount-hint','Paketbuchungsrabatt bei Kombination: '+tiers+'. Zusatzmodule sind ausgenommen.'))
   }
  }
  for(const [k,q] of selected){const p=index.get(k);if(p)row(s,p.serviceName+' · '+p.name,q>1?'× '+q:'✓')}
@@ -423,9 +521,17 @@ function renderSidebar(){
   appendDiscountRows(t,summary);
   if(discountHint(d))t.append(el('p','discount-hint',discountHint(d)));
   for(const a of quoteTotals(summary))row(t,a.cycle,a.label,'total');
-  if(!summary.complete)t.append(el('p','notice',summary.packageBooking?.rate>0?'Offene Preise werden nach Preisfestlegung ebenfalls rabattiert.':'Weitere Preise offen.'));
+  if(!summary.complete)t.append(el('p','notice',summary.packageBooking?.rate>0?'Offene Preise werden nach Preisfestlegung ebenfalls rabattiert.':'Weitere Preise offen.'))
  }else if(selected.size)t.append(el('p','small muted','Gesamtpreis wird live berechnet.'));
- if(selected.size&&!busy)t.append(button('Auswahl zurücksetzen','btn secondary',()=>{if(confirm('Gesamte Auswahl zurücksetzen?')){selected.clear();paymentTerm='monthly';invalidate();message();step=0;render()}}))
+ if(selected.size&&!busy)t.append(button('Auswahl zurücksetzen','btn secondary',()=>{if(confirm('Gesamte Auswahl zurücksetzen?')){selected.clear();paymentTerm='monthly';invalidate();message();step=0;render()}}));
+ const totals=summary?quoteTotals(summary):[];
+ $('mobileSummaryCount').textContent=selected.size===1?'1 Leistung ausgewählt':selected.size+' Leistungen ausgewählt';
+ $('mobileSummaryTotal').textContent=totals.length?totals.map(x=>x.label+' · '+x.cycle).join(' · '):(selected.size?'Preis wird berechnet':'—');
+ sidebar.classList.toggle('is-mobile-hidden',step===2);
+ if(step===2)sidebar.classList.remove('is-expanded');
+ const toggle=$('mobileSummaryToggle'),expanded=sidebar.classList.contains('is-expanded');
+ toggle.textContent=expanded?'Auswahl schließen':'Auswahl ansehen';
+ toggle.setAttribute('aria-expanded',String(expanded))
 }
 function render(){const ready=!!catalog&&items.some(p=>p.role==='base');document.querySelectorAll('.step').forEach((b,i)=>{b.disabled=!ready||busy||(i>0&&!selected.size);if(i===step)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});$('content').replaceChildren();$('actions').replaceChildren();$('sectionTitle').textContent=['Leistungen auswählen','Projekt erweitern','Ihre Kalkulation'][step];$('intro').textContent=['Wählen Sie ein Basispaket je Leistungsbereich. Mehrere Bereiche lassen sich kombinieren.','Ergänzen Sie passende Zusatzmodule. Enthaltene Module werden nicht erneut berechnet.','Prüfen Sie die unverbindliche Kalkulation Ihrer Auswahl.'][step];
 if(!ready){$('sectionTitle').textContent='Persönlich beraten lassen';$('intro').textContent=loadError?'Der Katalog konnte nicht geladen werden.':'Der Online-Katalog ist noch nicht freigegeben.';$('content').append(el('p','','Gerne erstellen wir Ihnen eine individuelle Kalkulation.'),link('Projekt besprechen ↗','/kontakt','btn primary'),button('Erneut laden','btn secondary',load));renderSidebar();return}
@@ -433,6 +539,7 @@ if(step===0)showPackages('base');else if(step===1)showPackages('addon');else sho
 function go(n){if(busy)return;message();if(n>0&&!selected.size){message('Bitte zuerst ein Basispaket auswählen.');return}if(n===2){const issues=validateSelection(selected,index);if(issues.length){message(issues.join(' '));return}}step=n;render();$('sectionTitle').focus();if(n===2&&!quote)calculateQuote()}
 async function calculateQuote(){const issues=validateSelection(selected,index);if(issues.length){message(issues.join(' '));return}const current=++token;busy=true;quote=null;message();render();try{const response=await fetch(API+'?action=quote',{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:catalog.version,items:requestItems(selected,index),paymentTerm})});const result=await response.json();if(current!==token)return;if(!response.ok){if(response.status===409||/Preisliste hat sich geändert/.test(result.error||'')){await load();message('Die Preisliste wurde geändert oder deaktiviert. Bitte wählen Sie erneut.');return}throw new Error(result.error||'Kalkulation derzeit nicht möglich.')}if(result.version!==catalog.version||!Array.isArray(result.lines)||!result.knownSubtotalCents||result.binding!==false||(paymentTerm!=='monthly'&&result.payment?.term!==paymentTerm))throw Error('Unerwartete Serverantwort.');quote=result}catch(e){if(current===token)message(e.message||'Kalkulation nicht verfügbar.')}finally{if(current===token){busy=false;render()}}}
 async function load(){invalidate();catalog=null;items=[];index=new Map();selected.clear();paymentTerm='monthly';step=0;category='';loadError='';message();$('content').replaceChildren(el('p','muted','Freigegebene Leistungen werden geladen …'));document.querySelectorAll('.step').forEach(b=>b.disabled=true);try{const r=await fetch(API,{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('Katalog nicht erreichbar');const result=await r.json();if(result.available===true&&result.catalog?.schemaVersion===3&&typeof result.catalog.version==='string'){catalog=result.catalog;items=flatten(catalog);index=indexOf(items)}}catch(e){loadError='Katalog nicht erreichbar';}render()}
+$('mobileSummaryToggle').addEventListener('click',()=>{const sidebar=$('projectSidebar'),expanded=sidebar.classList.toggle('is-expanded');$('mobileSummaryToggle').textContent=expanded?'Auswahl schließen':'Auswahl ansehen';$('mobileSummaryToggle').setAttribute('aria-expanded',String(expanded))});
 document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.step))));
 load();
 </script>
