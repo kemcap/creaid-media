@@ -829,6 +829,12 @@
       "h1": "E-ticaret için ürün fotoğrafçılığı: çekim ve görsel strateji planı",
       "h2": [],
       "h3": []
+    },
+    "ki-automatisierung-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "Küçük işletmeler için yapay zekâ otomasyonu: başlangıç",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1659,6 +1665,12 @@
     "produktfotografie-fuer-onlineshop": {
       "mode": "plain",
       "h1": "Product photography for online stores: plan images and visual strategy",
+      "h2": [],
+      "h3": []
+    },
+    "ki-automatisierung-fuer-unternehmen": {
+      "mode": "plain",
+      "h1": "AI automation for small businesses: getting started",
       "h2": [],
       "h3": []
     }
