@@ -68,7 +68,10 @@
   {% endif %}
   {% if pageKey in ["index","referenzen"] %}<link rel="stylesheet" href="/assets/portfolio.css">{% endif %}
   {% if pageKey == "referenzen" %}<script defer src="/assets/portfolio.js"></script>{% endif %}
-{% include "partials/assets-global-late.njk" %}</head>
+  <link rel="stylesheet" href="/assets/quick-tweaks.css">
+{% include "partials/assets-global-late.njk" %}  <script defer src="/assets/quick-tweaks.js"></script>
+  <noscript><link rel="stylesheet" href="/assets/no-script.css"></noscript>
+</head>
 <body{{ meta.bodyAttrs | safe }}>
 {{ content | safe }}
 {% include "partials/footer-global.njk" %}
