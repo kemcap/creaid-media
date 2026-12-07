@@ -811,6 +811,12 @@
       "h1": "Ustalar için web sitesi: uygun proje taleplerini değerlendirin",
       "h2": [],
       "h3": []
+    },
+    "google-maps-eintrag-optimieren": {
+      "mode": "plain",
+      "h1": "Google Haritalar kaydını 9 adımda optimize edin",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1623,6 +1629,12 @@
     "webseite-fuer-handwerker": {
       "mode": "plain",
       "h1": "Website for tradespeople: qualify project enquiries effectively",
+      "h2": [],
+      "h3": []
+    },
+    "google-maps-eintrag-optimieren": {
+      "mode": "plain",
+      "h1": "Optimise your Google Maps listing in nine steps",
       "h2": [],
       "h3": []
     }
