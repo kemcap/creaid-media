@@ -835,6 +835,18 @@
       "h1": "Küçük işletmeler için yapay zekâ otomasyonu: başlangıç",
       "h2": [],
       "h3": []
+    },
+    "markenauftritt-fuer-kleine-unternehmen": {
+      "mode": "plain",
+      "h1": "Küçük işletmeler için marka kimliği: temel unsurlar",
+      "h2": [],
+      "h3": []
+    },
+    "logo-design-agentur": {
+      "mode": "plain",
+      "h1": "Logo tasarım ajansı: seçim, süreç ve hizmet kapsamı",
+      "h2": [],
+      "h3": []
     }
   },
   "en": {
@@ -1671,6 +1683,18 @@
     "ki-automatisierung-fuer-unternehmen": {
       "mode": "plain",
       "h1": "AI automation for small businesses: getting started",
+      "h2": [],
+      "h3": []
+    },
+    "markenauftritt-fuer-kleine-unternehmen": {
+      "mode": "plain",
+      "h1": "Brand identity for small businesses: the essentials",
+      "h2": [],
+      "h3": []
+    },
+    "logo-design-agentur": {
+      "mode": "plain",
+      "h1": "Logo design agency: selection, process and scope",
       "h2": [],
       "h3": []
     }
