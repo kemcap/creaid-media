@@ -1,10 +1,11 @@
 Options -Indexes +IncludesNOEXEC
-AddType text/html .shtml .inc
+AddType text/html .shtml
 AddOutputFilter INCLUDES .shtml
 SSIETag off
 SSILastModified off
 RewriteEngine On
+RewriteBase /
 RewriteCond %{IS_SUBREQ} =false
-RewriteRule ^fragment\.inc$ - [F,END]
+RewriteRule ^fragment\.html$ - [F,END]
 Header always set X-Robots-Tag "noindex, nofollow, noarchive"
 Header always set Cache-Control "no-store"
