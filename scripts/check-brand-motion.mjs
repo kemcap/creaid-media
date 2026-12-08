@@ -13,7 +13,7 @@ assert.equal(registry.components.find(c=>c.id==='CM-MOTION-002').cycleMs,1100);
 assert.ok(css.includes('2.5%{transform:scale(1.06,.94)}')&&css.includes('filter:blur(2.4px);opacity:.34'));
 assert.ok(css.includes('prefers-reduced-motion'));
 const page=read('dist/index.html');
-assert.ok(page.includes('/assets/brand-motion.css')&&page.includes('cm-focus-pulse--small'));
+assert.ok(page.includes('/assets/global-styles.css')&&page.includes('cm-focus-pulse--small'));
 assert.ok(read('public/assets/ux-phase1.css').includes('100svh - var(--cm-nav-height) - var(--cm-contactbar-height)'));
 assert.ok(read('public/assets/ux-phase1.js').includes('contactbar.getBoundingClientRect().height'));
 assert.ok(read('public/assets/home-motion-v5.js').includes('at 50% 50%'));
