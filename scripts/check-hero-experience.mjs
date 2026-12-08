@@ -7,7 +7,7 @@ const files=readdirSync('dist').filter(name=>name.endsWith('.html'));
 assert.ok(files.length>=50, 'Expected complete HTML preview');
 for(const name of files) {
   const html=load('dist/'+name);
-  assert.ok(html.includes('href="/assets/hero-balance.css"'),name+' missing hero layout');
+  assert.ok(html.includes('href="/assets/global-styles.css"'),name+' missing hero layout');
   assert.ok(html.includes('src="/assets/adaptive-scroll.js"'),name+' missing adaptive input helper');
 }
 const index=load('dist/index.html');
@@ -132,7 +132,7 @@ console.log('PASS: '+files.length+' pages, responsive hero rules, looping servic
 const ux=load('dist/assets/ux-phase1.css'), uxJS=load('dist/assets/ux-phase1.js');
 for(const name of files){
   const html=load('dist/'+name);
-  assert.ok(html.includes('/assets/ux-phase1.css')&&html.includes('/assets/ux-phase1.js'),name+' missing global UX assets');
+  assert.ok(html.includes('/assets/global-styles.css')&&html.includes('/assets/ux-phase1.js'),name+' missing global UX assets');
 }
 for(const rule of ['--cm-nav-height','100dvh - var(--cm-nav-height)','body > .topline','main > .a-track:not(.sp-story)','main > .service-detail','main > .j-feature-track','main > .track-capabilities','main > .track-work','@media(max-height:620px)','cm-has-closing-cta','.cm-flow-enter','.j-article-hero'])assert.ok(ux.includes(rule),'Missing Phase 1 rule '+rule);
 assert.ok(uxJS.includes('ResizeObserver')&&uxJS.includes('IntersectionObserver'),'Header measurement and time-based reveals missing');
