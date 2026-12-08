@@ -102,6 +102,7 @@
     function loadTurnstile(){
       if(!sitekey||turnstileLoading||widgetId!==null)return;
       turnstileLoading=true;
+      slot.classList.remove('is-awaiting');
       captcha.hidden=false;
       status.textContent=contactText("Sicherheitsprüfung wird geladen …");
       slot.classList.toggle('is-compact',slot.getBoundingClientRect().width<300);
@@ -128,7 +129,7 @@
       document.head.appendChild(script);
     }
     if(sitekey){
-      slot.classList.add('is-protected');
+      slot.classList.add('is-protected','is-awaiting');
       showVerified(false);
       if('IntersectionObserver' in window){
         const turnstileObserver=new IntersectionObserver(entries=>{
