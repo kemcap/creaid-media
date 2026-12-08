@@ -147,7 +147,14 @@ jobs:
               assert prefix.count(line)==1
               prefix=prefix.replace(line,b'')
           assert b'RewriteEngine On\n' in prefix
-          prefix=prefix.replace(b'RewriteEngine On\n',b'RewriteEngine On\nRewriteRule ^creaid-ssi-pages(?:/|$) - [F,END]\n',1)
+          # Direct requests have no routing authorization. Only a recognized public
+          # page may set the marker before Apache internally redirects to its shell.
+          guard=(b'RewriteCond %{ENV:REDIRECT_CREAID_SSI_SHELL} !=1\n'
+                 b'RewriteCond %{ENV:CREAID_SSI_SHELL} !=1\n'
+                 b'RewriteRule ^creaid-ssi-pages(?:/|$) - [F,END]\n')
+          public_paths=sorted(set(routes)|{url.lstrip('/') for url in routes.values()})
+          markers=''.join('RewriteRule ^'+re.escape(p)+'$ - [E=CREAID_SSI_SHELL:1]\n' for p in public_paths).encode()
+          prefix=prefix.replace(b'RewriteEngine On\n',b'RewriteEngine On\n'+guard+markers,1)
           # Change only known page destinations, not redirects, API or offer paths.
           rules=original.decode('utf-8')
           known=set(routes)
@@ -184,7 +191,7 @@ jobs:
                   assert 'noindex' in headers.get('X-Robots-Tag','') and 'no-store' in headers.get('Cache-Control',''),url
               with ThreadPoolExecutor(max_workers=8) as pool:
                   list(pool.map(check,routes.items()))
-              for url in ('/creaid-ssi-pages/index.html','/creaid-ssi-pages/index%2ehtml','/creaid-ssi-parts/footer-de.html','/creaid-ssi-objects/'+next((mirror/'creaid-ssi-objects').iterdir()).name):
+              for url in ('/creaid-ssi-pages/index.html','/creaid-ssi-pages/index%2ehtml','/creaid%2dssi-pages/index.html','/creaid-ssi-pages/en/index.html','/creaid-ssi-parts/footer-de.html','/creaid-ssi-objects/'+next((mirror/'creaid-ssi-objects').iterdir()).name):
                   assert request(port,url)[0]==403,url
               for url in ('/en/index.html?qa=1','/tr?qa=1'):
                   assert request(port,url)[0]==301,url
