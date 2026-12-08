@@ -1,4 +1,4 @@
-name: Deploy and verify SSI on existing preview domain
+name: Full preview SSI performance, browser and rollback acceptance
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -15,36 +15,14 @@ jobs:
         with:
           persist-credentials: false
           ref: d24e4b8a3e4cd7edc5909421fb89b7a885d524b7
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Build exact approved SSI candidate
+      - name: Install acceptance dependencies
         run: |
-          set -euo pipefail
-          npm ci
-          python -m pip install --disable-pip-version-check paramiko==3.5.1 Pillow==11.3.0
-          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then sudo apt-get update -qq; sudo apt-get install -y apache2 openssl; fi
-          npm run build
-          python scripts/optimize-preview-images.py
-          node .github/scripts/prepare-ionos.mjs
-          node .github/scripts/prepare-preview-cache.mjs
-          node .github/scripts/prepare-production-indexing.mjs
-          node scripts/build-multilingual-production.mjs
-          mkdir -p "$RUNNER_TEMP/ssi-reference" "$RUNNER_TEMP/ssi-pinned"
-          chmod 755 "$RUNNER_TEMP/ssi-reference" "$RUNNER_TEMP/ssi-pinned"
-          node scripts/modular-v3/package.mjs dist "$RUNNER_TEMP/ssi-reference/site" ionos-deploy-manifest.json
-          python scripts/modular-v3/pinned_release.py "$RUNNER_TEMP/ssi-reference/site" "$RUNNER_TEMP/ssi-pinned/site"
-          python - "$RUNNER_TEMP/ssi-pinned/site" <<'PY'
-          import sys
-          from pathlib import Path
-          sys.path.insert(0,'scripts/modular-v3')
-          from verify import verify
-          verify(Path('dist').resolve(),Path(sys.argv[1]))
-          PY
-      - name: Guarded upload and complete HTTP acceptance
+          python -m pip install --disable-pip-version-check paramiko==3.5.1 playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify full preview release and compare static response performance
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
@@ -70,117 +48,116 @@ jobs:
                   sftp.get_channel().settimeout(15)
                   target='/creaid-ssi-v3-staging'
                   marker=b'kemcap/creaid-media:modular-v3:isolated-staging:v1\n'
-                  rules=b'Options -Indexes\nRequire all denied\n'
-                  def verify_existing():
-                      assert stat.S_ISDIR(sftp.lstat(target).st_mode)
-                      assert sftp.normalize(target)==target
-                      assert set(sftp.listdir(target))=={'.creaid-deploy-owner','.htaccess'}, 'Existing directory not an empty approved staging root; refusing to modify.'
-                      for name,expected in (('.creaid-deploy-owner',marker),('.htaccess',rules)):
-                          p=target+'/'+name
-                          assert stat.S_ISREG(sftp.lstat(p).st_mode)
-                          with sftp.open(p,'rb') as fh:
-                              assert fh.read(512)==expected
-                  import urllib.request, urllib.error, uuid, pathlib, json, time, concurrent.futures
-                  verify_existing()
-                  token=uuid.uuid4().hex
-                  filename='mapping-'+token+'.html'
-                  rulepath=target+'/.htaccess'
-                  def replace(data):
-                      pending=target+'/.creaid-next-'+uuid.uuid4().hex
-                      with sftp.open(pending,'wx') as fh: fh.write(data)
-                      try: sftp.posix_rename(pending,rulepath)
-                      finally:
-                          try: sftp.remove(pending)
-                          except FileNotFoundError: pass
-                  class NoRedirect(urllib.request.HTTPRedirectHandler):
-                      def redirect_request(self,*args,**kwargs): return None
-                  opener=urllib.request.build_opener(NoRedirect())
+                  import urllib.request, urllib.error, uuid, re, time, statistics, concurrent.futures
+                  from playwright.sync_api import sync_playwright
+                  assert stat.S_ISDIR(sftp.lstat(target).st_mode) and sftp.normalize(target)==target
+                  def read(rel):
+                      assert stat.S_ISREG(sftp.lstat(target+'/'+rel).st_mode)
+                      with sftp.open(target+'/'+rel,'rb') as fh: return fh.read()
+                  assert read('.creaid-deploy-owner')==marker
+                  original=read('.htaccess')
+                  assert b'vorschau\\.creaid-media\\.de' in original and b'CREAID_SSI_RELEASE:' in original
+                  match=re.search(rb'(?m)^# CreAid component release: ([a-f0-9]{64})\nRewriteRule \^ - \[E=CREAID_SSI_RELEASE:\1\]$',original)
+                  assert match,'Expected pinned SSI release'
+                  before=match.group(1).decode()
+                  mapfile='creaid-ssi-parts/'+before+'/.htaccess'
+                  mapping=read(mapfile)
+                  assert hashlib.sha256(mapping).hexdigest()==before
                   base='https://vorschau.creaid-media.de'
                   def get(path):
+                      req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity','User-Agent':'CreAid-SSI-Acceptance'})
                       start=time.monotonic()
-                      req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance','Accept-Encoding':'identity'})
+                      with urllib.request.urlopen(req,timeout=30) as res:
+                          return res.status,res.read(),dict(res.headers),time.monotonic()-start
+                  paths=['/','/webdesign','/tr/','/en/']
+                  baseline={}
+                  for p in paths:
+                      status,body,headers,_=get(p)
+                      assert status==200 and 'noindex' in headers.get('X-Robots-Tag','') and b'an error occurred' not in body,p
+                      baseline[p]=body
+                  token=uuid.uuid4().hex
+                  temporary=[]
+                  def put(rel,data):
+                      with sftp.open(target+'/'+rel,'wx') as fh:
+                          temporary.append(rel)
+                          fh.write(data)
+                  def replace(data):
+                      rel='.creaid-next-'+uuid.uuid4().hex
+                      put(rel,data)
+                      sftp.posix_rename(target+'/'+rel,target+'/.htaccess')
+                      temporary.remove(rel)
+                  # Same host, exact same body, paired sequential timing; .htm bypasses .html SSI filter.
+                  try:
+                      static_rel='ssi-perf-'+token+'.htm'
+                      put(static_rel,baseline['/'])
+                      for p in ('/','/'+static_rel):
+                          status,body,headers,_=get(p)
+                          assert status==200 and body==baseline['/'] and 'noindex' in headers.get('X-Robots-Tag',''),p
+                      samples={'ssi':[],'static':[]}
+                      for i in range(12):
+                          pairs=[('ssi','/'),('static','/'+static_rel)]
+                          if i%2: pairs.reverse()
+                          for key,p in pairs:
+                              status,body,_,elapsed=get(p)
+                              assert status==200 and body==baseline['/']
+                              samples[key].append(elapsed*1000)
+                      print('PAIRED_PERFORMANCE_MS', {k:{'median':round(statistics.median(v)), 'min':round(min(v)), 'max':round(max(v))} for k,v in samples.items()},flush=True)
+                      # Live full-site component switch: only a nonvisual comment on German footer.
+                          lines=mapping.splitlines()
+                      footer=[l for l in lines if l.startswith(b'RewriteRule ^footer') and b'-de' in l]
+                      assert len(footer)==1,footer
+                      obj=re.search(rb'/creaid-ssi-objects/([a-f0-9]{64})\.html',footer[0]).group(1).decode()
+                      fragment=read('creaid-ssi-objects/'+obj+'.html')
+                      assert hashlib.sha256(fragment).hexdigest()==obj
+                      comment=('<!-- SSI acceptance '+token+' -->').encode()
+                      changed=fragment+comment
+                      newobj=hashlib.sha256(changed).hexdigest()
+                      newmap=mapping.replace(footer[0],footer[0].replace(obj.encode(),newobj.encode()))
+                      after=hashlib.sha256(newmap).hexdigest()
+                      newdir='creaid-ssi-parts/'+after
+                      put('creaid-ssi-objects/'+newobj+'.html',changed)
+                      sftp.mkdir(target+'/'+newdir)
                       try:
-                          with opener.open(req,timeout=30) as resp:
-                              return resp.status,resp.read(),dict(resp.headers),time.monotonic()-start
-                      except urllib.error.HTTPError as ex:
-                          return ex.code,b'',dict(ex.headers),time.monotonic()-start
-                  body=('CREAID-MAPPING-'+token).encode()
-                  with sftp.open(target+'/'+filename,'wx') as fh: fh.write(body)
-                  try:
-                      replace(rules+('<Files "'+filename+'">\nRequire all granted\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\nHeader always set Cache-Control "no-store"\n</Files>\n').encode())
-                      status,received,_,_=get('/'+filename+'?check='+token)
-                      assert status==200 and received==body, 'Preview domain is not mapped to the approved directory; no website upload.'
-                      print('PREVIEW_MAPPING_CONFIRMED')
+                          put(newdir+'/.htaccess',newmap)
+                          newrules=original[:match.start()]+match.group(0).replace(before.encode(),after.encode())+original[match.end():]
+                          try:
+                              replace(newrules)
+                              for p in paths:
+                                  status,body,_,_=get(p)
+                                  assert status==200 and (body.replace(comment,b'')==baseline[p]) and ((comment in body)==(p in ('/','/webdesign'))),p
+                              print('FULL_PREVIEW_COMPONENT_SWITCH_OK',flush=True)
+                          finally:
+                              replace(original)
+                              for p in paths:
+                                  assert get(p)[1]==baseline[p],p
+                              print('FULL_PREVIEW_ROLLBACK_OK',flush=True)
+                          sftp.remove(target+'/'+newdir+'/.htaccess')
+                          temporary.remove(newdir+'/.htaccess')
+                      finally:
+                          if newdir+'/.htaccess' in temporary:
+                              sftp.remove(target+'/'+newdir+'/.htaccess')
+                              temporary.remove(newdir+'/.htaccess')
+                          sftp.rmdir(target+'/'+newdir)
                   finally:
-                      replace(rules)
-                      sftp.remove(target+'/'+filename)
-                      verify_existing()
-                  site=pathlib.Path(os.environ['RUNNER_TEMP'])/'ssi-pinned/site'
-                  routes=json.loads((site.parent/'routes.json').read_text())
-                  assert len(routes)==366
-                  # Only generated static pages, assets and immutable SSI maps; never upload runtime/backend files.
-                  allowed={*routes,'robots.txt','sitemap.xml'}
-                  candidates=[]
-                  static_ext={'.css','.js','.mjs','.webp','.avif','.jpg','.jpeg','.png','.gif','.svg','.ico','.woff','.woff2','.ttf','.otf','.txt','.mp4','.webm','.pdf','.html','.json'}
-                  for p in sorted(site.rglob('*')):
-                      assert not p.is_symlink()
-                      if not p.is_file(): continue
-                      rel=p.relative_to(site).as_posix()
-                      if rel=='.htaccess': continue
-                      if rel in allowed or (rel.startswith('assets/') and p.suffix.lower() in static_ext) or (rel.startswith('creaid-ssi-objects/') and p.suffix=='.html') or (rel.startswith('creaid-ssi-parts/') and p.name=='.htaccess'):
-                          candidates.append((p,rel))
-                      else:
-                          raise RuntimeError('Unexpected generated file: '+rel)
-                  dirs=set()
-                  uploaded=[]
-                  try:
-                      for p,rel in candidates:
-                          remote=target+'/'+rel
-                          parents=pathlib.PurePosixPath(rel).parents
-                          for parent in reversed(parents):
-                              if str(parent)=='.': continue
-                              d=target+'/'+str(parent)
-                              if d not in dirs:
-                                  sftp.mkdir(d)
-                                  dirs.add(d)
-                          # Explicitly disable crawlers; sitemap remains reference only.
-                          data=b'User-agent: *\nDisallow: /\n' if rel=='robots.txt' else p.read_bytes()
-                          with sftp.open(remote,'wx') as fh:
-                              uploaded.append(remote)
-                              fh.write(data)
-                          if rel.startswith('creaid-ssi-') or rel in routes:
-                              with sftp.open(remote,'rb') as fh:
-                                  assert hashlib.sha256(fh.read()).digest()==hashlib.sha256(data).digest(),rel
-                      print('Uploaded static files:',len(uploaded),flush=True)
-                      config=(site/'.htaccess').read_bytes()
-                      # Keep the preview nonindexable and restrict this config to its authorized hostname.
-                      guard=b'RewriteEngine On\nRewriteCond %{HTTP_HOST} !^vorschau\\.creaid-media\\.de(?::443)?$ [NC]\nRewriteRule ^ - [F,END]\n'
-                      config=guard+config+b'\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\n'
-                      replace(config)
-                      def verify(row):
-                          name,url=row
-                          status,body,headers,elapsed=get(url)
-                          expected=(pathlib.Path('dist')/name).read_bytes()
-                          assert status==200 and body==expected,(url,status,len(body),len(expected))
-                          assert 'noindex' in headers.get('X-Robots-Tag',''),url
-                          assert 'no-store' in headers.get('Cache-Control',''),url
-                          return elapsed
-                      with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
-                          times=list(pool.map(verify,routes.items()))
-                      print('IONOS_HTTP_BYTE_IDENTICAL',len(times),'median_ms',round(sorted(times)[len(times)//2]*1000),'p95_ms',round(sorted(times)[int(len(times)*.95)]*1000))
-                      obj=next((site/'creaid-ssi-objects').glob('*.html')).name
-                      version=next((site/'creaid-ssi-parts').iterdir()).name
-                      for url in ('/creaid-ssi-objects/'+obj,'/creaid-ssi-parts/'+version+'/footer-de.html','/.creaid-deploy-owner'):
-                          assert get(url)[0]==403,url
-                      assert get('/robots.txt')[1]==b'User-agent: *\nDisallow: /\n'
-                      print('IONOS SSI FULL HTTP ACCEPTANCE PASSED; preview remains available.')
-                  except BaseException:
-                      replace(rules)
-                      for remote in reversed(uploaded): sftp.remove(remote)
-                      for d in sorted(dirs,key=lambda d:(d.count('/'),d),reverse=True): sftp.rmdir(d)
-                      verify_existing()
-                      print('Failed acceptance: restored closed empty target.')
-                      raise
+                      assert read('.htaccess')==original,'Original config differs; refusing cleanup.'
+                      for rel in reversed(temporary): sftp.remove(target+'/'+rel)
+                  with sync_playwright() as playwright:
+                      browser=playwright.chromium.launch(headless=True)
+                      try:
+                          for width,height in ((1440,900),(390,844)):
+                              for p in paths:
+                                  page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
+                                  failed=[]
+                                  page.on('response',lambda res: failed.append((res.status,res.url)) if res.status>=400 and res.url.startswith(base+'/assets/') else None)
+                                  result=page.goto(base+p,wait_until='load',timeout=45000)
+                                  assert result.status==200
+                                  assert page.locator('#cm-global-header').count()==1 and page.locator('#cm-global-footer').count()==1
+                                  assert page.locator('h1').count()>=1
+                                  assert not failed,failed
+                                  print('BROWSER_OK',width,p,'title',page.title())
+                                  page.close()
+                      finally: browser.close()
+                  print('FULL_PREVIEW_POST_DEPLOY_ACCEPTANCE_COMPLETE')
           finally:
               client.close()
           PY
