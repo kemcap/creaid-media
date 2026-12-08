@@ -1,4 +1,4 @@
-name: Isolated IONOS SSI read-only access probe
+name: Isolated IONOS SSI acceptance probe
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - name: Install SFTP client
         run: python -m pip install --disable-pip-version-check paramiko==3.5.1
-      - name: Read only isolated SSI test inventory
+      - name: Diagnose isolated SSI version maps and HTTP
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
@@ -61,7 +61,62 @@ jobs:
                               print(name,'bytes',len(data),'sha256',hashlib.sha256(data).hexdigest())
                       except FileNotFoundError:
                           print(name,'not found')
-              print('Read-only probe complete; no server files modified.')
+                      import urllib.request, urllib.error, uuid
+                  versions={
+                      'f936662516ea616e7bbbc86b7f13076db946089ce50128d767653e88145cef95':('3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6','8b955244394d8613c8880934b61adc1fbce0abffc5edca01feacd557555f4280'),
+                      'c0586e006182d1a27ce6cbfd2ca522bc8d9f790701858b232ebfab7d5d050107':('ef718e9aa72f36eb519e7ed55514a40b481800427258f326a6c9025e108b7010','287365dac0bb759f9379045f51f11f60c94d3481c4b1dcc9229c2331a807cc45')
+                  }
+                  for version, (header, footer) in versions.items():
+                      parent=root+'/creaid-ssi-parts/'+version
+                      assert stat.S_ISDIR(sftp.lstat(parent).st_mode)
+                      for digest in (header,footer):
+                          obj=root+'/creaid-ssi-objects/'+digest+'.inc'
+                          assert stat.S_ISREG(sftp.lstat(obj).st_mode)
+                          with sftp.open(obj,'rb') as fh:
+                              assert hashlib.sha256(fh.read(1024)).hexdigest()==digest
+                      rules=('RewriteEngine On\nRewriteCond %{IS_SUBREQ} =false\nRewriteRule ^ - [F,END]\n'
+                             +f'RewriteRule ^header\\.inc$ /ssi-v3-abnahme/creaid-ssi-objects/{header}.inc [END]\n'
+                             +f'RewriteRule ^footer\\.inc$ /ssi-v3-abnahme/creaid-ssi-objects/{footer}.inc [END]\n').encode()
+                      assert hashlib.sha256(rules).hexdigest()==version
+                      remote=parent+'/.htaccess'
+                      try:
+                          assert stat.S_ISREG(sftp.lstat(remote).st_mode)
+                          with sftp.open(remote,'rb') as fh:
+                              actual=fh.read(4096)
+                          assert actual==rules,'Existing version map differs; no overwrite'
+                          print('Version map present and verified')
+                      except FileNotFoundError:
+                          with sftp.open(remote,'wx') as fh:
+                              fh.write(rules)
+                          print('Missing version map restored in isolated test directory')
+                  base='https://vorschau.creaid-media.de/ssi-v3-abnahme/'
+                  def check(name):
+                      req=urllib.request.Request(base+name+'?probe='+uuid.uuid4().hex,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance'})
+                      try:
+                          with urllib.request.urlopen(req,timeout=15) as response:
+                              body=response.read(8192).decode('utf-8','replace')
+                              print(name,'HTTP',response.status,'HEADER A', 'HEADER A' in body,'FOOTER A','FOOTER A' in body,'SSI errors',body.count('an error occurred'),'cache',response.headers.get('Cache-Control'),'robots',response.headers.get('X-Robots-Tag'))
+                      except urllib.error.HTTPError as exc:
+                          print(name,'HTTP',exc.code)
+                  check('index.shtml')
+                  check('test-route')
+                  # Temporary synthetic page: compare direct file, virtual object and virtual map.
+                  diagnostic='ssi-diagnose-'+uuid.uuid4().hex+'.shtml'
+                  data=('<meta name="robots" content="noindex,nofollow"><pre>'
+                        +'DOC: <!--#echo var="DOCUMENT_NAME" -->\n'
+                        +'PIN: <!--#echo var="CREAID_SSI_RELEASE" -->\n'
+                        +'FILE: <!--#include file="creaid-ssi-objects/3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6.inc" -->\n'
+                        +'VIRTUAL: <!--#include virtual="/ssi-v3-abnahme/creaid-ssi-objects/3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6.inc" -->\n'
+                        +'MAP: <!--#include virtual="/ssi-v3-abnahme/creaid-ssi-parts/f936662516ea616e7bbbc86b7f13076db946089ce50128d767653e88145cef95/header.inc" --></pre>').encode()
+                  remote=root+'/'+diagnostic
+                  with sftp.open(remote,'wx') as fh:
+                      fh.write(data)
+                  try:
+                      with urllib.request.urlopen(base+diagnostic,timeout=15) as response:
+                          print('Synthetic diagnostic response:',response.read(4096).decode('utf-8','replace'))
+                  finally:
+                      sftp.remove(remote)
+          print('Isolated diagnostic complete; no production files modified.')
           finally:
               client.close()
           PY
