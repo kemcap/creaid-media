@@ -1,4 +1,4 @@
-name: Verify existing preview domain mapping
+name: Deploy and verify SSI on existing preview domain
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -9,14 +9,42 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/diagnostics/ionos-ssi-access-20261208'
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Install SFTP client
-        run: python -m pip install --disable-pip-version-check paramiko==3.5.1
-      - name: Verify existing preview domain mapping safely
+          ref: d24e4b8a3e4cd7edc5909421fb89b7a885d524b7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact approved SSI candidate
+        run: |
+          set -euo pipefail
+          npm ci
+          python -m pip install --disable-pip-version-check paramiko==3.5.1 Pillow==11.3.0
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then sudo apt-get update -qq; sudo apt-get install -y apache2 openssl; fi
+          npm run build
+          python scripts/optimize-preview-images.py
+          node .github/scripts/prepare-ionos.mjs
+          node .github/scripts/prepare-preview-cache.mjs
+          node .github/scripts/prepare-production-indexing.mjs
+          node scripts/build-multilingual-production.mjs
+          mkdir -p "$RUNNER_TEMP/ssi-reference" "$RUNNER_TEMP/ssi-pinned"
+          chmod 755 "$RUNNER_TEMP/ssi-reference" "$RUNNER_TEMP/ssi-pinned"
+          node scripts/modular-v3/package.mjs dist "$RUNNER_TEMP/ssi-reference/site" ionos-deploy-manifest.json
+          python scripts/modular-v3/pinned_release.py "$RUNNER_TEMP/ssi-reference/site" "$RUNNER_TEMP/ssi-pinned/site"
+          python - "$RUNNER_TEMP/ssi-pinned/site" <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts/modular-v3')
+          from verify import verify
+          verify(Path('dist').resolve(),Path(sys.argv[1]))
+          PY
+      - name: Guarded upload and complete HTTP acceptance
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
@@ -52,49 +80,107 @@ jobs:
                           assert stat.S_ISREG(sftp.lstat(p).st_mode)
                           with sftp.open(p,'rb') as fh:
                               assert fh.read(512)==expected
-                  import urllib.request, urllib.error, uuid
+                  import urllib.request, urllib.error, uuid, pathlib, json, time, concurrent.futures
                   verify_existing()
                   token=uuid.uuid4().hex
                   filename='mapping-'+token+'.html'
-                  probe=target+'/'+filename
                   rulepath=target+'/.htaccess'
-                  pending=target+'/.mapping-'+token
-                  body=('CREAID-MAPPING-'+token).encode()
                   def replace(data):
-                      with sftp.open(pending,'wx') as fh:
-                          fh.write(data)
-                      try:
-                          sftp.posix_rename(pending,rulepath)
+                      pending=target+'/.creaid-next-'+uuid.uuid4().hex
+                      with sftp.open(pending,'wx') as fh: fh.write(data)
+                      try: sftp.posix_rename(pending,rulepath)
                       finally:
                           try: sftp.remove(pending)
                           except FileNotFoundError: pass
                   class NoRedirect(urllib.request.HTTPRedirectHandler):
-                      def redirect_request(self,*args,**kwargs):
-                          return None
+                      def redirect_request(self,*args,**kwargs): return None
                   opener=urllib.request.build_opener(NoRedirect())
-                  def get(url):
-                      req=urllib.request.Request(url,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-Mapping-Probe'})
+                  base='https://vorschau.creaid-media.de'
+                  def get(path):
+                      start=time.monotonic()
+                      req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance','Accept-Encoding':'identity'})
                       try:
-                          with opener.open(req,timeout=15) as response:
-                              return response.status,response.read(8192)
+                          with opener.open(req,timeout=30) as resp:
+                              return resp.status,resp.read(),dict(resp.headers),time.monotonic()-start
                       except urllib.error.HTTPError as ex:
-                          return ex.code,b''
-                  with sftp.open(probe,'wx') as fh:
-                      fh.write(body)
+                          return ex.code,b'',dict(ex.headers),time.monotonic()-start
+                  body=('CREAID-MAPPING-'+token).encode()
+                  with sftp.open(target+'/'+filename,'wx') as fh: fh.write(body)
                   try:
-                      temp=rules+('<Files "'+filename+'">\nRequire all granted\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\nHeader always set Cache-Control "no-store"\n</Files>\n').encode()
-                      replace(temp)
-                      base='https://vorschau.creaid-media.de/'
-                      status,received=get(base+filename+'?check='+token)
-                      print('PREVIEW_MAPPING_PROBE_STATUS',status)
-                      print('PREVIEW_MAPPING_CONFIRMED',status==200 and received==body)
-                      old_status,_=get(base+'ssi-v3-abnahme/index.shtml?check='+token)
-                      print('OLD_SSI_PROBE_STATUS',old_status)
+                      replace(rules+('<Files "'+filename+'">\nRequire all granted\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\nHeader always set Cache-Control "no-store"\n</Files>\n').encode())
+                      status,received,_,_=get('/'+filename+'?check='+token)
+                      assert status==200 and received==body, 'Preview domain is not mapped to the approved directory; no website upload.'
+                      print('PREVIEW_MAPPING_CONFIRMED')
                   finally:
                       replace(rules)
-                      sftp.remove(probe)
+                      sftp.remove(target+'/'+filename)
                       verify_existing()
-                      print('Original access-denial rules restored; probe removed.')
+                  site=pathlib.Path(os.environ['RUNNER_TEMP'])/'ssi-pinned/site'
+                  routes=json.loads((site.parent/'routes.json').read_text())
+                  assert len(routes)==366
+                  # Only generated static pages, assets and immutable SSI maps; never upload runtime/backend files.
+                  allowed={*routes,'robots.txt','sitemap.xml'}
+                  candidates=[]
+                  static_ext={'.css','.js','.mjs','.webp','.avif','.jpg','.jpeg','.png','.gif','.svg','.ico','.woff','.woff2','.ttf','.otf','.txt','.mp4','.webm','.pdf','.html','.json'}
+                  for p in sorted(site.rglob('*')):
+                      assert not p.is_symlink()
+                      if not p.is_file(): continue
+                      rel=p.relative_to(site).as_posix()
+                      if rel=='.htaccess': continue
+                      if rel in allowed or (rel.startswith('assets/') and p.suffix.lower() in static_ext) or (rel.startswith('creaid-ssi-objects/') and p.suffix=='.html') or (rel.startswith('creaid-ssi-parts/') and p.name=='.htaccess'):
+                          candidates.append((p,rel))
+                      else:
+                          raise RuntimeError('Unexpected generated file: '+rel)
+                  dirs=set()
+                  uploaded=[]
+                  try:
+                      for p,rel in candidates:
+                          remote=target+'/'+rel
+                          parents=pathlib.PurePosixPath(rel).parents
+                          for parent in reversed(parents):
+                              if str(parent)=='.': continue
+                              d=target+'/'+str(parent)
+                              if d not in dirs:
+                                  sftp.mkdir(d)
+                                  dirs.add(d)
+                          # Explicitly disable crawlers; sitemap remains reference only.
+                          data=b'User-agent: *\nDisallow: /\n' if rel=='robots.txt' else p.read_bytes()
+                          with sftp.open(remote,'wx') as fh:
+                              uploaded.append(remote)
+                              fh.write(data)
+                          if rel.startswith('creaid-ssi-') or rel in routes:
+                              with sftp.open(remote,'rb') as fh:
+                                  assert hashlib.sha256(fh.read()).digest()==hashlib.sha256(data).digest(),rel
+                      print('Uploaded static files:',len(uploaded),flush=True)
+                      config=(site/'.htaccess').read_bytes()
+                      # Keep the preview nonindexable and restrict this config to its authorized hostname.
+                      guard=b'RewriteEngine On\nRewriteCond %{HTTP_HOST} !^vorschau\\.creaid-media\\.de(?::443)?$ [NC]\nRewriteRule ^ - [F,END]\n'
+                      config=guard+config+b'\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\n'
+                      replace(config)
+                      def verify(row):
+                          name,url=row
+                          status,body,headers,elapsed=get(url)
+                          expected=(pathlib.Path('dist')/name).read_bytes()
+                          assert status==200 and body==expected,(url,status,len(body),len(expected))
+                          assert 'noindex' in headers.get('X-Robots-Tag',''),url
+                          assert 'no-store' in headers.get('Cache-Control',''),url
+                          return elapsed
+                      with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                          times=list(pool.map(verify,routes.items()))
+                      print('IONOS_HTTP_BYTE_IDENTICAL',len(times),'median_ms',round(sorted(times)[len(times)//2]*1000),'p95_ms',round(sorted(times)[int(len(times)*.95)]*1000))
+                      obj=next((site/'creaid-ssi-objects').glob('*.html')).name
+                      version=next((site/'creaid-ssi-parts').iterdir()).name
+                      for url in ('/creaid-ssi-objects/'+obj,'/creaid-ssi-parts/'+version+'/footer-de.html','/.creaid-deploy-owner'):
+                          assert get(url)[0]==403,url
+                      assert get('/robots.txt')[1]==b'User-agent: *\nDisallow: /\n'
+                      print('IONOS SSI FULL HTTP ACCEPTANCE PASSED; preview remains available.')
+                  except BaseException:
+                      replace(rules)
+                      for remote in reversed(uploaded): sftp.remove(remote)
+                      for d in sorted(dirs,key=lambda d:(d.count('/'),d),reverse=True): sftp.rmdir(d)
+                      verify_existing()
+                      print('Failed acceptance: restored closed empty target.')
+                      raise
           finally:
               client.close()
           PY
