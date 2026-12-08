@@ -103,7 +103,7 @@ jobs:
                               samples[key].append(elapsed*1000)
                       print('PAIRED_PERFORMANCE_MS', {k:{'median':round(statistics.median(v)), 'min':round(min(v)), 'max':round(max(v))} for k,v in samples.items()},flush=True)
                       # Live full-site component switch: only a nonvisual comment on German footer.
-                          lines=mapping.splitlines()
+                      lines=mapping.splitlines()
                       footer=[l for l in lines if l.startswith(b'RewriteRule ^footer') and b'-de' in l]
                       assert len(footer)==1,footer
                       obj=re.search(rb'/creaid-ssi-objects/([a-f0-9]{64})\.html',footer[0]).group(1).decode()
