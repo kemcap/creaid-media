@@ -90,32 +90,45 @@ jobs:
                               fh.write(rules)
                           print('Missing version map restored in isolated test directory')
                   base='https://vorschau.creaid-media.de/ssi-v3-abnahme/'
-                  def check(name):
-                      req=urllib.request.Request(base+name+'?probe='+uuid.uuid4().hex,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance'})
+                  temp='probe-'+uuid.uuid4().hex
+                  d=root+'/'+temp
+                  sftp.mkdir(d)
+                  created=[]
+                  def put(name,data):
+                      with sftp.open(d+'/'+name,'wx') as fh:
+                          fh.write(data.encode())
+                      created.append(name)
+                  def get(path):
                       try:
-                          with urllib.request.urlopen(req,timeout=15) as response:
+                          req=urllib.request.Request(base+path+'?probe='+uuid.uuid4().hex,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance'})
+                          with urllib.request.urlopen(req,timeout=12) as response:
                               body=response.read(8192).decode('utf-8','replace')
-                              print(name,'HTTP',response.status,'HEADER A', 'HEADER A' in body,'FOOTER A','FOOTER A' in body,'SSI errors',body.count('an error occurred'),'cache',response.headers.get('Cache-Control'),'robots',response.headers.get('X-Robots-Tag'))
-                      except urllib.error.HTTPError as exc:
-                          print(name,'HTTP',exc.code)
-                  check('index.shtml')
-                  check('test-route')
-                  # Temporary synthetic page: compare direct file, virtual object and virtual map.
-                  diagnostic='ssi-diagnose-'+uuid.uuid4().hex+'.shtml'
-                  data=('<meta name="robots" content="noindex,nofollow"><pre>'
-                        +'DOC: <!--#echo var="DOCUMENT_NAME" -->\n'
-                        +'PIN: <!--#echo var="CREAID_SSI_RELEASE" -->\n'
-                        +'FILE: <!--#include file="creaid-ssi-objects/3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6.inc" -->\n'
-                        +'VIRTUAL: <!--#include virtual="/ssi-v3-abnahme/creaid-ssi-objects/3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6.inc" -->\n'
-                        +'MAP: <!--#include virtual="/ssi-v3-abnahme/creaid-ssi-parts/f936662516ea616e7bbbc86b7f13076db946089ce50128d767653e88145cef95/header.inc" --></pre>').encode()
-                  remote=root+'/'+diagnostic
-                  with sftp.open(remote,'wx') as fh:
-                      fh.write(data)
+                              print(path,'HTTP',response.status,'BODY',repr(body[:1500]))
+                      except urllib.error.HTTPError as ex:
+                          print(path,'HTTP',ex.code)
                   try:
-                      with urllib.request.urlopen(base+diagnostic,timeout=15) as response:
-                          print('Synthetic diagnostic response:',response.read(4096).decode('utf-8','replace'))
+                      put('sample.html','HTML-FRAGMENT-OK')
+                      put('sample.inc','INC-FRAGMENT-OK')
+                      put('sample.txt','TXT-FRAGMENT-OK')
+                      prefix='/ssi-v3-abnahme/'+temp+'/'
+                      put('index.shtml','<meta name="robots" content="noindex,nofollow"><pre>\n'
+                          +'file-html: <!--#include file="sample.html" -->\n'
+                          +'file-inc: <!--#include file="sample.inc" -->\n'
+                          +'file-txt: <!--#include file="sample.txt" -->\n'
+                          +'virtual-relative: <!--#include virtual="sample.html" -->\n'
+                          +'virtual-absolute: <!--#include virtual="'+prefix+'sample.html" -->\n'
+                          +'virtual-inc: <!--#include virtual="'+prefix+'sample.inc" -->\n'
+                          +'virtual-rewrite: <!--#include virtual="'+prefix+'alias" -->\n</pre>')
+                      get(temp+'/index.shtml')
+                      get(temp+'/sample.inc')
+                      put('.htaccess','Options -Indexes +IncludesNOEXEC\nAddType text/html .inc\nAddOutputFilter INCLUDES .shtml\nRewriteEngine On\nRewriteBase '+prefix+'\nRewriteRule ^alias$ '+prefix+'sample.html [END]\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\nHeader always set Cache-Control "no-store"\n')
+                      get(temp+'/index.shtml')
+                      get(temp+'/alias')
+                      get('creaid-ssi-objects/ef718e9aa72f36eb519e7ed55514a40b481800427258f326a6c9025e108b7010.inc')
                   finally:
-                      sftp.remove(remote)
+                      for name in reversed(created):
+                          sftp.remove(d+'/'+name)
+                      sftp.rmdir(d)
               print('Isolated diagnostic complete; no production files modified.')
           finally:
               client.close()
