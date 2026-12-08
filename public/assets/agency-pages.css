@@ -95,3 +95,7 @@ html{scroll-behavior:smooth}body.agency-body{margin:0;background:var(--a-ink);co
 #anfrage .cm-business-contact address{font-style:normal}
 #anfrage .cm-business-contact a{display:inline-block;margin-top:8px;color:#f67a9d;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:570px){#anfrage .cm-business-contact{margin-top:16px;padding-top:10px;font-size:12px}}
+
+/* Before the protected form approaches the viewport, reserve its layout without loading the CAPTCHA. */
+#agencyEnquiry .a-submit-slot.is-protected.is-awaiting > .a-btn{opacity:1;visibility:visible;pointer-events:none}
+#agencyEnquiry .a-submit-slot.is-protected.is-awaiting > #aTurnstile{display:none}
