@@ -33,13 +33,13 @@ jobs:
             [ -n "$slug" ] || slug="home"
             for run in 1 2 3; do
               "$LH" "https://creaid-media.de$route" \
-                --quiet --only-categories=performance,accessibility,best-practices,seo \
+                --quiet --extra-headers='{"Accept-Language":"de-DE,de;q=0.9"}' --only-categories=performance,accessibility,best-practices,seo \
                 --output=json --output-path="$RUNNER_TEMP/creaid-live-lighthouse/mobile-${slug}-${run}.json" \
                 --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
                 --max-wait-for-load=45000 --max-wait-for-fcp=45000 --timeout=150000
             done
             "$LH" "https://creaid-media.de$route" \
-              --quiet --preset=desktop --only-categories=performance,accessibility,best-practices,seo \
+              --quiet --preset=desktop --extra-headers='{"Accept-Language":"de-DE,de;q=0.9"}' --only-categories=performance,accessibility,best-practices,seo \
               --output=json --output-path="$RUNNER_TEMP/creaid-live-lighthouse/desktop-${slug}-smoke.json" \
               --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
               --max-wait-for-load=45000 --max-wait-for-fcp=45000 --timeout=150000
