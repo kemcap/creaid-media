@@ -1,0 +1,67 @@
+name: Isolated IONOS SSI read-only access probe
+on:
+  push:
+    branches: [diagnostics/ionos-ssi-access-20261208]
+    paths: [.github/workflows/ionos-ssi-access-probe.yml]
+permissions:
+  contents: read
+jobs:
+  probe:
+    if: github.ref == 'refs/heads/diagnostics/ionos-ssi-access-20261208'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install SFTP client
+        run: python -m pip install --disable-pip-version-check paramiko==3.5.1
+      - name: Read only isolated SSI test inventory
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import importlib.util, os, stat, sys, hashlib, paramiko
+          spec=importlib.util.spec_from_file_location('uploader','.github/scripts/upload-ionos.py')
+          module=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          host=os.environ.get('SFTP_HOST','').strip()
+          user=os.environ.get('SFTP_USERNAME','')
+          password=os.environ.get('SFTP_PASSWORD','')
+          if not (host.endswith('.webspace-data.io') and user==module.EXPECTED_USER and password and os.environ.get('SFTP_PORT')=='22'):
+              sys.exit('Required existing deployment credentials unavailable or unexpected configuration.')
+          client=paramiko.SSHClient()
+          client.set_missing_host_key_policy(module.PinnedIONOSKey())
+          try:
+              client.connect(host,port=22,username=user,password=password,look_for_keys=False,allow_agent=False,timeout=15,banner_timeout=15,auth_timeout=15)
+              print('Authenticated SFTP connection confirmed.')
+              with client.open_sftp() as sftp:
+                  sftp.get_channel().settimeout(15)
+                  root='/clickandbuilds/ssi-v3-abnahme'
+                  for p in ('/clickandbuilds',root):
+                      if not stat.S_ISDIR(sftp.lstat(p).st_mode):
+                          sys.exit('Expected test directory missing or not a real directory.')
+                  for sub in ('','creaid-ssi-parts','creaid-ssi-objects'):
+                      path=root+('/'+sub if sub else '')
+                      if not stat.S_ISDIR(sftp.lstat(path).st_mode):
+                          sys.exit('Unexpected test directory type.')
+                      entries=sftp.listdir_attr(path)
+                      print(sub or '.', 'entries:',len(entries))
+                      for entry in sorted(entries,key=lambda e:e.filename)[:30]:
+                          print('  ',repr(entry.filename), 'directory' if stat.S_ISDIR(entry.st_mode) else 'file' if stat.S_ISREG(entry.st_mode) else 'other')
+                  for name in ('.htaccess','index.shtml','ssi-diagnose.shtml'):
+                      try:
+                          attr=sftp.lstat(root+'/'+name)
+                          if stat.S_ISREG(attr.st_mode) and attr.st_size<65536:
+                              with sftp.open(root+'/'+name,'rb') as f:
+                                  data=f.read(65536)
+                              print(name,'bytes',len(data),'sha256',hashlib.sha256(data).hexdigest())
+                      except FileNotFoundError:
+                          print(name,'not found')
+              print('Read-only probe complete; no server files modified.')
+          finally:
+              client.close()
+          PY
