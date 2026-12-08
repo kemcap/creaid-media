@@ -3,11 +3,12 @@ import {chromium} from 'playwright';
 const browser=await chromium.launch({headless:true});
 const base='http://127.0.0.1:8080',origin=process.env.CREAID_CONTACT_TEST_ORIGIN||'https://vorschau.creaid-media.de';
 const context=await browser.newContext({reducedMotion:'reduce',viewport:{width:1440,height:900}});
-let calls=0, mode='unavailable', last;
+let calls=0, challengeLoads=0, mode='unavailable', last;
 try{
  await context.route('**/*',async route=>{
   const url=new URL(route.request().url());
   if(url.hostname==='challenges.cloudflare.com'){
+   challengeLoads++;
    await route.fulfill({contentType:'application/javascript',body:`
     window.turnstile={render:(_selector,options)=>{
      window.verifyTestChallenge=()=>options.callback('local-browser-test-token');
@@ -41,11 +42,15 @@ try{
   window.testLeads=0;
   window.CreAidTracking={...window.CreAidTracking,trackLead:()=>window.testLeads++};
  });
- await page.waitForFunction(()=>typeof window.verifyTestChallenge==='function');
- const verifyChallenge=()=>page.evaluate(()=>window.verifyTestChallenge());
  const form=page.locator('#agencyEnquiry'),status=page.locator('#aFormMessage'),fallback=page.locator('#aFormFallback'),submit=form.locator('button[type=submit]');
  const feedback=page.locator('#aContactFeedback'),loader=feedback.locator('.cm-contact-loader');
  await form.waitFor({state:'visible'});
+ assert.equal(challengeLoads,0,'Turnstile must not load during the initial page visit');
+ assert.equal(await page.evaluate(()=>typeof window.verifyTestChallenge),'undefined');
+ await form.locator('#aSubmitSlot').scrollIntoViewIfNeeded();
+ await page.waitForFunction(()=>typeof window.verifyTestChallenge==='function');
+ assert.equal(challengeLoads,1,'Turnstile loads once the protected form approaches the viewport');
+ const verifyChallenge=()=>page.evaluate(()=>window.verifyTestChallenge());
  assert.equal(await form.locator('[name=service]').inputValue(),'Webdesign & Entwicklung');
  assert.equal(await fallback.isVisible(),false);
  await form.locator('[name=name]').fill('QA Kontakt');
