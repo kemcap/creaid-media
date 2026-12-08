@@ -201,13 +201,21 @@ jobs:
                   assert code==200 and body==(base/'reference'/rel).read_bytes(),rel
               assert request(port,'/angebote/ssi-regression.html')[2]==literal,'Unmanaged HTML must never execute SSI'
               code,headers,body=request(port,'/index.html')
-              direct_index=(code,headers.get('Location'),body)
-              print('ACTIVE_DIRECT_INDEX_STATUS',code,headers.get('Location'))
+              from urllib.parse import urlsplit
+              def redirect_location(location,port):
+                  if location is None: return None
+                  parsed=urlsplit(location)
+                  if parsed.scheme=='http' and parsed.hostname=='127.0.0.1' and parsed.port==port:
+                      return ('local',parsed.path,parsed.query,parsed.fragment)
+                  return ('absolute',location)
+              direct_index=(code,redirect_location(headers.get('Location'),port),body)
+              print('ACTIVE_DIRECT_INDEX_STATUS',code,direct_index[1])
           (mirror/'.htaccess').write_bytes(original)
           with apache(mirror) as port:
               code,headers,body=request(port,'/index.html')
-              print('BASELINE_DIRECT_INDEX_STATUS',code,headers.get('Location'))
-              assert direct_index[:2]==(code,headers.get('Location')),('Direct index behavior changed',direct_index[:2],code,headers.get('Location'))
+              baseline_location=redirect_location(headers.get('Location'),port)
+              print('BASELINE_DIRECT_INDEX_STATUS',code,baseline_location)
+              assert direct_index[:2]==(code,baseline_location),('Direct index behavior changed',direct_index[:2],code,baseline_location)
               if code==200: assert direct_index[2]==body,'Direct index HTML changed'
               else: assert code in (301,302,307,308),'Unexpected original direct index status'
               for rel,url in routes.items():
