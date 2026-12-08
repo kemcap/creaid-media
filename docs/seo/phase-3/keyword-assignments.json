@@ -112,7 +112,7 @@
   {
     "keyword": "webdesign agentur für handwerker",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -288,7 +288,7 @@
   {
     "keyword": "website für sanitärbetrieb erstellen lassen",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -354,7 +354,7 @@
   {
     "keyword": "webdesigner für handwerker",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -629,7 +629,7 @@
   {
     "keyword": "website für handwerker die kunden bringt",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -1014,7 +1014,7 @@
   {
     "keyword": "webdesign für handwerker",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -1025,7 +1025,7 @@
   {
     "keyword": "website für handwerker",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -1344,7 +1344,7 @@
   {
     "keyword": "homepage für handwerker",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
@@ -1410,7 +1410,7 @@
   {
     "keyword": "webdesign für handwerksbetriebe",
     "pageKey": "webdesign-handwerker",
-    "target": "/webdesign-fuer-handwerker",
+    "target": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
     "intent": "Kauf",
     "intentWeight": 1.5,
     "fit": 1.5,
