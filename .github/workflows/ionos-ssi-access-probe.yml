@@ -160,7 +160,7 @@ jobs:
           known=set(routes)
           def reroute(m):
               rel=m.group(2)
-              return m.group(1)+' /creaid-ssi-pages/'+rel+m.group(3) if rel in known else m.group(0)
+              return m.group(1)+' /creaid-ssi-pages/'+rel+' '+m.group(3) if rel in known else m.group(0)
           rules=re.sub(r'(?m)^(RewriteRule [^\n]+?) /([a-z0-9/-]+\.html) (\[END\])$',reroute,rules)
           # Root is otherwise served through DirectoryIndex. Preserve legacy
           # locale redirects by appending direct-file rules after the existing ones.
@@ -169,6 +169,7 @@ jobs:
           for rel in sorted(known):
               extra+='RewriteRule ^'+re.escape(rel)+'$ /creaid-ssi-pages/'+rel+' [END]\n'
           rules=rules[:end]+extra+rules[end:]
+          assert not re.search(r'(?m)^RewriteRule .*\.html\[',rules), 'Missing separator before Apache flags'
           active=prefix+rules.encode()
           (payload/'activate.htaccess').write_bytes(active)
           (payload/'rollback.htaccess').write_bytes(original)
