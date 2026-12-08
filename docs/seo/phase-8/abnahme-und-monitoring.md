@@ -17,3 +17,14 @@ Der [Lauf nach dem IONOS-Upload](https://github.com/kemcap/creaid-media/actions/
 Der Workflow prüft die Hauptdomain täglich. Nach bestätigter IONOS-Veröffentlichung reicht er die Sitemap ein und startet die Prüfung. Für den nächsten veröffentlichten Stand gehören die Live-Prüfung von Canonicals, Weiterleitungen, Sitemap und Linkgraph sowie die Kontrolle der Workflow-Ergebnisse zur Abnahme.
 
 Die Zusammenführung und Veröffentlichung erfolgen auf Anweisung vom 06.12.2026 ohne separate manuelle Freigaberunde über den bestehenden Produktionsworkflow. Links zu den abschließenden GitHub-Läufen stehen im [Pull Request](https://github.com/kemcap/creaid-media/pull/51).
+
+
+## Search-Console-Snapshot vom 08.12.2026
+
+Der tägliche [Search-Console-Lauf](https://github.com/kemcap/creaid-media/actions/runs/48111091940) hat die Sitemap erneut eingereicht und 354 enthaltene URLs geprüft. Ergebnis: 72 indexiert, 182 gefunden und derzeit nicht indexiert, 94 Google noch unbekannt sowie 6 gecrawlt und derzeit nicht indexiert. Es gab keine Inspektionsfehler. Die 282 Prüf-URLs sind keine automatische Aufforderung zur Indexierungsanfrage; zuerst sind Sitemap-Zugehörigkeit, Indexierbarkeit, Canonical, interne Verlinkung und inhaltlicher Eigenwert je Seitentyp zu prüfen.
+
+Der aktuelle modulare Kandidat enthält 366 Seitenrouten. Gegenüber den 354 Sitemap-URLs besteht eine Differenz von 12 Routen. Vor einer Produktionsfreigabe ist diese Differenz mit den beabsichtigten noindex-/Ausschlussregeln abzugleichen; sie darf nicht pauschal durch Aufnahme aller Routen in die Sitemap geschlossen werden.
+
+Die DE-Suchleistungsdaten umfassen 111 Query-/Seitenzeilen für 28 Tage und 161 für 90 Tage. Es gab keine Überschneidungssignale, jedoch zwei beziehungsweise drei Zuordnungs-/Owner-Mismatch-Signale. Diese Hinweise belegen keine Kannibalisierung. Die betroffenen Zielseiten und tatsächlichen Impression-URLs sind vor Änderungen an Canonicals, Redirects oder Keyword-Zuordnungen redaktionell gegenzuprüfen. Der vollständige Bericht bleibt als kurzlebiges Actions-Artefakt verfügbar und wird nicht ins öffentliche Repository übernommen.
+
+Die neue SSI-Architektur übernimmt den bestehenden Produktionsstand der öffentlichen HTML-Seiten, die aktuelle Sitemap und die vorhandenen Robots-/Cache-Regeln. Sie ändert daher weder die Indexierungsstrategie noch die Metadaten; die 12-Routen-Differenz und die 282 Prüf-URLs bleiben eigenständige SEO-Aufgaben.
