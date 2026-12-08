@@ -140,6 +140,7 @@
     }
     async function awaitCaptcha(){
       if(!sitekey||captchaToken)return true;
+      if(!turnstileLoading&&widgetId===null)loadTurnstile();
       showVerified(false);
       if(captchaFailed&&widgetId!==null){
         captchaFailed=false;
