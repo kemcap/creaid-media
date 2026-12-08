@@ -61,10 +61,10 @@ jobs:
                               print(name,'bytes',len(data),'sha256',hashlib.sha256(data).hexdigest())
                       except FileNotFoundError:
                           print(name,'not found')
-                      import urllib.request, urllib.error, uuid
+                  import urllib.request, urllib.error, uuid
                   versions={
-                      'f936662516ea616e7bbbc86b7f13076db946089ce50128d767653e88145cef95':('3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6','8b955244394d8613c8880934b61adc1fbce0abffc5edca01feacd557555f4280'),
-                      'c0586e006182d1a27ce6cbfd2ca522bc8d9f790701858b232ebfab7d5d050107':('ef718e9aa72f36eb519e7ed55514a40b481800427258f326a6c9025e108b7010','287365dac0bb759f9379045f51f11f60c94d3481c4b1dcc9229c2331a807cc45')
+                      'c0586e006182d1a27ce6cbfd2ca522bc8d9f790701858b232ebfab7d5d050107':('3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6','8b955244394d8613c8880934b61adc1fbce0abffc5edca01feacd557555f4280'),
+                      'f936662516ea616e7bbbc86b7f13076db946089ce50128d767653e88145cef95':('ef718e9aa72f36eb519e7ed55514a40b481800427258f326a6c9025e108b7010','287365dac0bb759f9379045f51f11f60c94d3481c4b1dcc9229c2331a807cc45')
                   }
                   for version, (header, footer) in versions.items():
                       parent=root+'/creaid-ssi-parts/'+version
@@ -116,7 +116,7 @@ jobs:
                           print('Synthetic diagnostic response:',response.read(4096).decode('utf-8','replace'))
                   finally:
                       sftp.remove(remote)
-          print('Isolated diagnostic complete; no production files modified.')
+              print('Isolated diagnostic complete; no production files modified.')
           finally:
               client.close()
           PY
