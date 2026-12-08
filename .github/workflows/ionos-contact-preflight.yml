@@ -1,5 +1,6 @@
 name: Read-only IONOS contact and HubSpot preflight
 on:
+  workflow_dispatch:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
     paths: ['.github/workflows/ionos-contact-preflight.yml']
