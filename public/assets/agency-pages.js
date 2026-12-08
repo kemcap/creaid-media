@@ -95,16 +95,16 @@
       fallback.href=mailto(new FormData(form));fallback.hidden=false;
       status.textContent=text;
     }
-    // Render only after the parent form is visible. Give the visitor real feedback.
+    // Keep Turnstile off the initial page-load path. Load it shortly before
+    // the visitor reaches the protected form, then keep the existing fail-closed flow.
     form.hidden=false;
-    if(sitekey){
-      slot.classList.add('is-protected');
+    let turnstileLoading=false;
+    function loadTurnstile(){
+      if(!sitekey||turnstileLoading||widgetId!==null)return;
+      turnstileLoading=true;
       captcha.hidden=false;
+      status.textContent=contactText("Sicherheitsprüfung wird geladen …");
       slot.classList.toggle('is-compact',slot.getBoundingClientRect().width<300);
-      showVerified(false);
-      const script=document.createElement('script');
-      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=creaidTurnstileLoaded';
-      script.async=true;
       const loadTimer=setTimeout(()=>failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht geladen werden. Bitte versuchen Sie es erneut oder nutzen Sie E-Mail.")),20000);
       window.creaidTurnstileLoaded=()=>{
         clearTimeout(loadTimer);
@@ -113,15 +113,29 @@
           const compact=slot.getBoundingClientRect().width<300;
           slot.classList.toggle('is-compact',compact);
           widgetId=window.turnstile.render('#aTurnstile',{sitekey,action:'contact',theme:'dark',language:contactLanguage,size:compact?'compact':'flexible',appearance:'always',
-            callback:token=>{const wasFailed=captchaFailed;captchaToken=token;captchaFailed=false;showVerified(true);if(wasFailed&&!pending){status.textContent='';fallback.hidden=true;}settleCaptcha(true);},
+            callback:token=>{const wasFailed=captchaFailed;captchaToken=token;captchaFailed=false;showVerified(true);if(!pending)status.textContent='';if(wasFailed&&!pending)fallback.hidden=true;settleCaptcha(true);},
             'expired-callback':()=>{captchaToken='';showVerified(false);},
             'timeout-callback':()=>failCaptcha(contactText("Die Sicherheitsprüfung ist abgelaufen. Bitte erneut versuchen.")),
             'error-callback':code=>{console.warn('Turnstile challenge error:',String(code));failCaptcha(contactText("Die Sicherheitsprüfung ist momentan nicht verfügbar. Bitte erneut versuchen oder E-Mail nutzen."));}
           });
         }catch(error){console.warn('Turnstile render failed:',error?.message||'unknown');failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht gestartet werden. Bitte laden Sie die Seite neu."));}
       };
+      if(window.turnstile?.render){window.creaidTurnstileLoaded();return;}
+      const script=document.createElement('script');
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=creaidTurnstileLoaded';
+      script.async=true;
       script.onerror=()=>{clearTimeout(loadTimer);failCaptcha(contactText("Die Sicherheitsprüfung konnte nicht geladen werden. Bitte prüfen Sie Ihren Browser oder nutzen Sie E-Mail."));};
       document.head.appendChild(script);
+    }
+    if(sitekey){
+      slot.classList.add('is-protected');
+      showVerified(false);
+      if('IntersectionObserver' in window){
+        const turnstileObserver=new IntersectionObserver(entries=>{
+          if(entries.some(entry=>entry.isIntersecting)){turnstileObserver.disconnect();loadTurnstile();}
+        },{rootMargin:'400px 0px'});
+        turnstileObserver.observe(slot);
+      }else loadTurnstile();
     }
     async function awaitCaptcha(){
       if(!sitekey||captchaToken)return true;
