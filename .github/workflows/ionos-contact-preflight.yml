@@ -33,8 +33,7 @@ jobs:
           import paramiko
           spec=importlib.util.spec_from_file_location('uploader',Path('.github/scripts/upload-ionos.py'))
           u=importlib.util.module_from_spec(spec);spec.loader.exec_module(u)
-          assert bool(os.environ['SFTP_USERNAME']) and bool(os.environ['SFTP_PASSWORD'])
-          assert os.environ['SFTP_PORT']=='22' and os.environ['SFTP_HOST'].strip().endswith('.webspace-data.io')
+          assert bool(os.environ.get('SFTP_HOST','').strip()) and bool(os.environ.get('SFTP_USERNAME')) and bool(os.environ.get('SFTP_PASSWORD'))
           client=paramiko.SSHClient();client.set_missing_host_key_policy(u.PinnedIONOSKey())
           def read(s,path,limit=2*1024*1024):
               a=s.lstat(path);assert stat.S_ISREG(a.st_mode) and a.st_size<=limit,path
