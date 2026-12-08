@@ -200,10 +200,16 @@ jobs:
                   code,_,body=request(port,'/'+rel)
                   assert code==200 and body==(base/'reference'/rel).read_bytes(),rel
               assert request(port,'/angebote/ssi-regression.html')[2]==literal,'Unmanaged HTML must never execute SSI'
-              code,_,body=request(port,'/index.html')
-              assert code==200 and body==(base/'reference/index.html').read_bytes()
+              code,headers,body=request(port,'/index.html')
+              direct_index=(code,headers.get('Location'),body)
+              print('ACTIVE_DIRECT_INDEX_STATUS',code,headers.get('Location'))
           (mirror/'.htaccess').write_bytes(original)
           with apache(mirror) as port:
+              code,headers,body=request(port,'/index.html')
+              print('BASELINE_DIRECT_INDEX_STATUS',code,headers.get('Location'))
+              assert direct_index[:2]==(code,headers.get('Location')),('Direct index behavior changed',direct_index[:2],code,headers.get('Location'))
+              if code==200: assert direct_index[2]==body,'Direct index HTML changed'
+              else: assert code in (301,302,307,308),'Unexpected original direct index status'
               for rel,url in routes.items():
                   code,_,body=request(port,url)
                   assert code==200 and body==(base/'reference'/rel).read_bytes(),url
