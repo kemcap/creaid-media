@@ -47,9 +47,13 @@ try{
  await form.waitFor({state:'visible'});
  assert.equal(challengeLoads,0,'Turnstile must not load during the initial page visit');
  assert.equal(await page.evaluate(()=>typeof window.verifyTestChallenge),'undefined');
+ assert.equal(await submit.isDisabled(),true);
+ assert.equal(await submit.isVisible(),true,'The disabled submit control reserves the CAPTCHA slot before loading');
+ assert.equal(await form.locator('#aTurnstile').isVisible(),false,'The empty CAPTCHA widget stays hidden while deferred');
  await form.locator('#aSubmitSlot').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>typeof window.verifyTestChallenge==='function');
  assert.equal(challengeLoads,1,'Turnstile loads once the protected form approaches the viewport');
+ assert.equal(await form.locator('#aTurnstile').isVisible(),true);
  const verifyChallenge=()=>page.evaluate(()=>window.verifyTestChallenge());
  assert.equal(await form.locator('[name=service]').inputValue(),'Webdesign & Entwicklung');
  assert.equal(await fallback.isVisible(),false);
