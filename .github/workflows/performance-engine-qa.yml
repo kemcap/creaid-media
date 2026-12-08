@@ -42,6 +42,8 @@ jobs:
       - run: node scripts/performance/test-studio-local.mjs "$RUNNER_TEMP/creaid-browser-tools" --benchmark
       - run: npm run verify
       - name: Measure full CreAid build with local Lighthouse (no network, no deployment)
+        env:
+          CREAID_LIGHTHOUSE_CI_NO_SANDBOX: '1'
         run: |
           printf '{"routes":["/","/webdesign","/kontakt"],"runs":3,"formFactor":"mobile"}\n' > "$RUNNER_TEMP/creaid-lighthouse-mobile.json"
           printf '{"routes":["/","/webdesign","/kontakt"],"runs":1,"formFactor":"desktop"}\n' > "$RUNNER_TEMP/creaid-lighthouse-desktop.json"
