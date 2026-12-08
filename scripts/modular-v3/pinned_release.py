@@ -12,7 +12,7 @@ import sys
 
 PARTS = "creaid-ssi-parts"
 OBJECTS = "creaid-ssi-objects"
-FRAGMENT = re.compile(r"[a-z0-9-]+\.inc")
+FRAGMENT = re.compile(r"[a-z0-9-]+\.html")
 RELEASE = re.compile(r"[a-f0-9]{64}")
 RELEASE_VAR = b"CREAID_SSI_RELEASE"
 PIN = (
@@ -40,7 +40,7 @@ def stage(site, fragments):
     def store(entry):
         content = entry.read_bytes()
         fingerprint = sha256(content).hexdigest()
-        path = objects / (fingerprint + ".inc")
+        path = objects / (fingerprint + ".html")
         if path.exists():
             if path.is_symlink() or path.read_bytes() != content:
                 raise ValueError("SSI object integrity mismatch")
@@ -65,7 +65,7 @@ def stage(site, fragments):
         "RewriteCond %{IS_SUBREQ} =false\n"
         "RewriteRule ^ - [F,END]\n"
     ) + "".join(
-        f"RewriteRule ^{re.escape(name)}$ /{OBJECTS}/{fingerprint}.inc [END]\n"
+        f"RewriteRule ^{re.escape(name)}$ /{OBJECTS}/{fingerprint}.html [END]\n"
         for name, fingerprint, _ in rows
     )
     encoded = rules.encode()
