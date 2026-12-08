@@ -5,8 +5,16 @@ import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,locale
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
 function normalizeGlobalStyles(html) {
-  const individual = /^  <link rel="stylesheet" href="\/assets\/(?:audit|global-shell|hero-balance|ux-phase1|content-phase3|qa-phase4|heading-semantics|brand-motion)\.css">$/;
-  return html.split('\n').filter(line => !individual.test(line)).join('\n').replace('  <link rel="stylesheet" href="/assets/global-styles.css">', '');
+  const globalLine = /^  <link rel="stylesheet" href="\/assets\/(?:global-styles|audit|global-shell|hero-balance|ux-phase1|content-phase3|qa-phase4|heading-semantics|brand-motion)\.css">$/;
+  const lines = html.split('\n');
+  const normalized = [];
+  for (let i = 0; i < lines.length;) {
+    if (!globalLine.test(lines[i])) { normalized.push(lines[i++]); continue; }
+    while (i < lines.length && globalLine.test(lines[i])) i++;
+    while (i < lines.length && lines[i].trim() === '') i++;
+    normalized.push('__GLOBAL_STYLES_BUNDLE__');
+  }
+  return normalized.join('\n');
 }
 function assertSameHtml(actual, expected, label) {
   if (actual === expected) return;
