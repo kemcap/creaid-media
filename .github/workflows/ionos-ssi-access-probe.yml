@@ -1,4 +1,4 @@
-name: Production SSI preflight read-only inventory
+name: Prepare SSI candidate from live cached production files (read-only)
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -9,7 +9,7 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/diagnostics/ionos-ssi-access-20261208'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,9 +18,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install SFTP client
-        run: python -m pip install --disable-pip-version-check paramiko==3.5.1
-      - name: Compare live production and accepted preview without writes
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install minimal candidate tooling
+        run: |
+          npm ci --ignore-scripts
+          python -m pip install --disable-pip-version-check paramiko==3.5.1
+      - name: Inspect runtime storage and capture exact cached public page reference
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
@@ -44,59 +49,99 @@ jobs:
               print('Authenticated SFTP connection confirmed.')
               with client.open_sftp() as sftp:
                   sftp.get_channel().settimeout(15)
-                  import json, re, urllib.request, urllib.error
-                  production='/creaid-v11'
-                  preview='/creaid-ssi-v3-staging'
-                  for root in (production,preview):
-                      assert stat.S_ISDIR(sftp.lstat(root).st_mode) and sftp.normalize(root)==root
-                  def read(root,rel,limit=4*1024*1024):
-                      p=root+'/'+rel
-                      a=sftp.lstat(p)
-                      assert stat.S_ISREG(a.st_mode) and a.st_size<=limit,rel
-                      with sftp.open(p,'rb') as fh: return fh.read(limit+1)
-                  assert read(production,'.creaid-deploy-owner')==module.OWNER
-                  assert read(preview,'.creaid-deploy-owner')==b'kemcap/creaid-media:modular-v3:isolated-staging:v1\n'
-                  def digest(root,rel):
-                      return hashlib.sha256(read(root,rel)).hexdigest()
-                  def inventory(root):
-                      return {a.filename:a for a in sftp.listdir_attr(root)}
-                  prod=inventory(production)
-                  prev=inventory(preview)
-                  for root,rows in ((production,prod),(preview,prev)):
-                      print('ROOT',root,'entries',len(rows),'html files',sum(n.endswith('.html') for n in rows))
-                      print('PUBLIC DIRECTORIES',sorted(n for n,a in rows.items() if stat.S_ISDIR(a.st_mode) and not n.startswith('.')))
-                      print('BACKUP COUNT',sum(n.startswith('.creaid-backup-') for n in rows))
-                      print('PROTECTED ROOT ENTRIES COUNT',sum(n.startswith('.') for n in rows))
-                  for n in sorted(set(prod)-set(prev)):
-                      if n.startswith('.') or n.endswith('.html'): continue
-                      a=prod[n]
-                      print('PROD_ONLY_ROOT',n,'dir' if stat.S_ISDIR(a.st_mode) else 'file')
-                  for rel in ('api','intern','assets','en','tr'):
-                      for root,rows in ((production,prod),(preview,prev)):
-                          if rel not in rows: continue
-                          if not stat.S_ISDIR(rows[rel].st_mode): raise RuntimeError('Unexpected type '+rel)
-                          entries=inventory(root+'/'+rel)
-                          print('DIRECTORY',root,rel,'entries',len(entries),'PHP',sum(n.endswith('.php') for n in entries),'subdirectories',sum(stat.S_ISDIR(a.st_mode) for a in entries.values()))
-                  pr=read(production,'.htaccess')
-                  pv=read(preview,'.htaccess')
-                  print('PRODUCTION_RULES_SHA256',hashlib.sha256(pr).hexdigest())
-                  print('PREVIEW_RULES_SHA256',hashlib.sha256(pv).hexdigest())
-                  for label,body in (('production',pr),('preview',pv)):
-                      print('POLICY',label,'production-indexing',b'CREAID PRODUCTION INDEXING' in body,'cache-engine',b'BEGIN CREAID PERFORMANCE ENGINE' in body,'host-cache',b'BEGIN CREAID PREVIEW HOST CACHE' in body,'ssi',b'CREAID_SSI_RELEASE:' in body)
-                      for line in body.decode('utf-8').splitlines():
-                          if re.search(r'(?:Header .*Cache-Control|Header .*X-Robots-Tag|RewriteRule .*?(?:intern|api|\.creaid)|^# (?:BEGIN|END) CREAID)',line) and len(line)<350:
-                              print('POLICY_LINE',label,line)
-                  # Compare existing public deployment state paths against preview without revealing private file contents.
-                  state=json.loads(read(production,'.creaid-deploy-state.json'))
-                  tracked=state.get('files',{})
-                  public_pages=sorted(n for n in tracked if re.fullmatch(r'(?:en/|tr/)?[a-z0-9_/-]+\.html',n) and not n.startswith('assets/'))
-                  print('TRACKED_PUBLIC_PAGES',len(public_pages),'TRACKED_ASSETS',sum(n.startswith('assets/') for n in tracked))
-                  for rel in ('robots.txt','sitemap.xml','api/contact.php'):
-                      try: print('PRESENCE',rel, 'production',bool(digest(production,rel)))
-                      except FileNotFoundError: print('MISSING_PRODUCTION',rel)
-                      try: print('PRESENCE',rel, 'preview',bool(digest(preview,rel)))
-                      except FileNotFoundError: print('MISSING_PREVIEW',rel)
-                  print('READ_ONLY_PREFLIGHT_COMPLETE')
+                  import json,re,pathlib,concurrent.futures
+                  root='/creaid-v11'
+                  assert stat.S_ISDIR(sftp.lstat(root).st_mode) and sftp.normalize(root)==root
+                  def read(remote,limit=8*1024*1024):
+                      a=sftp.lstat(root+'/'+remote)
+                      assert stat.S_ISREG(a.st_mode) and a.st_size<=limit,remote
+                      with sftp.open(root+'/'+remote,'rb') as fh: return fh.read(limit+1)
+                  assert read('.creaid-deploy-owner')==module.OWNER
+                  # Inspect code only for storage/path dependencies. No private configuration or customer data in logs.
+                  for directory in ('api','intern','angebot','angebote'):
+                      counts={'dirs':0,'php':0,'html':0,'other':0,'symlinks':0,'parent_relative_php':0,'absolute_docroot_php':0,'document_root_php':0,'storage_php':0,'config_php':0}
+                      def walk(rel,depth=0):
+                          assert depth<=8,'Unexpected runtime directory depth'
+                          for a in sftp.listdir_attr(root+'/'+rel):
+                              p=rel+'/'+a.filename
+                              if stat.S_ISLNK(a.st_mode): counts['symlinks']+=1;continue
+                              if stat.S_ISDIR(a.st_mode):
+                                  counts['dirs']+=1
+                                  # Only metadata below private storage; do not read offer or customer content.
+                                  if directory!='angebote' and not a.filename.startswith('.') and not re.search(r'(?:private|data|storage|backup|cache|log)',a.filename,re.I): walk(p,depth+1)
+                              elif stat.S_ISREG(a.st_mode):
+                                  ext=pathlib.PurePosixPath(p).suffix.lower()
+                                  counts['html' if ext=='.html' else 'php' if ext=='.php' else 'other']+=1
+                                  if ext=='.php' and directory!='angebote':
+                                      b=read(p)
+                                      for key,pattern in [('parent_relative_php',rb'__DIR__|dirname\s*\('),('absolute_docroot_php',rb'creaid-v11'),('document_root_php',rb'DOCUMENT_ROOT'),('storage_php',rb'private|storage|flock|file_put_contents'),('config_php',rb'config|secret|credential')]:
+                                          counts[key]+=bool(re.search(pattern,b,re.I))
+                      walk(directory)
+                      print('RUNTIME_METADATA',directory,json.dumps(counts),flush=True)
+                  state=json.loads(read('.creaid-deploy-state.json'))['files']
+                  pages=sorted(p for p in state if re.fullmatch(r'(?:en/|tr/)?[a-z0-9_/-]+\.html',p) and not p.startswith('assets/'))
+                  assert len(pages)==366
+                  base=pathlib.Path(os.environ['RUNNER_TEMP'])/'production-ssi-reference'
+                  base.mkdir(mode=0o755)
+                  reference=base/'reference'
+                  reference.mkdir(mode=0o755)
+                  (reference/'assets').mkdir(mode=0o755)
+                  def save(rel,data):
+                      dest=reference/rel
+                      dest.parent.mkdir(parents=True,exist_ok=True)
+                      dest.write_bytes(data)
+                  # Read only the deployed public HTML and a single reviewed cache asset.
+                  # Verify every byte against the deployed manifest, not the preview build.
+                  def batch(paths):
+                      with client.open_sftp() as worker:
+                          worker.get_channel().settimeout(45)
+                          for rel in paths:
+                              a=worker.lstat(root+'/'+rel)
+                              assert stat.S_ISREG(a.st_mode) and a.st_size<=8*1024*1024,rel
+                              with worker.open(root+'/'+rel,'rb') as fh: data=fh.read()
+                              assert hashlib.sha256(data).hexdigest()==state[rel]['sha256'],rel
+                              save(rel,data)
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                      list(pool.map(batch,[pages[i::6] for i in range(6)]))
+                  for rel in ('.htaccess','robots.txt','sitemap.xml'):
+                      data=read(rel)
+                      assert hashlib.sha256(data).hexdigest()==state[rel]['sha256'],rel
+                      save(rel,data)
+                  asset=next(p for p in sorted(state) if re.fullmatch(r'assets/[a-z0-9-]+\.sha256-[a-f0-9]{64}\.css',p))
+                  data=read(asset)
+                  assert hashlib.sha256(data).hexdigest()==state[asset]['sha256']
+                  save(asset,data)
+                  (base/'manifest.json').write_text(json.dumps({'pages':pages}))
+                  print('PRODUCTION_PUBLIC_REFERENCE_VERIFIED',len(pages),'pages, exact current cache configuration and one cache asset')
           finally:
               client.close()
+          PY
+      - name: Assemble cached SSI candidate without rebuilding the site
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/production-ssi-reference"
+          mkdir -p "$base/isolated" "$base/pinned"
+          node scripts/modular-v3/package.mjs "$base/reference" "$base/isolated/site" "$base/manifest.json"
+          python scripts/modular-v3/pinned_release.py "$base/isolated/site" "$base/pinned/site"
+          python - "$base" <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0,'scripts/modular-v3')
+          from verify import verify
+          base=Path(sys.argv[1])
+          verify(base/'reference',base/'pinned/site')
+          site=base/'pinned/site'
+          rules=(site/'.htaccess').read_bytes()
+          # Remove only the appended isolation override. Preserve the exact live
+          # production policy, including its host-specific robots and cache rules.
+          suffix=b'\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\n<FilesMatch "\\.html$">\n  Header unset Cache-Control\n  Header always set Cache-Control "no-store"\n</FilesMatch>\n'
+          assert rules.endswith(suffix), 'Unrecognized isolation policy'
+          original=(base/'reference/.htaccess').read_bytes()
+          candidate=rules[:-len(suffix)]
+          assert candidate.endswith(original)
+          assert candidate.count(b'CREAID_SSI_RELEASE:')==1
+          assert b'BEGIN CREAID PERFORMANCE ENGINE' in candidate and b'BEGIN CREAID PREVIEW HOST CACHE' in candidate
+          assert b'CREAID PRODUCTION INDEXING' in candidate
+          (site/'.htaccess').write_bytes(candidate)
+          print('PRODUCTION_POLICY_CANDIDATE_PREPARED; exact existing policy retained, no remote writes.')
           PY
