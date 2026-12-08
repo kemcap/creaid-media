@@ -1,4 +1,4 @@
-name: Full preview SSI performance, browser and rollback acceptance
+name: Production SSI preflight read-only inventory
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -9,7 +9,7 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/diagnostics/ionos-ssi-access-20261208'
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,11 +18,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install acceptance dependencies
-        run: |
-          python -m pip install --disable-pip-version-check paramiko==3.5.1 playwright
-          python -m playwright install --with-deps chromium
-      - name: Verify full preview release and compare static response performance
+      - name: Install SFTP client
+        run: python -m pip install --disable-pip-version-check paramiko==3.5.1
+      - name: Compare live production and accepted preview without writes
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
@@ -46,118 +44,59 @@ jobs:
               print('Authenticated SFTP connection confirmed.')
               with client.open_sftp() as sftp:
                   sftp.get_channel().settimeout(15)
-                  target='/creaid-ssi-v3-staging'
-                  marker=b'kemcap/creaid-media:modular-v3:isolated-staging:v1\n'
-                  import urllib.request, urllib.error, uuid, re, time, statistics, concurrent.futures
-                  from playwright.sync_api import sync_playwright
-                  assert stat.S_ISDIR(sftp.lstat(target).st_mode) and sftp.normalize(target)==target
-                  def read(rel):
-                      assert stat.S_ISREG(sftp.lstat(target+'/'+rel).st_mode)
-                      with sftp.open(target+'/'+rel,'rb') as fh: return fh.read()
-                  assert read('.creaid-deploy-owner')==marker
-                  original=read('.htaccess')
-                  assert b'vorschau\\.creaid-media\\.de' in original and b'CREAID_SSI_RELEASE:' in original
-                  match=re.search(rb'(?m)^# CreAid component release: ([a-f0-9]{64})\nRewriteRule \^ - \[E=CREAID_SSI_RELEASE:\1\]$',original)
-                  assert match,'Expected pinned SSI release'
-                  before=match.group(1).decode()
-                  mapfile='creaid-ssi-parts/'+before+'/.htaccess'
-                  mapping=read(mapfile)
-                  assert hashlib.sha256(mapping).hexdigest()==before
-                  base='https://vorschau.creaid-media.de'
-                  def get(path):
-                      req=urllib.request.Request(base+path,headers={'Cache-Control':'no-cache','Accept-Encoding':'identity','User-Agent':'CreAid-SSI-Acceptance'})
-                      start=time.monotonic()
-                      with urllib.request.urlopen(req,timeout=30) as res:
-                          return res.status,res.read(),dict(res.headers),time.monotonic()-start
-                  paths=['/','/webdesign','/tr/','/en/']
-                  baseline={}
-                  for p in paths:
-                      status,body,headers,_=get(p)
-                      assert status==200 and 'noindex' in headers.get('X-Robots-Tag','') and b'an error occurred' not in body,p
-                      baseline[p]=body
-                  token=uuid.uuid4().hex
-                  temporary=[]
-                  def put(rel,data):
-                      with sftp.open(target+'/'+rel,'wx') as fh:
-                          temporary.append(rel)
-                          fh.write(data)
-                  def replace(data):
-                      rel='.creaid-next-'+uuid.uuid4().hex
-                      put(rel,data)
-                      sftp.posix_rename(target+'/'+rel,target+'/.htaccess')
-                      temporary.remove(rel)
-                  # Same host, exact same body, paired sequential timing; .htm bypasses .html SSI filter.
-                  try:
-                      static_rel='ssi-perf-'+token+'.htm'
-                      put(static_rel,baseline['/'])
-                      for p in ('/','/'+static_rel):
-                          status,body,headers,_=get(p)
-                          assert status==200 and body==baseline['/'] and 'noindex' in headers.get('X-Robots-Tag',''),p
-                      samples={'ssi':[],'static':[]}
-                      for i in range(12):
-                          pairs=[('ssi','/'),('static','/'+static_rel)]
-                          if i%2: pairs.reverse()
-                          for key,p in pairs:
-                              status,body,_,elapsed=get(p)
-                              assert status==200 and body==baseline['/']
-                              samples[key].append(elapsed*1000)
-                      print('PAIRED_PERFORMANCE_MS', {k:{'median':round(statistics.median(v)), 'min':round(min(v)), 'max':round(max(v))} for k,v in samples.items()},flush=True)
-                      # Live full-site component switch: only a nonvisual comment on German footer.
-                      lines=mapping.splitlines()
-                      footer=[l for l in lines if l.startswith(b'RewriteRule ^footer') and b'-de' in l]
-                      assert len(footer)==1,footer
-                      obj=re.search(rb'/creaid-ssi-objects/([a-f0-9]{64})\.html',footer[0]).group(1).decode()
-                      fragment=read('creaid-ssi-objects/'+obj+'.html')
-                      assert hashlib.sha256(fragment).hexdigest()==obj
-                      comment=('<!-- SSI acceptance '+token+' -->').encode()
-                      changed=fragment+comment
-                      newobj=hashlib.sha256(changed).hexdigest()
-                      newmap=mapping.replace(footer[0],footer[0].replace(obj.encode(),newobj.encode()))
-                      after=hashlib.sha256(newmap).hexdigest()
-                      newdir='creaid-ssi-parts/'+after
-                      put('creaid-ssi-objects/'+newobj+'.html',changed)
-                      sftp.mkdir(target+'/'+newdir)
-                      try:
-                          put(newdir+'/.htaccess',newmap)
-                          newrules=original[:match.start()]+match.group(0).replace(before.encode(),after.encode())+original[match.end():]
-                          try:
-                              replace(newrules)
-                              for p in paths:
-                                  status,body,_,_=get(p)
-                                  assert status==200 and (body.replace(comment,b'')==baseline[p]) and ((comment in body)==(p in ('/','/webdesign'))),p
-                              print('FULL_PREVIEW_COMPONENT_SWITCH_OK',flush=True)
-                          finally:
-                              replace(original)
-                              for p in paths:
-                                  assert get(p)[1]==baseline[p],p
-                              print('FULL_PREVIEW_ROLLBACK_OK',flush=True)
-                          sftp.remove(target+'/'+newdir+'/.htaccess')
-                          temporary.remove(newdir+'/.htaccess')
-                      finally:
-                          if newdir+'/.htaccess' in temporary:
-                              sftp.remove(target+'/'+newdir+'/.htaccess')
-                              temporary.remove(newdir+'/.htaccess')
-                          sftp.rmdir(target+'/'+newdir)
-                  finally:
-                      assert read('.htaccess')==original,'Original config differs; refusing cleanup.'
-                      for rel in reversed(temporary): sftp.remove(target+'/'+rel)
-                  with sync_playwright() as playwright:
-                      browser=playwright.chromium.launch(headless=True)
-                      try:
-                          for width,height in ((1440,900),(390,844)):
-                              for p in paths:
-                                  page=browser.new_page(viewport={'width':width,'height':height},device_scale_factor=1)
-                                  failed=[]
-                                  page.on('response',lambda res: failed.append((res.status,res.url)) if res.status>=400 and res.url.startswith(base+'/assets/') else None)
-                                  result=page.goto(base+p,wait_until='load',timeout=45000)
-                                  assert result.status==200
-                                  assert page.locator('#cm-global-header').count()==1 and page.locator('#cm-global-footer').count()==1
-                                  assert page.locator('h1').count()>=1
-                                  assert not failed,failed
-                                  print('BROWSER_OK',width,p,'title',page.title())
-                                  page.close()
-                      finally: browser.close()
-                  print('FULL_PREVIEW_POST_DEPLOY_ACCEPTANCE_COMPLETE')
+                  import json, re, urllib.request, urllib.error
+                  production='/creaid-v11'
+                  preview='/creaid-ssi-v3-staging'
+                  for root in (production,preview):
+                      assert stat.S_ISDIR(sftp.lstat(root).st_mode) and sftp.normalize(root)==root
+                  def read(root,rel,limit=4*1024*1024):
+                      p=root+'/'+rel
+                      a=sftp.lstat(p)
+                      assert stat.S_ISREG(a.st_mode) and a.st_size<=limit,rel
+                      with sftp.open(p,'rb') as fh: return fh.read(limit+1)
+                  assert read(production,'.creaid-deploy-owner')==module.OWNER
+                  assert read(preview,'.creaid-deploy-owner')==b'kemcap/creaid-media:modular-v3:isolated-staging:v1\n'
+                  def digest(root,rel):
+                      return hashlib.sha256(read(root,rel)).hexdigest()
+                  def inventory(root):
+                      return {a.filename:a for a in sftp.listdir_attr(root)}
+                  prod=inventory(production)
+                  prev=inventory(preview)
+                  for root,rows in ((production,prod),(preview,prev)):
+                      print('ROOT',root,'entries',len(rows),'html files',sum(n.endswith('.html') for n in rows))
+                      print('PUBLIC DIRECTORIES',sorted(n for n,a in rows.items() if stat.S_ISDIR(a.st_mode) and not n.startswith('.')))
+                      print('BACKUP COUNT',sum(n.startswith('.creaid-backup-') for n in rows))
+                      print('PROTECTED ROOT ENTRIES COUNT',sum(n.startswith('.') for n in rows))
+                  for n in sorted(set(prod)-set(prev)):
+                      if n.startswith('.') or n.endswith('.html'): continue
+                      a=prod[n]
+                      print('PROD_ONLY_ROOT',n,'dir' if stat.S_ISDIR(a.st_mode) else 'file')
+                  for rel in ('api','intern','assets','en','tr'):
+                      for root,rows in ((production,prod),(preview,prev)):
+                          if rel not in rows: continue
+                          if not stat.S_ISDIR(rows[rel].st_mode): raise RuntimeError('Unexpected type '+rel)
+                          entries=inventory(root+'/'+rel)
+                          print('DIRECTORY',root,rel,'entries',len(entries),'PHP',sum(n.endswith('.php') for n in entries),'subdirectories',sum(stat.S_ISDIR(a.st_mode) for a in entries.values()))
+                  pr=read(production,'.htaccess')
+                  pv=read(preview,'.htaccess')
+                  print('PRODUCTION_RULES_SHA256',hashlib.sha256(pr).hexdigest())
+                  print('PREVIEW_RULES_SHA256',hashlib.sha256(pv).hexdigest())
+                  for label,body in (('production',pr),('preview',pv)):
+                      print('POLICY',label,'production-indexing',b'CREAID PRODUCTION INDEXING' in body,'cache-engine',b'BEGIN CREAID PERFORMANCE ENGINE' in body,'host-cache',b'BEGIN CREAID PREVIEW HOST CACHE' in body,'ssi',b'CREAID_SSI_RELEASE:' in body)
+                      for line in body.decode('utf-8').splitlines():
+                          if re.search(r'(?:Header .*Cache-Control|Header .*X-Robots-Tag|RewriteRule .*?(?:intern|api|\.creaid)|^# (?:BEGIN|END) CREAID)',line) and len(line)<350:
+                              print('POLICY_LINE',label,line)
+                  # Compare existing public deployment state paths against preview without revealing private file contents.
+                  state=json.loads(read(production,'.creaid-deploy-state.json'))
+                  tracked=state.get('files',{})
+                  public_pages=sorted(n for n in tracked if re.fullmatch(r'(?:en/|tr/)?[a-z0-9_/-]+\.html',n) and not n.startswith('assets/'))
+                  print('TRACKED_PUBLIC_PAGES',len(public_pages),'TRACKED_ASSETS',sum(n.startswith('assets/') for n in tracked))
+                  for rel in ('robots.txt','sitemap.xml','api/contact.php'):
+                      try: print('PRESENCE',rel, 'production',bool(digest(production,rel)))
+                      except FileNotFoundError: print('MISSING_PRODUCTION',rel)
+                      try: print('PRESENCE',rel, 'preview',bool(digest(preview,rel)))
+                      except FileNotFoundError: print('MISSING_PREVIEW',rel)
+                  print('READ_ONLY_PREFLIGHT_COMPLETE')
           finally:
               client.close()
           PY
