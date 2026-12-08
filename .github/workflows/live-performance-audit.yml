@@ -35,7 +35,7 @@ jobs:
               "$LH" "https://creaid-media.de$route" \
                 --quiet --extra-headers='{"Accept-Language":"de-DE,de;q=0.9"}' --only-categories=performance,accessibility,best-practices,seo \
                 --output=json --output-path="$RUNNER_TEMP/creaid-live-lighthouse/mobile-${slug}-${run}.json" \
-                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage --lang=de-DE" \
                 --max-wait-for-load=45000 --max-wait-for-fcp=45000 --timeout=150000
             done
             "$LH" "https://creaid-media.de$route" \
