@@ -99,3 +99,11 @@ Die lokale Prüfung auf Apache 2.4.71 ergab insgesamt 732 bytegleiche HTTP-Seite
 - Die Performance-Engine-Regeln der bestehenden Produktion wurden im Kandidaten erhalten. Der IONOS-Vergleich des SSI-Vorschauprofils ergab Median 498 ms gegenüber 491 ms für identisches statisches HTML (+7 ms). Dies ist eine kleine Stichprobe, kein vollständiger Lighthouse- oder Felddatenvergleich.
 - Der Search-Console-Snapshot vom 08.12.2026 und die Differenz zwischen 366 Build-Routen und 354 Sitemap-URLs sind in docs/seo/phase-8/abnahme-und-monitoring.md dokumentiert.
 - **Freigabestatus:** Produktions-SSI nicht aktiviert. Vor der Umschaltung sind aktuelle SFTP-Zugangsdaten, private Kontakt-/HubSpot-Konfiguration, die Sitemap-Routendifferenz, produktionsspezifische Browser-/Lighthouse-Abnahme sowie ein verifizierter atomarer Rollback zu bestätigen. Keine ungeklärten Preis- oder Vertragsbedingungen werden geändert.
+
+
+### Performance-Nacharbeit auf Basis des Live-Baselines (08.12.2026)
+
+- Der Live-Lighthouse-Baseline-Lauf auf der Produktionsdomain ist in `docs/performance/live-baseline-2026-12-08.md` dokumentiert. Die Kontaktseite ist der auffälligste mobile Ausreißer (Performance 77–84, LCP 4,0–5,2 s; CLS 0, TBT 0). Die Hauptursache liegt in Render Delay des Hero-Texts und render-blocking CSS; die Serverantwort ist nicht der dominierende Faktor.
+- Die acht globalen Stylesheets werden im Branch deterministisch zu `public/assets/global-styles.css` gebündelt. `prebuild` regeneriert die Datei; die Multilingual- und Shell-Prüfungen erlauben ausschließlich diese konkrete Link-Änderung, alle übrigen deutschen HTML-Inhalte bleiben bytegenau geschützt.
+- Die Kontaktseite lädt damit voraussichtlich vier statt elf Stylesheet-Anfragen (Fonts, Global Bundle, Quick Tweaks, Agency Pages). Das ist ein noch nicht live deployter Performance-Kandidat; die lokale Lighthouse-Messung und die zweite Live-Messung mit explizitem deutschem Accept-Language laufen.
+- Quality Gate und SEO Phase 5 sind auf dem aktuellen Branch grün. Der lokale Lighthouse-Lauf ist noch offen. Die Optimierung darf erst nach reproduzierbarer Messung und erneuter Vorschauprüfung in die Produktion übernommen werden.
