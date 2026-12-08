@@ -14,13 +14,13 @@ from verify import apache, request, verify
 def accept(site, fragments, before):
     marker_header = b"<!-- acceptance header -->"
     marker_footer = b"<!-- acceptance footer -->"
-    footer = fragments / "footer-de.inc"
+    footer = fragments / "footer-de.html"
     footer.write_bytes(footer.read_bytes() + marker_footer)
     footer_release, writes = stage(site, fragments)
     assert writes == 1 and before != footer_release
     assert stage(site, fragments) == (footer_release, 0)
 
-    german_headers = list(fragments.glob("header-de-*.inc"))
+    german_headers = list(fragments.glob("header-de-*.html"))
     assert german_headers
     for header in german_headers:
         header.write_bytes(header.read_bytes() + marker_header)
@@ -40,10 +40,10 @@ def accept(site, fragments, before):
                 assert (marker_header in body) == (marker_footer in body) == (key == after)
                 bodies[key, path] = body
 
-        object_name = next((site / OBJECTS).glob("*.inc")).name
+        object_name = next((site / OBJECTS).glob("*.html")).name
         assert request(port, f"/{OBJECTS}/{object_name}")[0] == 403
-        assert request(port, f"/{PARTS}/{before}/footer-de.inc")[0] == 403
-        assert request(port, f"/{PARTS}/{before}/footer-de%2einc")[0] == 403
+        assert request(port, f"/{PARTS}/{before}/footer-de.html")[0] == 403
+        assert request(port, f"/{PARTS}/{before}/footer-de%2ehtml")[0] == 403
         assert request(port, f"/{PARTS}/{before}/.htaccess")[0] == 403
 
         def check_version(key, path):
