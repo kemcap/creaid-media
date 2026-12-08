@@ -16,8 +16,7 @@ const doc = html => parseDocument(html, { withStartIndices: true, withEndIndices
 const tags = (root, match) => DomUtils.findAll(match, root.children);
 const globalAssets = [
   ['assets-early', ['fonts.css', 'adaptive-scroll.js']],
-  ['assets-styles', ['audit.css', 'global-shell.css', 'hero-balance.css', 'ux-phase1.css',
-    'content-phase3.css', 'qa-phase4.css', 'heading-semantics.css', 'brand-motion.css']],
+  ['assets-styles', ['global-styles.css']],
   ['assets-late', ['quick-tweaks.css', 'audit-navigation.js', 'global-shell.js',
     'service-crosshair.js', 'ux-phase1.js', 'quick-tweaks.js']],
 ];
@@ -50,7 +49,9 @@ function ranges(html, page) {
   const language = one(root, node => node.name === 'html').attribs.lang;
   assert.match(language, /^(de|tr|en)$/);
   const header = byId('cm-global-header');
-  const picker = one(header, node => classes(node).includes('cm-language-picker'));
+  const pickerMatches = tags(header, node => classes(node).includes('cm-language-picker'));
+  assert.ok(pickerMatches.length <= 1, page + ': duplicate language picker');
+  const picker = pickerMatches[0] || null;
   const current = tags(header, node => node.attribs['aria-current'] && node.name === 'a')
     .map(node => [node.attribs.href, node.attribs['aria-current']]);
   const headerVariant = hash(JSON.stringify(current)).slice(0, 16);
@@ -71,8 +72,10 @@ function ranges(html, page) {
   return [
     ...assetRanges,
     ['contactbar-' + language, fullRange(byId('cm-contactbar'))],
-    ['header-' + language + '-' + headerVariant, [header.startIndex, picker.startIndex]],
-    ['language-picker-' + hash(page).slice(0, 16), fullRange(picker)],
+    ['header-' + language + '-' + headerVariant, picker
+      ? [header.startIndex, picker.startIndex]
+      : fullRange(header)],
+    ...(picker ? [['language-picker-' + hash(page).slice(0, 16), fullRange(picker)]] : []),
     ['footer-' + language, fullRange(byId('cm-global-footer'))],
   ].sort((left, right) => left[1][0] - right[1][0]);
 }
