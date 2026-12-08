@@ -7,11 +7,13 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const lang of ['tr','en']){
   const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
-  let calls=0,last,mode='invalid';
+  let calls=0,challengeLoads=0,last,mode='invalid';
   try{
    await context.route('**/*',async route=>{
     const url=new URL(route.request().url());
     if(url.hostname==='challenges.cloudflare.com'){
+     challengeLoads++;
+     await new Promise(r=>setTimeout(r,120));
      await route.fulfill({contentType:'application/javascript',body:"window.turnstile={render:(_,options)=>{window.qaVerify=()=>options.callback('local-mock-token');return 'qa-widget'},reset:()=>{}};window.creaidTurnstileLoaded();"});return;
     }
     if(url.origin!==origin){await route.abort();return;}
@@ -25,7 +27,14 @@ try{
    const page=await context.newPage();
    await page.goto(origin+'/'+lang+pairs.kontakt[lang]+'?service=Webdesign%20%26%20Entwicklung');
    const form=page.locator('#agencyEnquiry'),submit=form.locator('button[type=submit]');
+   await form.waitFor({state:'visible'});
+   assert.equal(challengeLoads,0,'Localized Turnstile must stay unloaded before the form is approached');
+   assert.equal(await submit.isDisabled(),true);
+   await form.locator('#aSubmitSlot').scrollIntoViewIfNeeded();
+   const loadingText=lang==='tr'?'Güvenlik kontrolü yükleniyor …':'Loading security check …';
+   await page.waitForFunction(expected=>document.querySelector('#aFormMessage').textContent===expected,loadingText);
    await page.waitForFunction(()=>typeof window.qaVerify==='function');
+   assert.equal(challengeLoads,1,'Localized Turnstile loads once the form approaches the viewport');
    assert.equal(await form.locator('[name=service]').inputValue(),'Webdesign & Entwicklung');
    assert.equal(await submit.isDisabled(),true);
    await form.locator('[name=name]').fill('QA Test');
