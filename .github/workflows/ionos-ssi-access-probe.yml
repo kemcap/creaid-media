@@ -1,4 +1,4 @@
-name: Isolated IONOS SSI acceptance probe
+name: Prepare isolated SSI full-site staging root
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -16,7 +16,7 @@ jobs:
           persist-credentials: false
       - name: Install SFTP client
         run: python -m pip install --disable-pip-version-check paramiko==3.5.1
-      - name: Diagnose isolated SSI version maps and HTTP
+      - name: Prepare separate, closed staging directory
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
@@ -40,88 +40,40 @@ jobs:
               print('Authenticated SFTP connection confirmed.')
               with client.open_sftp() as sftp:
                   sftp.get_channel().settimeout(15)
-                  root='/clickandbuilds/ssi-v3-abnahme'
-                  for p in ('/clickandbuilds',root):
-                      if not stat.S_ISDIR(sftp.lstat(p).st_mode):
-                          sys.exit('Expected test directory missing or not a real directory.')
-                  import urllib.request, urllib.error, uuid, concurrent.futures
-                  name='html-probe-'+uuid.uuid4().hex
-                  d=root+'/'+name
-                  prefix='/ssi-v3-abnahme/'+name+'/'
-                  base='https://vorschau.creaid-media.de'+prefix
-                  dirs=[]
-                  files=[]
-                  def mkdir(path):
-                      sftp.mkdir(path)
-                      dirs.append(path)
-                  def put(rel,data):
-                      p=d+'/'+rel
-                      with sftp.open(p,'wx') as fh:
-                          fh.write(data.encode())
-                      files.append(p)
-                  def get(rel):
-                      req=urllib.request.Request(base+rel+'?probe='+uuid.uuid4().hex,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance'})
-                      try:
-                          with urllib.request.urlopen(req,timeout=15) as response:
-                              return response.status,response.read(8192).decode('utf-8','replace'),dict(response.headers)
-                      except urllib.error.HTTPError as ex:
-                          return ex.code,'',dict(ex.headers)
-                  def config(version):
-                      return ('Options -Indexes +IncludesNOEXEC\n'
-                          'AddOutputFilter INCLUDES .shtml .html\n'
-                          'SSIETag off\nSSILastModified off\n'
-                          'RewriteEngine On\nRewriteBase '+prefix+'\n'
-                          'RewriteRule ^ - [E=CREAID_TEST_RELEASE:'+version+']\n'
-                          'RewriteCond %{IS_SUBREQ} =false\n'
-                          'RewriteRule ^(?:objects|maps)(?:/|$) - [F,END]\n'
-                          'RewriteRule ^test-route$ '+prefix+'page.html [END]\n'
-                          'Header always set X-Robots-Tag "noindex, nofollow, noarchive"\n'
-                          'Header always set Cache-Control "no-store"\n')
-                  def switch(version):
-                      temp='.htaccess-next-'+uuid.uuid4().hex
-                      put(temp,config(version))
-                      sftp.posix_rename(d+'/'+temp,d+'/.htaccess')
-                      files.remove(d+'/'+temp)
-                  def verify(version):
-                      for rel in ('index.shtml','page.html','test-route'):
-                          status,body,headers=get(rel)
-                          print('VERSION',version,rel,'HTTP',status,'BODY',repr(body),'CACHE',headers.get('Cache-Control'),'ROBOTS',headers.get('X-Robots-Tag'))
-                          assert status==200 and 'HEADER '+version in body and 'FOOTER '+version in body and 'an error occurred' not in body
-                          assert 'no-store' in headers.get('Cache-Control','') and 'noindex' in headers.get('X-Robots-Tag','')
-                      for rel in ('objects/header-A.html','maps/A/header.html','maps/A/footer%2ehtml','maps/B/header.html'):
-                          status,_,_=get(rel)
-                          print('DIRECT ACCESS',rel,status)
-                          assert status==403
-                  mkdir(d)
+                  target='/creaid-ssi-v3-staging'
+                  marker=b'kemcap/creaid-media:modular-v3:isolated-staging:v1\n'
+                  rules=b'Options -Indexes\nRequire all denied\n'
+                  def verify_existing():
+                      assert stat.S_ISDIR(sftp.lstat(target).st_mode)
+                      assert sftp.normalize(target)==target
+                      assert set(sftp.listdir(target))=={'.creaid-deploy-owner','.htaccess'}, 'Existing directory not an empty approved staging root; refusing to modify.'
+                      for name,expected in (('.creaid-deploy-owner',marker),('.htaccess',rules)):
+                          p=target+'/'+name
+                          assert stat.S_ISREG(sftp.lstat(p).st_mode)
+                          with sftp.open(p,'rb') as fh:
+                              assert fh.read(512)==expected
                   try:
-                      mkdir(d+'/objects')
-                      mkdir(d+'/maps')
-                      for version in ('A','B'):
-                          mkdir(d+'/maps/'+version)
-                          for component in ('header','footer'):
-                              put('objects/'+component+'-'+version+'.html',component.upper()+' '+version)
-                          put('maps/'+version+'/.htaccess','RewriteEngine On\nRewriteCond %{IS_SUBREQ} =false\nRewriteRule ^ - [F,END]\nRewriteRule ^(header|footer)\\.html$ '+prefix+'objects/$1-'+version+'.html [END]\n')
-                      body=('<meta name="robots" content="noindex,nofollow">'
-                          '<!--#if expr="v(\'REDIRECT_CREAID_TEST_RELEASE\') =~ /^[AB]$/" -->'
-                          '<!--#set var="CREAID_PIN" value="$REDIRECT_CREAID_TEST_RELEASE" -->'
-                          '<!--#else --><!--#set var="CREAID_PIN" value="$CREAID_TEST_RELEASE" --><!--#endif -->'
-                          '<!--#include virtual="'+prefix+'maps/$CREAID_PIN/header.html" -->|'
-                          '<!--#include virtual="'+prefix+'maps/$CREAID_PIN/footer.html" -->')
-                      put('index.shtml',body)
-                      put('page.html',body)
-                      put('.htaccess',config('A'))
-                      verify('A')
-                      switch('B')
-                      verify('B')
-                      switch('A')
-                      verify('A')
-                      print('SSI HTML A-B-A acceptance passed including atomic rename and protected direct access')
-                  finally:
-                      for p in reversed(files):
-                          sftp.remove(p)
-                      for p in reversed(dirs):
-                          sftp.rmdir(p)
-              print('Temporary test files removed; no production files modified.')
+                      sftp.lstat(target)
+                  except FileNotFoundError:
+                      sftp.mkdir(target,mode=0o755)
+                      created=[]
+                      try:
+                          for name,data in (('.htaccess',rules),('.creaid-deploy-owner',marker)):
+                              p=target+'/'+name
+                              with sftp.open(p,'wx') as fh:
+                                  created.append(p)
+                                  fh.write(data)
+                          verify_existing()
+                      except BaseException:
+                          for p in reversed(created):
+                              sftp.remove(p)
+                          sftp.rmdir(target)
+                          raise
+                      print('Dedicated closed staging root created:',target)
+                  else:
+                      verify_existing()
+                      print('Existing dedicated closed staging root verified:',target)
+                  print('No changes to production or old preview document roots; staging is denied until reviewed activation.')
           finally:
               client.close()
           PY
