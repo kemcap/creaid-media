@@ -88,7 +88,7 @@ jobs:
                           print('VERSION',version,rel,'HTTP',status,'BODY',repr(body),'CACHE',headers.get('Cache-Control'),'ROBOTS',headers.get('X-Robots-Tag'))
                           assert status==200 and 'HEADER '+version in body and 'FOOTER '+version in body and 'an error occurred' not in body
                           assert 'no-store' in headers.get('Cache-Control','') and 'noindex' in headers.get('X-Robots-Tag','')
-                      for rel in ('objects/header-A.html','maps/A/header.html'):
+                      for rel in ('objects/header-A.html','maps/A/header.html','maps/A/footer%2ehtml','maps/B/header.html'):
                           status,_,_=get(rel)
                           print('DIRECT ACCESS',rel,status)
                           assert status==403
@@ -100,7 +100,7 @@ jobs:
                           mkdir(d+'/maps/'+version)
                           for component in ('header','footer'):
                               put('objects/'+component+'-'+version+'.html',component.upper()+' '+version)
-                          put('maps/'+version+'/.htaccess','RewriteEngine On\nRewriteRule ^(header|footer)\\.html$ '+prefix+'objects/$1-'+version+'.html [END]\n')
+                          put('maps/'+version+'/.htaccess','RewriteEngine On\nRewriteCond %{IS_SUBREQ} =false\nRewriteRule ^ - [F,END]\nRewriteRule ^(header|footer)\\.html$ '+prefix+'objects/$1-'+version+'.html [END]\n')
                       body=('<meta name="robots" content="noindex,nofollow">'
                           '<!--#if expr="v(\'REDIRECT_CREAID_TEST_RELEASE\') =~ /^[AB]$/" -->'
                           '<!--#set var="CREAID_PIN" value="$REDIRECT_CREAID_TEST_RELEASE" -->'
