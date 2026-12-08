@@ -79,13 +79,13 @@ def probe():
         site.chmod(0o755)
         shutil.copyfile(PROBE / "probe.htaccess", site / ".htaccess")
         shutil.copyfile(PROBE / "probe.shtml", site / "probe.shtml")
-        component = site / "fragment.inc"
+        component = site / "fragment.html"
         component.write_text("<p>SSI probe first version</p>")
         with apache(site) as port:
             status, headers, first = request(port, "/probe.shtml")
             assert status == 200 and component.read_bytes() in first, first
             assert "noindex" in headers["X-Robots-Tag"]
-            assert request(port, "/fragment.inc")[0] == 403
+            assert request(port, "/fragment.html")[0] == 403
             component.write_text("<p>SSI probe second version</p>")
             status, headers, second = request(port, "/probe.shtml")
             assert status == 200 and component.read_bytes() in second and first != second
@@ -113,8 +113,8 @@ def verify(reference, site):
         _, _, home = request(port, "/")
         status, _, repeat = request(port, "/", **{"If-None-Match": '"old"', "If-Modified-Since": "Wed, 01 Jan 2099 00:00:00 GMT"})
         assert status == 200 and repeat == home
-        assert request(port, f"/{NAMESPACE}/footer-de.inc")[0] == 403
-        assert request(port, f"/{NAMESPACE}/footer-de%2einc")[0] == 403
+        assert request(port, f"/{NAMESPACE}/footer-de.html")[0] == 403
+        assert request(port, f"/{NAMESPACE}/footer-de%2ehtml")[0] == 403
         assert request(port, "/en/index.html?qa=1")[0] == 301
         assert request(port, "/tr?qa=1")[0] == 301
         fingerprinted = next((site / "assets").glob("*.sha256-*.css"), None)
@@ -131,11 +131,11 @@ def rollback(site, store):
     before, manifest, _, _ = stage(site, store)
     copied = store / "edit"
     shutil.copytree(site, copied)
-    fragment = copied / NAMESPACE / "footer-de.inc"
+    fragment = copied / NAMESPACE / "footer-de.html"
     marker = b"<!-- modular rollback rehearsal -->"
     fragment.write_bytes(fragment.read_bytes() + marker)
     after, updated, files, transferred = stage(copied, store)
-    assert [name for name in manifest if manifest[name] != updated[name]] == [f"{NAMESPACE}/footer-de.inc"]
+    assert [name for name in manifest if manifest[name] != updated[name]] == [f"{NAMESPACE}/footer-de.html"]
     assert files == 1 and transferred == fragment.stat().st_size
     assert stage(copied, store)[2:] == (0, 0)
     switch(store, before, lambda: None)
