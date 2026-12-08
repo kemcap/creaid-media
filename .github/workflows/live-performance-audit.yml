@@ -1,0 +1,90 @@
+name: Live production Lighthouse baseline (read-only)
+on:
+  push:
+    branches: [diagnostics/ionos-ssi-access-20261208]
+    paths: ['.github/workflows/live-performance-audit.yml']
+permissions:
+  contents: read
+concurrency:
+  group: creaid-live-lighthouse
+  cancel-in-progress: true
+jobs:
+  lighthouse:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install isolated Lighthouse and Chromium
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/creaid-lh" --save-exact --no-audit --no-fund lighthouse@12.8.2 playwright@1.56.1
+          "$RUNNER_TEMP/creaid-lh/node_modules/.bin/playwright" install --with-deps chromium
+          echo "LH=$RUNNER_TEMP/creaid-lh/node_modules/.bin/lighthouse" >> "$GITHUB_ENV"
+          echo "CHROME_PATH=$(node -e "process.stdout.write(require('$RUNNER_TEMP/creaid-lh/node_modules/playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
+      - name: Measure live public pages (GET only)
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/creaid-live-lighthouse"
+          routes=("/" "/webdesign" "/kontakt")
+          for route in "${routes[@]}"; do
+            slug="$(printf '%s' "$route" | sed 's#^/##; s#/$##; s#[^A-Za-z0-9_-]#_#g')"
+            [ -n "$slug" ] || slug="home"
+            for run in 1 2 3; do
+              "$LH" "https://creaid-media.de$route" \
+                --quiet --only-categories=performance,accessibility,best-practices,seo \
+                --output=json --output-path="$RUNNER_TEMP/creaid-live-lighthouse/mobile-${slug}-${run}.json" \
+                --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+                --max-wait-for-load=45000 --max-wait-for-fcp=45000 --timeout=150000
+            done
+            "$LH" "https://creaid-media.de$route" \
+              --quiet --preset=desktop --only-categories=performance,accessibility,best-practices,seo \
+              --output=json --output-path="$RUNNER_TEMP/creaid-live-lighthouse/desktop-${slug}-smoke.json" \
+              --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" \
+              --max-wait-for-load=45000 --max-wait-for-fcp=45000 --timeout=150000
+          done
+      - name: Summarize scores and Core Web Vitals lab metrics
+        run: |
+          python - <<'PY'
+          import json,glob,os
+          root=os.environ['RUNNER_TEMP']+'/creaid-live-lighthouse'
+          rows=[]
+          for path in sorted(glob.glob(root+'/*.json')):
+              r=json.load(open(path,encoding='utf-8'))
+              audits=r.get('audits',{})
+              def metric(key):
+                  v=audits.get(key,{}).get('numericValue')
+                  return round(v,1) if isinstance(v,(int,float)) else None
+              row={'file':os.path.basename(path),'url':r.get('finalDisplayedUrl'),
+                   'performance':round((r.get('categories',{}).get('performance',{}).get('score') or 0)*100,1),
+                   'accessibility':round((r.get('categories',{}).get('accessibility',{}).get('score') or 0)*100,1),
+                   'bestPractices':round((r.get('categories',{}).get('best-practices',{}).get('score') or 0)*100,1),
+                   'seo':round((r.get('categories',{}).get('seo',{}).get('score') or 0)*100,1),
+                   'fcpMs':metric('first-contentful-paint'),'lcpMs':metric('largest-contentful-paint'),
+                   'cls':metric('cumulative-layout-shift'),'tbtMs':metric('total-blocking-time'),
+                   'speedIndexMs':metric('speed-index'),'serverResponseMs':metric('server-response-time')}
+              rows.append(row)
+          out={'mode':'live-production-lighthouse-read-only','site':'https://creaid-media.de',
+               'runs':len(rows),'measurements':rows,
+               'notes':['Three mobile lab runs per route; one desktop smoke run per route.',
+                        'Lighthouse lab data, not CrUX field data or guaranteed ranking/score.',
+                        'Network and shared-runner variability apply; compare medians and ranges.',
+                        'Only public GET navigation was performed; no form was submitted.']}
+          with open(root+'/summary.json','x',encoding='utf-8') as f:json.dump(out,f,ensure_ascii=False,indent=2)
+          for row in rows: print(json.dumps(row,ensure_ascii=False))
+          summary=os.environ['GITHUB_STEP_SUMMARY']
+          with open(summary,'a',encoding='utf-8') as f:
+              f.write('## CreAid-Media live Lighthouse baseline\n\n')
+              f.write('| Route | Device | Performance | Accessibility | Best Practices | SEO | LCP | CLS | TBT |\n|---|---:|---:|---:|---:|---:|---:|---:|---:|\n')
+              for x in rows:
+                  f.write(f"| {x['url']} | {'Mobile' if x['file'].startswith('mobile-') else 'Desktop smoke'} | {x['performance']} | {x['accessibility']} | {x['bestPractices']} | {x['seo']} | {x['lcpMs']} ms | {x['cls']} | {x['tbtMs']} ms |\n")
+              f.write('\nThree mobile runs per route; desktop is one smoke run. Lab data only; no forms submitted.\n')
+          PY
+      - name: Upload private measurement report
+        uses: actions/upload-artifact@v4
+        with:
+          name: creaid-live-lighthouse-baseline
+          path: ${{ runner.temp }}/creaid-live-lighthouse/
+          retention-days: 7
+          if-no-files-found: error
