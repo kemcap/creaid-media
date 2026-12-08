@@ -44,92 +44,84 @@ jobs:
                   for p in ('/clickandbuilds',root):
                       if not stat.S_ISDIR(sftp.lstat(p).st_mode):
                           sys.exit('Expected test directory missing or not a real directory.')
-                  for sub in ('','creaid-ssi-parts','creaid-ssi-objects'):
-                      path=root+('/'+sub if sub else '')
-                      if not stat.S_ISDIR(sftp.lstat(path).st_mode):
-                          sys.exit('Unexpected test directory type.')
-                      entries=sftp.listdir_attr(path)
-                      print(sub or '.', 'entries:',len(entries))
-                      for entry in sorted(entries,key=lambda e:e.filename)[:30]:
-                          print('  ',repr(entry.filename), 'directory' if stat.S_ISDIR(entry.st_mode) else 'file' if stat.S_ISREG(entry.st_mode) else 'other')
-                  for name in ('.htaccess','index.shtml','ssi-diagnose.shtml'):
-                      try:
-                          attr=sftp.lstat(root+'/'+name)
-                          if stat.S_ISREG(attr.st_mode) and attr.st_size<65536:
-                              with sftp.open(root+'/'+name,'rb') as f:
-                                  data=f.read(65536)
-                              print(name,'bytes',len(data),'sha256',hashlib.sha256(data).hexdigest())
-                      except FileNotFoundError:
-                          print(name,'not found')
-                  import urllib.request, urllib.error, uuid
-                  versions={
-                      'c0586e006182d1a27ce6cbfd2ca522bc8d9f790701858b232ebfab7d5d050107':('3e3462180f778a1fbf18097dde8d9b0d5aefb3b1ddb5ecfdbef6de67652054c6','8b955244394d8613c8880934b61adc1fbce0abffc5edca01feacd557555f4280'),
-                      'f936662516ea616e7bbbc86b7f13076db946089ce50128d767653e88145cef95':('ef718e9aa72f36eb519e7ed55514a40b481800427258f326a6c9025e108b7010','287365dac0bb759f9379045f51f11f60c94d3481c4b1dcc9229c2331a807cc45')
-                  }
-                  for version, (header, footer) in versions.items():
-                      parent=root+'/creaid-ssi-parts/'+version
-                      assert stat.S_ISDIR(sftp.lstat(parent).st_mode)
-                      for digest in (header,footer):
-                          obj=root+'/creaid-ssi-objects/'+digest+'.inc'
-                          assert stat.S_ISREG(sftp.lstat(obj).st_mode)
-                          with sftp.open(obj,'rb') as fh:
-                              assert hashlib.sha256(fh.read(1024)).hexdigest()==digest
-                      rules=('RewriteEngine On\nRewriteCond %{IS_SUBREQ} =false\nRewriteRule ^ - [F,END]\n'
-                             +f'RewriteRule ^header\\.inc$ /ssi-v3-abnahme/creaid-ssi-objects/{header}.inc [END]\n'
-                             +f'RewriteRule ^footer\\.inc$ /ssi-v3-abnahme/creaid-ssi-objects/{footer}.inc [END]\n').encode()
-                      assert hashlib.sha256(rules).hexdigest()==version
-                      remote=parent+'/.htaccess'
-                      try:
-                          assert stat.S_ISREG(sftp.lstat(remote).st_mode)
-                          with sftp.open(remote,'rb') as fh:
-                              actual=fh.read(4096)
-                          assert actual==rules,'Existing version map differs; no overwrite'
-                          print('Version map present and verified')
-                      except FileNotFoundError:
-                          with sftp.open(remote,'wx') as fh:
-                              fh.write(rules)
-                          print('Missing version map restored in isolated test directory')
-                  base='https://vorschau.creaid-media.de/ssi-v3-abnahme/'
-                  temp='probe-'+uuid.uuid4().hex
-                  d=root+'/'+temp
-                  sftp.mkdir(d)
-                  created=[]
-                  def put(name,data):
-                      with sftp.open(d+'/'+name,'wx') as fh:
+                  import urllib.request, urllib.error, uuid, concurrent.futures
+                  name='html-probe-'+uuid.uuid4().hex
+                  d=root+'/'+name
+                  prefix='/ssi-v3-abnahme/'+name+'/'
+                  base='https://vorschau.creaid-media.de'+prefix
+                  dirs=[]
+                  files=[]
+                  def mkdir(path):
+                      sftp.mkdir(path)
+                      dirs.append(path)
+                  def put(rel,data):
+                      p=d+'/'+rel
+                      with sftp.open(p,'wx') as fh:
                           fh.write(data.encode())
-                      created.append(name)
-                  def get(path):
+                      files.append(p)
+                  def get(rel):
+                      req=urllib.request.Request(base+rel+'?probe='+uuid.uuid4().hex,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance'})
                       try:
-                          req=urllib.request.Request(base+path+'?probe='+uuid.uuid4().hex,headers={'Cache-Control':'no-cache','User-Agent':'CreAid-SSI-Acceptance'})
-                          with urllib.request.urlopen(req,timeout=12) as response:
-                              body=response.read(8192).decode('utf-8','replace')
-                              print(path,'HTTP',response.status,'BODY',repr(body[:1500]))
+                          with urllib.request.urlopen(req,timeout=15) as response:
+                              return response.status,response.read(8192).decode('utf-8','replace'),dict(response.headers)
                       except urllib.error.HTTPError as ex:
-                          print(path,'HTTP',ex.code)
+                          return ex.code,'',dict(ex.headers)
+                  def config(version):
+                      return ('Options -Indexes +IncludesNOEXEC\n'
+                          'AddOutputFilter INCLUDES .shtml .html\n'
+                          'SSIETag off\nSSILastModified off\n'
+                          'RewriteEngine On\nRewriteBase '+prefix+'\n'
+                          'RewriteRule ^ - [E=CREAID_TEST_RELEASE:'+version+']\n'
+                          'RewriteCond %{IS_SUBREQ} =false\n'
+                          'RewriteRule ^(?:objects|maps)(?:/|$) - [F,END]\n'
+                          'RewriteRule ^test-route$ '+prefix+'page.html [END]\n'
+                          'Header always set X-Robots-Tag "noindex, nofollow, noarchive"\n'
+                          'Header always set Cache-Control "no-store"\n')
+                  def switch(version):
+                      temp='.htaccess-next-'+uuid.uuid4().hex
+                      put(temp,config(version))
+                      sftp.posix_rename(d+'/'+temp,d+'/.htaccess')
+                      files.remove(d+'/'+temp)
+                  def verify(version):
+                      for rel in ('index.shtml','page.html','test-route'):
+                          status,body,headers=get(rel)
+                          print('VERSION',version,rel,'HTTP',status,'BODY',repr(body),'CACHE',headers.get('Cache-Control'),'ROBOTS',headers.get('X-Robots-Tag'))
+                          assert status==200 and 'HEADER '+version in body and 'FOOTER '+version in body and 'an error occurred' not in body
+                          assert 'no-store' in headers.get('Cache-Control','') and 'noindex' in headers.get('X-Robots-Tag','')
+                      for rel in ('objects/header-A.html','maps/A/header.html'):
+                          status,_,_=get(rel)
+                          print('DIRECT ACCESS',rel,status)
+                          assert status==403
+                  mkdir(d)
                   try:
-                      put('sample.html','HTML-FRAGMENT-OK')
-                      put('sample.inc','INC-FRAGMENT-OK')
-                      put('sample.txt','TXT-FRAGMENT-OK')
-                      prefix='/ssi-v3-abnahme/'+temp+'/'
-                      put('index.shtml','<meta name="robots" content="noindex,nofollow"><pre>\n'
-                          +'file-html: <!--#include file="sample.html" -->\n'
-                          +'file-inc: <!--#include file="sample.inc" -->\n'
-                          +'file-txt: <!--#include file="sample.txt" -->\n'
-                          +'virtual-relative: <!--#include virtual="sample.html" -->\n'
-                          +'virtual-absolute: <!--#include virtual="'+prefix+'sample.html" -->\n'
-                          +'virtual-inc: <!--#include virtual="'+prefix+'sample.inc" -->\n'
-                          +'virtual-rewrite: <!--#include virtual="'+prefix+'alias" -->\n</pre>')
-                      get(temp+'/index.shtml')
-                      get(temp+'/sample.inc')
-                      put('.htaccess','Options -Indexes +IncludesNOEXEC\nAddType text/html .inc\nAddOutputFilter INCLUDES .shtml\nRewriteEngine On\nRewriteBase '+prefix+'\nRewriteRule ^alias$ '+prefix+'sample.html [END]\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\nHeader always set Cache-Control "no-store"\n')
-                      get(temp+'/index.shtml')
-                      get(temp+'/alias')
-                      get('creaid-ssi-objects/ef718e9aa72f36eb519e7ed55514a40b481800427258f326a6c9025e108b7010.inc')
+                      mkdir(d+'/objects')
+                      mkdir(d+'/maps')
+                      for version in ('A','B'):
+                          mkdir(d+'/maps/'+version)
+                          for component in ('header','footer'):
+                              put('objects/'+component+'-'+version+'.html',component.upper()+' '+version)
+                          put('maps/'+version+'/.htaccess','RewriteEngine On\nRewriteRule ^(header|footer)\\.html$ '+prefix+'objects/$1-'+version+'.html [END]\n')
+                      body=('<meta name="robots" content="noindex,nofollow">'
+                          '<!--#if expr="v(\'REDIRECT_CREAID_TEST_RELEASE\') =~ /^[AB]$/" -->'
+                          '<!--#set var="CREAID_PIN" value="$REDIRECT_CREAID_TEST_RELEASE" -->'
+                          '<!--#else --><!--#set var="CREAID_PIN" value="$CREAID_TEST_RELEASE" --><!--#endif -->'
+                          '<!--#include virtual="'+prefix+'maps/$CREAID_PIN/header.html" -->|'
+                          '<!--#include virtual="'+prefix+'maps/$CREAID_PIN/footer.html" -->')
+                      put('index.shtml',body)
+                      put('page.html',body)
+                      put('.htaccess',config('A'))
+                      verify('A')
+                      switch('B')
+                      verify('B')
+                      switch('A')
+                      verify('A')
+                      print('SSI HTML A-B-A acceptance passed including atomic rename and protected direct access')
                   finally:
-                      for name in reversed(created):
-                          sftp.remove(d+'/'+name)
-                      sftp.rmdir(d)
-              print('Isolated diagnostic complete; no production files modified.')
+                      for p in reversed(files):
+                          sftp.remove(p)
+                      for p in reversed(dirs):
+                          sftp.rmdir(p)
+              print('Temporary test files removed; no production files modified.')
           finally:
               client.close()
           PY
