@@ -28,3 +28,8 @@ Der aktuelle modulare Kandidat enthält 366 Seitenrouten. Gegenüber den 354 Sit
 Die DE-Suchleistungsdaten umfassen 111 Query-/Seitenzeilen für 28 Tage und 161 für 90 Tage. Es gab keine Überschneidungssignale, jedoch zwei beziehungsweise drei Zuordnungs-/Owner-Mismatch-Signale. Diese Hinweise belegen keine Kannibalisierung. Die betroffenen Zielseiten und tatsächlichen Impression-URLs sind vor Änderungen an Canonicals, Redirects oder Keyword-Zuordnungen redaktionell gegenzuprüfen. Der vollständige Bericht bleibt als kurzlebiges Actions-Artefakt verfügbar und wird nicht ins öffentliche Repository übernommen.
 
 Die neue SSI-Architektur übernimmt den bestehenden Produktionsstand der öffentlichen HTML-Seiten, die aktuelle Sitemap und die vorhandenen Robots-/Cache-Regeln. Sie ändert daher weder die Indexierungsstrategie noch die Metadaten; die 12-Routen-Differenz und die 282 Prüf-URLs bleiben eigenständige SEO-Aufgaben.
+
+
+### Konkretisierung der Owner-Mismatch-Prüfung
+
+Die URL-Zuordnung bleibt bewusst getrennt: Der Handwerker-Ratgeber und die kommerzielle Handwerker-Leistungsseite sind zwei verschiedene Seiten. Der Search-Console-Snapshot meldet den Ratgeber als indexiert, während die im Keyword-Ownership-Plan vorgesehene Leistungs-URL derzeit als Google noch unbekannt erscheint. Die URL-Zuordnung wurde deshalb nicht auf die Ratgeber-URL umgebogen. Vor einer Änderung sind Canonical-/Redirect-Kette, Sitemap-Eintrag und interne Links zur Leistungsseite zu prüfen. Entsprechend bleiben auch die Corporate-Design- und Kleinunternehmen-Signale zunächst redaktionelle Prüfhinweise; es werden keine Canonicals oder Redirects allein aufgrund dieser kleinen Query-Stichprobe geändert.
