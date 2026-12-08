@@ -1,4 +1,4 @@
-name: Prepare SSI candidate from live cached production files (read-only)
+name: Stage production SSI delta with isolated routing and rollback
 on:
   push:
     branches: [diagnostics/ionos-ssi-access-20261208]
@@ -9,7 +9,7 @@ jobs:
   probe:
     if: github.ref == 'refs/heads/diagnostics/ionos-ssi-access-20261208'
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,27 +57,6 @@ jobs:
                       assert stat.S_ISREG(a.st_mode) and a.st_size<=limit,remote
                       with sftp.open(root+'/'+remote,'rb') as fh: return fh.read(limit+1)
                   assert read('.creaid-deploy-owner')==module.OWNER
-                  # Inspect code only for storage/path dependencies. No private configuration or customer data in logs.
-                  for directory in ('api','intern','angebot','angebote'):
-                      counts={'dirs':0,'php':0,'html':0,'other':0,'symlinks':0,'parent_relative_php':0,'absolute_docroot_php':0,'document_root_php':0,'storage_php':0,'config_php':0}
-                      def walk(rel,depth=0):
-                          assert depth<=8,'Unexpected runtime directory depth'
-                          for a in sftp.listdir_attr(root+'/'+rel):
-                              p=rel+'/'+a.filename
-                              if stat.S_ISLNK(a.st_mode): counts['symlinks']+=1;continue
-                              if stat.S_ISDIR(a.st_mode):
-                                  counts['dirs']+=1
-                                  # Only metadata below private storage; do not read offer or customer content.
-                                  if directory!='angebote' and not a.filename.startswith('.') and not re.search(r'(?:private|data|storage|backup|cache|log)',a.filename,re.I): walk(p,depth+1)
-                              elif stat.S_ISREG(a.st_mode):
-                                  ext=pathlib.PurePosixPath(p).suffix.lower()
-                                  counts['html' if ext=='.html' else 'php' if ext=='.php' else 'other']+=1
-                                  if ext=='.php' and directory!='angebote':
-                                      b=read(p)
-                                      for key,pattern in [('parent_relative_php',rb'__DIR__|dirname\s*\('),('absolute_docroot_php',rb'creaid-v11'),('document_root_php',rb'DOCUMENT_ROOT'),('storage_php',rb'private|storage|flock|file_put_contents'),('config_php',rb'config|secret|credential')]:
-                                          counts[key]+=bool(re.search(pattern,b,re.I))
-                      walk(directory)
-                      print('RUNTIME_METADATA',directory,json.dumps(counts),flush=True)
                   state=json.loads(read('.creaid-deploy-state.json'))['files']
                   pages=sorted(p for p in state if re.fullmatch(r'(?:en/|tr/)?[a-z0-9_/-]+\.html',p) and not p.startswith('assets/'))
                   assert len(pages)==366
@@ -144,4 +123,138 @@ jobs:
           assert b'CREAID PRODUCTION INDEXING' in candidate
           (site/'.htaccess').write_bytes(candidate)
           print('PRODUCTION_POLICY_CANDIDATE_PREPARED; exact existing policy retained, no remote writes.')
+          # Keep the existing production document root, dynamic functions, assets,
+          # static fallback pages and all private storage untouched.
+          import json, re, shutil, hashlib
+          from concurrent.futures import ThreadPoolExecutor
+          from verify import apache, request
+          routes=json.loads((site.parent/'routes.json').read_text())
+          payload=base/'payload'
+          payload.mkdir()
+          shells=payload/'creaid-ssi-pages'
+          shells.mkdir()
+          (shells/'.htaccess').write_text('Options +IncludesNOEXEC\nAddOutputFilter INCLUDES .html\nSSIETag off\nSSILastModified off\n')
+          for rel in routes:
+              dest=shells/rel
+              dest.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(site/rel,dest)
+          for ns in ('creaid-ssi-parts','creaid-ssi-objects'):
+              shutil.copytree(site/ns,payload/ns)
+          # Restrict SSI execution to generated page shells. Runtime/offer HTML
+          # outside that subtree never passes through the SSI filter.
+          prefix=candidate[:-len(original)]
+          for line in (b'Options +IncludesNOEXEC\n',b'AddOutputFilter INCLUDES .html\n',b'SSIETag off\n',b'SSILastModified off\n'):
+              assert prefix.count(line)==1
+              prefix=prefix.replace(line,b'')
+          assert b'RewriteEngine On\n' in prefix
+          prefix=prefix.replace(b'RewriteEngine On\n',b'RewriteEngine On\nRewriteRule ^creaid-ssi-pages(?:/|$) - [F,END]\n',1)
+          # Change only known page destinations, not redirects, API or offer paths.
+          rules=original.decode('utf-8')
+          known=set(routes)
+          def reroute(m):
+              rel=m.group(2)
+              return m.group(1)+' /creaid-ssi-pages/'+rel+m.group(3) if rel in known else m.group(0)
+          rules=re.sub(r'(?m)^(RewriteRule [^\n]+?) /([a-z0-9/-]+\.html) (\[END\])$',reroute,rules)
+          # Root is otherwise served through DirectoryIndex. Preserve legacy
+          # locale redirects by appending direct-file rules after the existing ones.
+          end=rules.index('</IfModule>',rules.index('<IfModule mod_rewrite.c>'))
+          extra='RewriteRule ^$ /creaid-ssi-pages/index.html [END]\n'
+          for rel in sorted(known):
+              extra+='RewriteRule ^'+re.escape(rel)+'$ /creaid-ssi-pages/'+rel+' [END]\n'
+          rules=rules[:end]+extra+rules[end:]
+          active=prefix+rules.encode()
+          (payload/'activate.htaccess').write_bytes(active)
+          (payload/'rollback.htaccess').write_bytes(original)
+          (payload/'routes.json').write_text(json.dumps(routes,sort_keys=True))
+          # Simulated existing document root: do not remove or replace any static
+          # page, private path, or cache asset. Exercise the real routing rules.
+          mirror=base/'mirror'
+          shutil.copytree(base/'reference',mirror)
+          for ns in ('creaid-ssi-pages','creaid-ssi-parts','creaid-ssi-objects'):
+              shutil.copytree(payload/ns,mirror/ns)
+          (mirror/'.htaccess').write_bytes(active)
+          (mirror/'angebote').mkdir()
+          literal=b'<html><!--#echo var="DOCUMENT_ROOT" --></html>'
+          (mirror/'angebote/ssi-regression.html').write_bytes(literal)
+          with apache(mirror) as port:
+              def check(row):
+                  rel,url=row
+                  code,headers,body=request(port,url,Host='localhost')
+                  assert code==200 and body==(base/'reference'/rel).read_bytes(),(rel,url,code,body[:100])
+                  assert 'noindex' in headers.get('X-Robots-Tag','') and 'no-store' in headers.get('Cache-Control',''),url
+              with ThreadPoolExecutor(max_workers=8) as pool:
+                  list(pool.map(check,routes.items()))
+              for url in ('/creaid-ssi-pages/index.html','/creaid-ssi-pages/index%2ehtml','/creaid-ssi-parts/footer-de.html','/creaid-ssi-objects/'+next((mirror/'creaid-ssi-objects').iterdir()).name):
+                  assert request(port,url)[0]==403,url
+              for url in ('/en/index.html?qa=1','/tr?qa=1'):
+                  assert request(port,url)[0]==301,url
+              for rel in ('robots.txt','sitemap.xml'):
+                  code,_,body=request(port,'/'+rel)
+                  assert code==200 and body==(base/'reference'/rel).read_bytes(),rel
+              assert request(port,'/angebote/ssi-regression.html')[2]==literal,'Unmanaged HTML must never execute SSI'
+              code,_,body=request(port,'/index.html')
+              assert code==200 and body==(base/'reference/index.html').read_bytes()
+          (mirror/'.htaccess').write_bytes(original)
+          with apache(mirror) as port:
+              for rel,url in routes.items():
+                  code,_,body=request(port,url)
+                  assert code==200 and body==(base/'reference'/rel).read_bytes(),url
+          print('ROUTING_ONLY_CUTOVER_REHEARSAL_OK 366 pages plus direct-access, runtime SSI isolation, redirects and 366 rollback responses')
+          inventory={p.relative_to(payload).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(payload.rglob('*')) if p.is_file()}
+          (payload/'sha256.json').write_text(json.dumps(inventory,sort_keys=True))
+          print('PRODUCTION_DELTA_READY',len(inventory),'files',sum(p.stat().st_size for p in payload.rglob('*') if p.is_file()),'bytes; no full asset copy')
+          PY
+      - name: Upload verified delta into separate closed candidate directory
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import importlib.util, os, stat, sys, hashlib, paramiko
+          spec=importlib.util.spec_from_file_location('uploader','.github/scripts/upload-ionos.py')
+          module=importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(module)
+          host=os.environ.get('SFTP_HOST','').strip()
+          user=os.environ.get('SFTP_USERNAME','')
+          password=os.environ.get('SFTP_PASSWORD','')
+          if not (host.endswith('.webspace-data.io') and user==module.EXPECTED_USER and password and os.environ.get('SFTP_PORT')=='22'):
+              sys.exit('Required existing deployment credentials unavailable or unexpected configuration.')
+          client=paramiko.SSHClient()
+          client.set_missing_host_key_policy(module.PinnedIONOSKey())
+          try:
+              client.connect(host,port=22,username=user,password=password,look_for_keys=False,allow_agent=False,timeout=15,banner_timeout=15,auth_timeout=15)
+              print('Authenticated SFTP connection confirmed.')
+              with client.open_sftp() as sftp:
+                  sftp.get_channel().settimeout(15)
+                  import pathlib,json,concurrent.futures
+                  source=pathlib.Path(os.environ['RUNNER_TEMP'])/'production-ssi-reference/payload'
+                  target='/creaid-ssi-v3-production-candidate'
+                  owner=b'kemcap/creaid-media:modular-v3:production-candidate:v1\n'
+                  deny=b'Options -Indexes\nRequire all denied\n'
+                  # Never overwrite any existing folder or production data.
+                  try: sftp.lstat(target)
+                  except FileNotFoundError: pass
+                  else: raise RuntimeError('Candidate already exists: refusing overwrite.')
+                  sftp.mkdir(target,mode=0o700)
+                  def put(worker,rel,data):
+                      dest=target+'/'+rel
+                      with worker.open(dest,'wx') as fh: fh.write(data)
+                      with worker.open(dest,'rb') as fh: assert hashlib.sha256(fh.read()).digest()==hashlib.sha256(data).digest(),rel
+                  put(sftp,'.htaccess',deny)
+                  put(sftp,'.creaid-deploy-owner',owner)
+                  for d in sorted((p for p in source.rglob('*') if p.is_dir()),key=lambda p:(len(p.parts),p.as_posix())):
+                      sftp.mkdir(target+'/'+d.relative_to(source).as_posix())
+                  files=sorted(p for p in source.rglob('*') if p.is_file())
+                  def batch(items):
+                      with client.open_sftp() as worker:
+                          worker.get_channel().settimeout(45)
+                          for p in items: put(worker,p.relative_to(source).as_posix(),p.read_bytes())
+                  with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+                      list(pool.map(batch,[files[i::6] for i in range(6)]))
+                  put(sftp,'.creaid-ready',b'verified production routing delta; not activated\n')
+                  print('CANDIDATE_STAGED_VERIFIED',target,len(files),'files. Existing production directory unchanged.')
+          finally:
+              client.close()
           PY
