@@ -23,11 +23,11 @@ const globalAssets = [
 ];
 const isolation = `# CreAid Modular V3: isolated Apache document root
 Options +IncludesNOEXEC
-AddType text/html .inc
 AddOutputFilter INCLUDES .html
 SSIETag off
 SSILastModified off
 RewriteEngine On
+RewriteBase /
 RewriteCond %{IS_SUBREQ} =false
 RewriteRule ^${namespace}(?:/|$) - [F,END]
 `;
@@ -96,7 +96,7 @@ export function assemble(reference, output, manifestPath) {
     for (const [key, [start, end]] of ranges(html, page)) {
       assert.ok(start >= cursor && end > start, page + ': invalid component boundary');
       const content = html.slice(start, end);
-      const file = key + '.inc';
+      const file = key + '.html';
       if (fragments.has(file)) assert.equal(content, fragments.get(file), page + ': component variant mismatch ' + file);
       else fragments.set(file, content);
       shell += html.slice(cursor, start) + `<!--#include virtual="/${namespace}/${file}" -->`;
