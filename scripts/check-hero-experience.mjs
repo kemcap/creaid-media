@@ -183,7 +183,7 @@ for(const [key,p] of Object.entries(pageMeta)){
   assert.equal(p.canonical,'https://creaid-media.de'+routeMap[key],'Production URL changed: '+key);
   assert.equal(p.robots,'noindex,nofollow,noarchive','Preview must remain noindex');
   const html=load('dist/'+key+'.html');
-  assert.ok(html.includes('/assets/content-phase3.css'));
+  assert.ok(html.includes('/assets/global-styles.css'));
   if(p.structuredData){const schema=JSON.parse(p.structuredData);assert.ok(schema['@context']==='https://schema.org');}
   if(p.isPost){
     assert.ok(postIndex.some(x=>x.slug===key));
@@ -218,7 +218,7 @@ assert.ok(cookies.includes('data-creaid-consent-open')&&cookies.includes('data-c
 assert.ok(legalJs.includes("localStorage.removeItem('creaid-prototype-consent-v1')"));
 for(const name of files){
  const html=load('dist/'+name);
- assert.ok(html.includes('href="/assets/qa-phase4.css"'));
+ assert.ok(html.includes('href="/assets/global-styles.css"'));
  for(const match of html.matchAll(/<(?:script|img|iframe|video|audio|source)\b[^>]*\bsrc=["']([^"']+)["']/gi)){
   assert.ok(!/^(?:https?:)?\/\//i.test(match[1]),'Unexpected external resource '+name+': '+match[1]);
  }
@@ -254,7 +254,7 @@ for(const [key,plan] of Object.entries(headingPlan)){
  for(const h of hs){
   const level=Number(h[1]);assert.ok(level<=previous+1,key+' heading hierarchy jumps: '+decode(h[2]));previous=level;
  }
- assert.ok(html.includes('/assets/heading-semantics.css'),key+' missing semantic stylesheet');
+ assert.ok(html.includes('/assets/global-styles.css'),key+' missing semantic stylesheet');
  if(plan.mode==='creative')assert.ok(main.includes('cm-claim-h1')&&main.includes('cm-semantic-h1'),key+' claim not retained');
  if(plan.mode==='archive')assert.ok(main.includes('Beiträge zu '),key+' missing archive section heading');
 }
