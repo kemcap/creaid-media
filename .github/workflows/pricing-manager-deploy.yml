@@ -46,7 +46,17 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/creaid-offer-browser" --save-exact --no-audit --no-fund playwright@1.56.1
           "$RUNNER_TEMP/creaid-offer-browser/node_modules/.bin/playwright" install --with-deps chromium
       - name: Verify V16 contract choices in desktop and mobile Chromium
+        env:
+          OFFER_SCREENSHOTS: ${{ runner.temp }}/creaid-v16-screenshots
         run: node backend/pricing-manager/test-v16-browser.mjs "$RUNNER_TEMP/creaid-offer-browser"
+      - name: Preserve V16 comparison screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v16-comparison-screenshots
+          path: ${{ runner.temp }}/creaid-v16-screenshots
+          if-no-files-found: warn
+          retention-days: 7
   update:
     needs: validate-offer-integration
     if: github.ref == 'refs/heads/main'
