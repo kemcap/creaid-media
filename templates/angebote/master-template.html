@@ -942,6 +942,7 @@ function renderModular(config) {
   document.querySelector('.personal-offer strong').textContent = [rules.seoSocialCombo?rate(rules.comboBp??500)+' Kombirabatt':'',contract&&rules.personalBp?rate(rules.personalBp)+' persönlicher Rabatt':'',rules.discountBp?rate(rules.discountBp)+' Angebotsrabatt':''].filter(Boolean).join(' · ');
   $('personal-saving-note').hidden = true;
   document.querySelector('.tax-note').hidden = !rules.reverseCharge;
+  if(!rules.reverseCharge)document.querySelector('.calc-action').append(make('p','tax-note','Alle Beträge netto. Gegebenenfalls anfallende Umsatzsteuer richtet sich nach den steuerlichen Verhältnissen.'));
   const model = document.querySelector('.model-bar');
   model.querySelector('.model-choices').hidden = !contract;
   if(contract){
@@ -1086,7 +1087,8 @@ function renderModular(config) {
       const amount=p.ref&&included.has(p.ref)?'Inklusive':p.netCents===null?'Auf Anfrage':(p.estimated?'ab ':'')+money(p.netCents);
       row.append(make('span','',p.title+(p.due?' · '+p.due:'')),make('strong','',amount));return row;
     }));
-    totals.replaceChildren(...rates.map(x=>make('p','total-line',x)),...issues.map(x=>make('p','calc-note',x)));
+    const visibleRates=recurring&&contract?rates.filter(x=>!(/(?:Kombirabatt|Laufzeitrabatt|Vorauszahlungsrabatt|persönlicher Rabatt) · monatlich:/.test(x))):rates;
+    totals.replaceChildren(...visibleRates.map(x=>make('p','total-line',x)),...issues.map(x=>make('p','calc-note',x)));
     const showRecurring=recurring!==null;
     for(const id of ['reference-price','month-saving','contract-summary','price-caption','price-unit'])$(id).hidden=!showRecurring;
     $('discount-details').hidden=!(showRecurring&&contract);
