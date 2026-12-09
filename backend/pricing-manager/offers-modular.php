@@ -18,12 +18,23 @@ function offerConditions(array $input): array
     check($months>0 || $method==='monthly','Vorauszahlung benötigt eine definierte Vertragslaufzeit.');
     $discount = integer($input['discountBp'] ?? 0, 0, 10000, 'Ungültiger Angebotsrabatt.');
     $combo = ($input['seoSocialCombo'] ?? false) === true;
-    check(!$combo || $discount === 0, 'Kombirabatt und allgemeiner Angebotsrabatt bitte nicht gleichzeitig aktivieren.');
+    $contract = ($input['v16Contract'] ?? false) === true;
+    $comboBp = integer($input['comboBp'] ?? 500, 0, 10000, 'Ungültiger Kombirabatt.');
+    $termBp = integer($input['term12Bp'] ?? 500, 0, 10000, 'Ungültiger Laufzeitrabatt.');
+    $prepayBp = integer($input['prepayBp'] ?? 500, 0, 10000, 'Ungültiger Vorauszahlungsrabatt.');
+    $personalBp = integer($input['personalBp'] ?? 0, 0, 10000, 'Ungültiger persönlicher Rabatt.');
+    check(!$contract || in_array($months,[6,12],true),'V16-Vertragsmodell benötigt 6 oder 12 Monate als Vorauswahl.');
+    check(!($combo || $contract) || $discount === 0, 'Für das V16-Modell den persönlichen Rabatt statt des allgemeinen Angebotsrabatts verwenden.');
     return [
         'termMonths' => $months,
         'monthlyPayment' => $method,
         'discountBp' => $discount,
         'seoSocialCombo' => $combo,
+        'comboBp' => $comboBp,
+        'v16Contract' => $contract,
+        'term12Bp' => $termBp,
+        'prepayBp' => $prepayBp,
+        'personalBp' => $personalBp,
         'paymentTerms' => field($input['paymentTerms'] ?? '', 1600),
         'reverseCharge' => ($input['reverseCharge'] ?? false) === true,
     ];
