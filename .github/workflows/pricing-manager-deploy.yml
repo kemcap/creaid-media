@@ -20,6 +20,12 @@ on:
       - '.github/scripts/update-social-prices.py'
       - '.github/workflows/pricing-manager-deploy.yml'
   workflow_dispatch:
+    inputs:
+      apply_social_price_migration:
+        description: 'Historische Social-Media-Preismigration ausdrücklich ausführen'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
@@ -114,6 +120,7 @@ jobs:
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: /usr/bin/python3 .github/scripts/update-pricing-manager.py
       - name: Update Social Media package prices in protected draft and live catalog
+        if: github.event_name == 'workflow_dispatch' && inputs.apply_social_price_migration == true
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
