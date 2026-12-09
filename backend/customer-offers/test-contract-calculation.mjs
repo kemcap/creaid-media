@@ -29,3 +29,21 @@ assert.deepEqual(calculateContractQuote(28000, false, 6, 'monthly', 5, rules), {
   monthly: 28000, total: 168000, savings: 0
 });
 console.log('Customer offer contract calculations passed for all four models.');
+
+
+const modularTemplate = readFileSync(new URL('../../templates/angebote/master-template.html', import.meta.url), 'utf8');
+const comboSource = modularTemplate.match(/function monthlyComboReduction\([\s\S]*?\n\}/);
+assert.ok(comboSource, 'V16 template must expose the conditional combination helper');
+const monthlyComboReduction = new Function(comboSource[0] + '; return monthlyComboReduction;')();
+const seo = {cycle:'Monatlich',comboRole:'seo',netCents:28000};
+const social = {cycle:'Monatlich',comboRole:'social',netCents:34900};
+const setup = {cycle:'Einmalig',comboRole:'seo',netCents:9000};
+const unrelated = {cycle:'Monatlich',comboRole:'',netCents:20000};
+for (const [lines, enabled, expected] of [
+  [[],true,0], [[seo],true,0], [[social],true,0],
+  [[seo,social],true,3145], [[seo,social,setup,unrelated],true,3145],
+  [[seo,social],false,0], [[seo,{...social,netCents:null}],true,0],
+  [[seo,{...social,cycle:'Jährlich'}],true,0],
+  [[{...seo,netCents:1},{...social,netCents:9}],true,1],
+]) assert.equal(monthlyComboReduction(lines,enabled),expected);
+console.log('V16 conditional monthly combination: nine regression cases passed.');
