@@ -150,7 +150,11 @@ function test():void{
  $reject(fn()=>cleanOffer($badCombo,$cat,null));
  $badCombo=$comboInput;$badCombo['lines'][0]['cycle']='Einmalig';
  $reject(fn()=>cleanOffer($badCombo,$cat,null));
- check(offerConditions([])['seoSocialCombo']===false,'Legacy offers must not get a new discount.');
+ check(offerConditions([])['seoSocialCombo']===false&&offerConditions([])['v16Contract']===false,'Legacy offers must not get a new discount.');
+ $v16=offerConditions(['v16Contract'=>true,'termMonths'=>12,'monthlyPayment'=>'prepaid','seoSocialCombo'=>true,'personalBp'=>300]);
+ check($v16['term12Bp']===500&&$v16['prepayBp']===500&&$v16['comboBp']===500&&$v16['personalBp']===300,'V16 discount defaults or personal rate lost.');
+ $reject(fn()=>offerConditions(['v16Contract'=>true,'termMonths'=>7]));
+ $reject(fn()=>offerConditions(['v16Contract'=>true,'termMonths'=>12,'personalBp'=>10001]));
  $public=offerPublicConfig($o);
  check($public['schemaVersion']===2&&!isset($public['lines'][0]['source'],$public['internalNote'],$public['requestQuote']),'Private fields in customer snapshot.');
  $template=dirname(__DIR__,2).'/templates/angebote/master-template.html';
@@ -259,7 +263,7 @@ const cycles=['Einmalig','Monatlich','Jährlich','Projektbezogen'];
 const stateLabels={draft:'Entwurf',approved:'Freigegeben',archived:'Archiviert'};
 const uid=()=>crypto.randomUUID();
 const today=()=>{const d=new Date();d.setDate(d.getDate()+30);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const blank=()=>({id:'',revision:0,status:'draft',subject:'',validUntil:today(),customer:{company:'',contact:'',email:'',address:''},lines:[],terms:'',internalNote:'',requestQuote:'',conditions:{termMonths:0,monthlyPayment:'monthly',discountBp:0,seoSocialCombo:false,paymentTerms:'',reverseCharge:false}});
+const blank=()=>({id:'',revision:0,status:'draft',subject:'',validUntil:today(),customer:{company:'',contact:'',email:'',address:''},lines:[],terms:'',internalNote:'',requestQuote:'',conditions:{termMonths:0,monthlyPayment:'monthly',discountBp:0,seoSocialCombo:false,comboBp:500,v16Contract:false,term12Bp:500,prepayBp:500,personalBp:0,paymentTerms:'',reverseCharge:false}});
 const clone=x=>JSON.parse(JSON.stringify(x));
 let offers=[],catalog=[],current=blank(),dirty=false,busy=false,undo=null,timer;
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
@@ -273,7 +277,10 @@ function select(label,value,choices,onChange){const l=el('label','',label),s=el(
 function row(parent,a,b){const r=el('div','row');r.append(el('span','',a),el('strong','',b));parent.append(r)}
 function totals(){
  const t=$('totals');if(!t)return;t.replaceChildren();
- if(current.conditions?.seoSocialCombo&&current.conditions?.discountBp){t.append(el('p','warning','Kombirabatt und allgemeinen Angebotsrabatt nicht gleichzeitig aktivieren.'));return;}
+ const rules=current.conditions??{};
+ if((rules.seoSocialCombo||rules.v16Contract)&&rules.discountBp){t.append(el('p','warning','Für V16 bitte den persönlichen statt des allgemeinen Angebotsrabatts verwenden.'));return;}
+ if(rules.v16Contract&&![6,12].includes(rules.termMonths)){t.append(el('p','warning','V16: 6 oder 12 Monate als Vorauswahl einstellen.'));return;}
+ if([rules.comboBp??500,rules.term12Bp??500,rules.prepayBp??500,rules.personalBp??0].some(v=>!Number.isInteger(v)||v<0||v>10000)){t.append(el('p','warning','Rabatte zwischen 0 und 100 % eingeben.'));return;}
  if(current.lines.some(l=>l.comboRole&&l.cycle!=='Monatlich')){t.append(el('p','warning','Kombirabatt-Kategorien nur für monatliche Leistungen verwenden.'));return;}
  const net=Object.fromEntries(cycles.map(c=>[c,0]));
  const groups=new Set(),shown=new Set(),open=new Set();
@@ -298,9 +305,16 @@ function totals(){
   }
  }
  for(const c of cycles.filter(x=>shown.has(x))){
-  const comboReduction=c==='Monatlich'&&current.conditions?.seoSocialCombo&&comboKnown.size===2?Math.floor(((combo.seo+combo.social)*500+5000)/10000):0;
-  const reduction=Math.floor((net[c]*(current.conditions?.discountBp??0)+5000)/10000)+comboReduction;
-  row(t,c+' · Vorauswahl',open.has(c)?'Bekannt: '+money(net[c]-reduction)+' + offene Positionen':money(net[c]-reduction));
+  const part=(amount,bp)=>Math.floor((amount*bp+5000)/10000);
+  const comboReduction=c==='Monatlich'&&rules.seoSocialCombo&&comboKnown.size===2?part(combo.seo+combo.social,rules.comboBp??500):0;
+  let amount=net[c]-part(net[c],rules.discountBp??0)-comboReduction;
+  if(c==='Monatlich'&&rules.v16Contract){
+   amount-=part(amount,rules.termMonths===12?(rules.term12Bp??500):0);
+   amount-=part(amount,rules.monthlyPayment==='prepaid'?(rules.prepayBp??500):0);
+   amount-=part(amount,rules.personalBp??0);
+  }
+  row(t,c+' · Vorauswahl',open.has(c)?'Bekannt: '+money(amount)+' + offene Positionen':money(amount));
+  if(c==='Monatlich'&&rules.v16Contract)row(t,'Vertragswert · '+rules.termMonths+' Monate',money(amount*rules.termMonths)+(open.has(c)?' + offene Positionen':''));
  }
 }
 function list(){const q=$('search').value.toLowerCase(),f=$('filter').value,l=$('list');l.replaceChildren();const arr=offers.filter(o=>(f?o.status===f:o.status!=='archived')&&[o.number,o.subject,o.customer.company,o.customer.contact].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));for(const o of arr){const b=btn(o.number+' · '+(o.customer.company||o.customer.contact),()=>{if(discard()){current=clone(o);dirty=false;note('');render()}},'entry'+(o.id===current.id?' active':''));b.append(el('small','',stateLabels[o.status]+' · '+o.subject));l.append(b)}if(!arr.length)l.append(el('p','muted','Keine passenden Angebote.'))}
@@ -321,8 +335,13 @@ function render(){const c=current,edit=$('editor');edit.replaceChildren();$('hea
  const tax=select('Reverse-Charge-Hinweis',rules.reverseCharge?'Anwendbarkeit bestätigt':'Aus',['Aus','Anwendbarkeit bestätigt'],v=>rules.reverseCharge=v!=='Aus');
  ruleGrid.append(input('Vertragslaufzeit in Monaten · 0 = offen',rules.termMonths,v=>rules.termMonths=Number(v),{type:'number',min:0,max:60,step:1}),payment,
  input('Angebotsrabatt %',rules.discountBp/100,v=>rules.discountBp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}),tax,
- select('5 % Kombirabatt SEO + Social Media',rules.seoSocialCombo?'Aktiv':'Aus',['Aus','Aktiv'],v=>rules.seoSocialCombo=v==='Aktiv'));
- terms.append(el('p','muted','Kombirabatt nur bei gemeinsam gewählten, markierten monatlichen SEO- und Social-Media-Leistungen. Nicht mit allgemeinem Angebotsrabatt kombinieren.'));
+ select('Kombirabatt SEO + Social Media',rules.seoSocialCombo?'Aktiv':'Aus',['Aus','Aktiv'],v=>rules.seoSocialCombo=v==='Aktiv'),
+ input('Kombirabatt %',(rules.comboBp??500)/100,v=>rules.comboBp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}),
+ select('V16 · Kunde wählt 6/12 Monate und Zahlungsweise',rules.v16Contract?'Aktiv':'Aus',['Aus','Aktiv'],v=>{rules.v16Contract=v==='Aktiv';if(rules.v16Contract&&![6,12].includes(rules.termMonths)){rules.termMonths=12;render();}}),
+ input('12 Monate · Rabatt %',(rules.term12Bp??500)/100,v=>rules.term12Bp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}),
+ input('Vorauszahlung · Rabatt %',(rules.prepayBp??500)/100,v=>rules.prepayBp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}),
+ input('V16 · persönlicher Rabatt %',(rules.personalBp??0)/100,v=>rules.personalBp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}));
+ terms.append(el('p','muted','V16: Kombi → Laufzeit → Vorauszahlung → persönlich. Nur monatliche Leistungen; einmalige, jährliche und projektbezogene Positionen separat. 6 Monate und monatliche Zahlung ohne jeweiligen Zusatzrabatt. 0 % deaktiviert einen Rabatt. Allgemeiner Angebotsrabatt bleibt für Angebote ohne V16 und Kombi verfügbar.'));
  terms.append(ruleGrid,input('Zahlungsbedingungen',rules.paymentTerms,v=>rules.paymentTerms=v,{area:true}),
  input('Ursprüngliche Kalkulation aus Kundenanfrage · intern',c.requestQuote||'',v=>c.requestQuote=v,{area:true}));
  if(c.status==='draft')terms.append(btn('Positionen aus Anfrage übernehmen',importRequest));
@@ -393,7 +412,7 @@ async function change(action,acknowledge=false,days){
  }catch(e){note(e.message)}
  finally{busy=false;render();if(link)showLink(link)}
 }
-function printOffer(){if(dirty||!current.id)return;const c=current;if(c.lines.some(l=>l.choiceGroup||l.unitCents===null)||c.conditions?.discountBp||c.conditions?.seoSocialCombo){previewOffer();return}const p=$('print');p.replaceChildren();const h=el('div','printhead'),brand=el('strong','','CreAid-Media');h.append(brand,el('small','','Erste Hilfe für Ihre Marke'));p.append(h);const m=el('div','printmeta');m.append(el('p','',[c.customer.company,c.customer.contact,c.customer.address,c.customer.email].filter(Boolean).join('\n')),el('p','','Angebotsnummer: '+c.number+'\nErstellt: '+new Date(c.createdAt).toLocaleDateString('de-DE')+'\nGültig bis: '+c.validUntil.split('-').reverse().join('.')));p.append(m,el('h1','',c.subject));if(c.status!=='approved')p.append(el('p','draft',c.status==='archived'?'ARCHIVKOPIE':'ENTWURF – NICHT FREIGEGEBEN'));for(const [i,l] of c.lines.entries()){const n=el('div','printline');n.append(el('h3','',(i+1)+'. '+l.title));if(l.description)n.append(el('p','pre',l.description));row(n,l.cycle+' · '+l.quantity+(l.unit?' '+l.unit:'')+' × '+money(l.unitCents)+(l.discountBp?' · '+(l.discountBp/100).toLocaleString('de-DE')+' % Rabatt':''),money(l.netCents));p.append(n)}const t=el('div','printtotals');for(const cycle of cycles.filter(x=>c.lines.some(l=>l.cycle===x))){if(c.subtotal[cycle]!==c.totals[cycle])row(t,cycle+' · vor Rabatt',money(c.subtotal[cycle]));row(t,cycle+' · netto',money(c.totals[cycle]))}p.append(t,el('p','muted','Alle Beträge in EUR netto, ggf. zzgl. gesetzlich anfallender Steuern. Nur für Geschäftskunden.'));if(c.terms)p.append(el('h2','','Konditionen'),el('p','pre',c.terms));p.append(el('div','printfoot','CreAid-Media · info@creaid-media.de · creaid-media.de · Unternehmensangaben: creaid-media.de/impressum'));p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
+function printOffer(){if(dirty||!current.id)return;const c=current;if(c.lines.some(l=>l.choiceGroup||l.unitCents===null)||c.conditions?.discountBp||c.conditions?.seoSocialCombo||c.conditions?.v16Contract){previewOffer();return}const p=$('print');p.replaceChildren();const h=el('div','printhead'),brand=el('strong','','CreAid-Media');h.append(brand,el('small','','Erste Hilfe für Ihre Marke'));p.append(h);const m=el('div','printmeta');m.append(el('p','',[c.customer.company,c.customer.contact,c.customer.address,c.customer.email].filter(Boolean).join('\n')),el('p','','Angebotsnummer: '+c.number+'\nErstellt: '+new Date(c.createdAt).toLocaleDateString('de-DE')+'\nGültig bis: '+c.validUntil.split('-').reverse().join('.')));p.append(m,el('h1','',c.subject));if(c.status!=='approved')p.append(el('p','draft',c.status==='archived'?'ARCHIVKOPIE':'ENTWURF – NICHT FREIGEGEBEN'));for(const [i,l] of c.lines.entries()){const n=el('div','printline');n.append(el('h3','',(i+1)+'. '+l.title));if(l.description)n.append(el('p','pre',l.description));row(n,l.cycle+' · '+l.quantity+(l.unit?' '+l.unit:'')+' × '+money(l.unitCents)+(l.discountBp?' · '+(l.discountBp/100).toLocaleString('de-DE')+' % Rabatt':''),money(l.netCents));p.append(n)}const t=el('div','printtotals');for(const cycle of cycles.filter(x=>c.lines.some(l=>l.cycle===x))){if(c.subtotal[cycle]!==c.totals[cycle])row(t,cycle+' · vor Rabatt',money(c.subtotal[cycle]));row(t,cycle+' · netto',money(c.totals[cycle]))}p.append(t,el('p','muted','Alle Beträge in EUR netto, ggf. zzgl. gesetzlich anfallender Steuern. Nur für Geschäftskunden.'));if(c.terms)p.append(el('h2','','Konditionen'),el('p','pre',c.terms));p.append(el('div','printfoot','CreAid-Media · info@creaid-media.de · creaid-media.de · Unternehmensangaben: creaid-media.de/impressum'));p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
 $('new').onclick=()=>{if(discard()){current=blank();dirty=false;undo=null;note('');render()}};$('search').oninput=list;$('filter').onchange=list;window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 (async()=>{busy=true;render();try{const r=await api('data');offers=r.offers;catalog=r.catalog;note(catalog.length?'':'Noch kein gespeicherter Leistungskatalog. Freie Positionen sind möglich.')}catch(e){note(e.message)}finally{busy=false;render()}})();
 </script></body></html>
