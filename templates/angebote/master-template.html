@@ -933,7 +933,7 @@ function renderModular(config) {
       groups.get(line.group).push(line);
     }
   });
-  groups.forEach((items, name) => picked.set(name, items[0]));
+  groups.forEach((items, name) => picked.set(name, items.find(line=>line.defaultSelected)||items[0]));
   document.title = config.subject + ' | CreAid-Media';
   document.querySelector('.recipient').textContent = 'Für ' + client;
   document.querySelector('.offer-date').textContent = config.number + ' · Gültig bis ' + config.validUntil.split('-').reverse().join('.');
@@ -997,7 +997,7 @@ function renderModular(config) {
         };
         card.addEventListener('click', toggle);
         card.addEventListener('keydown', event => {
-          if (event.key === ' ' || event.key === 'Enter') {event.preventDefault();toggle();}
+          if (!event.repeat && (event.key === ' ' || event.key === 'Enter')) {event.preventDefault();toggle();}
         });
       }
       cards.append(card);

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 
@@ -71,5 +71,25 @@ try {
   assert.deepEqual(errors,[]);
   await page.close();
   console.log('V16 browser interaction passed at '+viewport.width+'px.');
+  const legacy=JSON.parse(readFileSync(new URL('../../templates/angebote/config.example.json',import.meta.url),'utf8'));
+  Object.assign(legacy,{approved:true,company:'Testfirma',offerDate:'Testdatum',priceSource:'Testdaten'});legacy.rules.personal=3;
+  const prices={seo:[15600,28000,36000],social:[19900,34900,54900]};
+  const modular={...config,lines:[]};
+  for(const kind of ['seo','social'])for(const [i,plan] of ['Kompakt','Plus','Premium'].entries()){
+   const pkg=legacy.packages[kind][plan];pkg.priceCents=prices[kind][i];
+   modular.lines.push({...line(kind+'-'+plan,kind+' '+plan,pkg.priceCents,'Monatlich',kind,kind),description:pkg.features.join('\n'),defaultSelected:plan==='Plus',recommended:plan==='Plus',displayQuantity:pkg.quantityLabel,contentUnits:pkg.quantity,contentUnitLabel:kind==='seo'?'pro Blogartikel':'pro Post / Story',referenceCents:Math.round(prices[kind][0]*pkg.quantity/legacy.packages[kind].Kompakt.quantity),referenceLabel:'Gleicher Umfang zum Kompaktpreis'});
+  }
+  const pair=await Promise.all([legacy,modular].map(async fixture=>{const p=await browser.newPage({viewport});await p.route(/^https?:/,r=>r.abort());await p.setContent(htmlFor(fixture),{waitUntil:'domcontentloaded'});await p.locator('main.page').waitFor({state:'visible'});return p;}));
+  assert.equal(await pair[1].locator('.card[aria-pressed=true]').count(),2);
+  assert.ok((await pair[1].locator('.card[aria-pressed=true]').allTextContents()).every(x=>x.includes('Plus')));
+  for(const months of [6,12])for(const prepaid of [false,true]){
+   for(const p of pair){await p.locator('label').filter({has:p.locator('input[name="term"][value="'+months+'"]')}).click();await p.locator('label').filter({has:p.locator('input[name="payment"][value="'+(prepaid?'once':'monthly')+'"]')}).click();}
+   for(const id of ['final-price','subtotal','combo-discount','term-discount','payment-discount','personal-discount']){
+    if(await pair[0].locator('#'+id).isVisible()&&await pair[1].locator('#'+id).isVisible())assert.equal(await pair[0].locator('#'+id).innerText(),await pair[1].locator('#'+id).innerText(),id+' parity');
+   }
+  }
+  if(process.env.OFFER_SCREENSHOTS){mkdirSync(process.env.OFFER_SCREENSHOTS,{recursive:true});for(const [i,p] of pair.entries())await p.screenshot({path:resolve(process.env.OFFER_SCREENSHOTS,(i?'modular':'legacy')+'-'+viewport.width+'.png'),fullPage:true});}
+  for(const p of pair)await p.close();
+  console.log('Direct schema 1 / schema 2 V16 browser price comparison passed at '+viewport.width+'px.');
  }
 }finally{await browser.close();}

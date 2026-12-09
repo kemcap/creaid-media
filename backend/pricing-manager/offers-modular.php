@@ -58,6 +58,7 @@ function offerPublicConfig(array $offer): array
             'cycle' => $line['cycle'],
             'comboRole' => $line['comboRole'] ?? '',
             'recommended' => $line['recommended'] ?? false,
+            'defaultSelected' => $line['defaultSelected'] ?? false,
             'referenceCents' => $line['referenceCents'] ?? null,
             'referenceLabel' => $line['referenceLabel'] ?? '',
             'displayQuantity' => $line['displayQuantity'] ?? '',

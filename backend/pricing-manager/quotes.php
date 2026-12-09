@@ -58,7 +58,7 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
  $valid=dateField($in['validUntil']??'');$subject=field($in['subject']??'',300,true);
  $rows=$in['lines']??null;check(is_array($rows)&&array_is_list($rows)&&count($rows)>=1&&count($rows)<=100,'Mindestens eine, maximal 100 Positionen erforderlich.');
  $previous=[];foreach($old['lines']??[] as $line)$previous[$line['id']]=$line;
- $lines=[];$ids=[];$totals=array_fill_keys(CYCLES,0);$subtotal=$totals;$warnings=[];$limit=0;
+ $lines=[];$ids=[];$defaults=[];$totals=array_fill_keys(CYCLES,0);$subtotal=$totals;$warnings=[];$limit=0;
  foreach($rows as $row){
   check(is_array($row),'Ungültige Position.');$id=field($row['id']??'',100,true);check(!isset($ids[$id]),'Doppelte Position.');$ids[$id]=true;
   $ref=field($row['ref']??'',1000);$title=field($row['title']??'',300,true);$desc=field($row['description']??'',8000);$unit=field($row['unit']??'',120);
@@ -68,6 +68,8 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   $comboRole=$row['comboRole']??'';check(in_array($comboRole,['','seo','social'],true),'Ungültige Kombirabatt-Kategorie.');
   check($comboRole===''||$cycle==='Monatlich','Kombirabatt nur für monatliche Leistungen markieren.');
   $recommended=($row['recommended']??false)===true;
+  $defaultSelected=($row['defaultSelected']??false)===true;
+  if($defaultSelected){check($group!==''&&!isset($defaults[$group]),'Je Paketgruppe ist höchstens eine ausdrückliche Vorauswahl erlaubt.');$defaults[$group]=true;}
   $referenceCents=$row['referenceCents']??null;
   if($referenceCents!==null)$referenceCents=integer($referenceCents,1,MAX_OFFER_CENTS,'Ungültiger Vergleichspreis.');
   $referenceLabel=field($row['referenceLabel']??'',300);
@@ -99,7 +101,7 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   if($mode==='from')$warnings[]=$title.': Ab-Preis prüfen.';
   if($source!==null&&!$source['confirmed'])$warnings[]=$title.': Katalogpreis nicht bestätigt.';
   if($source!==null&&$price!==$source['catalogUnitCents']&&$reason==='')$warnings[]=$title.': Abweichung vom Katalogpreis begründen.';
-  $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'comboRole'=>$comboRole,'recommended'=>$recommended,'referenceCents'=>$referenceCents,'referenceLabel'=>$referenceLabel,'displayQuantity'=>$displayQuantity,'contentUnits'=>$contentUnits,'contentUnitLabel'=>$contentUnitLabel,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
+  $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'comboRole'=>$comboRole,'recommended'=>$recommended,'defaultSelected'=>$defaultSelected,'referenceCents'=>$referenceCents,'referenceLabel'=>$referenceLabel,'displayQuantity'=>$displayQuantity,'contentUnits'=>$contentUnits,'contentUnitLabel'=>$contentUnitLabel,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
  }
  return ['customer'=>$c,'subject'=>$subject,'validUntil'=>$valid,'lines'=>$lines,'subtotal'=>$subtotal,'totals'=>$totals,'warnings'=>array_values(array_unique($warnings)),'terms'=>field($in['terms']??'',8000),'internalNote'=>field($in['internalNote']??'',8000),
   'conditions'=>offerConditions(is_array($in['conditions']??null)?$in['conditions']:[]),
@@ -294,6 +296,7 @@ function totals(){
  if(current.lines.some(l=>l.comboRole&&l.cycle!=='Monatlich')){t.append(el('p','warning','Kombirabatt-Kategorien nur für monatliche Leistungen verwenden.'));return;}
  const net=Object.fromEntries(cycles.map(c=>[c,0]));
  const groups=new Set(),shown=new Set(),open=new Set();
+ const defaults=new Map(current.lines.filter(l=>l.choiceGroup&&l.defaultSelected).map(l=>[l.choiceGroup,l.id]));
  const combo={seo:0,social:0},comboKnown=new Set();
  let limit=0;
  for(const l of current.lines){
@@ -303,6 +306,7 @@ function totals(){
    t.append(el('p','warning','Menge, Preis, Rabatt und Gesamtgrenze prüfen.'));return;
   }
   if(l.choiceGroup){
+   if(defaults.has(l.choiceGroup)&&defaults.get(l.choiceGroup)!==l.id)continue;
    if(groups.has(l.choiceGroup))continue;
    groups.add(l.choiceGroup);
   }
@@ -335,6 +339,7 @@ function render(){const c=current,edit=$('editor');edit.replaceChildren();$('hea
  c.lines.forEach((l,i)=>{const a=el('div','line'),title=el('div','line-title');title.append(el('h3','','Position '+(i+1)));if(c.status==='draft')title.append(btn('Entfernen',()=>remove(i),'danger'));a.append(title,input('Bezeichnung',l.title,v=>l.title=v),input('Leistungsumfang / Beschreibung',l.description,v=>l.description=v,{area:true}));const g=el('div','linegrid');g.append(select('Abrechnung',l.cycle,cycles,v=>l.cycle=v),input('Menge',l.quantity,v=>l.quantity=v===''?NaN:Number(v),{type:'number',min:1,max:100000,step:1}),input('Einheit (optional)',l.unit||'',v=>l.unit=v),input('Einzelpreis € netto',Number.isFinite(l.unitCents)?l.unitCents/100:'',v=>l.unitCents=v===''?null:Math.round(Number(v)*100),{type:'number',min:0,step:.01}),input('Rabatt %',Number.isFinite(l.discountBp)?l.discountBp/100:'',v=>l.discountBp=v===''?NaN:Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}));g.append(select('Preisdarstellung',l.priceMode==='from'?'Ab-Preis':'Festpreis oder offen',['Festpreis oder offen','Ab-Preis'],v=>l.priceMode=v==='Ab-Preis'?'from':'fixed'),input('Paketgruppe · für Alternativen',l.choiceGroup||'',v=>l.choiceGroup=v),
  select('Kombirabatt-Kategorie (nur monatlich)',({seo:'SEO',social:'Social Media'})[l.comboRole]||'Keine',['Keine','SEO','Social Media'],v=>l.comboRole=({SEO:'seo','Social Media':'social'})[v]||''),
  select('Paketempfehlung',l.recommended?'Empfohlen':'Keine',['Keine','Empfohlen'],v=>l.recommended=v==='Empfohlen'),
+ select('Vorauswahl in Paketgruppe',l.defaultSelected?'Vorausgewählt':'Automatisch',['Automatisch','Vorausgewählt'],v=>{l.defaultSelected=v==='Vorausgewählt';if(l.defaultSelected&&l.choiceGroup){for(const other of c.lines)if(other!==l&&other.choiceGroup===l.choiceGroup)other.defaultSelected=false;}render();}),
  input('Vergleichspreis für gleichen Umfang (€ netto, optional)',l.referenceCents==null?'':l.referenceCents/100,v=>l.referenceCents=v===''?null:Math.round(Number(v)*100),{type:'number',min:.01,step:.01}),
  input('Vergleichsgrundlage (z. B. gleicher Umfang zum Kompaktpreis)',l.referenceLabel||'',v=>l.referenceLabel=v),
  input('Leistungsmenge für Kunden (optional)',l.displayQuantity||'',v=>l.displayQuantity=v),
