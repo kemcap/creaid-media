@@ -960,7 +960,7 @@ function renderModular(config) {
     return parts;
   }
   model.querySelector('.model-note span').textContent = config.terms;
-  document.querySelector('.calc-note').textContent = 'Alle Beträge sind Nettopreise. Offene Positionen werden separat ausgewiesen.';
+  document.querySelector('.calc-note').textContent = 'Alle Beträge netto. Kartenpreise berücksichtigen Laufzeit- und Zahlungsvorteile; Kombi- und persönlicher Rabatt folgen in der Gesamtkalkulation. Weitere Abrechnungsarten und offene Positionen werden separat ausgewiesen.';
   const wrap = document.querySelector('.left-column');
   const cardTemplate = document.querySelector('.card').cloneNode(true);
   document.querySelectorAll('.left-column .section').forEach(el => el.remove());
@@ -1013,10 +1013,8 @@ function renderModular(config) {
   selection.replaceWith(list);
   const totals = make('div','contract-totals');
   $('contract-totals').replaceWith(totals);
-  const sum = make('p','final-price');
-  sum.setAttribute('aria-live','polite');
-  $('final-price').closest('.final-price').replaceWith(sum);
-  for (const id of ['reference-price','month-saving','discount-details','contract-summary','price-caption']) $(id).hidden = true;
+  const sum = $('final-price');
+  for (const id of ['reference-price','month-saving','discount-details','contract-summary','price-caption','price-unit']) $(id).hidden = true;
   let summary = '';
   function recalculate() {
     const paymentParts=currentPaymentParts();
@@ -1054,6 +1052,7 @@ function renderModular(config) {
       if (!line.ref || !included.has(line.ref)) billed.push(line);
     }
     const rates = [];
+    let recurring = null;
     for (const name of names) {
       const lines = billed.filter(item => item.cycle === name);
       if (!lines.length) continue;
@@ -1066,6 +1065,7 @@ function renderModular(config) {
       const label = name==='Monatlich' && months && method==='prepaid'
         ? 'Vorauszahlung (' + months + ' Monate)' : name;
       const value = known.length ? (known.some(x=>x.estimated)?'ab ':'')+money(label===name?amount:amount*months) : 'Auf Anfrage';
+      if(name==='Monatlich'&&known.length)recurring={before,amount,combo,term:v16?.term??0,prepaid:v16?.prepaid??0,personal:v16?.personal??0,open:known.length<lines.length,estimated:known.some(x=>x.estimated)};
       rates.push(label + ': ' + value + (known.length && known.length<lines.length?' + offene Positionen':''));
       if (saving>0) rates.push('Angebotsrabatt · ' + name + ': −' + money(saving));
       if (combo>0) rates.push(rate(rules.comboBp??500)+' Kombirabatt · monatlich: −'+money(combo));
@@ -1081,7 +1081,27 @@ function renderModular(config) {
     }
     list.replaceChildren(...displayed.map(p=>make('p','selection-row',p.title + (p.due?' · '+p.due:''))));
     totals.replaceChildren(...rates.map(x=>make('p','total-line',x)),...issues.map(x=>make('p','calc-note',x)));
-    sum.textContent = displayed.length ? (displayed.some(l=>l.netCents===null)?'Teilsumme · offene Preise':'Ihre Kalkulation') : 'Paket wählen';
+    const showRecurring=recurring!==null;
+    for(const id of ['reference-price','month-saving','contract-summary','price-caption','price-unit'])$(id).hidden=!showRecurring;
+    $('discount-details').hidden=!(showRecurring&&contract);
+    if(showRecurring){
+      const advance=months>0&&method==='prepaid', factor=advance?months:1;
+      const qualify=recurring.estimated?'ab ':recurring.open?'Teilsumme: ':'';
+      sum.textContent=qualify+money(recurring.amount*factor);
+      $('price-caption').textContent=advance?'Ihr Zahlbetrag für die monatlichen Leistungen im Voraus':'Ihr monatlicher Zahlbetrag';
+      $('price-unit').textContent=advance?'einmalig':'/ Monat';
+      $('reference-price').textContent=money(recurring.before*factor)+(advance?' vor Rabatten · gesamte Laufzeit':' vor Rabatten / Monat');
+      $('month-saving').textContent=(recurring.open||recurring.estimated?'Rechnerische Ersparnis auf bekannte Beträge: ':'Sie sparen ')+money(recurring.before-recurring.amount)+' / Monat';
+      $('contract-summary').textContent=(months?months+' Monate · ':'')+(advance?'Vorauszahlung':'monatliche Zahlung')+(billed.some(l=>l.cycle!=='Monatlich')?' · weitere Positionen separat':'');
+      $('subtotal').textContent=money(recurring.before);
+      for(const [id,bp,value] of [['combo',rules.comboBp??500,recurring.combo],['term',rules.term12Bp??0,recurring.term],['payment',rules.prepayBp??0,recurring.prepaid],['personal',rules.personalBp??0,recurring.personal]]){
+        $(id+'-row').hidden=!value;
+        $(id+'-row').querySelector('span').textContent=rate(bp)+' '+({combo:'Kombirabatt',term:'Laufzeitrabatt',payment:'Vorauszahlungsrabatt',personal:'persönlicher Rabatt'})[id];
+        $(id+'-discount').textContent='−'+money(value);
+      }
+    }else{
+      sum.textContent=displayed.length?(displayed.some(l=>l.netCents===null)?'Teilsumme · offene Preise':'Ihre Kalkulation'):'Paket wählen';
+    }
     $('request-offer').disabled=!displayed.length || config.preview || issues.length>0;
     summary = [client, config.number, config.subject,
       ...displayed.map(p=>p.title+' · '+p.cycle+' · '+(p.ref&&included.has(p.ref)?'Im Paket enthalten':p.netCents===null?'Auf Anfrage':(p.estimated?'ab ':'')+money(p.netCents))+(p.due?' · '+p.due:'')),

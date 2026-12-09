@@ -38,6 +38,10 @@ try {
    const text=await page.locator('.contract-totals').innerText();
    assert.ok(text.includes(money(amount*months)), 'Contract total missing: '+text);
    assert.ok(text.includes(money(amount)), 'Monthly amount missing: '+text);
+   assert.equal(await page.locator('#final-price').innerText(),money(prepaid?amount*months:amount));
+   assert.equal(await page.locator('#price-unit').innerText(),prepaid?'einmalig':'/ Monat');
+   assert.ok(await page.locator('#discount-details').isVisible());
+   assert.equal(await page.locator('#combo-row').isVisible(),both);
    for(const [label,cents] of [['Einmalig',9000],['Jährlich',12000],['Projektbezogen',5000]])assert.ok(text.includes(label+': '+money(cents)), 'Other cycle incorrectly discounted: '+text);
    assert.equal(text.includes('Kombirabatt'),both);
   }
