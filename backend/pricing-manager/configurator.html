@@ -443,8 +443,11 @@ async function getCaptcha(container){
 }
 function requestMessage(kind,q){
  const header=kind==='pdf'?'PDF-Kalkulation angefordert':'Neue Angebotsanfrage aus dem Konfigurator';
- const full=header+'\n\n'+quoteText(q);
- return Array.from(full).length<=2200?full:Array.from(full).slice(0,2110).join('')+'\n[Auswahl gekürzt; bitte vollständige Projektkalkulation anfordern.]';
+ const plain=header+'\n\n'+quoteText(q);
+ const selection=q.lines.filter(l=>!l.included).map(l=>[l.serviceId,l.packageId,l.quantity]);
+ const appendix='\nAuswahldaten: '+JSON.stringify({version:q.version,selection});
+ if(Array.from(plain+appendix).length<=2200)return plain+appendix;
+ return Array.from(plain).length<=2200?plain:Array.from(plain).slice(0,2110).join('')+'\n[Auswahl gekürzt; bitte vollständige Projektkalkulation anfordern.]';
 }
 function requestPanel(){
  const panel=el('section','request-panel');panel.append(el('h3','','Projektkalkulation oder Angebot anfordern'),el('p','small muted','Hinterlassen Sie Ihre Kontaktdaten. Bei einer PDF-Anforderung wird CreAid-Media per E-Mail über Ihre Auswahl informiert. Anschließend öffnet sich der Druckdialog, in dem Sie das Dokument als PDF speichern können. Es entsteht keine Bestellung.'),link('Datenschutz','/datenschutz','small'));
@@ -463,6 +466,14 @@ function requestPanel(){
   const navigation=[...document.querySelectorAll('.step,#actions button,#selection button,#totals button')].map(b=>[b,b.disabled]);navigation.forEach(([b])=>b.disabled=true);
   try{
    const turnstile_token=await getCaptcha(challenge);
+   const state=await fetch(API,{credentials:'omit',cache:'no-store'});
+   if(!state.ok)throw Error('Die Preisliste konnte nicht erneut geprüft werden.');
+   const active=await state.json();
+   if(active.available!==true||active.catalog?.version!==snapshot.version){
+    await load();
+    message('Die Preisliste wurde geändert oder deaktiviert. Bitte prüfen Sie die Auswahl erneut.');
+    return;
+   }
    status.textContent='Anfrage wird übermittelt …';
    const body={name:String(form.get('name')||''),email:String(form.get('email')||''),company:String(form.get('company')||''),phone:'',service:'Allgemeine Projektanfrage',message:requestMessage(kind,snapshot),website:String(form.get('website')||''),turnstile_token};
    const r=await fetch('/api/contact.php',{method:'POST',credentials:'same-origin',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
@@ -541,6 +552,19 @@ async function calculateQuote(){const issues=validateSelection(selected,index);i
 async function load(){invalidate();catalog=null;items=[];index=new Map();selected.clear();paymentTerm='monthly';step=0;category='';loadError='';message();$('content').replaceChildren(el('p','muted','Freigegebene Leistungen werden geladen …'));document.querySelectorAll('.step').forEach(b=>b.disabled=true);try{const r=await fetch(API,{credentials:'omit',cache:'no-store'});if(!r.ok)throw Error('Katalog nicht erreichbar');const result=await r.json();if(result.available===true&&result.catalog?.schemaVersion===3&&typeof result.catalog.version==='string'){catalog=result.catalog;items=flatten(catalog);index=indexOf(items)}}catch(e){loadError='Katalog nicht erreichbar';}render()}
 $('mobileSummaryToggle').addEventListener('click',()=>{const sidebar=$('projectSidebar'),expanded=sidebar.classList.toggle('is-expanded');$('mobileSummaryToggle').textContent=expanded?'Auswahl schließen':'Auswahl ansehen';$('mobileSummaryToggle').setAttribute('aria-expanded',String(expanded))});
 document.querySelectorAll('.step').forEach(b=>b.addEventListener('click',()=>go(Number(b.dataset.step))));
+document.addEventListener('visibilitychange', async () => {
+ if(document.visibilityState!=='visible'||!catalog||busy||eventBusy)return;
+ const version=catalog.version;
+ try{
+  const result=await fetch(API,{credentials:'omit',cache:'no-store'});
+  if(!result.ok||catalog?.version!==version)return;
+  const current=await result.json();
+  if(catalog?.version===version&&current.available===false){
+   await load();
+   message('Diese Preisliste wurde zurückgezogen. Kontaktieren Sie uns für eine Kalkulation.');
+  }
+ }catch{/* A temporary connection failure is handled on calculation and submission. */}
+});
 load();
 </script>
 </body></html>
