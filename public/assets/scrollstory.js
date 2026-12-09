@@ -89,9 +89,27 @@ function fallback(){
 }
 // Load the pinned local GSAP files. Keep the native fallback if loading fails.
 function load(url){return new Promise(done=>{const el=document.createElement('script');el.src=url;el.async=true;el.onload=()=>done(true);el.onerror=()=>done(false);document.head.appendChild(el)})}
-(async()=>{
+let started=false;
+let observer=null;
+async function start(){
+ if(started)return;
+ started=true;
+ observer?.disconnect();
  const ok=await load('/assets/vendor/gsap.min.js');
  const plugin=ok?await load('/assets/vendor/ScrollTrigger.min.js'):false;
  if(!plugin||!startGSAP())fallback();
-})();
+}
+// Start early enough for scrolling, but keep offscreen animation libraries out of initial rendering.
+const preloadMargin=1200;
+const rect=story.getBoundingClientRect();
+if(location.hash||typeof IntersectionObserver!=='function'||(rect.top<=innerHeight+preloadMargin&&rect.bottom>=-preloadMargin)){
+ void start();
+}else{
+ try{
+  observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting))void start();
+  },{rootMargin:preloadMargin+'px 0px'});
+  observer.observe(story);
+ }catch{void start();}
+}
 })();
