@@ -14,7 +14,7 @@ const line=(id,title,netCents,cycle,group='',comboRole='')=>({
 const config={
  schemaVersion:2,approved:true,preview:false,company:'Testfirma',contact:'',number:'TEST-1',subject:'Browser-Testangebot',validUntil:'2030-01-01',terms:'Testbedingungen',
  conditions:{termMonths:12,monthlyPayment:'monthly',discountBp:0,seoSocialCombo:true,comboBp:500,v16Contract:true,term12Bp:500,prepayBp:500,personalBp:300,paymentTerms:'',reverseCharge:false},
- lines:[line('seo','SEO Testpaket',28000,'Monatlich','SEO-Auswahl','seo'),line('social','Social Testpaket',34900,'Monatlich','Social-Auswahl','social'),line('setup','Einrichtung Testposition',9000,'Einmalig'),line('annual','Jahresposition',12000,'Jährlich'),line('project','Projektposition',5000,'Projektbezogen')]
+ lines:[{...line('seo','SEO Testpaket',28000,'Monatlich','SEO-Auswahl','seo'),recommended:true,referenceCents:31200,referenceLabel:'Gleicher Umfang zum Kompaktpreis',displayQuantity:'8 Blogartikel pro Monat',contentUnits:8,contentUnitLabel:'pro Blogartikel'},line('social','Social Testpaket',34900,'Monatlich','Social-Auswahl','social'),line('setup','Einrichtung Testposition',9000,'Einmalig'),line('annual','Jahresposition',12000,'Jährlich'),line('project','Projektposition',5000,'Projektbezogen')]
 };
 const htmlFor=c=>template.replace(marker,'<script type="application/json" id="offer-config">'+JSON.stringify(c)+'</script>');
 const money=cents=>new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);
@@ -46,6 +46,15 @@ try {
    await page.locator('label').filter({has:page.locator('input[name="payment"][value="'+(prepaid?'once':'monthly')+'"]')}).click();
    await verify(62900,true,months,prepaid);
   }
+  const seoCard=page.locator('.left-column .card').filter({hasText:'SEO Testpaket'});
+  const seoText=await seoCard.innerText();
+  assert.ok(seoText.includes('Unsere Empfehlung'));
+  assert.ok(seoText.includes('10 % günstiger'));
+  assert.ok(seoText.includes(money(3200)+' Preisvorteil'));
+  assert.ok(seoText.includes('8 Blogartikel pro Monat'));
+  assert.ok(seoText.includes('Entspricht '+money(25270)+' / Monat'));
+  assert.ok(seoText.includes(money(3159)+' pro Blogartikel'));
+  assert.equal(await seoCard.getAttribute('data-plan'),null);
   const social=page.locator('.left-column .card').filter({hasText:'Social Testpaket'});
   await social.click();
   await verify(28000,false,12,true);
