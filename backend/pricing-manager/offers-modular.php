@@ -16,10 +16,25 @@ function offerConditions(array $input): array
     $method = $input['monthlyPayment'] ?? 'monthly';
     check(in_array($method,['monthly','prepaid'],true),'Ungültiger Zahlungsrhythmus.');
     check($months>0 || $method==='monthly','Vorauszahlung benötigt eine definierte Vertragslaufzeit.');
+    $discount = integer($input['discountBp'] ?? 0, 0, 10000, 'Ungültiger Angebotsrabatt.');
+    $combo = ($input['seoSocialCombo'] ?? false) === true;
+    $contract = ($input['v16Contract'] ?? false) === true;
+    $comboBp = integer($input['comboBp'] ?? 500, 0, 10000, 'Ungültiger Kombirabatt.');
+    $termBp = integer($input['term12Bp'] ?? 500, 0, 10000, 'Ungültiger Laufzeitrabatt.');
+    $prepayBp = integer($input['prepayBp'] ?? 500, 0, 10000, 'Ungültiger Vorauszahlungsrabatt.');
+    $personalBp = integer($input['personalBp'] ?? 0, 0, 10000, 'Ungültiger persönlicher Rabatt.');
+    check(!$contract || in_array($months,[6,12],true),'V16-Vertragsmodell benötigt 6 oder 12 Monate als Vorauswahl.');
+    check(!($combo || $contract) || $discount === 0, 'Für das V16-Modell den persönlichen Rabatt statt des allgemeinen Angebotsrabatts verwenden.');
     return [
         'termMonths' => $months,
         'monthlyPayment' => $method,
-        'discountBp' => integer($input['discountBp'] ?? 0, 0, 10000, 'Ungültiger Angebotsrabatt.'),
+        'discountBp' => $discount,
+        'seoSocialCombo' => $combo,
+        'comboBp' => $comboBp,
+        'v16Contract' => $contract,
+        'term12Bp' => $termBp,
+        'prepayBp' => $prepayBp,
+        'personalBp' => $personalBp,
         'paymentTerms' => field($input['paymentTerms'] ?? '', 1600),
         'reverseCharge' => ($input['reverseCharge'] ?? false) === true,
     ];
@@ -41,6 +56,14 @@ function offerPublicConfig(array $offer): array
             'netCents' => $line['netCents'],
             'estimated' => ($line['priceMode'] ?? 'fixed') === 'from',
             'cycle' => $line['cycle'],
+            'comboRole' => $line['comboRole'] ?? '',
+            'recommended' => $line['recommended'] ?? false,
+            'defaultSelected' => $line['defaultSelected'] ?? false,
+            'referenceCents' => $line['referenceCents'] ?? null,
+            'referenceLabel' => $line['referenceLabel'] ?? '',
+            'displayQuantity' => $line['displayQuantity'] ?? '',
+            'contentUnits' => $line['contentUnits'] ?? null,
+            'contentUnitLabel' => $line['contentUnitLabel'] ?? '',
             'group' => $line['choiceGroup'] ?? '',
             'ref' => $line['ref'],
             'constraints' => $line['source']['constraints'] ?? [],
