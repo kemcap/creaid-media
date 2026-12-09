@@ -16,10 +16,14 @@ function offerConditions(array $input): array
     $method = $input['monthlyPayment'] ?? 'monthly';
     check(in_array($method,['monthly','prepaid'],true),'Ungültiger Zahlungsrhythmus.');
     check($months>0 || $method==='monthly','Vorauszahlung benötigt eine definierte Vertragslaufzeit.');
+    $discount = integer($input['discountBp'] ?? 0, 0, 10000, 'Ungültiger Angebotsrabatt.');
+    $combo = ($input['seoSocialCombo'] ?? false) === true;
+    check(!$combo || $discount === 0, 'Kombirabatt und allgemeiner Angebotsrabatt bitte nicht gleichzeitig aktivieren.');
     return [
         'termMonths' => $months,
         'monthlyPayment' => $method,
-        'discountBp' => integer($input['discountBp'] ?? 0, 0, 10000, 'Ungültiger Angebotsrabatt.'),
+        'discountBp' => $discount,
+        'seoSocialCombo' => $combo,
         'paymentTerms' => field($input['paymentTerms'] ?? '', 1600),
         'reverseCharge' => ($input['reverseCharge'] ?? false) === true,
     ];
@@ -41,6 +45,7 @@ function offerPublicConfig(array $offer): array
             'netCents' => $line['netCents'],
             'estimated' => ($line['priceMode'] ?? 'fixed') === 'from',
             'cycle' => $line['cycle'],
+            'comboRole' => $line['comboRole'] ?? '',
             'group' => $line['choiceGroup'] ?? '',
             'ref' => $line['ref'],
             'constraints' => $line['source']['constraints'] ?? [],
