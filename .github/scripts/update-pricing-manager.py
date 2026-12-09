@@ -26,7 +26,7 @@ allowed = {
 }
 before = os.getenv("BEFORE", "")
 if before and len(before) == 40 and all(c in "0123456789abcdef" for c in before):
-    history = subprocess.run(["git", "rev-list", "--max-count=12", before], capture_output=True, text=True)
+    history = subprocess.run(["git", "rev-list", "--first-parent", "--max-count=12", before], capture_output=True, text=True)
     if history.returncode == 0:
         for revision in history.stdout.splitlines():
             previous = subprocess.run(["git", "show", revision + ":" + str(source)], capture_output=True)
