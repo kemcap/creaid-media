@@ -888,6 +888,17 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased}
 </a>
 <script type="application/json" id="offer-config">null</script>
 <script>
+function monthlyComboReduction(lines,enabled) {
+ if(!enabled)return 0;
+ const sums={seo:0,social:0};
+ const present=new Set();
+ for(const line of lines){
+  if(line.cycle!=='Monatlich'||!['seo','social'].includes(line.comboRole)||!Number.isSafeInteger(line.netCents)||line.netCents<0)continue;
+  sums[line.comboRole]+=line.netCents;
+  present.add(line.comboRole);
+ }
+ return present.size===2?Math.floor(((sums.seo+sums.social)*500+5000)/10000):0;
+}
 function renderModular(config) {
   const $ = id => document.getElementById(id);
   const money = cents => new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'}).format(cents/100);
@@ -916,8 +927,8 @@ function renderModular(config) {
   document.querySelector('.recipient').textContent = 'Für ' + client;
   document.querySelector('.offer-date').textContent = config.number + ' · Gültig bis ' + config.validUntil.split('-').reverse().join('.');
   document.querySelector('.hero h1').replaceChildren(document.createTextNode(config.subject),make('span','cm-heading-dot','.'));
-  document.querySelector('.personal-offer').hidden = !rules.discountBp;
-  document.querySelector('.personal-offer strong').textContent = (rules.discountBp/100).toLocaleString('de-DE') + ' % Angebotsrabatt';
+  document.querySelector('.personal-offer').hidden = !rules.discountBp && !rules.seoSocialCombo;
+  document.querySelector('.personal-offer strong').textContent = rules.seoSocialCombo ? '5 % Kombirabatt bei gemeinsamer SEO- und Social-Media-Auswahl' : (rules.discountBp/100).toLocaleString('de-DE') + ' % Angebotsrabatt';
   $('personal-saving-note').hidden = true;
   document.querySelector('.tax-note').hidden = !rules.reverseCharge;
   const model = document.querySelector('.model-bar');
@@ -1010,12 +1021,14 @@ function renderModular(config) {
       const known = lines.filter(item => item.netCents !== null);
       const before = known.reduce((sum,item)=>sum+item.netCents,0);
       const saving = Math.floor((before*rules.discountBp+5000)/10000);
-      const amount = before-saving;
+      const combo = name==='Monatlich' ? monthlyComboReduction(billed,rules.seoSocialCombo) : 0;
+      const amount = before-saving-combo;
       const label = name==='Monatlich' && rules.termMonths && rules.monthlyPayment==='prepaid'
         ? 'Vorauszahlung (' + rules.termMonths + ' Monate)' : name;
       const value = known.length ? (known.some(x=>x.estimated)?'ab ':'')+money(label===name?amount:amount*rules.termMonths) : 'Auf Anfrage';
       rates.push(label + ': ' + value + (known.length && known.length<lines.length?' + offene Positionen':''));
       if (saving>0) rates.push('Angebotsrabatt · ' + name + ': −' + money(saving));
+      if (combo>0) rates.push('5 % Kombirabatt · monatliche SEO- und Social-Media-Leistungen: −' + money(combo));
       if (name==='Monatlich' && rules.termMonths && label===name && known.length) {
         rates.push('Monatliche Positionen über '+rules.termMonths+' Monate: '+money(amount*rules.termMonths)+(known.length<lines.length?' + offene Positionen':''));
       }
