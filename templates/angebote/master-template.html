@@ -888,7 +888,7 @@ body{line-height:1.45;-webkit-font-smoothing:antialiased}
 </a>
 <script type="application/json" id="offer-config">null</script>
 <script>
-function monthlyComboReduction(lines,enabled) {
+function monthlyComboReduction(lines,enabled,bp=500) {
  if(!enabled)return 0;
  const sums={seo:0,social:0};
  const present=new Set();
@@ -897,7 +897,14 @@ function monthlyComboReduction(lines,enabled) {
   sums[line.comboRole]+=line.netCents;
   present.add(line.comboRole);
  }
- return present.size===2?Math.floor(((sums.seo+sums.social)*500+5000)/10000):0;
+ return present.size===2?Math.floor(((sums.seo+sums.social)*bp+5000)/10000):0;
+}
+function v16MonthlyDiscounts(before,combo,months,payment,rules){
+ const part=(amount,bp)=>Math.floor((amount*bp+5000)/10000);
+ const term=part(before-combo,months===12?rules.term12Bp:0);
+ const prepaid=part(before-combo-term,payment==='prepaid'?rules.prepayBp:0);
+ const personal=part(before-combo-term-prepaid,rules.personalBp);
+ return {term,prepaid,personal,monthly:before-combo-term-prepaid-personal};
 }
 function renderModular(config) {
   const $ = id => document.getElementById(id);
@@ -910,6 +917,9 @@ function renderModular(config) {
   };
   const client = [config.contact, config.company].filter(Boolean).join(' · ');
   const rules = config.conditions;
+  const contract = rules.v16Contract === true && config.lines.some(p=>p.cycle==='Monatlich');
+  let months = rules.termMonths, method = rules.monthlyPayment;
+  const rate = bp => (bp/100).toLocaleString('de-DE')+' %';
   const names = ['Einmalig','Monatlich','Jährlich','Projektbezogen'];
   const groups = new Map();
   const fixed = [];
@@ -927,19 +937,27 @@ function renderModular(config) {
   document.querySelector('.recipient').textContent = 'Für ' + client;
   document.querySelector('.offer-date').textContent = config.number + ' · Gültig bis ' + config.validUntil.split('-').reverse().join('.');
   document.querySelector('.hero h1').replaceChildren(document.createTextNode(config.subject),make('span','cm-heading-dot','.'));
-  document.querySelector('.personal-offer').hidden = !rules.discountBp && !rules.seoSocialCombo;
-  document.querySelector('.personal-offer strong').textContent = rules.seoSocialCombo ? '5 % Kombirabatt bei gemeinsamer SEO- und Social-Media-Auswahl' : (rules.discountBp/100).toLocaleString('de-DE') + ' % Angebotsrabatt';
+  document.querySelector('.personal-offer').hidden = !rules.discountBp && !rules.seoSocialCombo && !(contract&&rules.personalBp);
+  document.querySelector('.personal-offer strong').textContent = [rules.seoSocialCombo?rate(rules.comboBp??500)+' Kombirabatt bei gemeinsamer SEO- und Social-Media-Auswahl':'',contract&&rules.personalBp?rate(rules.personalBp)+' persönlicher Rabatt':'',rules.discountBp?rate(rules.discountBp)+' Angebotsrabatt':''].filter(Boolean).join(' · ');
   $('personal-saving-note').hidden = true;
   document.querySelector('.tax-note').hidden = !rules.reverseCharge;
   const model = document.querySelector('.model-bar');
-  model.querySelector('.model-choices').hidden = true;
+  model.querySelector('.model-choices').hidden = !contract;
+  if(contract){
+    model.querySelector('input[name="term"][value="12"] + span em').textContent=rules.term12Bp?'−'+rate(rules.term12Bp):'';
+    model.querySelector('input[name="payment"][value="once"] + span em').textContent=rules.prepayBp?'−'+rate(rules.prepayBp):'';
+    model.querySelectorAll('input[name="term"]').forEach(input=>{input.checked=Number(input.value)===months;input.addEventListener('change',()=>{if(input.checked){months=Number(input.value);recalculate();}});});
+    model.querySelectorAll('input[name="payment"]').forEach(input=>{input.checked=input.value===(method==='prepaid'?'once':'monthly');input.addEventListener('change',()=>{if(input.checked){method=input.value==='once'?'prepaid':'monthly';recalculate();}});});
+  }
   model.querySelector('.model-copy strong').textContent = 'Abrechnung & Konditionen';
-  const schedule = rules.termMonths ? rules.termMonths + ' Monate · ' : '';
-  const payment = rules.monthlyPayment === 'prepaid' ? 'Vorauszahlung für monatliche Positionen' : 'Monatliche Positionen monatlich zahlbar';
-  const paymentParts = config.lines.some(p=>p.cycle==='Monatlich') ? [schedule + payment] : [];
-  if (rules.paymentTerms) paymentParts.push(rules.paymentTerms);
-  if (config.preview) paymentParts.unshift('Interne Vorschau · Entwurf');
-  model.querySelector('.model-copy small').textContent = paymentParts.join(' · ');
+  function currentPaymentParts(){
+    const schedule=months?months+' Monate · ':'';
+    const payment=method==='prepaid'?'Vorauszahlung für monatliche Positionen':'Monatliche Positionen monatlich zahlbar';
+    const parts=config.lines.some(p=>p.cycle==='Monatlich')?[schedule+payment]:[];
+    if(rules.paymentTerms)parts.push(rules.paymentTerms);
+    if(config.preview)parts.unshift('Interne Vorschau · Entwurf');
+    return parts;
+  }
   model.querySelector('.model-note span').textContent = config.terms;
   document.querySelector('.calc-note').textContent = 'Alle Beträge sind Nettopreise. Offene Positionen werden separat ausgewiesen.';
   const wrap = document.querySelector('.left-column');
@@ -993,6 +1011,8 @@ function renderModular(config) {
   for (const id of ['reference-price','month-saving','discount-details','contract-summary','price-caption']) $(id).hidden = true;
   let summary = '';
   function recalculate() {
+    const paymentParts=currentPaymentParts();
+    model.querySelector('.model-copy small').textContent=paymentParts.join(' · ');
     const displayed = [...fixed,...picked.values()];
     for (const lines of groups.values()) for (const line of lines) {
       const card = inputs.get(line.id), selected = picked.get(line.group)?.id === line.id;
@@ -1021,16 +1041,23 @@ function renderModular(config) {
       const known = lines.filter(item => item.netCents !== null);
       const before = known.reduce((sum,item)=>sum+item.netCents,0);
       const saving = Math.floor((before*rules.discountBp+5000)/10000);
-      const combo = name==='Monatlich' ? monthlyComboReduction(billed,rules.seoSocialCombo) : 0;
-      const amount = before-saving-combo;
-      const label = name==='Monatlich' && rules.termMonths && rules.monthlyPayment==='prepaid'
-        ? 'Vorauszahlung (' + rules.termMonths + ' Monate)' : name;
-      const value = known.length ? (known.some(x=>x.estimated)?'ab ':'')+money(label===name?amount:amount*rules.termMonths) : 'Auf Anfrage';
+      const combo = name==='Monatlich' ? monthlyComboReduction(billed,rules.seoSocialCombo,rules.comboBp??500) : 0;
+      const v16 = name==='Monatlich'&&contract ? v16MonthlyDiscounts(before,combo,months,method,rules) : null;
+      const amount = v16?v16.monthly:before-saving-combo;
+      const label = name==='Monatlich' && months && method==='prepaid'
+        ? 'Vorauszahlung (' + months + ' Monate)' : name;
+      const value = known.length ? (known.some(x=>x.estimated)?'ab ':'')+money(label===name?amount:amount*months) : 'Auf Anfrage';
       rates.push(label + ': ' + value + (known.length && known.length<lines.length?' + offene Positionen':''));
       if (saving>0) rates.push('Angebotsrabatt · ' + name + ': −' + money(saving));
-      if (combo>0) rates.push('5 % Kombirabatt · monatliche SEO- und Social-Media-Leistungen: −' + money(combo));
-      if (name==='Monatlich' && rules.termMonths && label===name && known.length) {
-        rates.push('Monatliche Positionen über '+rules.termMonths+' Monate: '+money(amount*rules.termMonths)+(known.length<lines.length?' + offene Positionen':''));
+      if (combo>0) rates.push(rate(rules.comboBp??500)+' Kombirabatt · monatlich: −'+money(combo));
+      if(v16){
+        if(v16.term>0)rates.push(rate(rules.term12Bp)+' Laufzeitrabatt · monatlich: −'+money(v16.term));
+        if(v16.prepaid>0)rates.push(rate(rules.prepayBp)+' Vorauszahlungsrabatt · monatlich: −'+money(v16.prepaid));
+        if(v16.personal>0)rates.push(rate(rules.personalBp)+' persönlicher Rabatt · monatlich: −'+money(v16.personal));
+        rates.push('Monatlicher Gegenwert: '+money(amount)+' · Gesamtersparnis '+money((before-amount)*months));
+      }
+      if (name==='Monatlich' && months && label===name && known.length) {
+        rates.push('Monatliche Positionen über '+months+' Monate: '+money(amount*months)+(known.length<lines.length?' + offene Positionen':''));
       }
     }
     list.replaceChildren(...displayed.map(p=>make('p','selection-row',p.title + (p.due?' · '+p.due:''))));
