@@ -939,7 +939,7 @@ function renderModular(config) {
   document.querySelector('.offer-date').textContent = config.number + ' · Gültig bis ' + config.validUntil.split('-').reverse().join('.');
   document.querySelector('.hero h1').replaceChildren(document.createTextNode(config.subject),make('span','cm-heading-dot','.'));
   document.querySelector('.personal-offer').hidden = !rules.discountBp && !rules.seoSocialCombo && !(contract&&rules.personalBp);
-  document.querySelector('.personal-offer strong').textContent = [rules.seoSocialCombo?rate(rules.comboBp??500)+' Kombirabatt bei gemeinsamer SEO- und Social-Media-Auswahl':'',contract&&rules.personalBp?rate(rules.personalBp)+' persönlicher Rabatt':'',rules.discountBp?rate(rules.discountBp)+' Angebotsrabatt':''].filter(Boolean).join(' · ');
+  document.querySelector('.personal-offer strong').textContent = [rules.seoSocialCombo?rate(rules.comboBp??500)+' Kombirabatt':'',contract&&rules.personalBp?rate(rules.personalBp)+' persönlicher Rabatt':'',rules.discountBp?rate(rules.discountBp)+' Angebotsrabatt':''].filter(Boolean).join(' · ');
   $('personal-saving-note').hidden = true;
   document.querySelector('.tax-note').hidden = !rules.reverseCharge;
   const model = document.querySelector('.model-bar');
@@ -950,7 +950,7 @@ function renderModular(config) {
     model.querySelectorAll('input[name="term"]').forEach(input=>{input.checked=Number(input.value)===months;input.addEventListener('change',()=>{if(input.checked){months=Number(input.value);recalculate();}});});
     model.querySelectorAll('input[name="payment"]').forEach(input=>{input.checked=input.value===(method==='prepaid'?'once':'monthly');input.addEventListener('change',()=>{if(input.checked){method=input.value==='once'?'prepaid':'monthly';recalculate();}});});
   }
-  model.querySelector('.model-copy strong').textContent = 'Abrechnung & Konditionen';
+  model.querySelector('.model-copy strong').textContent = contract?'Laufzeit & Zahlungsweise':'Abrechnung & Konditionen';
   function currentPaymentParts(){
     const schedule=months?months+' Monate · ':'';
     const payment=method==='prepaid'?'Vorauszahlung für monatliche Positionen':'Monatliche Positionen monatlich zahlbar';
@@ -1026,7 +1026,9 @@ function renderModular(config) {
       if(known&&monthly&&contract){const part=(n,bp)=>Math.floor((n*bp+5000)/10000);effective-=part(effective,months===12?rules.term12Bp:0);effective-=part(effective,method==='prepaid'?rules.prepayBp:0);}
       const prepaid=known&&monthly&&months&&method==='prepaid';
       const prefix=line.estimated?'ab ':'';
-      card.querySelector('.price').textContent=known?prefix+money(prepaid?effective*months:effective)+(prepaid?' einmalig':monthly?' / Monat':''):'Auf Anfrage';
+      const priceNode=card.querySelector('.price');
+      priceNode.replaceChildren(document.createTextNode(known?prefix+money(prepaid?effective*months:effective):'Auf Anfrage'));
+      if(known&&monthly)priceNode.append(document.createTextNode(' '),make('small','',prepaid?'einmalig':'/ Monat'));
       const eq=card.querySelector('[data-equivalent-display]');eq.hidden=!prepaid;eq.textContent=prepaid?'Entspricht '+prefix+money(effective)+' / Monat':'';
       const unit=known&&Number.isInteger(line.contentUnits)&&line.contentUnits>0&&line.contentUnitLabel?'Ø '+prefix+money(Math.round(effective/line.contentUnits))+' '+line.contentUnitLabel:'';
       card.querySelector('.unit').textContent=[unit,line.due].filter(Boolean).join(' · ');
@@ -1079,7 +1081,11 @@ function renderModular(config) {
         rates.push('Monatliche Positionen über '+months+' Monate: '+money(amount*months)+(known.length<lines.length?' + offene Positionen':''));
       }
     }
-    list.replaceChildren(...displayed.map(p=>make('p','selection-row',p.title + (p.due?' · '+p.due:''))));
+    list.replaceChildren(make('div','selection-caption','Gewählte Leistungen · Grundpreise'),...displayed.map(p=>{
+      const row=make('div','selection-row');
+      const amount=p.ref&&included.has(p.ref)?'Inklusive':p.netCents===null?'Auf Anfrage':(p.estimated?'ab ':'')+money(p.netCents);
+      row.append(make('span','',p.title+(p.due?' · '+p.due:'')),make('strong','',amount));return row;
+    }));
     totals.replaceChildren(...rates.map(x=>make('p','total-line',x)),...issues.map(x=>make('p','calc-note',x)));
     const showRecurring=recurring!==null;
     for(const id of ['reference-price','month-saving','contract-summary','price-caption','price-unit'])$(id).hidden=!showRecurring;
