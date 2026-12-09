@@ -67,6 +67,16 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   $group=field($row['choiceGroup']??'',120);$due=field($row['due']??'',300);
   $comboRole=$row['comboRole']??'';check(in_array($comboRole,['','seo','social'],true),'Ungültige Kombirabatt-Kategorie.');
   check($comboRole===''||$cycle==='Monatlich','Kombirabatt nur für monatliche Leistungen markieren.');
+  $recommended=($row['recommended']??false)===true;
+  $referenceCents=$row['referenceCents']??null;
+  if($referenceCents!==null)$referenceCents=integer($referenceCents,1,MAX_OFFER_CENTS,'Ungültiger Vergleichspreis.');
+  $referenceLabel=field($row['referenceLabel']??'',300);
+  check($referenceCents===null||($price!==null&&$referenceLabel!==''),'Vergleichspreis erfordert einen bekannten Preis und eine nachvollziehbare Vergleichsgrundlage.');
+  $displayQuantity=field($row['displayQuantity']??'',160);
+  $contentUnits=$row['contentUnits']??null;
+  if($contentUnits!==null)$contentUnits=integer($contentUnits,1,100000,'Ungültige Inhaltsmenge.');
+  $contentUnitLabel=field($row['contentUnitLabel']??'',120);
+  check($contentUnits===null||$contentUnitLabel!=='','Bitte Einheit für den Stückpreis angeben.');
   $reason=field($row['priceReason']??'',500);
   $mode=$price===null?'request':($row['priceMode']??'fixed');
   check(in_array($mode,['request','from','fixed'],true)&&($mode!=='request'||$price===null),'Preisstatus und Betrag stimmen nicht überein.');
@@ -89,7 +99,7 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   if($mode==='from')$warnings[]=$title.': Ab-Preis prüfen.';
   if($source!==null&&!$source['confirmed'])$warnings[]=$title.': Katalogpreis nicht bestätigt.';
   if($source!==null&&$price!==$source['catalogUnitCents']&&$reason==='')$warnings[]=$title.': Abweichung vom Katalogpreis begründen.';
-  $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'comboRole'=>$comboRole,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
+  $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'comboRole'=>$comboRole,'recommended'=>$recommended,'referenceCents'=>$referenceCents,'referenceLabel'=>$referenceLabel,'displayQuantity'=>$displayQuantity,'contentUnits'=>$contentUnits,'contentUnitLabel'=>$contentUnitLabel,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
  }
  return ['customer'=>$c,'subject'=>$subject,'validUntil'=>$valid,'lines'=>$lines,'subtotal'=>$subtotal,'totals'=>$totals,'warnings'=>array_values(array_unique($warnings)),'terms'=>field($in['terms']??'',8000),'internalNote'=>field($in['internalNote']??'',8000),
   'conditions'=>offerConditions(is_array($in['conditions']??null)?$in['conditions']:[]),
@@ -324,6 +334,12 @@ function render(){const c=current,edit=$('editor');edit.replaceChildren();$('hea
  const section=el('div','section');section.append(el('h2','','Positionen'));if(c.status==='draft'){const bar=el('div','catalogbar'),s=el('select');s.setAttribute('aria-label','Katalogposition');s.append(el('option','','Katalogposition wählen …'));s.options[0].value='';for(const p of catalog){const o=el('option','',p.name+(p.unit?' · '+p.unit:'')+' · '+(p.unitCents===null?'Preis offen':money(p.unitCents))+(p.confirmed?'':' · Prüfung offen'));o.value=p.ref;s.append(o)}s.disabled=busy;const b=btn('Hinzufügen',()=>{const p=catalog.find(x=>x.ref===s.value);if(p)add(p);else note('Bitte eine Katalogposition auswählen.')});bar.append(s,b);section.append(bar,btn('+ Freie Position',()=>add(null)));if(undo){const u=btn('Entfernen rückgängig machen',()=>undo?.());u.id='undo';section.append(u)}}
  c.lines.forEach((l,i)=>{const a=el('div','line'),title=el('div','line-title');title.append(el('h3','','Position '+(i+1)));if(c.status==='draft')title.append(btn('Entfernen',()=>remove(i),'danger'));a.append(title,input('Bezeichnung',l.title,v=>l.title=v),input('Leistungsumfang / Beschreibung',l.description,v=>l.description=v,{area:true}));const g=el('div','linegrid');g.append(select('Abrechnung',l.cycle,cycles,v=>l.cycle=v),input('Menge',l.quantity,v=>l.quantity=v===''?NaN:Number(v),{type:'number',min:1,max:100000,step:1}),input('Einheit (optional)',l.unit||'',v=>l.unit=v),input('Einzelpreis € netto',Number.isFinite(l.unitCents)?l.unitCents/100:'',v=>l.unitCents=v===''?null:Math.round(Number(v)*100),{type:'number',min:0,step:.01}),input('Rabatt %',Number.isFinite(l.discountBp)?l.discountBp/100:'',v=>l.discountBp=v===''?NaN:Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}));g.append(select('Preisdarstellung',l.priceMode==='from'?'Ab-Preis':'Festpreis oder offen',['Festpreis oder offen','Ab-Preis'],v=>l.priceMode=v==='Ab-Preis'?'from':'fixed'),input('Paketgruppe · für Alternativen',l.choiceGroup||'',v=>l.choiceGroup=v),
  select('Kombirabatt-Kategorie (nur monatlich)',({seo:'SEO',social:'Social Media'})[l.comboRole]||'Keine',['Keine','SEO','Social Media'],v=>l.comboRole=({SEO:'seo','Social Media':'social'})[v]||''),
+ select('Paketempfehlung',l.recommended?'Empfohlen':'Keine',['Keine','Empfohlen'],v=>l.recommended=v==='Empfohlen'),
+ input('Vergleichspreis für gleichen Umfang (€ netto, optional)',l.referenceCents==null?'':l.referenceCents/100,v=>l.referenceCents=v===''?null:Math.round(Number(v)*100),{type:'number',min:.01,step:.01}),
+ input('Vergleichsgrundlage (z. B. gleicher Umfang zum Kompaktpreis)',l.referenceLabel||'',v=>l.referenceLabel=v),
+ input('Leistungsmenge für Kunden (optional)',l.displayQuantity||'',v=>l.displayQuantity=v),
+ input('Anzahl für Stückpreis (optional)',l.contentUnits??'',v=>l.contentUnits=v===''?null:Number(v),{type:'number',min:1,max:100000,step:1}),
+ input('Einheit für Stückpreis (z. B. pro Blogartikel)',l.contentUnitLabel||'',v=>l.contentUnitLabel=v),
  input('Fälligkeit / Meilenstein',l.due||'',v=>l.due=v),
  input('Begründung bei Preisabweichung',l.priceReason||'',v=>l.priceReason=v));
  if(l.source?.catalogVersion)a.append(el('p','muted','Katalogstand: '+l.source.catalogVersion));
