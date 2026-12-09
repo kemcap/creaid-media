@@ -47,3 +47,24 @@ for (const [lines, enabled, expected] of [
   [[{...seo,netCents:1},{...social,netCents:9}],true,1],
 ]) assert.equal(monthlyComboReduction(lines,enabled),expected);
 console.log('V16 conditional monthly combination: nine regression cases passed.');
+
+
+const v16Source = modularTemplate.match(/function v16MonthlyDiscounts\([\s\S]*?\n\}/);
+assert.ok(v16Source,'V16 sequential discount helper missing');
+const v16MonthlyDiscounts = new Function(v16Source[0]+'; return v16MonthlyDiscounts;')();
+let parity = 0;
+for (const months of [6,12]) for (const payment of ['monthly','prepaid'])
+for (const seo of [0,15600,28000,36000]) for (const social of [0,19900,34900,54900])
+for (const personalBp of [0,300,500,1000]) {
+  const before=seo+social;
+  const legacy=calculateContractQuote(before,Boolean(seo&&social),months,payment==='prepaid'?'once':'monthly',5,rules);
+  const personal=Math.round(legacy.monthly*personalBp/10000);
+  const result=v16MonthlyDiscounts(before,legacy.combo,months,payment,{term12Bp:500,prepayBp:500,personalBp});
+  assert.deepEqual(result,{term:legacy.termDiscount,prepaid:legacy.paymentDiscount,personal,monthly:legacy.monthly-personal});
+  parity++;
+}
+assert.equal(parity,256);
+assert.equal(monthlyComboReduction([seo,social],true,0),0);
+assert.equal(monthlyComboReduction([seo,social],true,300),1887);
+assert.deepEqual(v16MonthlyDiscounts(62900,3145,12,'prepaid',{term12Bp:0,prepayBp:0,personalBp:0}),{term:0,prepaid:0,personal:0,monthly:59755});
+console.log('V16 discount parity: 256 contract/package/personal combinations plus configurable rates passed.');
