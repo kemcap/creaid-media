@@ -103,9 +103,38 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   if($source!==null&&$price!==$source['catalogUnitCents']&&$reason==='')$warnings[]=$title.': Abweichung vom Katalogpreis begründen.';
   $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'comboRole'=>$comboRole,'recommended'=>$recommended,'defaultSelected'=>$defaultSelected,'referenceCents'=>$referenceCents,'referenceLabel'=>$referenceLabel,'displayQuantity'=>$displayQuantity,'contentUnits'=>$contentUnits,'contentUnitLabel'=>$contentUnitLabel,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
  }
+ $conditions=offerConditions(is_array($in['conditions']??null)?$in['conditions']:[]);
+ $warnings=array_merge($warnings,discountMarginWarnings($lines,$conditions));
  return ['customer'=>$c,'subject'=>$subject,'validUntil'=>$valid,'lines'=>$lines,'subtotal'=>$subtotal,'totals'=>$totals,'warnings'=>array_values(array_unique($warnings)),'terms'=>field($in['terms']??'',8000),'internalNote'=>field($in['internalNote']??'',8000),
-  'conditions'=>offerConditions(is_array($in['conditions']??null)?$in['conditions']:[]),
+  'conditions'=>$conditions,
   'requestQuote'=>field($in['requestQuote']??'',10000)];
+}
+// Conservative per-position stress test, not a customer-facing allocation.
+// All permitted V16 discounts are assumed active at the highest offered rate.
+// Floor each remaining amount; aggregate cent rounding is not a per-line allocation.
+function discountMarginWarnings(array $lines,array $rules):array{
+ $warnings=[];
+ $included=[];
+ foreach($lines as $line)foreach($line['source']['constraints']['includes']??[] as $ref)$included[$ref]=true;
+ foreach($lines as $line){
+  $net=$line['netCents']??null;$source=$line['source']??null;
+  if($net===null||$source===null||($source['costCents']??null)===null)continue;
+  $rates=[];
+  if(($rules['discountBp']??0)>0)$rates[]=$rules['discountBp'];
+  if($line['cycle']==='Monatlich'){
+   if(($rules['seoSocialCombo']??false)&&in_array($line['comboRole']??'',['seo','social'],true))$rates[]=$rules['comboBp']??500;
+   if($rules['v16Contract']??false)array_push($rates,$rules['term12Bp']??500,$rules['prepayBp']??500,$rules['personalBp']??0);
+  }
+  $effective=$net;
+  foreach($rates as $bp)$effective=intdiv($effective*(10000-$bp),10000);
+  $cost=$source['costCents']*$line['quantity'];
+  $margin=$effective>0?($effective-$cost)*100/$effective:($cost>0?-100:0);
+  if($effective<$net&&($effective<$cost||($source['minimumMargin']!==null&&$margin<$source['minimumMargin'])))
+   $warnings[]=$line['title'].': mögliche Kosten-/Margenunterschreitung bei maximalen Angebotsrabatten (konservative Einzelpositionsprüfung).';
+  if($line['ref']!==''&&isset($included[$line['ref']])&&$cost>0)
+   $warnings[]=$line['title'].': möglicherweise in anderem Paket enthalten; Gesamtkosten der Kombination separat prüfen.';
+ }
+ return array_values(array_unique($warnings));
 }
 function initialStore():array{return ['counter'=>0,'offers'=>[]];}
 function change(array &$store,array $in,array $catalog,string $today):array{
@@ -119,12 +148,13 @@ function change(array &$store,array $in,array $catalog,string $today):array{
   $next=array_replace($old,$body,['revision'=>$old['revision']+1,'updatedAt'=>gmdate('c')]);
  }elseif($action==='approve'){
   check($old!==null&&$old['status']==='draft','Nur gespeicherte Entwürfe können freigegeben werden.');check($old['validUntil']>=$today,'Gültigkeitsdatum liegt in der Vergangenheit.');
-  check(!$old['warnings']||($in['acknowledge']??false)===true,'Bitte interne Prüfhinweise bestätigen.');
+  $warnings=array_values(array_unique(array_merge($old['warnings']??[],discountMarginWarnings($old['lines'],offerConditions($old['conditions']??[])))));
+  check(!$warnings||($in['acknowledge']??false)===true,'Bitte interne Prüfhinweise einschließlich möglicher Rabatt-/Margenrisiken bestätigen.');
   foreach ($old['lines'] as $line) {
    check(($line['source']??null)===null||$line['unitCents']===$line['source']['catalogUnitCents']||!empty($line['priceReason']),
       'Bitte Preisabweichungen ausdrücklich begründen.');
   }
-  $next=array_replace($old,['status'=>'approved','approvedAt'=>gmdate('c'),'revision'=>$old['revision']+1,'updatedAt'=>gmdate('c')]);
+  $next=array_replace($old,['warnings'=>$warnings,'status'=>'approved','approvedAt'=>gmdate('c'),'revision'=>$old['revision']+1,'updatedAt'=>gmdate('c')]);
  }else{
   check($old!==null&&$old['status']!=='archived','Angebot bereits archiviert.');$next=array_replace($old,['status'=>'archived','previousStatus'=>$old['status'],'revision'=>$old['revision']+1,'updatedAt'=>gmdate('c')]);
  }
@@ -167,6 +197,12 @@ function test():void{
  check($v16['term12Bp']===500&&$v16['prepayBp']===500&&$v16['comboBp']===500&&$v16['personalBp']===300,'V16 discount defaults or personal rate lost.');
  $reject(fn()=>offerConditions(['v16Contract'=>true,'termMonths'=>7]));
  $reject(fn()=>offerConditions(['v16Contract'=>true,'termMonths'=>12,'personalBp'=>10001]));
+ $risk=['title'=>'Rabatt-Test','ref'=>'ref','cycle'=>'Monatlich','comboRole'=>'seo','netCents'=>10000,'quantity'=>1,'source'=>['costCents'=>8000,'minimumMargin'=>20.0,'constraints'=>[]]];
+ check(count(discountMarginWarnings([$risk],$v16))===1,'Combined discounts must trigger margin warning.');
+ check(discountMarginWarnings([$risk],offerConditions([]))===[],'No additional discount must not create warning.');
+ $risk['cycle']='Einmalig';$risk['comboRole']='';
+ check(discountMarginWarnings([$risk],$v16)===[],'V16 monthly discounts must not affect setup.');
+ check(count(discountMarginWarnings([$risk],offerConditions(['discountBp'=>1000])))===1,'Generic discount margin warning missing.');
  $public=offerPublicConfig($o);
  check($public['schemaVersion']===2&&!isset($public['lines'][0]['source'],$public['internalNote'],$public['requestQuote']),'Private fields in customer snapshot.');
  $template=dirname(__DIR__,2).'/templates/angebote/master-template.html';
