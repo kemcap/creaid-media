@@ -65,6 +65,8 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   $qty=integer($row['quantity']??null,1,100000,'Ungültige Menge.');$price=$row['unitCents']??null;if($price!==null)$price=integer($price,0,MAX_OFFER_CENTS,'Ungültiger Einzelpreis.');$discount=integer($row['discountBp']??null,0,10000,'Rabatt muss zwischen 0 und 100 % liegen.');
   $cycle=$row['cycle']??'';check(in_array($cycle,CYCLES,true),'Ungültiger Abrechnungszeitraum.');
   $group=field($row['choiceGroup']??'',120);$due=field($row['due']??'',300);
+  $comboRole=$row['comboRole']??'';check(in_array($comboRole,['','seo','social'],true),'Ungültige Kombirabatt-Kategorie.');
+  check($comboRole===''||$cycle==='Monatlich','Kombirabatt nur für monatliche Leistungen markieren.');
   $reason=field($row['priceReason']??'',500);
   $mode=$price===null?'request':($row['priceMode']??'fixed');
   check(in_array($mode,['request','from','fixed'],true)&&($mode!=='request'||$price===null),'Preisstatus und Betrag stimmen nicht überein.');
@@ -87,7 +89,7 @@ function cleanOffer(array $in,array $catalog,?array $old):array{
   if($mode==='from')$warnings[]=$title.': Ab-Preis prüfen.';
   if($source!==null&&!$source['confirmed'])$warnings[]=$title.': Katalogpreis nicht bestätigt.';
   if($source!==null&&$price!==$source['catalogUnitCents']&&$reason==='')$warnings[]=$title.': Abweichung vom Katalogpreis begründen.';
-  $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
+  $lines[]=['id'=>$id,'ref'=>$ref,'title'=>$title,'description'=>$desc,'unit'=>$unit,'quantity'=>$qty,'unitCents'=>$price,'discountBp'=>$discount,'cycle'=>$cycle,'netCents'=>$net,'source'=>$source,'margin'=>$margin,'choiceGroup'=>$group,'comboRole'=>$comboRole,'due'=>$due,'priceReason'=>$reason,'priceMode'=>$mode];
  }
  return ['customer'=>$c,'subject'=>$subject,'validUntil'=>$valid,'lines'=>$lines,'subtotal'=>$subtotal,'totals'=>$totals,'warnings'=>array_values(array_unique($warnings)),'terms'=>field($in['terms']??'',8000),'internalNote'=>field($in['internalNote']??'',8000),
   'conditions'=>offerConditions(is_array($in['conditions']??null)?$in['conditions']:[]),
@@ -245,7 +247,7 @@ const cycles=['Einmalig','Monatlich','Jährlich','Projektbezogen'];
 const stateLabels={draft:'Entwurf',approved:'Freigegeben',archived:'Archiviert'};
 const uid=()=>crypto.randomUUID();
 const today=()=>{const d=new Date();d.setDate(d.getDate()+30);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const blank=()=>({id:'',revision:0,status:'draft',subject:'',validUntil:today(),customer:{company:'',contact:'',email:'',address:''},lines:[],terms:'',internalNote:'',requestQuote:'',conditions:{termMonths:0,monthlyPayment:'monthly',discountBp:0,paymentTerms:'',reverseCharge:false}});
+const blank=()=>({id:'',revision:0,status:'draft',subject:'',validUntil:today(),customer:{company:'',contact:'',email:'',address:''},lines:[],terms:'',internalNote:'',requestQuote:'',conditions:{termMonths:0,monthlyPayment:'monthly',discountBp:0,seoSocialCombo:false,paymentTerms:'',reverseCharge:false}});
 const clone=x=>JSON.parse(JSON.stringify(x));
 let offers=[],catalog=[],current=blank(),dirty=false,busy=false,undo=null,timer;
 function el(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
@@ -261,6 +263,7 @@ function totals(){
  const t=$('totals');if(!t)return;t.replaceChildren();
  const net=Object.fromEntries(cycles.map(c=>[c,0]));
  const groups=new Set(),shown=new Set(),open=new Set();
+ const combo={seo:0,social:0},comboKnown=new Set();
  let limit=0;
  for(const l of current.lines){
   const price=l.unitCents, gross=l.quantity*(price??0);
@@ -274,10 +277,15 @@ function totals(){
   }
   shown.add(l.cycle);
   if(price===null)open.add(l.cycle);
-  else net[l.cycle]+=Math.floor((gross*(10000-l.discountBp)+5000)/10000);
+  else {
+   const amount=Math.floor((gross*(10000-l.discountBp)+5000)/10000);
+   net[l.cycle]+=amount;
+   if(l.cycle==='Monatlich'&&['seo','social'].includes(l.comboRole)){combo[l.comboRole]+=amount;comboKnown.add(l.comboRole);}
+  }
  }
  for(const c of cycles.filter(x=>shown.has(x))){
-  const reduction=Math.floor((net[c]*(current.conditions?.discountBp??0)+5000)/10000);
+  const comboReduction=c==='Monatlich'&&current.conditions?.seoSocialCombo&&comboKnown.size===2?Math.floor(((combo.seo+combo.social)*500+5000)/10000):0;
+  const reduction=Math.floor((net[c]*(current.conditions?.discountBp??0)+5000)/10000)+comboReduction;
   row(t,c+' · Vorauswahl',open.has(c)?'Bekannt: '+money(net[c]-reduction)+' + offene Positionen':money(net[c]-reduction));
  }
 }
@@ -287,6 +295,7 @@ function remove(i){if(!confirm('Diese Position wirklich entfernen?'))return;cons
 function render(){const c=current,edit=$('editor');edit.replaceChildren();$('heading').textContent=c.number||'Neues Angebot';$('meta').textContent=(c.number||'Noch ohne Nummer')+' · '+stateLabels[c.status]+(dirty?' · ungespeichert':'');const g=el('div','grid');g.append(input('Firma',c.customer.company,v=>c.customer.company=v),input('Ansprechpartner',c.customer.contact,v=>c.customer.contact=v),input('E-Mail',c.customer.email,v=>c.customer.email=v,{type:'email'}),input('Gültig bis',c.validUntil,v=>c.validUntil=v,{type:'date'}));const addr=input('Anschrift',c.customer.address,v=>c.customer.address=v,{area:true}),subject=input('Betreff / Projekt',c.subject,v=>c.subject=v);addr.classList.add('full');subject.classList.add('full');g.append(addr,subject);edit.append(g);
  const section=el('div','section');section.append(el('h2','','Positionen'));if(c.status==='draft'){const bar=el('div','catalogbar'),s=el('select');s.setAttribute('aria-label','Katalogposition');s.append(el('option','','Katalogposition wählen …'));s.options[0].value='';for(const p of catalog){const o=el('option','',p.name+(p.unit?' · '+p.unit:'')+' · '+(p.unitCents===null?'Preis offen':money(p.unitCents))+(p.confirmed?'':' · Prüfung offen'));o.value=p.ref;s.append(o)}s.disabled=busy;const b=btn('Hinzufügen',()=>{const p=catalog.find(x=>x.ref===s.value);if(p)add(p);else note('Bitte eine Katalogposition auswählen.')});bar.append(s,b);section.append(bar,btn('+ Freie Position',()=>add(null)));if(undo){const u=btn('Entfernen rückgängig machen',()=>undo?.());u.id='undo';section.append(u)}}
  c.lines.forEach((l,i)=>{const a=el('div','line'),title=el('div','line-title');title.append(el('h3','','Position '+(i+1)));if(c.status==='draft')title.append(btn('Entfernen',()=>remove(i),'danger'));a.append(title,input('Bezeichnung',l.title,v=>l.title=v),input('Leistungsumfang / Beschreibung',l.description,v=>l.description=v,{area:true}));const g=el('div','linegrid');g.append(select('Abrechnung',l.cycle,cycles,v=>l.cycle=v),input('Menge',l.quantity,v=>l.quantity=v===''?NaN:Number(v),{type:'number',min:1,max:100000,step:1}),input('Einheit (optional)',l.unit||'',v=>l.unit=v),input('Einzelpreis € netto',Number.isFinite(l.unitCents)?l.unitCents/100:'',v=>l.unitCents=v===''?null:Math.round(Number(v)*100),{type:'number',min:0,step:.01}),input('Rabatt %',Number.isFinite(l.discountBp)?l.discountBp/100:'',v=>l.discountBp=v===''?NaN:Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}));g.append(select('Preisdarstellung',l.priceMode==='from'?'Ab-Preis':'Festpreis oder offen',['Festpreis oder offen','Ab-Preis'],v=>l.priceMode=v==='Ab-Preis'?'from':'fixed'),input('Paketgruppe · für Alternativen',l.choiceGroup||'',v=>l.choiceGroup=v),
+ select('Kombirabatt-Kategorie (nur monatlich)',({seo:'SEO',social:'Social Media'})[l.comboRole]||'Keine',['Keine','SEO','Social Media'],v=>l.comboRole=({SEO:'seo','Social Media':'social'})[v]||''),
  input('Fälligkeit / Meilenstein',l.due||'',v=>l.due=v),
  input('Begründung bei Preisabweichung',l.priceReason||'',v=>l.priceReason=v));
  if(l.source?.catalogVersion)a.append(el('p','muted','Katalogstand: '+l.source.catalogVersion));
@@ -297,7 +306,9 @@ function render(){const c=current,edit=$('editor');edit.replaceChildren();$('hea
  const payment=select('Monatliche Positionen',rules.monthlyPayment==='prepaid'?'Vorauszahlung':'Monatlich', ['Monatlich','Vorauszahlung'],v=>rules.monthlyPayment=v==='Vorauszahlung'?'prepaid':'monthly');
  const tax=select('Reverse-Charge-Hinweis',rules.reverseCharge?'Anwendbarkeit bestätigt':'Aus',['Aus','Anwendbarkeit bestätigt'],v=>rules.reverseCharge=v!=='Aus');
  ruleGrid.append(input('Vertragslaufzeit in Monaten · 0 = offen',rules.termMonths,v=>rules.termMonths=Number(v),{type:'number',min:0,max:60,step:1}),payment,
- input('Angebotsrabatt %',rules.discountBp/100,v=>rules.discountBp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}),tax);
+ input('Angebotsrabatt %',rules.discountBp/100,v=>rules.discountBp=Math.round(Number(v)*100),{type:'number',min:0,max:100,step:.01}),tax,
+ select('5 % Kombirabatt SEO + Social Media',rules.seoSocialCombo?'Aktiv':'Aus',['Aus','Aktiv'],v=>rules.seoSocialCombo=v==='Aktiv'));
+ terms.append(el('p','muted','Kombirabatt nur bei gemeinsam gewählten, markierten monatlichen SEO- und Social-Media-Leistungen. Nicht mit allgemeinem Angebotsrabatt kombinieren.'));
  terms.append(ruleGrid,input('Zahlungsbedingungen',rules.paymentTerms,v=>rules.paymentTerms=v,{area:true}),
  input('Ursprüngliche Kalkulation aus Kundenanfrage · intern',c.requestQuote||'',v=>c.requestQuote=v,{area:true}));
  if(c.status==='draft')terms.append(btn('Positionen aus Anfrage übernehmen',importRequest));
@@ -368,7 +379,7 @@ async function change(action,acknowledge=false,days){
  }catch(e){note(e.message)}
  finally{busy=false;render();if(link)showLink(link)}
 }
-function printOffer(){if(dirty||!current.id)return;const c=current;if(c.lines.some(l=>l.choiceGroup||l.unitCents===null)||c.conditions?.discountBp){previewOffer();return}const p=$('print');p.replaceChildren();const h=el('div','printhead'),brand=el('strong','','CreAid-Media');h.append(brand,el('small','','Erste Hilfe für Ihre Marke'));p.append(h);const m=el('div','printmeta');m.append(el('p','',[c.customer.company,c.customer.contact,c.customer.address,c.customer.email].filter(Boolean).join('\n')),el('p','','Angebotsnummer: '+c.number+'\nErstellt: '+new Date(c.createdAt).toLocaleDateString('de-DE')+'\nGültig bis: '+c.validUntil.split('-').reverse().join('.')));p.append(m,el('h1','',c.subject));if(c.status!=='approved')p.append(el('p','draft',c.status==='archived'?'ARCHIVKOPIE':'ENTWURF – NICHT FREIGEGEBEN'));for(const [i,l] of c.lines.entries()){const n=el('div','printline');n.append(el('h3','',(i+1)+'. '+l.title));if(l.description)n.append(el('p','pre',l.description));row(n,l.cycle+' · '+l.quantity+(l.unit?' '+l.unit:'')+' × '+money(l.unitCents)+(l.discountBp?' · '+(l.discountBp/100).toLocaleString('de-DE')+' % Rabatt':''),money(l.netCents));p.append(n)}const t=el('div','printtotals');for(const cycle of cycles.filter(x=>c.lines.some(l=>l.cycle===x))){if(c.subtotal[cycle]!==c.totals[cycle])row(t,cycle+' · vor Rabatt',money(c.subtotal[cycle]));row(t,cycle+' · netto',money(c.totals[cycle]))}p.append(t,el('p','muted','Alle Beträge in EUR netto, ggf. zzgl. gesetzlich anfallender Steuern. Nur für Geschäftskunden.'));if(c.terms)p.append(el('h2','','Konditionen'),el('p','pre',c.terms));p.append(el('div','printfoot','CreAid-Media · info@creaid-media.de · creaid-media.de · Unternehmensangaben: creaid-media.de/impressum'));p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
+function printOffer(){if(dirty||!current.id)return;const c=current;if(c.lines.some(l=>l.choiceGroup||l.unitCents===null)||c.conditions?.discountBp||c.conditions?.seoSocialCombo){previewOffer();return}const p=$('print');p.replaceChildren();const h=el('div','printhead'),brand=el('strong','','CreAid-Media');h.append(brand,el('small','','Erste Hilfe für Ihre Marke'));p.append(h);const m=el('div','printmeta');m.append(el('p','',[c.customer.company,c.customer.contact,c.customer.address,c.customer.email].filter(Boolean).join('\n')),el('p','','Angebotsnummer: '+c.number+'\nErstellt: '+new Date(c.createdAt).toLocaleDateString('de-DE')+'\nGültig bis: '+c.validUntil.split('-').reverse().join('.')));p.append(m,el('h1','',c.subject));if(c.status!=='approved')p.append(el('p','draft',c.status==='archived'?'ARCHIVKOPIE':'ENTWURF – NICHT FREIGEGEBEN'));for(const [i,l] of c.lines.entries()){const n=el('div','printline');n.append(el('h3','',(i+1)+'. '+l.title));if(l.description)n.append(el('p','pre',l.description));row(n,l.cycle+' · '+l.quantity+(l.unit?' '+l.unit:'')+' × '+money(l.unitCents)+(l.discountBp?' · '+(l.discountBp/100).toLocaleString('de-DE')+' % Rabatt':''),money(l.netCents));p.append(n)}const t=el('div','printtotals');for(const cycle of cycles.filter(x=>c.lines.some(l=>l.cycle===x))){if(c.subtotal[cycle]!==c.totals[cycle])row(t,cycle+' · vor Rabatt',money(c.subtotal[cycle]));row(t,cycle+' · netto',money(c.totals[cycle]))}p.append(t,el('p','muted','Alle Beträge in EUR netto, ggf. zzgl. gesetzlich anfallender Steuern. Nur für Geschäftskunden.'));if(c.terms)p.append(el('h2','','Konditionen'),el('p','pre',c.terms));p.append(el('div','printfoot','CreAid-Media · info@creaid-media.de · creaid-media.de · Unternehmensangaben: creaid-media.de/impressum'));p.setAttribute('aria-hidden','false');window.print();p.setAttribute('aria-hidden','true')}
 $('new').onclick=()=>{if(discard()){current=blank();dirty=false;undo=null;note('');render()}};$('search').oninput=list;$('filter').onchange=list;window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
 (async()=>{busy=true;render();try{const r=await api('data');offers=r.offers;catalog=r.catalog;note(catalog.length?'':'Noch kein gespeicherter Leistungskatalog. Freie Positionen sind möglich.')}catch(e){note(e.message)}finally{busy=false;render()}})();
 </script></body></html>
