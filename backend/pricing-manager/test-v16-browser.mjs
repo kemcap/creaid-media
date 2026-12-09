@@ -43,7 +43,8 @@ try {
    assert.ok(await page.locator('#discount-details').isVisible());
    assert.equal(await page.locator('#combo-row').isVisible(),both);
    for(const [label,cents] of [['Einmalig',9000],['Jährlich',12000],['Projektbezogen',5000]])assert.ok(text.includes(label+': '+money(cents)), 'Other cycle incorrectly discounted: '+text);
-   assert.equal(text.includes('Kombirabatt'),both);
+   assert.equal(text.includes('Kombirabatt'),false,'Discounts must not be repeated outside the detailed panel');
+   assert.equal(await page.locator('#combo-row').isVisible(),both);
   }
   for(const months of [6,12])for(const prepaid of [false,true]){
    await page.locator('label').filter({has:page.locator('input[name="term"][value="'+months+'"]')}).click();
