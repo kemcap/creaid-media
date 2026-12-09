@@ -16,8 +16,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ionos-preview-deployment
-  cancel-in-progress: false
+  # PR-only checks do not compete with the shared IONOS deployment lock.
+  group: ${{ github.event_name == 'pull_request' && format('offer-qa-{0}-{1}', github.workflow, github.event.pull_request.number) || 'ionos-preview-deployment' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   quality:
     runs-on: ubuntu-24.04
