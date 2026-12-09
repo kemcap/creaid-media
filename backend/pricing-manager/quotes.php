@@ -139,6 +139,18 @@ function test():void{
  $reject(fn()=>cleanOffer($limit,$cat,null));
  $o['internalNote']='private-test-note';
  $o['requestQuote']='private-test-request';
+ $comboInput=$in;
+ $comboInput['conditions']=['seoSocialCombo'=>true,'discountBp'=>0];
+ $comboInput['lines'][0]['comboRole']='seo';
+ $comboInput['lines'][0]['cycle']='Monatlich';
+ $comboInput['lines'][1]['comboRole']='social';
+ $comboOffer=cleanOffer($comboInput,$cat,null);
+ check($comboOffer['conditions']['seoSocialCombo']===true&&$comboOffer['lines'][0]['comboRole']==='seo'&&$comboOffer['lines'][1]['comboRole']==='social','Combo condition or role lost.');
+ $badCombo=$comboInput;$badCombo['conditions']['discountBp']=100;
+ $reject(fn()=>cleanOffer($badCombo,$cat,null));
+ $badCombo=$comboInput;$badCombo['lines'][0]['cycle']='Einmalig';
+ $reject(fn()=>cleanOffer($badCombo,$cat,null));
+ check(offerConditions([])['seoSocialCombo']===false,'Legacy offers must not get a new discount.');
  $public=offerPublicConfig($o);
  check($public['schemaVersion']===2&&!isset($public['lines'][0]['source'],$public['internalNote'],$public['requestQuote']),'Private fields in customer snapshot.');
  $template=dirname(__DIR__,2).'/templates/angebote/master-template.html';
@@ -261,6 +273,8 @@ function select(label,value,choices,onChange){const l=el('label','',label),s=el(
 function row(parent,a,b){const r=el('div','row');r.append(el('span','',a),el('strong','',b));parent.append(r)}
 function totals(){
  const t=$('totals');if(!t)return;t.replaceChildren();
+ if(current.conditions?.seoSocialCombo&&current.conditions?.discountBp){t.append(el('p','warning','Kombirabatt und allgemeinen Angebotsrabatt nicht gleichzeitig aktivieren.'));return;}
+ if(current.lines.some(l=>l.comboRole&&l.cycle!=='Monatlich')){t.append(el('p','warning','Kombirabatt-Kategorien nur für monatliche Leistungen verwenden.'));return;}
  const net=Object.fromEntries(cycles.map(c=>[c,0]));
  const groups=new Set(),shown=new Set(),open=new Set();
  const combo={seo:0,social:0},comboKnown=new Set();
