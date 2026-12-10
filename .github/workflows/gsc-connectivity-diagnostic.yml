@@ -1,0 +1,43 @@
+name: Read-only Google crawl connectivity diagnostic
+on:
+  push:
+    branches:
+      - diagnostics/gsc-server-connectivity-20261210
+    paths:
+      - .github/workflows/gsc-connectivity-diagnostic.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: DNS, TLS, IPv4 and IPv6 HTTP checks
+        shell: bash
+        run: |
+          set -u
+          for host in creaid-media.de www.creaid-media.de; do
+            echo "=== DNS: $host ==="
+            for rr in A AAAA CNAME; do
+              dig +time=3 +tries=1 "$host" "$rr" +noall +answer +comments
+              dig @8.8.8.8 +time=3 +tries=1 "$host" "$rr" +noall +answer +comments
+            done
+          done
+          for family in -4 -6; do
+            echo "=== Runner connectivity $family ==="
+            curl "$family" -sS --connect-timeout 4 --max-time 8 -o /dev/null -w 'control status=%{http_code} remote=%{remote_ip}\n' https://www.google.com/ || true
+            for path in / /robots.txt /sitemap.xml /wie-wirkt-corporate-design /webdesign-fuer-immobilienmakler-berlin; do
+              for agent in 'Mozilla/5.0' 'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36 (compatible; Google-InspectionTool/1.0;)'; do
+                echo "=== $family $path UA: $agent ==="
+                headers=$(mktemp)
+                curl "$family" -sS -L --max-redirs 5 --connect-timeout 5 --max-time 12 -A "$agent" -D "$headers" -o /dev/null -w 'status=%{http_code} remote=%{remote_ip} connect=%{time_connect} TLS=%{time_appconnect} starttransfer=%{time_starttransfer} redirects=%{num_redirects} final=%{url_effective}\n' "https://creaid-media.de$path" || true
+                grep -Ei '^(HTTP/|location:|content-type:|x-robots-tag:|retry-after:|server:)' "$headers" || true
+                rm -f "$headers"
+              done
+            done
+          done
+          echo '=== robots body (public) ==='
+          curl -4 -fsSL --max-time 12 https://creaid-media.de/robots.txt | head -40 || true
+          echo '=== HTTPS www redirect ==='
+          curl -4 -sS -L --max-redirs 5 --max-time 12 -o /dev/null -w 'status=%{http_code} redirects=%{num_redirects} final=%{url_effective}\n' https://www.creaid-media.de/ || true
