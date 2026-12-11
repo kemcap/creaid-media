@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import posixpath
 import stat
+import sys
+from tempfile import TemporaryDirectory
 import uuid
 import paramiko
 
@@ -46,6 +48,7 @@ def enter_preview(sftp):
     require(not any(n in sftp.listdir(".") for n in ("wp-admin", "wp-content", "wp-includes", "wp-config.php")), "WordPress detected.")
 
 def release_files(dist, manifest):
+    require(not (dist / "creaid-ssi-parts").exists(), "Isolated SSI candidates cannot use this deployment target.")
     pages = [dist / name for name in manifest["pages"]]
     require(len(pages) == len(set(pages)) and dist / "index.html" in pages, "Invalid manifest.")
     assets = []
@@ -103,7 +106,33 @@ def main():
             rules = incremental.read(sftp, ".htaccess", 1024 * 1024)
             dist = Path("preview-cache-package/site") if incremental.cache_enabled(rules) else Path("dist")
             files = release_files(dist, manifest)
-            incremental.deploy(sftp, files, dist, manifest, os.environ.get("CREAID_INCREMENTAL_MODE", "apply"))
+            def open_worker():
+                worker = client.open_sftp()
+                try:
+                    worker.get_channel().settimeout(120)
+                    enter_preview(worker)
+                    return worker
+                except Exception:
+                    worker.close()
+                    raise
+
+            parallel_assets = os.environ.get("CREAID_IONOS_PARALLEL_ASSETS") == "1"
+            mode = os.environ.get("CREAID_INCREMENTAL_MODE", "apply")
+            worker = open_worker if parallel_assets else None
+            enable_ssi = os.environ.get("CREAID_ENABLE_IONOS_SSI") == "1"
+            if enable_ssi or incremental.SSI_POINTER in rules:
+                require(incremental.PRODUCTION and os.environ.get("CREAID_MULTILINGUAL_RELEASE") == "1",
+                        "SSI activation is supported only on the verified multilingual production path.")
+                require(incremental.cache_enabled(rules), "SSI activation requires the verified fingerprinted profile.")
+                sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "modular-v3"))
+                import upload_payload
+                with TemporaryDirectory(prefix="creaid-verified-ssi-") as work:
+                    payload = upload_payload.prepare(dist, Path("ionos-deploy-manifest.json"), Path(work))
+                    incremental.deploy(sftp, files, dist, manifest, mode, open_worker=worker,
+                                       ssi=(payload, lambda remote, path, channels:
+                                            upload_payload.upload(remote, path, incremental, channels)))
+            else:
+                incremental.deploy(sftp, files, dist, manifest, mode, open_worker=worker)
     finally:
         client.close()
 if __name__ == "__main__":

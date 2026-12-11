@@ -4,6 +4,18 @@ import {join} from 'node:path';
 import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData,localizeRenderedPageLinks,omitLocalizedCalculator} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
+function normalizeGlobalStyles(html) {
+  const globalLine = /^  <link rel="stylesheet" href="\/assets\/(?:global-styles|audit|global-shell|hero-balance|ux-phase1|content-phase3|qa-phase4|heading-semantics|brand-motion)\.css">$/;
+  const lines = html.split('\n');
+  const normalized = [];
+  for (let i = 0; i < lines.length;) {
+    if (!globalLine.test(lines[i])) { normalized.push(lines[i++]); continue; }
+    while (i < lines.length && globalLine.test(lines[i])) i++;
+    while (i < lines.length && lines[i].trim() === '') i++;
+    normalized.push('__GLOBAL_STYLES_BUNDLE__');
+  }
+  return normalized.join('\n');
+}
 function assertSameHtml(actual, expected, label) {
   if (actual === expected) return;
   let at = 0;
@@ -117,8 +129,8 @@ if(process.argv.includes('--built')){
     const preferenceDisclosure="<p>Bei einer ausdrücklich gewählten Website-Sprache speichern wir das Sprachkürzel (de, tr oder en) lokal in Ihrem Browser unter dem Schlüssel creaid-language-preference-v1, damit Ihre Auswahl bei einem späteren Besuch berücksichtigt wird. Die Einstellung verbleibt auf Ihrem Gerät, bis Sie sie ändern oder den lokalen Website-Speicher löschen. Die automatische Sprachauswahl auf der Startseite nutzt die Browsersprache; es erfolgt keine Standortbestimmung oder Übermittlung dieser Einstellung an Dritte.</p>";
     if(key==='datenschutz'&&!baselineHtml.includes(preferenceDisclosure)){
       assert.ok(normal.includes(preferenceDisclosure),'Missing local preference disclosure');
-      assertSameHtml(normal.replace(preferenceDisclosure,''),baselineHtml,'German privacy baseline changed beyond language disclosure');
-    }else assertSameHtml(normal,baselineHtml,'German baseline changed: '+name);
+      assertSameHtml(normalizeGlobalStyles(normal.replace(preferenceDisclosure,'')),normalizeGlobalStyles(baselineHtml),'German privacy baseline changed beyond language disclosure and approved CSS bundle');
+    }else assertSameHtml(normalizeGlobalStyles(normal),normalizeGlobalStyles(baselineHtml),'German baseline changed beyond approved CSS bundle: '+name);
     const preview=read(join('dist-multilingual-preview',name));
     const switches=[...preview.matchAll(/<a class="cm-header__link cm-language-switch"[^>]*>[^<]*<\/a>\n/g)];
     const expected=localeSwitchLinks(key,'de').length;

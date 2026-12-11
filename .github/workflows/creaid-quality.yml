@@ -395,6 +395,21 @@ jobs:
             sudo apt-get install -y apache2 openssl
           fi
           node scripts/build-multilingual-production.mjs
+      - name: Rehearse isolated modular SSI against the exact rendered builds
+        if: github.event_name == 'pull_request' && contains(needs.classify.outputs.flags, 'modular_v3')
+        run: |
+          set -euo pipefail
+          scratch="$(mktemp -d)"
+          chmod 755 "$scratch"
+          for mode in normal cached; do
+            reference=dist
+            if [ "$mode" = cached ]; then reference=preview-cache-package/site; fi
+            node scripts/modular-v3/package.mjs "$reference" "$scratch/$mode/site" ionos-deploy-manifest.json
+            python scripts/modular-v3/verify.py "$reference" "$scratch/$mode/site"
+            python scripts/modular-v3/verify_pinned_release.py "$reference" "$scratch/$mode/site" "$scratch/pinned-$mode/site"
+            python scripts/modular-v3/production_routing.py "$reference" "$scratch/pinned-$mode/site" "$scratch/payload-$mode"
+            python scripts/modular-v3/verify_production_routing.py "$reference" "$scratch/payload-$mode"
+          done
       - name: Digest the exact tested IONOS build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'
         id: build-digest

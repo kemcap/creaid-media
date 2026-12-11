@@ -45,6 +45,8 @@ def _flags_for(paths):
     for path in paths:
         low = path.lower()
         suffix = Path(low).suffix
+        if low.startswith("scripts/modular-v3/"):
+            flags.add("modular_v3")
         if low.startswith(("src/", "public/", "backend/")) or low in {"eleventy.config.js", ".htaccess", "public/robots.txt", "docs/sitemap-kandidat-nach-freigabe.xml"}:
             flags.add("site")
         if "pricing" in low:

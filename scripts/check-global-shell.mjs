@@ -31,7 +31,7 @@ for (const name of pages) {
     const matches = html.match(new RegExp('id="' + id + '"', 'g')) || [];
     assert(matches.length === 1, name + ': expected exactly one ' + id + ', found ' + matches.length);
   }
-  assert(html.includes('href="/assets/global-shell.css"'), name + ': global CSS missing');
+  assert(html.includes('href="/assets/global-styles.css"'), name + ': global CSS missing');
   assert(html.includes('src="/assets/global-shell.js"'), name + ': global JS missing');
   for (const link of expectedLinks) assert(html.includes('href="' + link + '"'), name + ': missing link ' + link);
   const bar = html.match(/<div\b[^>]*\bid="cm-contactbar"[^>]*>[\s\S]*?(?=<header\b[^>]*\bid="cm-global-header")/)?.[0];

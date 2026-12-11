@@ -35,7 +35,8 @@ export async function measureLighthouse({source,output,toolRoot,routes=['/'],run
     for(let i=0;i<routes.length;i++)for(let run=1;run<=runs;run++){
       const file='route-'+(i+1)+'-run-'+run+'.json',dest=join(output,file),url=server.origin+routes[i];
       const fixtureOnly=process.env.CREAID_LIGHTHOUSE_CI_FIXTURE==='1'&&process.env.CI==='true';
-      const flags='--headless --disable-background-networking --proxy-server=http://127.0.0.1:1 --proxy-bypass-list=127.0.0.1'+(fixtureOnly?' --no-sandbox':'');
+      const trustedCiNoSandbox=process.env.CREAID_LIGHTHOUSE_CI_NO_SANDBOX==='1'&&process.env.CI==='true';
+      const flags='--headless --disable-background-networking --proxy-server=http://127.0.0.1:1 --proxy-bypass-list=127.0.0.1'+(fixtureOnly||trustedCiNoSandbox?' --no-sandbox':'');
       const args=[cli,url,'--quiet','--only-categories=performance','--output=json','--output-path='+dest,'--chrome-flags='+flags];
       if(formFactor==='desktop')args.push('--preset=desktop');
       await exec(process.execPath,args,{...process.env,CHROME_PATH:chromePath},dest+'.stderr.txt');
