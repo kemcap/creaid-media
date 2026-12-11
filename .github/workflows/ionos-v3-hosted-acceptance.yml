@@ -1,0 +1,202 @@
+name: IONOS hosted acceptance for the modular release candidate
+on:
+  push:
+    branches: [diagnostics/ionos-ssi-access-20261208]
+    paths: [.github/workflows/ionos-v3-hosted-acceptance.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 8aa33d4c32af2be055e3757904f62d79592c9d97
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build and verify the release candidate once
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run verify
+          python -m pip install --disable-pip-version-check Pillow==11.3.0 paramiko==3.5.1
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          python scripts/optimize-preview-images.py
+          node .github/scripts/prepare-ionos.mjs
+          node .github/scripts/prepare-preview-cache.mjs
+          node .github/scripts/prepare-production-indexing.mjs
+          node scripts/build-multilingual-production.mjs
+      - name: Verify 366 pages and rollback on the isolated preview only
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          """Full hosted HTTP and rollback test in a new child of the dedicated preview."""
+          from concurrent.futures import ThreadPoolExecutor
+          from contextlib import contextmanager
+          from importlib.util import module_from_spec, spec_from_file_location
+          from pathlib import Path
+          from statistics import median
+          from time import perf_counter
+          import json
+          import os
+          import re
+          import stat
+          import sys
+          import paramiko
+          
+          sys.path.insert(0, str(Path("scripts/modular-v3").resolve()))
+          from production_routing import NAMESPACES, OBJECTS, PAGES, PARTS
+          from upload_payload import prepare
+          from tempfile import TemporaryDirectory
+          
+          def load(name):
+              spec = spec_from_file_location(name, Path(".github/scripts") / (name + ".py"))
+              module = module_from_spec(spec)
+              spec.loader.exec_module(module)
+              return module
+          
+          u = load("upload-ionos")
+          d = load("incremental-ionos")
+          reference = Path("preview-cache-package/site")
+          host = os.environ["SFTP_HOST"].strip()
+          assert host.endswith(".webspace-data.io") and os.environ["SFTP_USERNAME"] == u.EXPECTED_USER
+          assert os.environ["SFTP_PORT"] == "22" and os.environ["SFTP_PASSWORD"]
+          base = "/creaid-ssi-v3-staging"
+          name = "v3-abnahme-" + os.environ["GITHUB_RUN_ID"] + "-" + os.environ["GITHUB_RUN_ATTEMPT"]
+          assert re.fullmatch(r"v3-abnahme-[0-9]+-[0-9]+", name)
+          target = base + "/" + name
+          origin = "https://vorschau.creaid-media.de/" + name
+          page_guard = b'\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\n'
+          deny = b"Options -Indexes\nRequire all denied\n" + page_guard
+          
+          def adapted(data):
+              rules = data.decode("utf-8")
+              rules = re.sub(r"(?m)^(RewriteRule \S+ )(/[^/])", r"\g<1>/" + name + r"\2", rules)
+              rules = rules.replace("RewriteBase /\n", f"RewriteBase /{name}/\n")
+              return rules.encode("utf-8")
+          
+          client = paramiko.SSHClient()
+          client.set_missing_host_key_policy(u.PinnedIONOSKey())
+          
+          @contextmanager
+          def connect_worker():
+              with client.open_sftp() as worker:
+                  worker.get_channel().settimeout(80)
+                  worker.chdir(target)
+                  assert worker.normalize(".") == target
+                  yield worker
+          
+          def timings(path, expected, ssi):
+              started = perf_counter()
+              status, headers, data = d.get(origin + path)
+              elapsed = (perf_counter() - started) * 1000
+              assert status == 200 and data == expected, (status, path)
+              assert "noindex" in headers.get("X-Robots-Tag", "").lower(), path
+              assert "no-store" in headers.get("Cache-Control", "").lower(), path
+              if ssi:
+                  assert not headers.get("ETag") and not headers.get("Last-Modified"), path
+              return elapsed
+          
+          with TemporaryDirectory(prefix="creaid-hosted-") as work:
+              payload = prepare(reference, Path("ionos-deploy-manifest.json"), Path(work))
+              routes = json.loads((payload / "routes.json").read_text())
+              assert len(routes) == 366
+              static = adapted((payload / "rollback.htaccess").read_bytes()) + page_guard
+              active = adapted((payload / "activate.htaccess").read_bytes()) + page_guard
+              pages = {file: (reference / file).read_bytes() for file in routes}
+              files = {**pages, "robots.txt": b"User-agent: *\nDisallow: /\n",
+                       "sitemap.xml": (reference / "sitemap.xml").read_bytes()}
+              for ns in NAMESPACES:
+                  for entry in (payload / ns).rglob("*"):
+                      if not entry.is_file():
+                          continue
+                      rel = entry.relative_to(payload).as_posix()
+                      data = entry.read_bytes()
+                      if ns == PAGES and entry.suffix == ".html":
+                          data = data.replace(b'virtual="/creaid-ssi-parts/', f'virtual="/{name}/creaid-ssi-parts/'.encode())
+                      if ns == PARTS and rel.count("/") == 2:
+                          data = adapted(data)
+                      files[rel] = data
+              probes = [("/", pages["index.html"]), ("/webdesign", pages["webdesign.html"]),
+                        ("/en/contact/", pages["en/contact/index.html"]), ("/tr/", pages["tr/index.html"])]
+              shell = next((payload / PAGES).glob("*/index.html")).relative_to(payload).as_posix()
+              obj = next((payload / OBJECTS).glob("*.html")).relative_to(payload).as_posix()
+              map_path = next((payload / PARTS).glob("*/.htaccess")).relative_to(payload).as_posix()
+          
+              def denied_paths():
+                  for path in (shell, shell.replace(".html", "%2ehtml"), obj, map_path, *(n + "/" for n in NAMESPACES)):
+                      assert d.get(origin + "/" + path)[0] == 403, path
+          
+              try:
+                  client.connect(host, port=22, username=os.environ["SFTP_USERNAME"], password=os.environ["SFTP_PASSWORD"],
+                                 allow_agent=False, look_for_keys=False, timeout=20, banner_timeout=20, auth_timeout=20)
+                  with client.open_sftp() as control:
+                      control.get_channel().settimeout(80)
+                      assert stat.S_ISDIR(control.lstat(base).st_mode) and control.normalize(base) == base
+                      assert d.read(control, base + "/.creaid-deploy-owner", 256) == b"kemcap/creaid-media:modular-v3:isolated-staging:v1\n"
+                      control.mkdir(target, mode=0o755)
+                      control.chdir(target)
+                      assert control.normalize(".") == target
+                      d.put(control, ".htaccess", deny, False, 0o644)
+                      try:
+                          start_upload = perf_counter()
+                          dirs = {"."}
+                          for folder in sorted({f.rsplit("/", 1)[0] for f in files if "/" in f}):
+                              d.ensure_dirs(control, folder, dirs)
+          
+                          def send(batch):
+                              with connect_worker() as worker:
+                                  for path, body in batch:
+                                      d.put(worker, path, body, False, 0o644, verify=True)
+          
+                          items = list(files.items())
+                          with ThreadPoolExecutor(max_workers=6) as pool:
+                              list(pool.map(send, [items[i::6] for i in range(6)]))
+                          print("HOSTED_UPLOAD", len(items), "files", sum(map(len, files.values())),
+                                "bytes in", round(perf_counter() - start_upload, 2), "s", flush=True)
+          
+                          def verify_all(ssi):
+                              with ThreadPoolExecutor(max_workers=6) as pool:
+                                  return list(pool.map(lambda pair: timings(pair[1], pages[pair[0]], ssi), routes.items()))
+          
+                          static_times, active_times = [], []
+                          d.put(control, ".htaccess", static, True, 0o644)
+                          denied_paths()
+                          for _ in range(3):
+                              static_times.extend(timings(path, content, False) for path, content in probes)
+                          d.put(control, ".htaccess", active, True, 0o644)
+                          denied_paths()
+                          for _ in range(3):
+                              active_times.extend(timings(path, content, True) for path, content in probes)
+                          verify_all(True)
+                          print("HOSTED_SSI_PARITY", len(routes), "pages served over HTTPS", flush=True)
+                          if d.get(origin + "/sitemap.xml")[2] != files["sitemap.xml"]:
+                              raise RuntimeError("Hosted candidate sitemap response differs")
+                          assert d.get(origin + "/tr?qa=1")[0] == 301
+                          d.put(control, ".htaccess", static, True, 0o644)
+                          denied_paths()
+                          verify_all(False)
+                          print("HOSTED_ROLLBACK_PARITY", len(routes), "pages served over HTTPS", flush=True)
+                          print("HOSTED_RESPONSE_MS", "static_median", round(median(static_times), 1),
+                                "ssi_median", round(median(active_times), 1), "12 samples each", flush=True)
+                      finally:
+                          d.put(control, ".htaccess", deny, True, 0o644)
+                          assert d.get(origin + "/")[0] == 403, "Could not close the isolated test URL"
+              finally:
+                  client.close()
+          PY
