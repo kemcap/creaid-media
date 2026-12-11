@@ -22,10 +22,10 @@ jobs:
         run: python -m pip install --disable-pip-version-check paramiko==3.5.1
       - name: Inspect only safe status flags
         env:
-          SFTP_HOST: \${{ secrets.SFTP_HOST }}
-          SFTP_PORT: \${{ secrets.SFTP_PORT }}
-          SFTP_USERNAME: \${{ secrets.SFTP_USERNAME }}
-          SFTP_PASSWORD: \${{ secrets.SFTP_PASSWORD }}
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: |
           set -euo pipefail
           python - <<'PY'
