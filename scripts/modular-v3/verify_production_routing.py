@@ -1,5 +1,6 @@
 """Exercise the production policy with Apache TLS, including a static rollback."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
@@ -83,7 +84,7 @@ def check(reference, payload, browser_report=None):
         driver = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(driver)
         remote = LocalSftp(candidate)
-        upload(remote, payload, driver)
+        upload(remote, payload, driver, lambda: nullcontext(remote))
         writes = remote.writes
         upload(remote, payload, driver)
         assert writes > 0 and remote.writes == writes, "Identical retry must upload zero files"

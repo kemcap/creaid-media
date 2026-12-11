@@ -80,7 +80,7 @@ function ranges(html, page) {
   ].sort((left, right) => left[1][0] - right[1][0]);
 }
 
-export function assemble(reference, output, manifestPath) {
+export function assemble(reference, output, manifestPath, { routingOnly = false } = {}) {
   assert.ok(!existsSync(output), 'Use a fresh isolated output directory');
   const routes = new Map(Object.entries(routeFiles).map(([url, file]) => [file, url]));
   for (const [file, url] of Object.entries(localePaths())) routes.set(file, url);
@@ -88,7 +88,7 @@ export function assemble(reference, output, manifestPath) {
   assert.deepEqual([...routes.keys()].sort(), [...manifest.pages].sort());
   assert.equal(routes.size, 366);
   mkdirSync(join(output, namespace), { recursive: true });
-  cpSync(join(reference, 'assets'), join(output, 'assets'), { recursive: true });
+  if (!routingOnly) cpSync(join(reference, 'assets'), join(output, 'assets'), { recursive: true });
   for (const name of ['robots.txt', 'sitemap.xml']) cpSync(join(reference, name), join(output, name));
   const fragments = new Map();
   for (const [page] of routes) {
@@ -116,7 +116,8 @@ export function assemble(reference, output, manifestPath) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [, , reference, output, manifest] = process.argv;
-  assert.ok(reference && output && manifest, 'Usage: package.mjs <rendered-reference> <isolated-site> <manifest>');
-  assemble(reference, output, manifest);
+  const [, , reference, output, manifest, mode] = process.argv;
+  assert.ok(reference && output && manifest && (mode === undefined || mode === '--routing-only'),
+    'Usage: package.mjs <rendered-reference> <isolated-site> <manifest> [--routing-only]');
+  assemble(reference, output, manifest, { routingOnly: mode === '--routing-only' });
 }

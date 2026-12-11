@@ -1,5 +1,6 @@
 """Stage the immutable SSI files before the regular uploader changes routing."""
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import ExitStack
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
@@ -8,7 +9,7 @@ import re
 import stat
 import subprocess
 
-from production_routing import NAMESPACES, OBJECTS, PAGES, PARTS, SAFE_FILE, sha256
+from production_routing import NAMESPACES, OBJECTS, PARTS, SAFE_FILE, sha256
 
 POINTER = b"[E=CREAID_SSI_RELEASE:"
 ROOT_GUARDS = frozenset(f"{namespace}/.htaccess" for namespace in NAMESPACES)
@@ -24,7 +25,8 @@ def prepare(reference, manifest, folder):
         for site in (isolated, pinned):
             site.parent.mkdir()
         scripts = Path(__file__).resolve().parent
-        subprocess.run(["node", str(scripts / "package.mjs"), str(reference), str(isolated), str(manifest)], check=True)
+        subprocess.run(["node", str(scripts / "package.mjs"), str(reference), str(isolated), str(manifest),
+                        "--routing-only"], check=True)
         subprocess.run(["python3", str(scripts / "pinned_release.py"), str(isolated), str(pinned)], check=True)
         destination = folder / "payload"
         subprocess.run(["python3", str(scripts / "production_routing.py"), str(reference), str(pinned),
@@ -73,15 +75,24 @@ def upload(remote, payload, driver, open_worker=None):
     for folder in sorted({posixpath.dirname(name) for name in remaining}):
         driver.ensure_dirs(remote, folder, dirs)
     # Independent SFTP channels are used only for unreferenced immutable data.
-    def batch(files):
-        with open_worker() as worker:
-            return [ensure_file(worker, name) for name in files]
+    def batch(worker, files):
+        return [ensure_file(worker, name) for name in files]
 
     if open_worker:
-        with ThreadPoolExecutor(max_workers=3) as pool:
-            uploaded = [size for rows in pool.map(batch, [remaining[i::3] for i in range(3)]) for size in rows]
+        with ExitStack() as stack:
+            try:
+                workers = [stack.enter_context(open_worker()) for _ in range(3)]
+            except Exception as error:
+                stack.close()
+                print(f"SSI parallel channel setup unavailable ({type(error).__name__}); using the primary channel",
+                      flush=True)
+                uploaded = batch(remote, remaining)
+            else:
+                with ThreadPoolExecutor(max_workers=3) as pool:
+                    uploaded = [size for rows in pool.map(batch, workers, [remaining[i::3] for i in range(3)])
+                                for size in rows]
     else:
-        uploaded = [ensure_file(remote, name) for name in remaining]
+        uploaded = batch(remote, remaining)
     print(f"SSI_OBJECTS_STAGED {sum(bool(size) for size in uploaded)} new files / {sum(uploaded)} bytes", flush=True)
 
 

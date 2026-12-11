@@ -118,8 +118,8 @@ jobs:
         env:
           CREAID_IONOS_PRODUCTION: '1'
           CREAID_PREVIEW_CACHE_MODE: normal
-          CREAID_ENABLE_IONOS_SSI: ${{ vars.CREAID_ENABLE_IONOS_SSI }}
-          CREAID_IONOS_PARALLEL_ASSETS: ${{ vars.CREAID_IONOS_PARALLEL_ASSETS }}
+          CREAID_ENABLE_IONOS_SSI: ${{ contains(inputs.commit_message, '[ionos-ssi-release]') && '1' || vars.CREAID_ENABLE_IONOS_SSI }}
+          CREAID_IONOS_PARALLEL_ASSETS: ${{ contains(inputs.commit_message, '[ionos-ssi-release]') && '1' || vars.CREAID_IONOS_PARALLEL_ASSETS }}
           SFTP_HOST: ${{secrets.SFTP_HOST}}
           SFTP_PORT: ${{secrets.SFTP_PORT}}
           SFTP_USERNAME: ${{secrets.SFTP_USERNAME}}
