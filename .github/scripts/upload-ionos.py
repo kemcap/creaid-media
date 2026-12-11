@@ -6,6 +6,8 @@ import os
 from pathlib import Path
 import posixpath
 import stat
+import sys
+from tempfile import TemporaryDirectory
 import uuid
 import paramiko
 
@@ -115,10 +117,22 @@ def main():
                     raise
 
             parallel_assets = os.environ.get("CREAID_IONOS_PARALLEL_ASSETS") == "1"
-            incremental.deploy(
-                sftp, files, dist, manifest, os.environ.get("CREAID_INCREMENTAL_MODE", "apply"),
-                open_worker=open_worker if parallel_assets else None,
-            )
+            mode = os.environ.get("CREAID_INCREMENTAL_MODE", "apply")
+            worker = open_worker if parallel_assets else None
+            enable_ssi = os.environ.get("CREAID_ENABLE_IONOS_SSI") == "1"
+            if enable_ssi or incremental.SSI_POINTER in rules:
+                require(incremental.PRODUCTION and os.environ.get("CREAID_MULTILINGUAL_RELEASE") == "1",
+                        "SSI activation is supported only on the verified multilingual production path.")
+                require(incremental.cache_enabled(rules), "SSI activation requires the verified fingerprinted profile.")
+                sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "modular-v3"))
+                import upload_payload
+                with TemporaryDirectory(prefix="creaid-verified-ssi-") as work:
+                    payload = upload_payload.prepare(dist, Path("ionos-deploy-manifest.json"), Path(work))
+                    incremental.deploy(sftp, files, dist, manifest, mode, open_worker=worker,
+                                       ssi=(payload, lambda remote, path, channels:
+                                            upload_payload.upload(remote, path, incremental, channels)))
+            else:
+                incremental.deploy(sftp, files, dist, manifest, mode, open_worker=worker)
     finally:
         client.close()
 if __name__ == "__main__":

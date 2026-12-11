@@ -8,6 +8,7 @@ import json
 import os
 import shutil
 import socket
+import ssl
 import subprocess
 import sys
 import time
@@ -19,8 +20,11 @@ PROBE = Path(__file__).resolve().parent
 NAMESPACE = "creaid-ssi-parts"
 
 
-def request(port, path, **headers):
-    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+def request(port, path, *, tls=False, **headers):
+    if tls:
+        conn = http.client.HTTPSConnection("127.0.0.1", port, timeout=10, context=ssl._create_unverified_context())
+    else:
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
     try:
         conn.request("GET", path, headers=headers)
         response = conn.getresponse()
@@ -30,7 +34,7 @@ def request(port, path, **headers):
 
 
 @contextmanager
-def apache(site):
+def apache(site, *, tls=False):
     with TemporaryDirectory(prefix="creaid-modular-v3-") as directory:
         root = Path(directory)
         root.chmod(0o755)
@@ -49,6 +53,14 @@ def apache(site):
             "Options FollowSymLinks", "AllowOverride All", "Require all granted",
             "DirectoryIndex index.html", "</Directory>",
         ])
+        if tls:
+            cert = root / "local.crt"
+            key = root / "local.key"
+            subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-days", "1",
+                            "-subj", "/CN=localhost", "-keyout", str(key), "-out", str(cert)],
+                           check=True, capture_output=True)
+            lines.extend([f'LoadModule ssl_module "{MODULES}/mod_ssl.so"',
+                          "SSLEngine on", f'SSLCertificateFile "{cert}"', f'SSLCertificateKeyFile "{key}"'])
         conf = root / "apache.conf"
         conf.write_text("\n".join(lines) + "\n")
         proc = subprocess.Popen([APACHE, "-f", str(conf), "-DFOREGROUND"])
@@ -57,7 +69,7 @@ def apache(site):
                 if proc.poll() is not None:
                     raise RuntimeError("Apache exited")
                 try:
-                    request(port, "/")
+                    request(port, "/", tls=tls)
                     break
                 except OSError:
                     time.sleep(0.05)

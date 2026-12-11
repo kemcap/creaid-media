@@ -2,6 +2,20 @@
 
 Arbeitsbranch [architecture/modular-v3](https://github.com/kemcap/creaid-media/tree/architecture/modular-v3) · Stand 8. Dezember 2026
 
+## Produktionsvorbereitung am 11. Dezember 2026
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Live-Bestand | 366 HTTP-200-Seiten in DE, TR und EN. Sprache, Canonical, Meta Robots, hreflang und JSON-LD geprüft. 354 Sitemap-Einträge, zwölf geschützte URLs. Live-Sitemap bytegleich mit der im Repository. |
+| Hosting | Der korrigierte [IONOS-Preflight](https://github.com/kemcap/creaid-media/actions/runs/48838706584) bestätigt SFTP, die Eigentumsmarker aller drei Ziele und die produktive Turnstile-Konfiguration. [Der anschließende Abgleich](https://github.com/kemcap/creaid-media/actions/runs/48840146512) bestätigt statisches Routing, 366 verwaltete Routen, Übereinstimmung der vorhandenen Rückfallregeln und die Herkunft des älteren Angebotsendpunkts. |
+| Produktionstreue lokale Abnahme | Apache 2.4.71 über HTTPS mit Produktions-Host, 366 bytegleiche Antworten im SSI-Zustand und 366 nach Rückwechsel. Öffentliche Routen, Redirects, Header, Sitemap und vier Platzhalter für eigenständige Anwendungen geprüft. Alle SSI-Verzeichnisse sind vor, während und nach der Umschaltung gegen Direktzugriff geschützt. |
+| Browser | 366 Routen bei jeweils 390 und 1440 px. 732 Vergleiche mit 1.464 Chromium-Aufnahmen der ersten Bildschirmansicht. Keine Pixel- oder Layoutabweichung und keine Browser- oder Assetfehler. Vergleich mit reduzierter Bewegung und gesperrten externen Requests. |
+| Interne Systeme | Lokale PHP-Tests für Preisverwaltung, Angebotserstellung, Ablaufverwaltung und Kontakt bestanden. Die V16-Kalkulation stimmt in 256 Kombinationsfällen überein. [PR #66](https://github.com/kemcap/creaid-media/pull/66) korrigiert die Versionsprüfung beim geschützten Pricing-Deployment. |
+
+Die Vorbereitung baut das SSI-Paket aus dem bereits geprüften Eleventy-Artefakt. Sie verwendet inhaltsadressierte Seitengerüste, Fragmentobjekte und Versionsmaps. Die drei Namensräume bringen einen eigenen Zugriffsschutz mit, damit auch statische Rückfallregeln bei einer Unterbrechung sicher bleiben. Die inkrementelle Übertragung prüft vorhandene SSI-Dateien und schreibt neue Objekte vor dem atomaren Routingwechsel. Die öffentliche Verifikation deckt danach alle 366 Seiten ab. Der reguläre Uploader nutzt weiter den gemeinsamen Deployment-Lock und die bestehende Rückfalllogik. Die erste Aktivierung erfordert den fingerprinted Build und `CREAID_ENABLE_IONOS_SSI=1` im Produktions-Workflow. Ein bereits aktiver SSI-Stand wird anhand der Routingregeln erkannt.
+
+Vor dem ersten Produktionswechsel stehen die Abnahme des neuen Pakets auf IONOS, die Zuordnung zu seinem geprüften Artefakt und die Prüfung des angemeldeten Angebotsprozesses aus. Die öffentliche Website liefert weiterhin den statischen Stand.
+
 ## Ziel
 
 Eleventy und Nunjucks erzeugen weiterhin das vollständige HTML aller 366 Seiten in DE, TR und EN. Ein separater Paketierungsschritt kann daraus Seitengerüste und wiederverwendbare Apache-SSI-Fragmente ableiten. Das vollständig gerenderte HTML dient als Prüfgrundlage und als statisches Wiederherstellungsartefakt. PHP-Includes sind die Rückfalloption, falls das getrennte IONOS-Ziel SSI technisch nicht zuverlässig bereitstellen kann.

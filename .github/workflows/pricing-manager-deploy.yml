@@ -1,10 +1,18 @@
 name: Pricing Manager - geschützter Schnellupload
 on:
+  pull_request:
+    paths:
+      - 'backend/pricing-manager/**'
+      - 'templates/angebote/**'
+      - '.github/scripts/install-pricing-offers.py'
+      - '.github/workflows/pricing-manager-deploy.yml'
   push:
     branches: [main]
     paths:
       - 'backend/pricing-manager/app.php'
       - 'backend/pricing-manager/quotes.php'
+      - 'backend/pricing-manager/offers-modular.php'
+      - 'templates/angebote/**'
       - '.github/scripts/install-pricing-offers.py'
       - 'backend/pricing-manager/catalog.php'
       - '.github/scripts/install-pricing-catalog.py'
@@ -12,13 +20,51 @@ on:
       - '.github/scripts/update-social-prices.py'
       - '.github/workflows/pricing-manager-deploy.yml'
   workflow_dispatch:
+    inputs:
+      apply_social_price_migration:
+        description: 'Historische Social-Media-Preismigration ausdrücklich ausführen'
+        required: false
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
-  group: ionos-preview-deployment
-  cancel-in-progress: false
+  # PR-only checks do not compete with the shared IONOS deployment lock.
+  group: ${{ github.event_name == 'pull_request' && format('offer-qa-{0}-{1}', github.workflow, github.event.pull_request.number) || 'ionos-preview-deployment' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
+  validate-offer-integration:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test local offer integration
+        run: |
+          php -l backend/pricing-manager/offers-modular.php
+          php backend/pricing-manager/quotes.php --self-test
+          php backend/pricing-manager/catalog.php --self-test
+          node backend/pricing-manager/test-configurator.mjs
+          python3 templates/angebote/render.py --self-test
+          python3 -m py_compile .github/scripts/install-pricing-offers.py
+      - name: Install isolated browser test dependency
+        run: |
+          npm install --prefix "$RUNNER_TEMP/creaid-offer-browser" --save-exact --no-audit --no-fund playwright@1.56.1
+          "$RUNNER_TEMP/creaid-offer-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Verify V16 contract choices in desktop and mobile Chromium
+        env:
+          OFFER_SCREENSHOTS: ${{ runner.temp }}/creaid-v16-screenshots
+        run: node backend/pricing-manager/test-v16-browser.mjs "$RUNNER_TEMP/creaid-offer-browser"
+      - name: Preserve V16 comparison screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v16-comparison-screenshots
+          path: ${{ runner.temp }}/creaid-v16-screenshots
+          if-no-files-found: warn
+          retention-days: 7
   update:
+    needs: validate-offer-integration
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 8
@@ -51,7 +97,7 @@ jobs:
           fi
       - name: Install catalog endpoint and verify access controls
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || github.sha }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
@@ -59,7 +105,7 @@ jobs:
         run: /usr/bin/python3 .github/scripts/install-pricing-catalog.py
       - name: Install protected offer management
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || github.sha }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
@@ -67,13 +113,14 @@ jobs:
         run: /usr/bin/python3 .github/scripts/install-pricing-offers.py
       - name: Update protected app only
         env:
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event.before || github.sha }}
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
         run: /usr/bin/python3 .github/scripts/update-pricing-manager.py
       - name: Update Social Media package prices in protected draft and live catalog
+        if: github.event_name == 'workflow_dispatch' && inputs.apply_social_price_migration == true
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}

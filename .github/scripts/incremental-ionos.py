@@ -26,6 +26,7 @@ def robots_header_ok(headers):
     return not blocked if PRODUCTION else blocked
 MAX_STATE=2*1024*1024
 CACHE_MARKERS=(b'BEGIN CREAID PERFORMANCE ENGINE',b'BEGIN CREAID PREVIEW HOST CACHE')
+SSI_POINTER=b'[E=CREAID_SSI_RELEASE:'
 FINGERPRINTED_ASSET=re.compile(r'\.sha256-[a-f0-9]{64}\.(?:css|js|mjs|webp|avif|png|jpg|jpeg|gif|svg|woff2|woff|ico)$')
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self,*args,**kwargs):return None
@@ -157,7 +158,7 @@ def put_new_immutable(paths, expected, open_worker):
     return set(paths)
 
 
-def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None):
+def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None):
     started=perf_counter()
     require(mode in ('apply','audit'),'Invalid incremental mode.')
     expected={p.relative_to(dist).as_posix():p for p in files}
@@ -188,6 +189,16 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None):
             require(stat.S_ISDIR(root[lang].st_mode),'Unsafe locale directory.')
             check_locale_dir(lang)
     rules=read(sftp,'.htaccess',1024*1024)
+    current_ssi=SSI_POINTER in rules
+    require(not current_ssi or ssi is not None,'Active SSI routing requires a verified SSI payload.')
+    if ssi is not None:
+        payload,stage_ssi=ssi
+        require(PRODUCTION and multilingual, 'SSI deployment requires multilingual production.')
+        require((payload/'rollback.htaccess').read_bytes()==expected['.htaccess'].read_bytes(),
+                'SSI payload was prepared from a different artifact.')
+        active_rules=payload/'activate.htaccess'
+        require(active_rules.read_bytes().count(SSI_POINTER)==1,'Invalid candidate SSI routing pointer.')
+        expected['.htaccess']=active_rules
     cached=cache_enabled(rules)
     require(PRODUCTION or b'CREAID PRODUCTION INDEXING' not in rules,'Production policy active; preview deployment forbidden.')
     if PRODUCTION:
@@ -256,6 +267,8 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None):
     verified_new_assets=set()
     planning_done=perf_counter()
     try:
+        if ssi is not None and mode=='apply':
+            stage_ssi(sftp,payload,open_worker)
         if open_worker:
             # New immutable assets have no consumers yet. Finish them before touching live pages.
             new_immutable = [rel for rel in changed if rel in immutable_assets and rel not in rows]
@@ -276,6 +289,8 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None):
         writes_done=perf_counter()
         # Check every changed public URL plus security-critical contact/home/privacy files.
         verify_paths=set(changed).union(critical)-{'.htaccess'}
+        if ssi is not None and '.htaccess' in changed:
+            verify_paths.update(route_urls)
         with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
             results=list(pool.map(lambda p:(p,public_matches(p,digests[p],route_urls)),sorted(verify_paths)))
         require(all(ok for _,ok in results),'HTTPS mismatch: '+', '.join(p for p,ok in results if not ok))
@@ -299,12 +314,21 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None):
                 print('PREVIEW_SEPARATE_INSTALLATION_NOT_MANAGED',flush=True)
         code,headers,body=get(ORIGIN+'/api/contact.php')
         require(code==405 and json.loads(body)=={'ok':False,'status':'method'} and 'no-store' in headers.get('Cache-Control',''),'Contact endpoint or cache policy changed.')
+        if ssi is not None:
+            for namespace in ('creaid-ssi-pages','creaid-ssi-parts','creaid-ssi-objects'):
+                code,_,_=get(ORIGIN+'/'+namespace+'/')
+                require(code==403,'SSI namespace exposure: '+namespace)
+            code,headers,_=get(ORIGIN+'/')
+            require(code==200 and headers.get('ETag') is None and headers.get('Last-Modified') is None,
+                    'SSI page served with static cache validators.')
         if changed:
             for rel in changed:rows[rel]=sftp.lstat(rel)
         current={p:{**fingerprint(rows[p]),'sha256':digests[p]} for p in expected}
         state=json.dumps({'version':1,'files':current},sort_keys=True,separators=(',',':')).encode()
         require(len(state)<MAX_STATE,'State too large.')
         if STATE not in root or current!=prior:
+            backup[STATE]=(read(sftp,STATE,MAX_STATE),stat.S_IMODE(root[STATE].st_mode)) if STATE in root else None
+            applied.append(STATE)
             put(sftp,STATE,state,STATE in root,0o600)
         code,_,_=get(ORIGIN+'/'+STATE)
         require(code==403,'Deployment state not denied.')

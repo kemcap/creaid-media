@@ -52,7 +52,7 @@ try:
             before=os.environ.get("BEFORE","")
             known=[data]
             if len(before)==40 and all(c in "0123456789abcdef" for c in before):
-                history=subprocess.run(["git","rev-list","--max-count=12",before],capture_output=True,text=True)
+                history=subprocess.run(["git","rev-list","--first-parent","--max-count=12",before],capture_output=True,text=True)
                 if history.returncode==0:
                     for revision in history.stdout.splitlines():
                         previous=subprocess.run(["git","show",revision+":"+str(source)],capture_output=True)
@@ -64,7 +64,42 @@ try:
             s.chmod(temp,0o644)
             with s.open(temp,"rb") as f:require(f.read(len(blob)+1)==blob,"Staged bytes mismatch")
             s.posix_rename(temp,target)
+        # The public shape is derived from the canonical template. Keep both
+        # dependencies in the already protected directory.
+        dependencies = {
+            "intern/pricing/private/offers-modular.php": Path("backend/pricing-manager/offers-modular.php").read_bytes(),
+            "intern/pricing/private/offer-master.html": Path("templates/angebote/master-template.html").read_bytes(),
+        }
+        require(dependencies["intern/pricing/private/offers-modular.php"].startswith(b"<?php"), "Invalid modular helper")
+        require(dependencies["intern/pricing/private/offer-master.html"].count(b'id="offer-config">null</script>') == 1, "Invalid offer master")
+        snapshots = {}
+        def stage_asset(path, blob):
+            temporary = path + "." + uuid.uuid4().hex + ".tmp"
+            try:
+                with s.open(temporary, "wb") as file:
+                    file.write(blob)
+                s.chmod(temporary, 0o600)
+                with s.open(temporary, "rb") as file:
+                    require(file.read(len(blob)+1) == blob, "Staged asset mismatch")
+                s.posix_rename(temporary, path)
+            finally:
+                try:
+                    s.remove(temporary)
+                except OSError:
+                    pass
+
         try:
+            existing_assets = set(s.listdir("intern/pricing/private"))
+            for path, blob in dependencies.items():
+                original = None
+                if Path(path).name in existing_assets:
+                    require(stat.S_ISREG(s.lstat(path).st_mode), "Unsafe offer asset")
+                    with s.open(path, "rb") as file:
+                        original = file.read(250001)
+                    require(len(original) <= 250000, "Unexpected offer asset size")
+                if original != blob:
+                    snapshots[path] = original
+                    stage_asset(path, blob)
             if old!=data:install(data)
             with s.open(target,"rb") as f:require(f.read(len(data)+1)==data,"Remote bytes mismatch")
             probe()
@@ -76,6 +111,14 @@ try:
                         if old is None:s.remove(target)
                         else:install(old)
                 except OSError:pass
+            for path, original in reversed(list(snapshots.items())):
+                try:
+                    if original is None:
+                        s.remove(path)
+                    else:
+                        stage_asset(path, original)
+                except OSError:
+                    pass
             raise
         finally:
             try:s.remove(temp)

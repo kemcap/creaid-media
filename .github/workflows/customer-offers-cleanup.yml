@@ -19,12 +19,15 @@ jobs:
         with:
           persist-credentials: false
       - name: Install SFTP dependency
-        run: sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends python3-paramiko
+        run: |
+          if ! /usr/bin/python3 -c 'import paramiko'; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends python3-paramiko
+          fi
       - name: Remove expired customer offer records
         env:
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_PORT: ${{ secrets.SFTP_PORT }}
           SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
-        run: python3 .github/scripts/cleanup-customer-offers.py
+        run: /usr/bin/python3 .github/scripts/cleanup-customer-offers.py
