@@ -1,0 +1,80 @@
+name: Verify IONOS SSI rollout baseline and Pricing Manager provenance
+on:
+  push:
+    branches: [diagnostics/ionos-ssi-access-20261208]
+    paths: [.github/workflows/ionos-v3-rollout-baseline.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  read-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check paramiko==3.5.1
+      - name: Compare public routing and protected endpoint revisions without writing
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          python - <<'PY'
+          import importlib.util, json, os, stat, subprocess
+          from hashlib import sha256
+          from pathlib import Path
+          import paramiko
+          spec = importlib.util.spec_from_file_location("deploy", Path(".github/scripts/upload-ionos.py"))
+          u = importlib.util.module_from_spec(spec)
+          spec.loader.exec_module(u)
+          host = os.environ["SFTP_HOST"].strip()
+          assert host.endswith(".webspace-data.io") and os.environ["SFTP_USERNAME"] == u.EXPECTED_USER
+          assert os.environ["SFTP_PORT"] == "22" and os.environ["SFTP_PASSWORD"]
+          client = paramiko.SSHClient()
+          client.set_missing_host_key_policy(u.PinnedIONOSKey())
+          def read(sftp, path, limit):
+              info = sftp.lstat(path)
+              assert stat.S_ISREG(info.st_mode) and info.st_size <= limit, path
+              with sftp.open(path, "rb") as stream:
+                  body = stream.read(limit + 1)
+              assert len(body) == info.st_size, path
+              return body
+          try:
+              client.connect(host, port=22, username=os.environ["SFTP_USERNAME"], password=os.environ["SFTP_PASSWORD"],
+                             allow_agent=False, look_for_keys=False, timeout=20, banner_timeout=20, auth_timeout=20)
+              with client.open_sftp() as sftp:
+                  sftp.get_channel().settimeout(30)
+                  u.enter_preview(sftp)
+                  current = read(sftp, ".htaccess", 800_000)
+                  manifest = json.loads(read(sftp, ".creaid-deploy-state.json", 2_000_000))["files"]
+                  target = "/creaid-ssi-v3-production-candidate"
+                  assert sftp.normalize(target) == target
+                  assert read(sftp, target + "/.creaid-deploy-owner", 256) == b"kemcap/creaid-media:modular-v3:production-candidate:v1\n"
+                  old = read(sftp, target + "/rollback.htaccess", 800_000)
+                  routes = json.loads(read(sftp, target + "/routes.json", 100_000))
+                  print("STATIC_PRODUCTION", b"CREAID_SSI_RELEASE" not in current)
+                  print("PRODUCTION_POLICY_MATCHES_DEPLOY_STATE", sha256(current).hexdigest() == manifest[".htaccess"]["sha256"])
+                  print("STAGED_ROLLBACK_MATCHES_LIVE", old == current)
+                  print("STAGED_MANAGED_PUBLIC_ROUTES", len(set(routes) & set(manifest)), "of", len(routes))
+                  history = subprocess.check_output(["git", "rev-list", "--first-parent", "--max-count=12", "HEAD"], text=True).splitlines()
+                  for remote, source in (
+                      ("quotes.php", "backend/pricing-manager/quotes.php"),
+                      ("catalog.php", "backend/pricing-manager/catalog.php"),
+                      ("index.php", "backend/pricing-manager/app.php"),
+                  ):
+                      existing = read(sftp, "intern/pricing/" + remote, 300_000)
+                      versions = [rev[:12] for rev in history if subprocess.run(
+                          ["git", "show", rev + ":" + source], capture_output=True, check=False
+                      ).stdout == existing]
+                      print("PRICING_PROVENANCE", remote, "matches_current", history[0][:12] in versions,
+                            "known_first_parent_versions", versions)
+          finally:
+              client.close()
+          PY
