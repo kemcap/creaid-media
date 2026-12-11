@@ -67,7 +67,7 @@ jobs:
                   for remote, source in (
                       ("quotes.php", "backend/pricing-manager/quotes.php"),
                       ("catalog.php", "backend/pricing-manager/catalog.php"),
-                      ("index.php", "backend/pricing-manager/app.php"),
+                      ("private/app.php", "backend/pricing-manager/app.php"),
                   ):
                       existing = read(sftp, "intern/pricing/" + remote, 300_000)
                       versions = [rev[:12] for rev in history if subprocess.run(
