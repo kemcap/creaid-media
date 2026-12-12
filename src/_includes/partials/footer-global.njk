@@ -44,7 +44,7 @@
       </nav>
     </div>
     <div class="cm-footer__bottom">
-      <span>{{ "© 2026 CreAid-Media · Kreativität mit Wirkung" | localeText(localeCode) }}</span>
+      <span{% if localeCode == "tr" or localeCode == "en" %} style="letter-spacing:0.01px"{% endif %}>{{ "© 2026 CreAid-Media · Kreativität mit Wirkung" | localeText(localeCode) }}</span>
       <span data-creaid-preview-notice>{{ "Designvorschau · Nicht die veröffentlichte Unternehmenswebsite" | localeText(localeCode) }}</span>
       <a href="#cm-global-header">{{ "Nach oben" | localeText(localeCode) }} ↑</a>
     </div>
