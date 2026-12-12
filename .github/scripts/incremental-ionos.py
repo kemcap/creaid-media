@@ -10,6 +10,7 @@ import os
 import posixpath
 import re
 import stat
+from threading import Lock
 from time import perf_counter
 import uuid
 from pathlib import Path
@@ -81,12 +82,12 @@ def read(sftp,path,limit=None):
         data=f.read(a.st_size+1)
     require(len(data)==a.st_size,'Remote file changed during read: '+path)
     return data
-def load_state(sftp,root):
+def load_state(sftp,root, *, complete=False):
     if STATE not in root:return {}
     require(stat.S_ISREG(root[STATE].st_mode),'Unsafe deployment state.')
     try:
         obj=json.loads(read(sftp,STATE,MAX_STATE))
-        if obj.get('version')==1 and isinstance(obj.get('files'),dict):return obj['files']
+        if obj.get('version')==1 and isinstance(obj.get('files'),dict):return obj if complete else obj['files']
     except (ValueError,AttributeError):pass
     return {}
 def get(url):
@@ -158,7 +159,57 @@ def put_new_immutable(paths, expected, open_worker):
     return set(paths)
 
 
-def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None):
+def component_plan_allowed(rules, candidate, changed, pages, rows):
+    """Only an existing pinned release with an unchanged shell/routing policy qualifies."""
+    pointer = re.compile(rb'\[E=CREAID_SSI_RELEASE:[a-f0-9]{64}\]')
+    if len(pointer.findall(rules)) != 1 or len(pointer.findall(candidate)) != 1:
+        return False
+    if pointer.sub(b'RELEASE_POINTER', rules) != pointer.sub(b'RELEASE_POINTER', candidate):
+        return False
+    return bool(changed) and '.htaccess' in changed and all(
+        rel in pages and rel in rows and stat.S_ISREG(rows[rel].st_mode)
+        for rel in changed if rel != '.htaccess'
+    )
+
+
+def put_component_fallbacks(paths, expected, rows, open_worker, backup, applied):
+    """Write existing static fallback HTML on separate channels, before pointer activation.
+
+    All workers settle before any error propagates to the caller's existing rollback.
+    Each path is backed up and recorded before its atomic replacement.
+    """
+    if len(paths) < 2 or open_worker is None:
+        return set()
+    count = min(3, len(paths))
+    lock = Lock()
+    with ExitStack() as stack:
+        try:
+            workers = [stack.enter_context(open_worker()) for _ in range(count)]
+        except Exception as error:
+            stack.close()
+            print(f"Component channel setup unavailable ({type(error).__name__}); using serial fallback", flush=True)
+            return set()
+
+        def batch(worker, paths):
+            for rel in paths:
+                old = (read(worker, rel), stat.S_IMODE(rows[rel].st_mode))
+                with lock:
+                    backup[rel] = old
+                    applied.append(rel)
+                candidate = expected[rel].read_bytes()
+                put(worker, rel, candidate, True, old[1], verify=False)
+                # Active SSI HTTPS responses cannot verify the hidden static fallback bytes.
+                require(read(worker,rel,len(candidate))==candidate,'Static fallback byte mismatch: '+rel)
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=count) as pool:
+            futures = [pool.submit(batch, worker, paths[index::count])
+                       for index, worker in enumerate(workers)]
+            for future in futures:
+                future.result()
+    return set(paths)
+
+
+def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None, quick_components=False):
     started=perf_counter()
     require(mode in ('apply','audit'),'Invalid incremental mode.')
     expected={p.relative_to(dist).as_posix():p for p in files}
@@ -179,8 +230,13 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None)
     require(len(api)==1 and api[0].filename=='contact.php' and stat.S_ISREG(api[0].st_mode),'Unexpected API contents.')
     old_pages={n for n in root if re.fullmatch(r'[a-z0-9-]+\.html',n)}
     require(not old_pages-set(manifest['pages']),'Obsolete HTML routes: explicit clean release required.')
+    listings = {}
+    def list_directory(parent):
+        if parent not in listings:
+            listings[parent] = sftp.listdir_attr(parent)
+        return listings[parent]
     def check_locale_dir(parent):
-        for entry in sftp.listdir_attr(parent):
+        for entry in list_directory(parent):
             path=parent+'/'+entry.filename
             if stat.S_ISDIR(entry.st_mode):check_locale_dir(path)
             else:require(stat.S_ISREG(entry.st_mode) and path in locale_urls,'Unexpected existing locale file: '+path)
@@ -222,9 +278,12 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None)
             if a is None:continue
             require(stat.S_ISDIR(a.st_mode),'Unsafe remote asset directory: '+parent)
             dirs.add(parent)
-            listing={a.filename:a for a in sftp.listdir_attr(parent)}
+            listing={a.filename:a for a in list_directory(parent)}
         for name,a in listing.items():rows[posixpath.join(parent,name) if parent!='.' else name]=a
-    prior=load_state(sftp,root)
+    previous_state=load_state(sftp,root,complete=True)
+    prior=previous_state.get('files',{})
+    prior_ssi=previous_state.get('ssiFiles',{})
+    if not isinstance(prior_ssi,dict):prior_ssi={}
     digests={rel:sha(p.read_bytes()) for rel,p in expected.items()}
     # Always verify security-critical files against actual bytes.
     critical={'.htaccess','kontakt.html','assets/agency-pages.js','datenschutz.html','index.html'}
@@ -262,13 +321,30 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None)
     if STATE in root:
         code,_,_=get(ORIGIN+'/'+STATE)
         require(code==403,'Deployment state not denied over HTTPS.')
+    fast_component = bool(quick_components and ssi is not None and current_ssi and
+                          mode=='apply' and component_plan_allowed(rules,expected['.htaccess'].read_bytes(),
+                                                                  changed,set(manifest['pages']),rows))
+    print('SSI_COMPONENT_ROUTE '+('fast' if fast_component else 'standard'),flush=True)
     backup={}
     applied=[]
     verified_new_assets=set()
+    parallel_written=set()
+    ssi_state=prior_ssi
     planning_done=perf_counter()
     try:
         if ssi is not None and mode=='apply':
-            stage_ssi(sftp,payload,open_worker)
+            stage_start=perf_counter()
+            # Trust only previously byte-verified immutable files with matching remote metadata;
+            # standard releases keep full byte verification and refresh the protected inventory.
+            ssi_state=stage_ssi(sftp,payload,open_worker,prior_ssi if fast_component else None)
+            require(isinstance(ssi_state,dict),'SSI stage did not return verified inventory.')
+            print('SSI_STAGE_SECONDS '+str(round(perf_counter()-stage_start,2)),flush=True)
+        if fast_component:
+            fallback_start=perf_counter()
+            parallel_written=put_component_fallbacks([p for p in changed if p!='.htaccess'],
+                                                     expected,rows,open_worker,backup,applied)
+            print('SSI_FALLBACK_PARALLEL '+json.dumps({'files':len(parallel_written),
+                  'seconds':round(perf_counter()-fallback_start,2)}),flush=True)
         if open_worker:
             # New immutable assets have no consumers yet. Finish them before touching live pages.
             new_immutable = [rel for rel in changed if rel in immutable_assets and rel not in rows]
@@ -277,7 +353,7 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None)
                     ensure_dirs(sftp, posixpath.dirname(rel), dirs)
                 verified_new_assets.update(put_new_immutable(new_immutable, expected, open_worker))
         for rel in changed:
-            if rel in verified_new_assets:
+            if rel in verified_new_assets or rel in parallel_written:
                 continue
             path=expected[rel]
             ensure_dirs(sftp,posixpath.dirname(rel) or '.',dirs)
@@ -324,9 +400,11 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None)
         if changed:
             for rel in changed:rows[rel]=sftp.lstat(rel)
         current={p:{**fingerprint(rows[p]),'sha256':digests[p]} for p in expected}
-        state=json.dumps({'version':1,'files':current},sort_keys=True,separators=(',',':')).encode()
+        state_obj={'version':1,'files':current}
+        if ssi is not None and ssi_state:state_obj['ssiFiles']=ssi_state
+        state=json.dumps(state_obj,sort_keys=True,separators=(',',':')).encode()
         require(len(state)<MAX_STATE,'State too large.')
-        if STATE not in root or current!=prior:
+        if STATE not in root or state_obj!=previous_state:
             backup[STATE]=(read(sftp,STATE,MAX_STATE),stat.S_IMODE(root[STATE].st_mode)) if STATE in root else None
             applied.append(STATE)
             put(sftp,STATE,state,STATE in root,0o600)

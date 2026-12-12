@@ -38,6 +38,16 @@ HIGH_RISK_ASSET_MARKERS = (
 TIERS = {"A": 1, "B": 2, "C": 3}
 QUICK_ASSET_PATTERN = re.compile(r"(?:public/assets/(?:[a-z0-9_-]+/)*[a-z0-9_-]+\.(?:png|jpe?g|webp|gif|pdf)|public/assets/quick-tweaks\.(?:css|js))\Z")
 QUICK_CODE_ASSETS = {"public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"}
+# Shared, SSI-packaged components only. All other edits keep the existing route.
+QUICK_COMPONENTS = frozenset("src/_includes/partials/" + name + ".njk" for name in (
+    "footer-global", "header-global", "contactbar-global", "cta-global-footer",
+    "cta-global-header", "language-picker-global",
+))
+
+def quick_component_change(paths, changed_lines, force_full=False):
+    return (0 < len(paths) <= 4 and 0 < changed_lines <= 80 and not force_full
+            and set(paths) <= QUICK_COMPONENTS)
+
 
 
 def _flags_for(paths):
@@ -368,6 +378,7 @@ def classify_command():
     changed_lines = 0
     force_full = False
     quick_assets = False
+    quick_components = False
     deploy_required = False
     skip = False
     if not re.fullmatch(r"[0-9a-f]{40}", diff_base):
@@ -395,6 +406,9 @@ def classify_command():
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
                 quick_assets = quick_asset_change(paths, changed_lines, force_full)
+                # A newly added or mixed template must not enter the component lane.
+                only_modified = all(status == "M" for status in raw.decode("utf-8").split("\0")[:-1:2])
+                quick_components = quick_component_change(paths, changed_lines, force_full or not only_modified)
                 deploy_required = requires_static_deploy(relevant_paths, diff_base, head)
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
@@ -410,6 +424,7 @@ def classify_command():
             print(f"relevant_files={len(relevant_paths)}", file=handle)
             print(f"changed_lines={changed_lines}", file=handle)
             print(f"quick_assets={'true' if quick_assets else 'false'}", file=handle)
+            print(f"quick_components={'true' if quick_components else 'false'}", file=handle)
             print(f"deploy_required={'true' if deploy_required else 'false'}", file=handle)
             print(f"skip={'true' if skip else 'false'}", file=handle)
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
@@ -420,6 +435,7 @@ def classify_command():
             handle.write(f"- **Diff base:** {diff_base}\n- **Baseline commit:** {baseline_base}\n")
             handle.write(f"- **Changed files:** {len(paths)}\n- **Relevant files:** {len(relevant_paths)}\n")
             handle.write(f"- **Flags:** {', '.join(sorted(flags)) or 'none'}\n")
+            handle.write(f"- **SSI component fast-lane candidate:** {quick_components}\n")
             handle.write(f"- **Static production deploy:** {'required' if deploy_required else 'not required'}\n")
             handle.write(f"- **Expensive QA skipped:** {'yes' if skip else 'no'}\n")
             if paths:
@@ -428,7 +444,7 @@ def classify_command():
                     handle.write(f"- '{path}'\n")
     print(json.dumps({"tier": tier, "flags": sorted(flags), "base": diff_base, "baselineBase": baseline_base,
                       "changedFiles": len(paths), "relevantFiles": len(relevant_paths),
-                      "changedLines": changed_lines, "quickAssets": quick_assets,
+                      "changedLines": changed_lines, "quickAssets": quick_assets, "quickComponents": quick_components,
                       "deployRequired": deploy_required, "skip": skip,
                       "reason": reason, "paths": paths}, ensure_ascii=False, indent=2))
 
@@ -443,6 +459,15 @@ class ClassifierTests(unittest.TestCase):
         self.assertIn("pricing", flags)
         self.assertIn("journal", flags)
         self.assertIn("seo", flags)
+
+    def test_quick_component_scope(self):
+        footer = "src/_includes/partials/footer-global.njk"
+        self.assertTrue(quick_component_change([footer], 3))
+        self.assertFalse(quick_component_change([footer], 81))
+        self.assertFalse(quick_component_change([footer], 3, True))
+        self.assertFalse(quick_component_change([footer, "src/_data/site.json"], 3))
+        self.assertFalse(quick_component_change(["src/_includes/partials/pricing-modules.njk"], 3))
+        self.assertFalse(quick_component_change([], 0))
 
     def test_quick_design_assets_use_the_allowlisted_fast_route(self):
         for path in ("public/assets/quick-tweaks.css", "public/assets/quick-tweaks.js"):

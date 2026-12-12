@@ -7,6 +7,11 @@ on:
         required: false
         type: string
         default: ''
+      quick_components:
+        description: "Allowlisted shared component candidate; remote routing and plan must also qualify"
+        required: false
+        type: boolean
+        default: false
       build_digest:
         description: "SHA-256 digest of the tested build from the quality job"
         required: true
@@ -123,6 +128,7 @@ jobs:
       - name: Incremental deployment of the verified build to IONOS production
         env:
           CREAID_IONOS_PRODUCTION: '1'
+          CREAID_IONOS_QUICK_COMPONENTS: ${{ inputs.quick_components && '1' || '0' }}
           CREAID_PREVIEW_CACHE_MODE: normal
           CREAID_ENABLE_IONOS_SSI: ${{ contains(inputs.commit_message, '[ionos-ssi-release]') && '1' || vars.CREAID_ENABLE_IONOS_SSI }}
           CREAID_IONOS_PARALLEL_ASSETS: ${{ contains(inputs.commit_message, '[ionos-ssi-release]') && '1' || vars.CREAID_IONOS_PARALLEL_ASSETS }}

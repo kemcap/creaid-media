@@ -84,10 +84,42 @@ def check(reference, payload, browser_report=None):
         driver = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(driver)
         remote = LocalSftp(candidate)
-        upload(remote, payload, driver, lambda: nullcontext(remote))
+        inventory = upload(remote, payload, driver, lambda: nullcontext(remote))
         writes = remote.writes
         upload(remote, payload, driver)
         assert writes > 0 and remote.writes == writes, "Identical retry must upload zero files"
+
+        # A protected inventory can avoid duplicate byte reads, but never root guards.
+        from unittest.mock import patch
+        from os import utime
+        with patch.object(driver, "read", wraps=driver.read) as reads:
+            reused = upload(remote, payload, driver, trusted=inventory)
+            assert {call.args[1] for call in reads.call_args_list} == {
+                namespace + "/.htaccess" for namespace in NAMESPACES
+            }, "Warm fast path must read root guards and avoid repeated object reads"
+        assert reused == inventory and remote.writes == writes
+        # A changed mtime invalidates trust, even with the same size and expected digest.
+        object_file = candidate / obj
+        original_object = object_file.read_bytes()
+        original_stat = object_file.stat()
+        utime(object_file, (original_stat.st_atime, original_stat.st_mtime + 10))
+        with patch.object(driver, "read", wraps=driver.read) as reads:
+            upload(remote, payload, driver, trusted=inventory)
+            assert obj in {call.args[1] for call in reads.call_args_list}
+        object_file.chmod(0o644)
+        object_file.write_bytes(bytes([original_object[0] ^ 1]) + original_object[1:])
+        utime(object_file, (original_stat.st_atime, original_stat.st_mtime + 20))
+        try:
+            upload(remote, payload, driver, trusted=inventory)
+        except RuntimeError as error:
+            assert "immutable SSI file differs" in str(error), str(error)
+        else:
+            raise AssertionError("Tampered immutable SSI file accepted")
+        finally:
+            object_file.write_bytes(original_object)
+            object_file.chmod(original_stat.st_mode & 0o777)
+            utime(object_file, (original_stat.st_atime, original_stat.st_mtime))
+        assert remote.writes == writes, "Cache check must never overwrite immutable objects"
 
         with apache(baseline, tls=True) as before_port, apache(candidate, tls=True) as after_port:
             def swap(body):

@@ -8,6 +8,7 @@ import posixpath
 import re
 import stat
 import subprocess
+from time import perf_counter
 
 from production_routing import NAMESPACES, OBJECTS, PARTS, SAFE_FILE, sha256
 
@@ -34,7 +35,7 @@ def prepare(reference, manifest, folder):
         return destination
 
 
-def upload(remote, payload, driver, open_worker=None):
+def upload(remote, payload, driver, open_worker=None, *, trusted=None):
     """Create or match verified files. An existing immutable file is never overwritten."""
     manifest = json.loads((payload / "sha256.json").read_text(encoding="utf-8"))
     names = set(manifest) - {"activate.htaccess", "rollback.htaccess", "routes.json"}
@@ -51,25 +52,42 @@ def upload(remote, payload, driver, open_worker=None):
         expected[name] = body
 
     dirs = {"."}
+    trust = trusted or {}
 
     def ensure_file(client, name):
         body = expected[name]
         try:
             info = client.lstat(name)
         except FileNotFoundError:
+            write_start = perf_counter()
             driver.put(client, name, body, False, 0o644, verify=True)
-            return len(body)
-        if not stat.S_ISREG(info.st_mode) or info.st_size != len(body) or driver.read(client, name, len(body)) != body:
-            raise RuntimeError("Existing immutable SSI file differs: " + name)
-        return 0
+            write_seconds = perf_counter() - write_start
+            info = client.lstat(name)
+            if not stat.S_ISREG(info.st_mode) or info.st_size != len(body):
+                raise RuntimeError("New immutable SSI metadata mismatch: " + name)
+            return name, len(body), {"sha256": manifest[name], **driver.fingerprint(info)}, False, 0, 0.0, write_seconds
+        if not stat.S_ISREG(info.st_mode) or info.st_size != len(body):
+            raise RuntimeError("Existing immutable SSI metadata differs: " + name)
+        reused = name not in ROOT_GUARDS and driver.state_matches(trust.get(name), info, manifest[name])
+        read_seconds = 0.0
+        read_bytes = 0
+        if not reused:
+            read_start = perf_counter()
+            current = driver.read(client, name, len(body))
+            read_seconds = perf_counter() - read_start
+            read_bytes = len(current)
+            if current != body:
+                raise RuntimeError("Existing immutable SSI file differs: " + name)
+        return name, 0, {"sha256": manifest[name], **driver.fingerprint(info)}, reused, read_bytes, read_seconds, 0.0
 
+    guards = []
     for namespace in NAMESPACES:
         driver.ensure_dirs(remote, namespace, dirs)
         guard = namespace + "/.htaccess"
         listings = set(remote.listdir(namespace))
         if guard[len(namespace) + 1:] not in listings and listings:
             raise RuntimeError("Refusing to use a nonempty SSI namespace without its guard: " + namespace)
-        ensure_file(remote, guard)
+        guards.append(ensure_file(remote, guard))
 
     remaining = sorted(names - ROOT_GUARDS)
     for folder in sorted({posixpath.dirname(name) for name in remaining}):
@@ -93,7 +111,14 @@ def upload(remote, payload, driver, open_worker=None):
                                 for size in rows]
     else:
         uploaded = batch(remote, remaining)
-    print(f"SSI_OBJECTS_STAGED {sum(bool(size) for size in uploaded)} new files / {sum(uploaded)} bytes", flush=True)
+    results = guards + uploaded
+    print(f"SSI_OBJECTS_STAGED {sum(bool(row[1]) for row in results)} new files / {sum(row[1] for row in results)} bytes", flush=True)
+    print("SSI_INVENTORY " + json.dumps({"files": len(results), "metadataFastPath": sum(row[3] for row in results),
+          "existingByteVerified": sum(not row[1] and not row[3] for row in results),
+          "existingReadBytes": sum(row[4] for row in results),
+          "existingReadWorkerSeconds": round(sum(row[5] for row in results),2),
+          "newWriteWorkerSeconds": round(sum(row[6] for row in results),2)}), flush=True)
+    return {row[0]: row[2] for row in results}
 
 
 def valid_path(name):
