@@ -45,6 +45,7 @@ jobs:
       base_sha: ${{steps.route.outputs.base_sha}}
       baseline_sha: ${{steps.route.outputs.baseline_sha}}
       quick_assets: ${{steps.route.outputs.quick_assets}}
+      quick_components: ${{steps.route.outputs.quick_components}}
       deploy_required: ${{steps.route.outputs.deploy_required}}
     steps:
       - uses: actions/checkout@v4
@@ -505,4 +506,5 @@ jobs:
       commit_message: ${{github.event.head_commit.message || ''}}
       build_digest: ${{ needs.quality.outputs.build_digest }}
       build_transport: ${{ needs.quality.outputs.build_transport }}
+      quick_components: ${{ needs.classify.outputs.quick_components == 'true' }}
     secrets: inherit

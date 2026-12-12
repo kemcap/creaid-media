@@ -1,4 +1,4 @@
-import importlib.util,unittest
+import importlib.util,unittest,stat
 from contextlib import nullcontext
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -109,5 +109,37 @@ class ParallelAssetTests(unittest.TestCase):
         with patch.object(m, "put") as write:
             self.assertEqual(m.put_new_immutable(["a", "b"], {}, unavailable), set())
         write.assert_not_called()
+
+class ComponentFastTests(unittest.TestCase):
+    def test_pointer_only_and_existing_pages(self):
+        a=b'Rules [E=CREAID_SSI_RELEASE:'+b'a'*64+b']'
+        b=b'Rules [E=CREAID_SSI_RELEASE:'+b'b'*64+b']'
+        rows={'index.html':SimpleNamespace(st_mode=stat.S_IFREG|0o644)}
+        self.assertTrue(m.component_plan_allowed(a,b,['index.html','.htaccess'],{'index.html'},rows))
+        self.assertFalse(m.component_plan_allowed(a,b+b' changed',['index.html','.htaccess'],{'index.html'},rows))
+        self.assertFalse(m.component_plan_allowed(a,b,['assets/x.css','.htaccess'],{'index.html'},rows))
+        self.assertFalse(m.component_plan_allowed(a,b,['other.html','.htaccess'],{'other.html'},rows))
+        self.assertFalse(m.component_plan_allowed(a,b,['index.html'],{'index.html'},rows))
+
+    def test_parallel_fallbacks_backup_before_write_and_wait(self):
+        paths=['a.html','b.html','c.html']
+        expected={p:SimpleNamespace(read_bytes=lambda:b'new') for p in paths}
+        rows={p:SimpleNamespace(st_mode=stat.S_IFREG|0o644) for p in paths}
+        backup={};applied=[]
+        def assert_backup(worker,path,data,*args,**kwargs):
+            self.assertEqual(backup[path],(b'old',0o644))
+            self.assertIn(path,applied)
+            if path=='b.html':raise IOError('injected write error')
+        with patch.object(m,'read',return_value=b'old'),patch.object(m,'put',side_effect=assert_backup):
+            with self.assertRaises(IOError):
+                m.put_component_fallbacks(paths,expected,rows,lambda:nullcontext(object()),backup,applied)
+        self.assertEqual(set(applied),set(paths))
+        self.assertEqual(set(backup),set(paths))
+
+    def test_channel_failure_preserves_serial_fallback(self):
+        def unavailable():raise OSError('unavailable')
+        with patch.object(m,'put') as write:
+            self.assertEqual(m.put_component_fallbacks(['a','b'],{}, {}, unavailable,{},[]),set())
+            write.assert_not_called()
 
 if __name__=='__main__':unittest.main()

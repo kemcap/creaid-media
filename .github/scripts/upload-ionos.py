@@ -118,7 +118,8 @@ def main():
 
             parallel_assets = os.environ.get("CREAID_IONOS_PARALLEL_ASSETS") == "1"
             mode = os.environ.get("CREAID_INCREMENTAL_MODE", "apply")
-            worker = open_worker if parallel_assets else None
+            quick_components = os.environ.get("CREAID_IONOS_QUICK_COMPONENTS") == "1"
+            worker = open_worker if parallel_assets or quick_components else None
             enable_ssi = os.environ.get("CREAID_ENABLE_IONOS_SSI") == "1"
             if enable_ssi or incremental.SSI_POINTER in rules:
                 require(incremental.PRODUCTION and os.environ.get("CREAID_MULTILINGUAL_RELEASE") == "1",
@@ -129,8 +130,9 @@ def main():
                 with TemporaryDirectory(prefix="creaid-verified-ssi-") as work:
                     payload = upload_payload.prepare(dist, Path("ionos-deploy-manifest.json"), Path(work))
                     incremental.deploy(sftp, files, dist, manifest, mode, open_worker=worker,
-                                       ssi=(payload, lambda remote, path, channels:
-                                            upload_payload.upload(remote, path, incremental, channels)))
+                                       ssi=(payload, lambda remote, path, channels, trusted=None:
+                                            upload_payload.upload(remote, path, incremental, channels, trusted=trusted)),
+                                       quick_components=quick_components)
             else:
                 incremental.deploy(sftp, files, dist, manifest, mode, open_worker=worker)
     finally:

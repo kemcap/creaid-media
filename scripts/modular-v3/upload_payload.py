@@ -34,7 +34,7 @@ def prepare(reference, manifest, folder):
         return destination
 
 
-def upload(remote, payload, driver, open_worker=None):
+def upload(remote, payload, driver, open_worker=None, *, trusted=None):
     """Create or match verified files. An existing immutable file is never overwritten."""
     manifest = json.loads((payload / "sha256.json").read_text(encoding="utf-8"))
     names = set(manifest) - {"activate.htaccess", "rollback.htaccess", "routes.json"}
@@ -51,6 +51,7 @@ def upload(remote, payload, driver, open_worker=None):
         expected[name] = body
 
     dirs = {"."}
+    trust = trusted or {}
 
     def ensure_file(client, name):
         body = expected[name]
@@ -58,18 +59,25 @@ def upload(remote, payload, driver, open_worker=None):
             info = client.lstat(name)
         except FileNotFoundError:
             driver.put(client, name, body, False, 0o644, verify=True)
-            return len(body)
-        if not stat.S_ISREG(info.st_mode) or info.st_size != len(body) or driver.read(client, name, len(body)) != body:
+            info = client.lstat(name)
+            if not stat.S_ISREG(info.st_mode) or info.st_size != len(body):
+                raise RuntimeError("New immutable SSI metadata mismatch: " + name)
+            return name, len(body), {"sha256": manifest[name], **driver.fingerprint(info)}, False
+        if not stat.S_ISREG(info.st_mode) or info.st_size != len(body):
+            raise RuntimeError("Existing immutable SSI metadata differs: " + name)
+        reused = name not in ROOT_GUARDS and driver.state_matches(trust.get(name), info, manifest[name])
+        if not reused and driver.read(client, name, len(body)) != body:
             raise RuntimeError("Existing immutable SSI file differs: " + name)
-        return 0
+        return name, 0, {"sha256": manifest[name], **driver.fingerprint(info)}, reused
 
+    guards = []
     for namespace in NAMESPACES:
         driver.ensure_dirs(remote, namespace, dirs)
         guard = namespace + "/.htaccess"
         listings = set(remote.listdir(namespace))
         if guard[len(namespace) + 1:] not in listings and listings:
             raise RuntimeError("Refusing to use a nonempty SSI namespace without its guard: " + namespace)
-        ensure_file(remote, guard)
+        guards.append(ensure_file(remote, guard))
 
     remaining = sorted(names - ROOT_GUARDS)
     for folder in sorted({posixpath.dirname(name) for name in remaining}):
@@ -93,7 +101,11 @@ def upload(remote, payload, driver, open_worker=None):
                                 for size in rows]
     else:
         uploaded = batch(remote, remaining)
-    print(f"SSI_OBJECTS_STAGED {sum(bool(size) for size in uploaded)} new files / {sum(uploaded)} bytes", flush=True)
+    results = guards + uploaded
+    print(f"SSI_OBJECTS_STAGED {sum(bool(size) for _, size, _, _ in results)} new files / {sum(size for _, size, _, _ in results)} bytes", flush=True)
+    print("SSI_INVENTORY " + json.dumps({"files": len(results), "metadataFastPath": sum(reused for _, _, _, reused in results),
+          "existingByteVerified": sum(not size and not reused for _, size, _, reused in results)}), flush=True)
+    return {name: row for name, _, row, _ in results}
 
 
 def valid_path(name):
