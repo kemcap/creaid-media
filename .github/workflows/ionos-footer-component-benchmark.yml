@@ -1,0 +1,291 @@
+name: IONOS isolated footer component benchmark
+on:
+  push:
+    branches: [benchmark/ssi-footer-isolated-20261212]
+    paths: [.github/workflows/ionos-footer-component-benchmark.yml]
+permissions:
+  contents: read
+concurrency:
+  group: ionos-preview-deployment
+  cancel-in-progress: false
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 535f6c0980c5b8b6604ebcaa6ccf59513494484f
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Build and verify the release candidate once
+        run: |
+          set -euo pipefail
+          npm ci
+          npm run verify
+          python .github/scripts/test-incremental-ionos.py
+          python -m pip install --disable-pip-version-check Pillow==11.3.0 paramiko==3.5.1
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          python scripts/optimize-preview-images.py
+          node .github/scripts/prepare-ionos.mjs
+          node .github/scripts/prepare-preview-cache.mjs
+          node .github/scripts/prepare-production-indexing.mjs
+          node scripts/build-multilingual-production.mjs
+      - name: Measure real SFTP component costs on the isolated preview only
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_PORT: ${{ secrets.SFTP_PORT }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          # Diagnostic component comparison, not a replacement for the production workflow.
+          import json, os, re, shutil, stat, sys, subprocess, time
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          from importlib.util import spec_from_file_location, module_from_spec
+          from concurrent.futures import ThreadPoolExecutor
+          import paramiko
+          sys.path.insert(0, str(Path('scripts/modular-v3').resolve()))
+          import upload_payload as payload_driver
+          from production_routing import NAMESPACES, PAGES, PARTS, sha256
+          def load(name, path):
+              spec=spec_from_file_location(name, path)
+              mod=module_from_spec(spec)
+              spec.loader.exec_module(mod)
+              return mod
+          d=load('current_driver','.github/scripts/incremental-ionos.py')
+          u=load('uploader','.github/scripts/upload-ionos.py')
+          base='/creaid-ssi-v3-staging'
+          name='v3-abnahme-'+os.environ['GITHUB_RUN_ID']+'-'+os.environ['GITHUB_RUN_ATTEMPT']
+          assert re.fullmatch(r'v3-abnahme-[0-9]+-[0-9]+',name)
+          target=base+'/'+name
+          origin='https://vorschau.creaid-media.de/'+name
+          assert not target.startswith('/creaid-v11')
+          page_guard=b'\nHeader always set X-Robots-Tag "noindex, nofollow, noarchive"\n'
+          deny=b'Options -Indexes\nRequire all denied\n'+page_guard
+          def adapted(data):
+              rules=data.decode('utf-8')
+              rules=re.sub(r'(?m)^(RewriteRule \S+ )(/[^/])',r'\g<1>/'+name+r'\2',rules)
+              return rules.replace('RewriteBase /\n',f'RewriteBase /{name}/\n').encode('utf-8')
+          def adapt_payload(path):
+              for ns in NAMESPACES:
+                  for entry in (path/ns).rglob('*'):
+                      if not entry.is_file(): continue
+                      rel=entry.relative_to(path).as_posix()
+                      data=entry.read_bytes()
+                      if ns==PAGES and entry.suffix=='.html':
+                          data=data.replace(b'virtual="/creaid-ssi-parts/',f'virtual="/{name}/creaid-ssi-parts/'.encode())
+                      if ns==PARTS and rel.count('/')==2: data=adapted(data)
+                      entry.write_bytes(data)
+              for file in ('activate.htaccess','rollback.htaccess'):
+                  entry=path/file
+                  entry.write_bytes(adapted(entry.read_bytes())+page_guard)
+              hashes={f.relative_to(path).as_posix():sha256(f.read_bytes()).hexdigest() for f in path.rglob('*') if f.is_file() and f.name!='sha256.json'}
+              (path/'sha256.json').write_text(json.dumps(hashes,sort_keys=True))
+          def report(label, **fields):
+              print('FOOTER_BENCHMARK '+json.dumps({'phase':label,**fields},sort_keys=True),flush=True)
+          clock=time.perf_counter
+          def duration(start): return round(clock()-start,2)
+          host=os.environ['SFTP_HOST'].strip()
+          assert host.endswith('.webspace-data.io') and os.environ['SFTP_USERNAME']==u.EXPECTED_USER
+          assert os.environ['SFTP_PORT']=='22' and os.environ['SFTP_PASSWORD']
+          reference=Path('preview-cache-package/site').resolve()
+          manifest=Path('ionos-deploy-manifest.json').resolve()
+          with TemporaryDirectory(prefix='creaid-footer-bench-') as tmp:
+              root=Path(tmp)
+              old_file=root/'old_driver.py'
+              old_file.write_bytes(subprocess.check_output(['git','show','d732df261fa44023fa338792802910424d42b172:.github/scripts/incremental-ionos.py']))
+              old=load('old_driver',old_file)
+              baseline=root/'baseline'
+              shutil.copytree(reference,baseline)
+              inventory=json.loads(manifest.read_text())
+              assert len(inventory['pages'])==366 and len(inventory['localeRoutes'])==244
+              marker=b'  <!-- CreAid-Media shared footer -->\n'
+              changed={}
+              before={}
+              after={}
+              for file in inventory['pages']:
+                  body=(reference/file).read_bytes()
+                  if file.startswith(('tr/','en/')):
+                      assert body.count(marker)==1, 'Exact footer marker missing or duplicated: '+file
+                      previous=body.replace(marker,b'',1)
+                      (baseline/file).write_bytes(previous)
+                      changed[file]=body
+                  else:
+                      assert b'<!-- CreAid-Media shared footer -->' not in body
+                      previous=body
+                  before[file]=previous
+                  after[file]=body
+              assert len(changed)==244
+              start=clock()
+              (root/'before').mkdir()
+              (root/'after').mkdir()
+              p0=payload_driver.prepare(baseline,manifest,root/'before')
+              p1=payload_driver.prepare(reference,manifest,root/'after')
+              adapt_payload(p0)
+              adapt_payload(p1)
+              routes=json.loads((p1/'routes.json').read_text())
+              assert set(routes)==set(before)
+              h0=json.loads((p0/'sha256.json').read_text())
+              h1=json.loads((p1/'sha256.json').read_text())
+              internal=lambda k:k.split('/')[0] in NAMESPACES
+              common=[k for k in h1 if internal(k) and k in h0]
+              fresh=[k for k in h1 if internal(k) and k not in h0]
+              assert all(h0[k]==h1[k] for k in common)
+              assert len(fresh)==3, fresh
+              report('local_payload',seconds=duration(start),affectedPages=len(changed),existingSSI=len(common),newSSI=len(fresh),newSSIBytes=sum((p1/k).stat().st_size for k in fresh))
+              static=(p0/'rollback.htaccess').read_bytes()
+              assert static==(p1/'rollback.htaccess').read_bytes()
+              active0=(p0/'activate.htaccess').read_bytes()
+              active1=(p1/'activate.htaccess').read_bytes()
+              client=paramiko.SSHClient()
+              client.set_missing_host_key_policy(u.PinnedIONOSKey())
+              def worker():
+                  w=client.open_sftp()
+                  try:
+                      w.get_channel().settimeout(120)
+                      w.chdir(target)
+                      assert w.normalize('.')==target
+                      return w
+                  except Exception:
+                      w.close()
+                      raise
+              def verify_all(pages, ssi=False):
+                  def check(row):
+                      file,path=row
+                      code,headers,body=d.get(origin+path)
+                      assert code==200 and body==pages[file], (file,code)
+                      assert 'noindex' in headers.get('X-Robots-Tag','').lower(),file
+                      assert 'no-store' in headers.get('Cache-Control','').lower(),file
+                      if ssi: assert not headers.get('ETag') and not headers.get('Last-Modified'),file
+                  with ThreadPoolExecutor(max_workers=8) as pool: list(pool.map(check,routes.items()))
+              def denied_paths():
+                  paths=list(NAMESPACES)+[next(k for k in h1 if k.startswith(ns+'/') and not k.endswith('/.htaccess')) for ns in (PAGES,'creaid-ssi-objects')]
+                  paths.append(next(k for k in h1 if k.startswith(PARTS+'/') and k.count('/')==2))
+                  for path in paths:
+                      assert d.get(origin+'/'+path+('/' if path in NAMESPACES else ''))[0]==403,path
+              def seed(control, files):
+                  dirs={'.'}
+                  for folder in sorted({k.rsplit('/',1)[0] for k in files if '/' in k}): d.ensure_dirs(control,folder,dirs)
+                  def send(items):
+                      with worker() as w:
+                          for k,b in items: d.put(w,k,b,False,0o644,verify=True)
+                  items=list(files.items())
+                  with ThreadPoolExecutor(max_workers=6) as pool: list(pool.map(send,[items[i::6] for i in range(6)]))
+              def transfer(control, driver, pages):
+                  # Identical sequential backup/atomic-replace loop used by the ordinary uploader.
+                  backup={}
+                  start=clock()
+                  for file in sorted(pages):
+                      a=control.lstat(file)
+                      assert stat.S_ISREG(a.st_mode)
+                      backup[file]=(driver.read(control,file),stat.S_IMODE(a.st_mode))
+                  # For planning, record remote baseline bytes; the production full-tree planner is not reproduced.
+                  report('affected_file_preflight',seconds=duration(start),files=len(pages))
+                  start=clock()
+                  applied=[]
+                  try:
+                      for file in sorted(pages,key=lambda p:(2 if p=='.htaccess' else 1,p)):
+                          a=control.lstat(file)
+                          # Real production loop reads the rollback bytes immediately before replacement.
+                          saved=driver.read(control,file)
+                          assert saved==backup[file][0]
+                          applied.append(file)
+                          driver.put(control,file,pages[file],True,stat.S_IMODE(a.st_mode),verify=False)
+                  except Exception:
+                      for file in reversed(applied): driver.put(control,file,backup[file][0],True,backup[file][1])
+                      raise
+                  return backup,duration(start)
+              def restore(control,driver,backup):
+                  for file in reversed(list(backup)):
+                      data,mode=backup[file]
+                      driver.put(control,file,data,True,mode,verify=True)
+              try:
+                  client.connect(host,port=22,username=os.environ['SFTP_USERNAME'],password=os.environ['SFTP_PASSWORD'],allow_agent=False,look_for_keys=False,timeout=20,banner_timeout=20,auth_timeout=20)
+                  with client.open_sftp() as control:
+                      control.get_channel().settimeout(120)
+                      assert stat.S_ISDIR(control.lstat(base).st_mode) and control.normalize(base)==base
+                      assert d.read(control,base+'/.creaid-deploy-owner',256)==b'kemcap/creaid-media:modular-v3:isolated-staging:v1\n'
+                      control.mkdir(target,mode=0o755)
+                      control.chdir(target)
+                      assert control.normalize('.')==target
+                      d.put(control,'.htaccess',deny,False,0o644)
+                      try:
+                          start=clock()
+                          seed(control,{**before,'robots.txt':b'User-agent: *\nDisallow: /\n','sitemap.xml':(reference/'sitemap.xml').read_bytes()})
+                          d.put(control,'.htaccess',static,True,0o644)
+                          verify_all(before)
+                          report('static_seed_and_verify',seconds=duration(start))
+                          start=clock()
+                          saved,elapsed=transfer(control,old,changed)
+                          report('static_backup_and_upload',seconds=elapsed,files=len(changed),bytes=sum(map(len,changed.values())))
+                          check=clock()
+                          verify_all(after)
+                          report('static_verify',seconds=duration(check),componentTotalSeconds=duration(start))
+                          restore(control,old,saved)
+                          verify_all(before)
+                          report('static_rollback',passed=True)
+                          d.put(control,'.htaccess',deny,True,0o644)
+                          start=clock()
+                          seed(control,{k:(p0/k).read_bytes() for k in h0 if internal(k)})
+                          d.put(control,'.htaccess',active0,True,0o644)
+                          denied_paths()
+                          verify_all(before,True)
+                          report('ssi_seed_and_verify',seconds=duration(start))
+                          start=clock()
+                          stats={'readCalls':0,'readBytes':0,'readSeconds':0.0,'putCalls':0,'putBytes':0,'putSeconds':0.0}
+                          original_read=d.read
+                          original_put=d.put
+                          def measured_read(*args,**kwargs):
+                              t=clock()
+                              data=original_read(*args,**kwargs)
+                              stats['readCalls']+=1
+                              stats['readBytes']+=len(data)
+                              stats['readSeconds']+=clock()-t
+                              return data
+                          def measured_put(*args,**kwargs):
+                              t=clock()
+                              try: return original_put(*args,**kwargs)
+                              finally:
+                                  stats['putCalls']+=1
+                                  stats['putBytes']+=len(args[2])
+                                  stats['putSeconds']+=clock()-t
+                          d.read=measured_read
+                          d.put=measured_put
+                          try:
+                              # PR #67 ran without the parallel-assets flag; use the same serial stage.
+                              payload_driver.upload(control,p1,d,None)
+                          finally:
+                              d.read=original_read
+                              d.put=original_put
+                          report('ssi_staging',seconds=duration(start),**{k:round(v,2) if isinstance(v,float) else v for k,v in stats.items()})
+                          updates={**changed,'.htaccess':active1}
+                          saved,elapsed=transfer(control,d,updates)
+                          report('ssi_backup_and_upload',seconds=elapsed,files=len(updates),bytes=sum(map(len,updates.values())))
+                          check=clock()
+                          denied_paths()
+                          verify_all(after,True)
+                          assert d.get(origin+'/sitemap.xml')[2]==(reference/'sitemap.xml').read_bytes()
+                          report('ssi_verify',seconds=duration(check),componentTotalSeconds=duration(start))
+                          restore(control,d,saved)
+                          denied_paths()
+                          verify_all(before,True)
+                          d.put(control,'.htaccess',static,True,0o644)
+                          verify_all(before)
+                          report('ssi_rollback',passed=True)
+                      finally:
+                          d.put(control,'.htaccess',deny,True,0o644)
+                          assert d.get(origin+'/')[0]==403
+                          report('isolated_url_closed',passed=True)
+              finally:
+                  client.close()
+          PY
