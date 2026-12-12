@@ -1,6 +1,15 @@
 # CreAid-Media Modular Architecture V3.0
 
-Arbeitsbranch [architecture/modular-v3](https://github.com/kemcap/creaid-media/tree/architecture/modular-v3) · Stand 8. Dezember 2026
+[Pull Request #63](https://github.com/kemcap/creaid-media/pull/63) · Stand 12. Dezember 2026
+
+## Produktiv auf IONOS
+
+Seit 11. Dezember 2026, 23:20 Uhr türkischer Zeit, liefert [creaid-media.de](https://creaid-media.de/) die V3.0-Architektur. [Merge-Commit 92b18d3](https://github.com/kemcap/creaid-media/commit/92b18d3ce4b14ef033504fcc29daee863f68a601) und [erfolgreicher Produktionslauf](https://github.com/kemcap/creaid-media/actions/runs/48845119541/attempts/2).
+
+- Die [IONOS-Vorschauabnahme](https://github.com/kemcap/creaid-media/actions/runs/48841368172) bestätigte 366 bytegleiche Seiten mit SSI sowie 366 bytegleiche Antworten nach dem atomaren Rückwechsel. Der direkte Zugriff auf SSI-Dateien blieb gesperrt.
+- Der erste Produktionsversuch wurde nach rund 45 Minuten abgebrochen. Beim erfolgreichen Wiederholungslauf wurden die 799 bereits übertragenen SSI-Dateien wiederverwendet. Der zweite Lauf übertrug 183 verbleibende verwaltete Dateien mit 6.425.081 Byte. Von den 1.019 verwalteten Dateien waren zu Beginn des Wiederholungslaufs bereits 836 unverändert. Die Zeitangaben des zweiten Laufs gelten für den Wiederanlauf.
+- Der [Produktionsnachweis vom 12. Dezember](https://github.com/kemcap/creaid-media/actions/runs/48853937376/attempts/2) bestätigte das aktive SSI-Routing und 432 geschützte Fragmentobjekte. Die unabhängige Live-Prüfung bestand für 366 kanonische Routen und 354 Sitemap-URLs. Sie deckte Canonical, Sprachverweise, Robots, JSON-LD und Überschriften ab. Die HTML-Antworten stimmten nach Anpassung der Referenz auf den tatsächlich veröffentlichten Logo-Fingerprint auf allen 366 Routen mit dem lokal geprüften Build überein. Das verkleinerte WebP-Logo wurde im GitHub-Build mit derselben Größe und leicht abweichenden Pixelwerten erzeugt.
+- Der Preisrechner bestand die serverseitige Live-Kalkulation nach dem Wechsel bei 390 und 1440 px. Die Angebotsverwaltung verweigerte unauthentifizierte Zugriffe. Der vollständige angemeldete Angebotsprozess mit Freigabe, Veröffentlichung, Verlängerung und Widerruf wurde in der isolierten HTTP-Testumgebung mit synthetischen Datensätzen geprüft. Der Kontaktendpunkt wies eine unvollständige Anfrage erwartungsgemäß ab.
 
 ## Produktionsvorbereitung am 11. Dezember 2026
 
@@ -14,7 +23,7 @@ Arbeitsbranch [architecture/modular-v3](https://github.com/kemcap/creaid-media/t
 
 Die Vorbereitung baut das SSI-Paket aus dem bereits geprüften Eleventy-Artefakt und referenziert dessen vorhandene Assets. Sie verwendet inhaltsadressierte Seitengerüste, Fragmentobjekte und Versionsmaps. Die drei Namensräume bringen einen eigenen Zugriffsschutz mit, damit auch statische Rückfallregeln bei einer Unterbrechung sicher bleiben. Die inkrementelle Übertragung prüft vorhandene SSI-Dateien und schreibt neue Objekte vor dem atomaren Routingwechsel. Eine unveränderte Wiederholung überträgt lokal null neue Dateien. Die öffentliche Verifikation deckt danach alle 366 Seiten ab. Der reguläre Uploader nutzt weiter den gemeinsamen Deployment-Lock und die bestehende Rückfalllogik. Die erste Aktivierung setzt den fingerprinted Build voraus und wird im geschützten Produktionslauf mit dem Merge-Marker `[ionos-ssi-release]` oder `CREAID_ENABLE_IONOS_SSI=1` gewählt. Ein bereits aktiver SSI-Stand wird anhand der Routingregeln erkannt.
 
-Vor dem ersten Produktionswechsel stehen die Abnahme des neuen Pakets auf IONOS und die Zuordnung zum geprüften Artefakt aus. Beim Live-Angebotsendpunkt wurde der Zugriffsschutz geprüft. Der Test des angemeldeten Ablaufs verwendet ausschließlich die lokale Umgebung mit synthetischen Datensätzen. Die öffentliche Website liefert weiterhin den statischen Stand.
+Die Ergebnisse der anschließenden Produktivabnahme sind oben dokumentiert.
 
 ## Ziel
 
