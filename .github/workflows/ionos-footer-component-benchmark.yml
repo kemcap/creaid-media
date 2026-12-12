@@ -1,4 +1,4 @@
-name: IONOS isolated footer component benchmark
+name: IONOS isolated V3.1 cold and warm footer benchmark
 on:
   push:
     branches: [benchmark/ssi-footer-isolated-20261212]
@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 535f6c0980c5b8b6604ebcaa6ccf59513494484f
+          ref: bbd7490bb23fad522b04843a8e8bdcc6ecbb8132
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -53,6 +53,7 @@ jobs:
           from tempfile import TemporaryDirectory
           from importlib.util import spec_from_file_location, module_from_spec
           from concurrent.futures import ThreadPoolExecutor
+          from types import SimpleNamespace
           import paramiko
           sys.path.insert(0, str(Path('scripts/modular-v3').resolve()))
           import upload_payload as payload_driver
@@ -102,9 +103,6 @@ jobs:
           manifest=Path('ionos-deploy-manifest.json').resolve()
           with TemporaryDirectory(prefix='creaid-footer-bench-') as tmp:
               root=Path(tmp)
-              old_file=root/'old_driver.py'
-              old_file.write_bytes(subprocess.check_output(['git','show','d732df261fa44023fa338792802910424d42b172:.github/scripts/incremental-ionos.py']))
-              old=load('old_driver',old_file)
               baseline=root/'baseline'
               shutil.copytree(reference,baseline)
               inventory=json.loads(manifest.read_text())
@@ -222,66 +220,80 @@ jobs:
                       try:
                           start=clock()
                           seed(control,{**before,'robots.txt':b'User-agent: *\nDisallow: /\n','sitemap.xml':(reference/'sitemap.xml').read_bytes()})
-                          d.put(control,'.htaccess',static,True,0o644)
-                          verify_all(before)
-                          report('static_seed_and_verify',seconds=duration(start))
-                          start=clock()
-                          saved,elapsed=transfer(control,old,changed)
-                          report('static_backup_and_upload',seconds=elapsed,files=len(changed),bytes=sum(map(len,changed.values())))
-                          check=clock()
-                          verify_all(after)
-                          report('static_verify',seconds=duration(check),componentTotalSeconds=duration(start))
-                          restore(control,old,saved)
-                          verify_all(before)
-                          report('static_rollback',passed=True)
-                          d.put(control,'.htaccess',deny,True,0o644)
-                          start=clock()
                           seed(control,{k:(p0/k).read_bytes() for k in h0 if internal(k)})
                           d.put(control,'.htaccess',active0,True,0o644)
                           denied_paths()
                           verify_all(before,True)
-                          report('ssi_seed_and_verify',seconds=duration(start))
-                          start=clock()
-                          stats={'readCalls':0,'readBytes':0,'readSeconds':0.0,'putCalls':0,'putBytes':0,'putSeconds':0.0}
-                          original_read=d.read
-                          original_put=d.put
-                          def measured_read(*args,**kwargs):
-                              t=clock()
-                              data=original_read(*args,**kwargs)
-                              stats['readCalls']+=1
-                              stats['readBytes']+=len(data)
-                              stats['readSeconds']+=clock()-t
-                              return data
-                          def measured_put(*args,**kwargs):
-                              t=clock()
-                              try: return original_put(*args,**kwargs)
-                              finally:
-                                  stats['putCalls']+=1
-                                  stats['putBytes']+=len(args[2])
-                                  stats['putSeconds']+=clock()-t
-                          d.read=measured_read
-                          d.put=measured_put
-                          try:
-                              # PR #67 ran without the parallel-assets flag; use the same serial stage.
-                              payload_driver.upload(control,p1,d,None)
-                          finally:
-                              d.read=original_read
-                              d.put=original_put
-                          report('ssi_staging',seconds=duration(start),**{k:round(v,2) if isinstance(v,float) else v for k,v in stats.items()})
+                          report('v31_seed_and_verify',seconds=duration(start))
                           updates={**changed,'.htaccess':active1}
-                          saved,elapsed=transfer(control,d,updates)
-                          report('ssi_backup_and_upload',seconds=elapsed,files=len(updates),bytes=sum(map(len,updates.values())))
-                          check=clock()
-                          denied_paths()
-                          verify_all(after,True)
-                          assert d.get(origin+'/sitemap.xml')[2]==(reference/'sitemap.xml').read_bytes()
-                          report('ssi_verify',seconds=duration(check),componentTotalSeconds=duration(start))
-                          restore(control,d,saved)
-                          denied_paths()
-                          verify_all(before,True)
-                          d.put(control,'.htaccess',static,True,0o644)
-                          verify_all(before)
-                          report('ssi_rollback',passed=True)
+                          for variant in ('cold','warm'):
+                              total=clock()
+                              # Match the previous component benchmark's affected-file preflight.
+                              start=clock()
+                              rows={}
+                              preflight={}
+                              for file in sorted(updates):
+                                  a=control.lstat(file)
+                                  assert stat.S_ISREG(a.st_mode)
+                                  rows[file]=a
+                                  preflight[file]=d.read(control,file)
+                              assert preflight['.htaccess']==active0
+                              assert all(preflight[k]==before[k] for k in changed)
+                              assert d.component_plan_allowed(active0,active1,list(updates),set(before),rows), 'V3.1 gate did not qualify this exact footer delta'
+                              report('v31_preflight',variant=variant,seconds=duration(start),files=len(rows))
+                              # Cold: no protected SSI state. Warm: only common objects byte-verified by the cold run.
+                              start=clock()
+                              trusted_state=trusted if variant=='warm' else None
+                              result=payload_driver.upload(control,p1,d,worker,trusted=trusted_state)
+                              report('v31_staging',variant=variant,seconds=duration(start),inventoryFiles=len(result),trustedCandidates=len(trusted_state or {}))
+                              start=clock()
+                              backup={}
+                              applied=[]
+                              expected={k:reference/k for k in changed}
+                              try:
+                                  parallel_written=d.put_component_fallbacks(sorted(changed),expected,rows,worker,backup,applied)
+                                  if not parallel_written:
+                                      for file in sorted(changed):
+                                          backup[file]=(d.read(control,file),stat.S_IMODE(rows[file].st_mode))
+                                          applied.append(file)
+                                          d.put(control,file,changed[file],True,backup[file][1],verify=True)
+                                  assert len(backup)==len(changed) and all(backup[k][0]==before[k] for k in changed)
+                                  backup['.htaccess']=(d.read(control,'.htaccess'),stat.S_IMODE(rows['.htaccess'].st_mode))
+                                  applied.append('.htaccess')
+                                  d.put(control,'.htaccess',active1,True,backup['.htaccess'][1],verify=True)
+                                  report('v31_backup_and_upload',variant=variant,seconds=duration(start),parallelFiles=len(parallel_written),files=len(updates),bytes=sum(map(len,updates.values())))
+                                  start=clock()
+                                  denied_paths()
+                                  verify_all(after,True)
+                                  assert d.get(origin+'/sitemap.xml')[2]==(reference/'sitemap.xml').read_bytes()
+                                  report('v31_verify',variant=variant,seconds=duration(start),componentTotalSeconds=duration(total))
+                              finally:
+                                  # Restore the exact old release pointer first, then the hidden static fallback files.
+                                  if '.htaccess' in backup:
+                                      data,mode=backup.pop('.htaccess')
+                                      d.put(control,'.htaccess',data,True,mode,verify=True)
+                                  restore(control,d,backup)
+                                  denied_paths()
+                                  verify_all(before,True)
+                                  d.put(control,'.htaccess',static,True,0o644)
+                                  verify_all(before)
+                                  d.put(control,'.htaccess',active0,True,0o644)
+                                  denied_paths()
+                                  verify_all(before,True)
+                                  report('v31_rollback',variant=variant,passed=True)
+                              if variant=='cold':
+                                  # Reproduce exactly three genuinely new files on the warm run.
+                                  # Only delete the proven new, now unreferenced files created by this isolated run.
+                                  assert target.startswith(base+'/v3-abnahme-') and control.normalize('.')==target
+                                  trusted={k:result[k] for k in common}
+                                  for k in fresh:
+                                      assert k not in h0 and d.read(control,k)==(p1/k).read_bytes()
+                                      control.remove(k)
+                                  for k in fresh:
+                                      try: control.lstat(k)
+                                      except FileNotFoundError: pass
+                                      else: raise AssertionError('Fresh SSI file still exists: '+k)
+                                  report('v31_warm_state_prepared',verifiedCommonFiles=len(trusted),freshFilesRestored=len(fresh))
                       finally:
                           d.put(control,'.htaccess',deny,True,0o644)
                           assert d.get(origin+'/')[0]==403
