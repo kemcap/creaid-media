@@ -85,7 +85,7 @@ jobs:
                       if ns==PAGES and entry.suffix=='.html':
                           data=data.replace(b'virtual="/creaid-ssi-parts/',f'virtual="/{name}/creaid-ssi-parts/'.encode())
                       if ns==PARTS and rel.count('/')==2: data=adapted(data)
-                      entry.write_bytes(data)
+                      if entry.read_bytes()!=data: entry.write_bytes(data)
               for file in ('activate.htaccess','rollback.htaccess'):
                   entry=path/file
                   entry.write_bytes(adapted(entry.read_bytes())+page_guard)
