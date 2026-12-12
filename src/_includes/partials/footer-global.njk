@@ -49,5 +49,5 @@
       <a href="#cm-global-header">{{ "Nach oben" | localeText(localeCode) }} ↑</a>
     </div>
   </div>
-  <!-- CreAid-Media shared footer -->
-</footer>
+{% if localeCode == "tr" or localeCode == "en" %}  <!-- CreAid-Media shared footer -->
+{% endif %}</footer>
