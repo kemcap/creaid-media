@@ -8,6 +8,7 @@ import posixpath
 import re
 import stat
 import subprocess
+from time import perf_counter
 
 from production_routing import NAMESPACES, OBJECTS, PARTS, SAFE_FILE, sha256
 
@@ -58,17 +59,26 @@ def upload(remote, payload, driver, open_worker=None, *, trusted=None):
         try:
             info = client.lstat(name)
         except FileNotFoundError:
+            write_start = perf_counter()
             driver.put(client, name, body, False, 0o644, verify=True)
+            write_seconds = perf_counter() - write_start
             info = client.lstat(name)
             if not stat.S_ISREG(info.st_mode) or info.st_size != len(body):
                 raise RuntimeError("New immutable SSI metadata mismatch: " + name)
-            return name, len(body), {"sha256": manifest[name], **driver.fingerprint(info)}, False
+            return name, len(body), {"sha256": manifest[name], **driver.fingerprint(info)}, False, 0, 0.0, write_seconds
         if not stat.S_ISREG(info.st_mode) or info.st_size != len(body):
             raise RuntimeError("Existing immutable SSI metadata differs: " + name)
         reused = name not in ROOT_GUARDS and driver.state_matches(trust.get(name), info, manifest[name])
-        if not reused and driver.read(client, name, len(body)) != body:
-            raise RuntimeError("Existing immutable SSI file differs: " + name)
-        return name, 0, {"sha256": manifest[name], **driver.fingerprint(info)}, reused
+        read_seconds = 0.0
+        read_bytes = 0
+        if not reused:
+            read_start = perf_counter()
+            current = driver.read(client, name, len(body))
+            read_seconds = perf_counter() - read_start
+            read_bytes = len(current)
+            if current != body:
+                raise RuntimeError("Existing immutable SSI file differs: " + name)
+        return name, 0, {"sha256": manifest[name], **driver.fingerprint(info)}, reused, read_bytes, read_seconds, 0.0
 
     guards = []
     for namespace in NAMESPACES:
@@ -102,10 +112,13 @@ def upload(remote, payload, driver, open_worker=None, *, trusted=None):
     else:
         uploaded = batch(remote, remaining)
     results = guards + uploaded
-    print(f"SSI_OBJECTS_STAGED {sum(bool(size) for _, size, _, _ in results)} new files / {sum(size for _, size, _, _ in results)} bytes", flush=True)
-    print("SSI_INVENTORY " + json.dumps({"files": len(results), "metadataFastPath": sum(reused for _, _, _, reused in results),
-          "existingByteVerified": sum(not size and not reused for _, size, _, reused in results)}), flush=True)
-    return {name: row for name, _, row, _ in results}
+    print(f"SSI_OBJECTS_STAGED {sum(bool(row[1]) for row in results)} new files / {sum(row[1] for row in results)} bytes", flush=True)
+    print("SSI_INVENTORY " + json.dumps({"files": len(results), "metadataFastPath": sum(row[3] for row in results),
+          "existingByteVerified": sum(not row[1] and not row[3] for row in results),
+          "existingReadBytes": sum(row[4] for row in results),
+          "existingReadWorkerSeconds": round(sum(row[5] for row in results),2),
+          "newWriteWorkerSeconds": round(sum(row[6] for row in results),2)}), flush=True)
+    return {row[0]: row[2] for row in results}
 
 
 def valid_path(name):

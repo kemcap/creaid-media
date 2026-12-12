@@ -196,7 +196,10 @@ def put_component_fallbacks(paths, expected, rows, open_worker, backup, applied)
                 with lock:
                     backup[rel] = old
                     applied.append(rel)
-                put(worker, rel, expected[rel].read_bytes(), True, old[1], verify=False)
+                candidate = expected[rel].read_bytes()
+                put(worker, rel, candidate, True, old[1], verify=False)
+                # Active SSI HTTPS responses cannot verify the hidden static fallback bytes.
+                require(read(worker,rel,len(candidate))==candidate,'Static fallback byte mismatch: '+rel)
 
         with concurrent.futures.ThreadPoolExecutor(max_workers=count) as pool:
             futures = [pool.submit(batch, worker, paths[index::count])

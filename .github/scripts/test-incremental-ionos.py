@@ -126,11 +126,14 @@ class ComponentFastTests(unittest.TestCase):
         expected={p:SimpleNamespace(read_bytes=lambda:b'new') for p in paths}
         rows={p:SimpleNamespace(st_mode=stat.S_IFREG|0o644) for p in paths}
         backup={};applied=[]
+        written=set()
+        def read_back(worker,path,*args):return b'new' if path in written else b'old'
         def assert_backup(worker,path,data,*args,**kwargs):
             self.assertEqual(backup[path],(b'old',0o644))
             self.assertIn(path,applied)
             if path=='b.html':raise IOError('injected write error')
-        with patch.object(m,'read',return_value=b'old'),patch.object(m,'put',side_effect=assert_backup):
+            written.add(path)
+        with patch.object(m,'read',side_effect=read_back),patch.object(m,'put',side_effect=assert_backup):
             with self.assertRaises(IOError):
                 m.put_component_fallbacks(paths,expected,rows,lambda:nullcontext(object()),backup,applied)
         self.assertEqual(set(applied),set(paths))
