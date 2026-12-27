@@ -287,10 +287,25 @@ jobs:
           (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-onpage-seo.py --baseline --dist dist --output "$GITHUB_WORKSPACE/seo-phase4-report/baseline.json")
       - name: Capture current production SEO baseline for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        env:
+          BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
+          PR_NUMBER: ${{github.event.pull_request.number}}
         run: |
-          (cd "$RUNNER_TEMP/creaid-baseline" && node scripts/check-production-seo.mjs --baseline --multilingual)
-          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-technical-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase2-report/live-before.json")
-          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-onpage-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase4-report/live-before.json")
+          live_baseline="$RUNNER_TEMP/creaid-baseline"
+          # Recovery of PR69: main contains the approved new route, but its
+          # production deployment failed before SSI activation. The exact
+          # previous release's 354 sitemap URLs are still live. Keep the
+          # regular candidate/browser baseline on main; compare live to the
+          # immutable actually published inventory only for this recovery.
+          if [[ "$BASELINE_SHA" == 339fbbb06aaa5d66f18d8f7ae47cb51ab927009a ]] &&              [[ "$PR_NUMBER" == 71 || "$GITHUB_EVENT_NAME" == push ]]; then
+            live_sha=dd84ef2425085417cb1e969d62b1b73e2204939d
+            git merge-base --is-ancestor "$live_sha" "$BASELINE_SHA"
+            live_baseline="$RUNNER_TEMP/creaid-live-baseline"
+            git worktree add --detach "$live_baseline" "$live_sha"
+          fi
+          (cd "$live_baseline" && node scripts/check-production-seo.mjs --baseline --multilingual)
+          (cd "$live_baseline" && python scripts/check-technical-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase2-report/live-before.json")
+          (cd "$live_baseline" && python scripts/check-onpage-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase4-report/live-before.json")
           node scripts/check-keyword-strategy.mjs --export
           python -m py_compile .github/scripts/search-console-engine.py .github/scripts/search_console_performance.py
           python .github/scripts/test-search-console-performance.py
