@@ -69,6 +69,8 @@ const candidateKeys = new Set(load('languageSeoCandidateKeys'));
 const publishedPosts = new Set(load('postsIndex').filter(post => post.status === 'published').map(post => post.slug));
 const unreleasedPosts = new Set(Object.keys(load('wordpressPreviewDrafts')).filter(key => !publishedPosts.has(key)));
 export const seoCandidateKeys = () => [...candidateKeys].filter(key => !unreleasedPosts.has(key) && languages.every(lang => pairs[key]?.[lang]));
+// Explicitly index German-only routes without inventing unpublished translations.
+export const germanOnlySeoCandidateKeys = () => [...candidateKeys].filter(key => !unreleasedPosts.has(key) && pairs[key]?.de && pairs[key].tr === null && pairs[key].en === null);
 export function localeAlternates(key) {
   if (!candidateKeys.has(key) || unreleasedPosts.has(key) || !languages.every(lang => pairs[key]?.[lang])) return [];
   return [...languages.map(lang => ({lang,href:publicUrl(key,lang)})),{lang:'x-default',href:publicUrl(key,'de')}];

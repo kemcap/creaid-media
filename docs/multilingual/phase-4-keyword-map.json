@@ -1399,6 +1399,11 @@
         "keyword": "Google Ads guides",
         "metrics": null
       }
+    },
+    "webdesign-fotografen": {
+      "intent": "service",
+      "tr": null,
+      "en": null
     }
   }
 }

@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,languages,previewPairs,publicUrl,localeAlternates,localeSwitchLinks,seoCandidateKeys} from './multilingual.mjs';
-const origin='https://creaid-media.de',eligible=new Set(seoCandidateKeys());
-const rows=Object.keys(pairs).flatMap(key=>languages.map(lang=>({key,lang,url:publicUrl(key,lang),file:lang==='de'?key+'.html':lang+pairs[key][lang]+'index.html'})));
+import {pairs,languages,previewPairs,publicUrl,localeAlternates,localeSwitchLinks,seoCandidateKeys,germanOnlySeoCandidateKeys} from './multilingual.mjs';
+const origin='https://creaid-media.de',germanOnly=germanOnlySeoCandidateKeys(),eligible=new Set([...seoCandidateKeys(),...germanOnly]);
+const rows=Object.keys(pairs).flatMap(key=>languages.filter(lang=>pairs[key][lang]).map(lang=>({key,lang,url:publicUrl(key,lang),file:lang==='de'?key+'.html':lang+pairs[key][lang]+'index.html'})));
 const urls=rows.filter(r=>eligible.has(r.key)).map(r=>r.url).sort();
 const read=p=>readFileSync(p,'utf8');
 function verifySitemap(xml){
@@ -31,7 +31,7 @@ function page(html,r,header=''){
    assert.doesNotMatch(html,/<script\b[^>]*\bsrc=["'][^"']*tracking-engine(?:\.sha256-[a-f0-9]+)?\.js/i,r.file);
  }
 }
-assert.equal(rows.length,366);assert.equal(urls.length,354);
+assert.equal(rows.length,366+germanOnly.length);assert.equal(urls.length,354+germanOnly.length);
 if(process.argv.includes('--live')){
  const request=url=>fetch(url,{redirect:'manual',headers:{'User-Agent':'CreAid-Multilingual-QA/1.0'},signal:AbortSignal.timeout(30000)});
  const s=await request(origin+'/sitemap.xml');assert.equal(s.status,200);verifySitemap(await s.text());
@@ -44,10 +44,10 @@ if(process.argv.includes('--live')){
      assert.equal(new URL(res.headers.get('location'),origin).href,origin+r.href+'?qa=1');
    }
  }
- console.log('Live multilingual verification passed: 366 canonical pages and 354 sitemap entries.');
+ console.log('Live multilingual verification passed: '+rows.length+' canonical pages and '+urls.length+' sitemap entries.');
 }else{
  const m=JSON.parse(read('ionos-deploy-manifest.json'));
- assert.equal(m.pages.length,366);
+ assert.equal(m.pages.length,rows.length);
  assert.deepEqual(m.localeRoutes,Object.fromEntries(previewPairs().map(p=>[p.href.slice(1)+'index.html',p.href])));
  for(const dir of ['dist','preview-cache-package/site']){
    for(const r of rows)page(read(join(dir,r.file)),r);
@@ -55,5 +55,5 @@ if(process.argv.includes('--live')){
    const rules=read(join(dir,'.htaccess'));
    assert.ok(rules.includes("expr=%{HTTP_HOST} != 'creaid-media.de'"));
  }
- console.log('Actual multilingual production artifact verified: 366 pages per build, 354 sitemap entries.');
+ console.log('Actual multilingual production artifact verified: '+rows.length+' pages per build, '+urls.length+' sitemap entries.');
 }
