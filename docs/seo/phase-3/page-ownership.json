@@ -1927,5 +1927,18 @@
     "publicationReview": null,
     "phase": 5,
     "scope": "Thematische Übersicht; keine kommerziellen Hauptkeywords übernehmen."
+  },
+  {
+    "pageKey": "webdesign-fotografen",
+    "url": "/webdesign/webdesign-fuer-fotografen",
+    "role": "service",
+    "focusKeyword": "webdesign für fotografen",
+    "focusMetrics": null,
+    "ownedKeywords": [],
+    "commercialParent": null,
+    "intent": "Kauf/Vergleich",
+    "publicationReview": "Neue Leistungsseite: Keyword-Fokus redaktionell festgelegt; historische Metrik-Stichprobe unverändert.",
+    "phase": 4,
+    "scope": "Webdesign für Fotografen und Hochzeitsfotografen; kommerzielle Suchabsicht. Keine Ranking- oder Preisgarantie."
   }
 ]

@@ -354,5 +354,38 @@
         "label": "Ratgeber zur Planung von Immobilien-Objektseiten"
       }
     ]
+  },
+  "webdesign-fotografen": {
+    "title": "Fotografen-Website: Portfolio, Leistungen und lokale Sichtbarkeit",
+    "topic": "Webdesign für Fotografen",
+    "contact": "/kontakt?service=Webdesign%20f%C3%BCr%20Fotografen#anfrage",
+    "groups": [
+      {
+        "title": "Hochzeitsfotografen und Fotostudios",
+        "copy": "Reportagen, Paarshootings, Familienfotos oder Businessportraits können passende eigene Leistungsseiten bekommen. Wir besprechen, welche Bildwelten, Ablaufbeschreibungen und Buchungsinformationen Ihre Besucher benötigen."
+      },
+      {
+        "title": "Technik, Galerien und Inhalte",
+        "copy": "Responsive Bilder, geeignete Formate, klare Navigation, Suchmaschinen-Metadaten und eine nutzbare Blog-Struktur gehören in die Planung. WordPress oder individuelle Webentwicklung wird je nach Pflegebedarf abgestimmt."
+      },
+      {
+        "title": "Ihr Fotografen-Briefing",
+        "copy": "Bringen Sie Ihre aktuelle Domain, ausgewählte Bildserien, Leistungen, Einsatzgebiete und typische Kundenfragen mit. Benennen Sie vorhandene Buchungstools, Galerieanbieter und Anforderungen an die Pflege."
+      }
+    ],
+    "link": {
+      "href": "/professionelle-website-fuer-lokale-dienstleister",
+      "label": "Ratgeber für lokale Dienstleister lesen"
+    },
+    "related": [
+      {
+        "href": "/webdesign",
+        "label": "Webdesign und Entwicklung"
+      },
+      {
+        "href": "/seo-3",
+        "label": "SEO und Content-Marketing"
+      }
+    ]
   }
 }

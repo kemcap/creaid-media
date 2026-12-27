@@ -1592,5 +1592,31 @@
       "priority": "P2",
       "placement": "Im Artikel: Vertiefung"
     }
+  ],
+  "webdesign-fotografen": [
+    {
+      "source": "webdesign-fotografen",
+      "target": "webdesign",
+      "url": "/webdesign",
+      "anchor": "Webdesign und Entwicklung",
+      "priority": "P1",
+      "placement": "Weiterführende Links"
+    },
+    {
+      "source": "webdesign-fotografen",
+      "target": "seo-content-marketing",
+      "url": "/seo-3",
+      "anchor": "SEO und lokale Sichtbarkeit",
+      "priority": "P1",
+      "placement": "Weiterführende Links"
+    },
+    {
+      "source": "webdesign-fotografen",
+      "target": "professionelle-website-fuer-lokale-dienstleister",
+      "url": "/professionelle-website-fuer-lokale-dienstleister",
+      "anchor": "Ratgeber für lokale Dienstleister",
+      "priority": "P1",
+      "placement": "Weiterführende Links"
+    }
   ]
 }
