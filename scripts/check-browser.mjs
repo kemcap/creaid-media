@@ -27,6 +27,9 @@ const newRoutes=referenceRoutes?all.filter(route=>!referenceRoutes.has(route)):[
 const removedRoutes=referenceRoutes?[...referenceRoutes].filter(route=>!Object.hasOwn(routeFiles,route)):[];
 const newRouteCaptures=[];
 const representative=['/','/webdesign','/grafikdesign-2','/digitales-marketing','/ki-automatisierung','/leistungen','/online-shop-entwicklung','/webdesign/webdesign-fuer-aerzte','/kontakt','/referenzen','/ueber-uns','/creaid-blog','/google-ads-aber-keine-anfragen','/category/seo','/impressum','/performance-audit-3'].filter(r=>all.includes(r));
+const targetedRoutes=JSON.parse(process.env.CREAID_QA_CONTENT_ROUTES||'[]');
+assert.ok(Array.isArray(targetedRoutes)&&targetedRoutes.every(route=>typeof route==='string'&&all.includes(route)), 'Unknown targeted content route');
+for(const route of targetedRoutes)if(!representative.includes(route))representative.push(route);
 const copyPath=new URL('../docs/seo/phase-4/visual-copy-reference.json',import.meta.url);
 const phase4Copy=existsSync(copyPath)?JSON.parse(readFileSync(copyPath,'utf8')):{};
 const errors=[],results=[],differences=[];
@@ -162,6 +165,10 @@ async function inspect(page,route,viewport,engine,compare){
     return null;
    }).filter(Boolean),phase4Copy[route]);
    localErrors.push(...copyCheck);
+  }
+  if(!compare&&engine==='chromium'&&targetedRoutes.includes(route)){
+   await readyForScreenshot(page);
+   await page.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-targeted.png')});
   }
   if(compare){
    await readyForScreenshot(page);
@@ -384,7 +391,7 @@ for(const [engine,launcher] of Object.entries(browsers)){
  const options=engine==='edge'?{headless:true,channel:'msedge'}:{headless:true};
  const browser=await launcher.launch(options);
  try{
-  const widths=full?(engine==='chromium'?sizes:[sizes[0],sizes[2]]):[sizes[0],sizes[2]];
+  const widths=full?(engine==='chromium'?sizes:[sizes[0],sizes[2]]):targetedRoutes.length?sizes:[sizes[0],sizes[2]];
   for(const viewport of widths){
    const context=await browser.newContext({viewport,reducedMotion:'reduce',deviceScaleFactor:1});
    await seedConsent(context);
