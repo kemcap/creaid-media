@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from production_routing import NAMESPACES, OBJECTS, PAGES, PARTS
+from production_routing import NAMESPACES, OBJECTS, PAGES, PARTS, validate_routes
 from upload_payload import upload
 from verify import apache, request
 
@@ -55,8 +55,27 @@ class LocalSftp:
         (self.path / name).unlink()
 
 
-def check(reference, payload, browser_report=None):
+def check(reference, payload, manifest_path, browser_report=None):
     routes = json.loads((payload / "routes.json").read_text(encoding="utf-8"))
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    validate_routes(routes, manifest)
+    # Reject same-size substitutions, missing/extra routes, changed canonicals and duplicate manifest entries.
+    first = next(name for name in routes if name != "index.html")
+    for invalid_routes, invalid_manifest in (
+        ({name: url for name, url in routes.items() if name != first}, manifest),
+        ({**routes, "unexpected.html": "/unexpected"}, manifest),
+        ({**{name: url for name, url in routes.items() if name != first}, "unexpected.html": routes[first]}, manifest),
+        ({**routes, first: "/unexpected"}, manifest),
+        ({**routes, first: routes["index.html"]}, manifest),
+        (routes, {**manifest, "pages": [*manifest["pages"], first]}),
+        (routes, {**manifest, "localeRoutes": {}}),
+    ):
+        try:
+            validate_routes(invalid_routes, invalid_manifest)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid SSI inventory accepted")
     shell = next((payload / PAGES).glob("*/index.html")).relative_to(payload).as_posix()
     obj = next((payload / OBJECTS).glob("*.html")).relative_to(payload).as_posix()
     mapping = next((payload / PARTS).glob("*/.htaccess")).relative_to(payload).as_posix()
@@ -67,7 +86,7 @@ def check(reference, payload, browser_report=None):
     original = (payload / "rollback.htaccess").read_bytes()
     assert original == (reference / ".htaccess").read_bytes(), "Unexpected static fallback"
     active = (payload / "activate.htaccess").read_bytes()
-    assert len(routes) == 366 and active != original
+    assert active != original
 
     with TemporaryDirectory(prefix="creaid-production-routing-") as temp:
         folder = Path(temp)
@@ -174,7 +193,7 @@ def check(reference, payload, browser_report=None):
             for path in (*routes.values(), *ALIASES, *RUNTIME_PATHS, "/robots.txt", "/sitemap.xml"):
                 assert fetch(before_port, path) == fetch(after_port, path), path
             assert (candidate / ".htaccess").read_bytes() == original
-    print("366 production-policy SSI and rollback responses verified, including namespace protection in both states.")
+    print(f"{len(routes)} production-policy SSI and rollback responses verified, including namespace protection in both states.")
 
 
 if __name__ == "__main__":

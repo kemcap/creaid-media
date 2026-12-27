@@ -26,7 +26,25 @@ SAFE_URL = re.compile(r"/(?:[a-z0-9-]+/)*(?:[a-z0-9-]+)?")
 INTERNAL_ROUTE = re.compile(r"^(RewriteRule [^\n]+?) /([a-z0-9/-]+\.html) (\[END\])$", re.M)
 
 
-def assemble(reference, pinned, output):
+def validate_routes(routes, manifest):
+    """Match the exact independently defined DE and translated routes, not a page count."""
+    data = Path(__file__).resolve().parents[2] / "src" / "_data"
+    german = json.loads((data / "routes.json").read_text(encoding="utf-8"))
+    pairs = json.loads((data / "languageRoutes.json").read_text(encoding="utf-8"))
+    if {key: pair["de"] for key, pair in pairs.items()} != german:
+        raise ValueError("German SSI route inventory differs from language inventory")
+    locales = {f"{lang}{pair[lang]}index.html": f"/{lang}{pair[lang]}"
+               for pair in pairs.values() for lang in ("tr", "en") if pair[lang] is not None}
+    expected = {key + ".html": url for key, url in german.items()} | locales
+    if (manifest.get("localeRoutes") != locales
+            or sorted(manifest["pages"]) != sorted(expected)
+            or routes != expected or routes.get("index.html") != "/"
+            or len(set(routes.values())) != len(routes)
+            or not all(SAFE_FILE.fullmatch(name) and SAFE_URL.fullmatch(path) for name, path in routes.items())):
+        raise ValueError("Unexpected SSI route manifest")
+
+
+def assemble(reference, pinned, output, manifest_path):
     original = (reference / ".htaccess").read_text(encoding="utf-8")
     markers = ("# BEGIN CREAID CANONICAL HOST", "# CREAID PRODUCTION INDEXING")
     if original.count(ROUTING_START) != 1 or not all(marker in original for marker in markers):
@@ -35,10 +53,7 @@ def assemble(reference, pinned, output):
         raise ValueError("The static fallback policy already references SSI storage")
 
     routes = json.loads((pinned.parent / "routes.json").read_text(encoding="utf-8"))
-    if (len(routes) != 366 or routes.get("index.html") != "/"
-            or len(set(routes.values())) != len(routes)
-            or not all(SAFE_FILE.fullmatch(name) and SAFE_URL.fullmatch(path) for name, path in routes.items())):
-        raise ValueError("Unexpected SSI route manifest")
+    validate_routes(routes, json.loads(manifest_path.read_text(encoding="utf-8")))
     pointer = re.findall(r"^RewriteRule \^ - \[E=CREAID_SSI_RELEASE:([a-f0-9]{64})\]$",
                          (pinned / ".htaccess").read_text(encoding="utf-8"), re.M)
     if len(pointer) != 1 or sha256((pinned / PARTS / pointer[0] / ".htaccess").read_bytes()).hexdigest() != pointer[0]:

@@ -3,12 +3,17 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { routeFiles } from '../routes.mjs';
+import { localePaths } from '../multilingual-release-policy.mjs';
 
 const [before, after, routeFile, output] = process.argv.slice(2);
 const origins = [before, after];
 assert.ok(output && origins.every(origin => /^https:\/\/127\.0\.0\.1:\d+$/.test(origin)));
-const routes = Object.values(JSON.parse(await readFile(routeFile, 'utf8')));
-assert.equal(new Set(routes).size, 366);
+const map = JSON.parse(await readFile(routeFile, 'utf8'));
+const expected = Object.fromEntries([...Object.entries(routeFiles).map(([url, file]) => [file, url]), ...Object.entries(localePaths())]);
+assert.deepEqual(map, expected, 'Browser route inventory differs from release routes');
+const routes = Object.values(map);
+assert.equal(new Set(routes).size, routes.length);
 assert.ok(routes.every(route => /^\/(?:[a-z0-9-]+\/)*(?:[a-z0-9-]+)?$/.test(route)));
 const require = process.env.CREAID_BROWSER_TOOLS
   ? createRequire(resolve(process.env.CREAID_BROWSER_TOOLS, 'package.json')) : createRequire(import.meta.url);

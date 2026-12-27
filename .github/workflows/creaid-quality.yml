@@ -398,6 +398,21 @@ jobs:
             sudo apt-get install -y apache2 openssl
           fi
           node scripts/build-multilingual-production.mjs
+      - name: Preflight the exact SSI upload payload before production deployment
+        if: needs.classify.outputs.quick_assets != 'true'
+        run: |
+          python - <<'PYTHON'
+          import sys
+          from pathlib import Path
+          from tempfile import TemporaryDirectory
+          sys.path.insert(0, "scripts/modular-v3")
+          from upload_payload import prepare
+          import json
+          manifest = Path("ionos-deploy-manifest.json")
+          if json.loads(manifest.read_text()).get("localeRoutes"):
+              with TemporaryDirectory() as work:
+                  prepare(Path("preview-cache-package/site"), manifest, Path(work))
+          PYTHON
       - name: Rehearse isolated modular SSI against the exact rendered builds
         if: github.event_name == 'pull_request' && contains(needs.classify.outputs.flags, 'modular_v3')
         run: |
@@ -410,8 +425,8 @@ jobs:
             node scripts/modular-v3/package.mjs "$reference" "$scratch/$mode/site" ionos-deploy-manifest.json
             python scripts/modular-v3/verify.py "$reference" "$scratch/$mode/site"
             python scripts/modular-v3/verify_pinned_release.py "$reference" "$scratch/$mode/site" "$scratch/pinned-$mode/site"
-            python scripts/modular-v3/production_routing.py "$reference" "$scratch/pinned-$mode/site" "$scratch/payload-$mode"
-            python scripts/modular-v3/verify_production_routing.py "$reference" "$scratch/payload-$mode"
+            python scripts/modular-v3/production_routing.py "$reference" "$scratch/pinned-$mode/site" "$scratch/payload-$mode" ionos-deploy-manifest.json
+            python scripts/modular-v3/verify_production_routing.py "$reference" "$scratch/payload-$mode" ionos-deploy-manifest.json
           done
       - name: Digest the exact tested IONOS build
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && needs.classify.outputs.deploy_required == 'true' && needs.classify.outputs.quick_assets != 'true'

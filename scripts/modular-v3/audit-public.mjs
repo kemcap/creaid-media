@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { DomUtils, parseDocument } from 'htmlparser2';
-import { languages, localeAlternates, pairs, publicUrl, seoCandidateKeys } from '../multilingual.mjs';
+import { languages, localeAlternates, pairs, publicUrl, seoCandidateKeys, germanOnlySeoCandidateKeys } from '../multilingual.mjs';
 
 const production = 'https://creaid-media.de';
 const preview = 'https://vorschau.creaid-media.de';
@@ -10,15 +10,15 @@ const [origin, output] = process.argv.slice(2);
 assert.ok([production, preview].includes(origin) && output,
   'Usage: node scripts/modular-v3/audit-public.mjs <production or preview origin> <new report.json>');
 
-const indexable = new Set(seoCandidateKeys());
-const routes = Object.keys(pairs).flatMap(key => languages.map(lang => {
+const indexable = new Set([...seoCandidateKeys(), ...germanOnlySeoCandidateKeys()]);
+const routes = Object.keys(pairs).flatMap(key => languages.filter(lang => pairs[key][lang]).map(lang => {
   const canonical = publicUrl(key, lang);
   assert.ok(canonical, key + ' missing ' + lang);
   return { key, lang, canonical, path: new URL(canonical).pathname };
 }));
-assert.equal(new Set(routes.map(route => route.path)).size, 366);
+assert.equal(new Set(routes.map(route => route.path)).size, routes.length);
 const expectedSitemap = routes.filter(route => indexable.has(route.key)).map(route => route.canonical).sort();
-assert.equal(expectedSitemap.length, 354);
+assert.equal(expectedSitemap.length, seoCandidateKeys().length * languages.length + germanOnlySeoCandidateKeys().length);
 
 async function get(path) {
   let failure;
