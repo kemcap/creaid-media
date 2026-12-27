@@ -307,6 +307,11 @@ DEPLOY_PREP_SCRIPTS = {
     ".github/scripts/prepare-ionos.mjs",
     ".github/scripts/prepare-preview-cache.mjs",
     ".github/scripts/prepare-production-indexing.mjs",
+    # Production SSI packaging changes must redeploy even without a content diff.
+    "scripts/modular-v3/package.mjs",
+    "scripts/modular-v3/production_routing.py",
+    "scripts/modular-v3/upload_payload.py",
+    "scripts/modular-v3/pinned_release.py",
 }
 
 
@@ -655,6 +660,11 @@ class ClassifierTests(unittest.TestCase):
         self.assertTrue(requires_static_deploy(["scripts/routes.mjs"]))
         self.assertFalse(requires_static_deploy([".github/workflows/creaid-quality.yml"]))
         self.assertFalse(requires_static_deploy(["scripts/check-browser.mjs"]))
+        for path in ("scripts/modular-v3/package.mjs", "scripts/modular-v3/production_routing.py",
+                     "scripts/modular-v3/upload_payload.py", "scripts/modular-v3/pinned_release.py"):
+            self.assertTrue(requires_static_deploy([path]))
+            self.assertEqual(classify_paths([path])[0], "C")
+        self.assertFalse(requires_static_deploy(["scripts/modular-v3/verify_production_routing.py"]))
         self.assertFalse(requires_static_deploy(["backend/pricing-manager/app.php"]))
         self.assertFalse(requires_static_deploy(["backend/contact/core.php"]))
     def test_pull_request_uses_current_remote_base_and_merge_base(self):

@@ -85,8 +85,12 @@ export function assemble(reference, output, manifestPath, { routingOnly = false 
   const routes = new Map(Object.entries(routeFiles).map(([url, file]) => [file, url]));
   for (const [file, url] of Object.entries(localePaths())) routes.set(file, url);
   const manifest = JSON.parse(read(manifestPath));
-  assert.deepEqual([...routes.keys()].sort(), [...manifest.pages].sort());
-  assert.equal(routes.size, 366);
+  assert.deepEqual([...routes.keys()].sort(), [...manifest.pages].sort(), 'SSI page inventory differs from deployment manifest');
+  assert.deepEqual(manifest.localeRoutes, localePaths(), 'SSI locale inventory differs from deployment manifest');
+  assert.equal(new Set(routes.values()).size, routes.size, 'Duplicate canonical routes');
+  assert.equal(routes.get('index.html'), '/', 'Homepage missing');
+  assert.ok([...routes].every(([file, url]) => /^(?:[a-z0-9-]+\/)*[a-z0-9-]+\.html$/.test(file)
+    && /^\/(?:[a-z0-9-]+\/)*(?:[a-z0-9-]+)?$/.test(url)), 'Unsafe SSI route');
   mkdirSync(join(output, namespace), { recursive: true });
   if (!routingOnly) cpSync(join(reference, 'assets'), join(output, 'assets'), { recursive: true });
   for (const name of ['robots.txt', 'sitemap.xml']) cpSync(join(reference, name), join(output, name));

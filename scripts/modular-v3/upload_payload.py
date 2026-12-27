@@ -31,7 +31,7 @@ def prepare(reference, manifest, folder):
         subprocess.run(["python3", str(scripts / "pinned_release.py"), str(isolated), str(pinned)], check=True)
         destination = folder / "payload"
         subprocess.run(["python3", str(scripts / "production_routing.py"), str(reference), str(pinned),
-                        str(destination)], check=True)
+                        str(destination), str(manifest)], check=True)
         return destination
 
 
