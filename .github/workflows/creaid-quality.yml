@@ -287,9 +287,11 @@ jobs:
       - name: Capture current production SEO baseline for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         run: |
-          node scripts/check-production-seo.mjs --baseline
-          python scripts/check-technical-seo.py --live --baseline --output seo-phase2-report/live-before.json
-          python scripts/check-onpage-seo.py --live --baseline --output seo-phase4-report/live-before.json
+          # Production still serves the immutable base revision, not the PR candidate.
+          # Require the full multilingual URL set; never infer the mode from URL counts.
+          (cd "$RUNNER_TEMP/creaid-baseline" && node scripts/check-production-seo.mjs --baseline --multilingual)
+          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-technical-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase2-report/live-before.json")
+          (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-onpage-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase4-report/live-before.json")
           node scripts/check-keyword-strategy.mjs --export
           python -m py_compile .github/scripts/search-console-engine.py .github/scripts/search_console_performance.py
           python .github/scripts/test-search-console-performance.py
