@@ -42,6 +42,7 @@ jobs:
       tier: ${{steps.route.outputs.tier}}
       flags: ${{steps.route.outputs.flags}}
       skip: ${{steps.route.outputs.skip}}
+      content_routes: ${{steps.route.outputs.content_routes}}
       base_sha: ${{steps.route.outputs.base_sha}}
       baseline_sha: ${{steps.route.outputs.baseline_sha}}
       quick_assets: ${{steps.route.outputs.quick_assets}}
@@ -287,8 +288,6 @@ jobs:
       - name: Capture current production SEO baseline for Tier C
         if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
         run: |
-          # Production still serves the immutable base revision, not the PR candidate.
-          # Require the full multilingual URL set; never infer the mode from URL counts.
           (cd "$RUNNER_TEMP/creaid-baseline" && node scripts/check-production-seo.mjs --baseline --multilingual)
           (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-technical-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase2-report/live-before.json")
           (cd "$RUNNER_TEMP/creaid-baseline" && python scripts/check-onpage-seo.py --live --baseline --output "$GITHUB_WORKSPACE/seo-phase4-report/live-before.json")
@@ -296,7 +295,7 @@ jobs:
           python -m py_compile .github/scripts/search-console-engine.py .github/scripts/search_console_performance.py
           python .github/scripts/test-search-console-performance.py
       - name: Run preview-cache and Apache HTTP regression tests for Tier C
-        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
         run: |
           if ! test -f /usr/lib/apache2/modules/mod_ssl.so || ! test -f /usr/lib/apache2/modules/mod_brotli.so; then
             sudo apt-get update
@@ -326,6 +325,7 @@ jobs:
           TIER: ${{needs.classify.outputs.tier}}
           FLAGS: ${{needs.classify.outputs.flags}}
           BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
+          CREAID_QA_CONTENT_ROUTES: ${{needs.classify.outputs.content_routes}}
         run: |
           set -euo pipefail
           node scripts/preview.mjs > "$RUNNER_TEMP/creaid-preview.log" 2>&1 &
@@ -378,17 +378,17 @@ jobs:
           node scripts/check-production-seo.mjs
           node scripts/test-canonical-page-links.mjs
       - name: Verify candidate technical SEO and internal link graph
-        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
         run: |
           python scripts/check-technical-seo.py --output seo-phase2-report/candidate.json
           python scripts/check-technical-seo.py --dist preview-cache-package/site --output seo-phase2-report/cache-candidate.json
       - name: Verify rendered OnPage SEO
-        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
         run: |
           python scripts/check-onpage-seo.py --output seo-phase4-report/candidate.json
           python scripts/check-onpage-seo.py --dist preview-cache-package/site --output seo-phase4-report/cache-candidate.json
       - name: Verify actual production Apache host rules for Tier C
-        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
         run: python scripts/test-production-hosts.py
       - name: Assemble and verify multilingual production artifact after German QA
         if: needs.classify.outputs.quick_assets != 'true'
@@ -471,13 +471,15 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
           compression-level: 1
-      - name: Upload first screenshots of new canonical routes
-        if: always() && needs.classify.outputs.tier == 'C'
+      - name: Upload screenshots of new and affected canonical routes
+        if: always() && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
         continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: creaid-new-route-screenshots
-          path: qa-results/*-new.png
+          path: |
+            qa-results/*-new.png
+            qa-results/*-targeted.png
           if-no-files-found: ignore
           retention-days: 7
           compression-level: 6
