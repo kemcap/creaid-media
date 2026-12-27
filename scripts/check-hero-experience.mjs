@@ -168,7 +168,7 @@ assert.equal(new Set(postIndex.map(p=>p.slug)).size,39+importCount);
 const journal=load('dist/blog.html');
 assert.equal((journal.match(/class="j-card j-reveal"/g)||[]).length,39+importCount);
 assert.ok(journal.includes('href="/ki-automatisierung-fuer-unternehmen"'));
-assert.equal(Object.keys(serviceDepth).length,12);
+assert.equal(Object.keys(serviceDepth).length,13);
 for(const [key,info] of Object.entries(serviceDepth)){
   const html=load('dist/'+key+'.html');
   assert.ok(html.includes('id="projektumfang"'),key+' missing concrete scope');
@@ -198,7 +198,7 @@ for(const [key,p] of Object.entries(pageMeta)){
     }else assert.equal(JSON.parse(p.structuredData)['@type'],'BlogPosting');
   }
 }
-console.log('PASS: Phase 3 content scope on 12 services, all journal cards, unique metadata and stable URLs.');
+console.log('PASS: Phase 3 content scope on 13 services, all journal cards, unique metadata and stable URLs.');
 
  // Phase 4: keep legal status honest, avoid automatic third-party resources/storage.
 const privacy=load('dist/datenschutz.html'), imprint=load('dist/impressum.html'), cookies=load('dist/cookie-einstellungen.html'), legalJs=load('dist/assets/legal-pages.js');
