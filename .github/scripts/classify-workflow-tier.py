@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import unittest
+import xml.etree.ElementTree as ET
 from unittest.mock import patch
 
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".gif", ".svg", ".ico", ".pdf", ".mp4", ".webm"}
@@ -369,6 +370,68 @@ def is_relevant_path(path):
     )
 
 
+
+# Narrow publishing lane for new, indexable static pages. All other C changes
+# keep the complete audit. A change to deployment code itself is never eligible.
+CONTENT_ROUTE_DATA = {
+    "src/_data/routes.json", "src/_data/pages.json", "src/_data/headingPlan.json",
+    "src/_data/pillars.json", "src/_data/serviceDepth.json", "src/_data/editorialLinks.json",
+    "src/_data/site.json", "docs/sitemap-kandidat-nach-freigabe.xml",
+    "docs/seo/phase-3/page-ownership.json",
+}
+
+def content_route_additions(paths, base_sha, head_sha, force_full=False):
+    if force_full or len(paths) > 30 or "src/_data/routes.json" not in paths:
+        return []
+    if any(path not in CONTENT_ROUTE_DATA and
+           not re.fullmatch(r"src/pages/[a-z0-9-]+\.njk", path) for path in paths):
+        return []
+    try:
+        def read_json(ref, path):
+            return json.loads(_git("show", f"{ref}:{path}"))
+        before = read_json(base_sha, "src/_data/routes.json")
+        after = read_json(head_sha, "src/_data/routes.json")
+        if not before or any(after.get(key) != value for key, value in before.items()):
+            return []
+        new_keys = set(after) - set(before)
+        if not new_keys or len(new_keys) > 5 or len(set(after.values())) != len(after):
+            return []
+        for key in new_keys:
+            if f"src/pages/{key}.njk" not in paths:
+                return []
+            if not re.fullmatch(r"/[a-z0-9-]+(?:/[a-z0-9-]+)*", after[key]):
+                return []
+        if "src/_data/site.json" in paths:
+            old_site = read_json(base_sha, "src/_data/site.json")
+            new_site = read_json(head_sha, "src/_data/site.json")
+            old_services = old_site.pop("branchServices", [])
+            new_services = new_site.pop("branchServices", [])
+            existing_services = [item for item in new_services if item.get("pageKey") not in new_keys]
+            added_services = [item for item in new_services if item.get("pageKey") in new_keys]
+            if old_site != new_site or existing_services != old_services:
+                return []
+            if any(item.get("href") != after[item["pageKey"]] for item in added_services):
+                return []
+        sitemap = "docs/sitemap-kandidat-nach-freigabe.xml"
+        def urls(ref):
+            root = ET.fromstring(_git("show", f"{ref}:{sitemap}"))
+            values = [node.text for node in root.findall(".//{*}loc")]
+            if len(values) != len(set(values)) or not values:
+                raise ValueError("Invalid sitemap URL set")
+            return set(values)
+        expected = {"https://creaid-media.de" + after[key] for key in new_keys}
+        if urls(head_sha) != urls(base_sha) | expected:
+            return []
+        # Include every directly edited existing page in browser coverage.
+        page_keys = {Path(path).stem for path in paths if path.startswith("src/pages/")}
+        if not page_keys <= set(after):
+            return []
+        parents = {after[key].rsplit("/", 1)[0] or "/" for key in new_keys}
+        return sorted({after[key] for key in page_keys} | (parents & set(after.values())))
+    except (subprocess.CalledProcessError, ValueError, TypeError, KeyError, AttributeError, ET.ParseError):
+        return []
+
+
 def classify_command():
     head = os.environ.get("HEAD_SHA", "").strip() or _git("rev-parse", "HEAD").decode().strip()
     diff_base, baseline_base = _resolve_bases(head)
@@ -381,6 +444,7 @@ def classify_command():
     quick_components = False
     deploy_required = False
     skip = False
+    content_routes = []
     if not re.fullmatch(r"[0-9a-f]{40}", diff_base):
         tier, flags, reason = "C", {"unknown"}, "Diff base unavailable; fail safe."
     else:
@@ -405,6 +469,11 @@ def classify_command():
                 tier, flags, reason = classify_paths(relevant_paths, relevant_changes, source_diffs)
                 if force_full:
                     tier, reason = "C", "Deletion, rename or type change detected; full audit required."
+                if tier == "C" and changed_lines <= 1200 and diff_base == baseline_base:
+                    content_routes = content_route_additions(paths, diff_base, head, force_full)
+                    if content_routes:
+                        tier, reason = "B", "Additive static routes; targeted browser and SEO checks."
+                        flags.add("content_routes")
                 quick_assets = quick_asset_change(paths, changed_lines, force_full)
                 # A newly added or mixed template must not enter the component lane.
                 only_modified = all(status == "M" for status in raw.decode("utf-8").split("\0")[:-1:2])
@@ -417,6 +486,7 @@ def classify_command():
     if output:
         with open(output, "a", encoding="utf-8") as handle:
             print(f"tier={tier}", file=handle)
+            print(f"content_routes={json.dumps(content_routes)}", file=handle)
             print(f"flags={','.join(sorted(flags)) or 'none'}", file=handle)
             print(f"base_sha={diff_base}", file=handle)
             print(f"baseline_sha={baseline_base}", file=handle)
@@ -544,6 +614,27 @@ class ClassifierTests(unittest.TestCase):
         for path in ("package-lock.json", "eleventy.config.js", ".github/workflows/creaid-quality.yml",
                      "scripts/routes.mjs", "src/_data/routes.json", "docs/seo/phase-4/reference.json"):
             self.assertEqual(classify_paths([path])[0], "C", path)
+
+
+    def test_content_route_lane_only_allows_additive_routes(self):
+        old = {"index": "/", "webdesign": "/webdesign"}
+        new = {**old, "photo": "/webdesign/photo"}
+        old_xml = '<urlset><url><loc>https://creaid-media.de/</loc></url></urlset>'
+        new_xml = '<urlset><url><loc>https://creaid-media.de/</loc></url><url><loc>https://creaid-media.de/webdesign/photo</loc></url></urlset>'
+        paths = ["src/pages/photo.njk", "src/_data/routes.json",
+                 "docs/sitemap-kandidat-nach-freigabe.xml"]
+        def fake_git(*args):
+            ref, path = args[1].split(":", 1)
+            if path.endswith("routes.json"):
+                return json.dumps(old if ref == "base" else new).encode()
+            return (old_xml if ref == "base" else new_xml).encode()
+        with patch.object(sys.modules[__name__], "_git", side_effect=fake_git):
+            self.assertEqual(content_route_additions(paths, "base", "head"),
+                             ["/webdesign", "/webdesign/photo"])
+            self.assertEqual(content_route_additions(paths + ["public/.htaccess"], "base", "head"), [])
+            self.assertEqual(content_route_additions(paths, "base", "head", True), [])
+            new["webdesign"] = "/changed"
+            self.assertEqual(content_route_additions(paths, "base", "head"), [])
 
     def test_mixed_changes_use_highest_tier(self):
         self.assertEqual(classify_paths(["src/posts/a.njk", "src/pages/index.njk"])[0], "B")
