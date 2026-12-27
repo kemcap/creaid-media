@@ -14,6 +14,25 @@
   if (!button || !nav) return;
   const details = header.querySelector('.cm-header__services');
   const language = header.querySelector('.cm-language-details');
+  // Enhance the existing translated labels without changing static HTML or link inventory.
+  const groups = ['specialties', 'branches'].flatMap(name => {
+    const panel = details?.querySelector('.cm-header__' + name);
+    const label = panel?.previousElementSibling;
+    if (!label?.classList.contains('cm-header__specialty-label')) return [];
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'cm-header__group-toggle';
+    toggle.textContent = label.textContent.trim();
+    panel.id = 'cm-header-' + name;
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    panel.before(toggle);
+    toggle.addEventListener('click', () => {
+      if (mobile()) toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+    return [toggle];
+  });
+  const collapseGroups = () => groups.forEach(group => group.setAttribute('aria-expanded', 'false'));
   const preferenceKey = 'creaid-language-preference-v1';
   const supported = new Set(['de','tr','en']);
   const savePreference = code => { if (supported.has(code)) try { localStorage.setItem(preferenceKey, code); } catch {} };
@@ -50,6 +69,8 @@
     button.setAttribute('aria-expanded', 'false');
     header.classList.remove('cm-header--menu-open');
     if (details) details.open = false;
+    collapseGroups();
+    nav.scrollTop = 0;
     if (restoreFocus) {
       const target = mobile() ? button : details?.querySelector('summary');
       target?.focus();
@@ -58,14 +79,18 @@
   language?.addEventListener('toggle', () => {
     if (language.open) close();
   });
+  details?.addEventListener('toggle', () => {
+    if (!details.open) collapseGroups();
+  });
   header.classList.add('cm-header--ready');
   button.addEventListener('click', () => {
     if (language) language.open = false;
     const open = !nav.classList.contains('is-open');
+    if (!open) { close(); return; }
     nav.classList.toggle('is-open', open);
     button.setAttribute('aria-expanded', String(open));
     header.classList.toggle('cm-header--menu-open', open);
-    if (!open && details) details.open = false;
+    nav.scrollTop = 0;
   });
   nav.addEventListener('click', event => {
     if (event.target.closest('a') && mobile()) close();

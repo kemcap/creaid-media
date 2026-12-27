@@ -327,7 +327,46 @@ async function interactionTests(browser){
   await p.emulateMedia({reducedMotion:'reduce'});assert.equal(await sub.first().evaluate(e=>getComputedStyle(e).animationName),'none');
   await p.keyboard.press('Escape');assert.equal(await toggle.getAttribute('aria-expanded'),'false');
   await p.emulateMedia({reducedMotion:'reduce'});
-  await p.setViewportSize({width:1440,height:900});const summary=p.locator('.cm-header__services summary');await summary.click();assert.equal(await p.locator('.cm-header__services').getAttribute('open'),'');await p.keyboard.press('Escape');assert.equal(await p.locator('.cm-header__services').getAttribute('open'),null);assert.ok(await summary.evaluate(e=>document.activeElement===e));
+  // Every item must be reachable inside one scroll container, including short phones and landscape.
+  for(const size of [{width:320,height:568},{width:390,height:844},{width:667,height:375},{width:860,height:900}]){
+   await p.setViewportSize(size);
+   await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+   await toggle.click();
+   await mobileServices.click();
+   const nav=p.locator('#cm-primary-nav');
+   const groups=nav.locator('.cm-header__group-toggle');
+   assert.equal(await groups.count(),2);
+   assert.equal(await nav.locator('.cm-header__dropdown > a:not(.cm-header__dropdown-all)').count(),4,'Four primary competency links');
+   for(const group of await groups.all()){
+    const panel=nav.locator('#'+await group.getAttribute('aria-controls'));
+    assert.equal(await group.getAttribute('aria-expanded'),'false');
+    assert.equal(await panel.isVisible(),false);
+    assert.ok(await group.evaluate(e=>e.getBoundingClientRect().height>=44),'Group touch target');
+    await group.click();
+    assert.equal(await group.getAttribute('aria-expanded'),'true');
+    assert.equal(await panel.isVisible(),true);
+   }
+   assert.ok(await nav.evaluate(e=>{
+    e.scrollTop=0;
+    const r=e.getBoundingClientRect(),first=e.firstElementChild.getBoundingClientRect();
+    const dropdown=e.querySelector('.cm-header__dropdown');
+    return r.top>=0&&r.bottom<=innerHeight+1&&first.top>=r.top-1&&e.scrollWidth<=e.clientWidth+1&&getComputedStyle(dropdown).overflowY==='visible';
+   }),JSON.stringify(size)+' menu top, bounds or nested overflow');
+   for(const link of await nav.locator('a').all()){
+    await link.scrollIntoViewIfNeeded();
+    assert.ok(await link.evaluate(e=>{
+     const r=e.getBoundingClientRect(),n=e.closest('nav').getBoundingClientRect();
+     return r.top>=n.top-1&&r.bottom<=n.bottom+1&&r.left>=n.left-1&&r.right<=n.right+1;
+    }),JSON.stringify(size)+' unreachable '+await link.getAttribute('href'));
+   }
+   await groups.last().scrollIntoViewIfNeeded();
+   await groups.last().focus();
+   await p.keyboard.press('Space');
+   assert.equal(await groups.last().getAttribute('aria-expanded'),'false');
+   await p.keyboard.press('Escape');
+   assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+  }
+  await p.setViewportSize({width:1440,height:900});const summary=p.locator('.cm-header__services summary');await summary.click();assert.equal(await p.locator('.cm-header__services').getAttribute('open'),'');assert.equal(await p.locator('.cm-header__group-toggle').first().isVisible(),false);assert.equal(await p.locator('.cm-header__specialties').isVisible(),true);assert.equal(await p.locator('.cm-header__branches').isVisible(),true);await p.keyboard.press('Escape');assert.equal(await p.locator('.cm-header__services').getAttribute('open'),null);assert.ok(await summary.evaluate(e=>document.activeElement===e));
   await settle(p,base+'/kontakt?service=Webdesign%20%26%20Entwicklung');assert.equal(await p.locator('#agencyEnquiry [name=service]').inputValue(),'Webdesign & Entwicklung');
   assert.ok(await p.locator('#agencyEnquiry').isVisible()); // do not submit any enquiry
   // Signature dot shares the homepage timing; reduced-motion disables it.
