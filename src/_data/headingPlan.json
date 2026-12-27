@@ -860,5 +860,21 @@
     "mode": "archive",
     "h1": "Ratgeber zu Google Ads",
     "topic": "Google Ads"
+  },
+  "webdesign-fotografen": {
+    "h1": "Webdesign für Fotografen",
+    "h2": [
+      "Fotografie-Portfolio und Galerien",
+      "Stil, Leistungen und Vertrauen",
+      "Anfragen für Fotoshootings",
+      "Leistungen für Fotografen-Websites",
+      "Ablauf Ihrer neuen Website",
+      null,
+      null,
+      "Häufige Fragen zu Fotografen-Websites",
+      "Fotografen-Website besprechen",
+      null
+    ],
+    "mode": "creative"
   }
 }

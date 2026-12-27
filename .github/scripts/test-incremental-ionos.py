@@ -27,6 +27,15 @@ class Tests(unittest.TestCase):
             m.locale_release_paths(manifest,routes)
         approved=m.locale_release_paths(manifest,routes,enabled=True)
         self.assertEqual(len(approved),244)
+        de_only={'de':'/webdesign/webdesign-fuer-fotografen','tr':None,'en':None}
+        extra_routes={**routes,'webdesign-fotografen':de_only}
+        extra_manifest={**manifest,'pages':manifest['pages']+['webdesign-fotografen.html']}
+        self.assertEqual(m.locale_release_paths(extra_manifest,extra_routes,enabled=True),expected)
+        with self.assertRaises(RuntimeError):
+            m.locale_release_paths(manifest,extra_routes,enabled=True)
+        for malformed in ({**de_only,'en':'/new/'},{'de':de_only['de'],'tr':None},{**de_only,'de':'/../unsafe'}):
+            with self.assertRaises(RuntimeError):
+                m.locale_release_paths(extra_manifest,{**routes,'webdesign-fotografen':malformed},enabled=True)
         self.assertEqual(m.safe_path('tr/sayfa-0/index.html',approved),'tr/sayfa-0/index.html')
         self.assertEqual(m.public_path('tr/sayfa-0/index.html',approved),'/tr/sayfa-0/')
         for p in ('tr/unknown/index.html','tr/../index.html','en/.secret/index.html','tr/index.php','angebot/index.html','intern/index.html'):

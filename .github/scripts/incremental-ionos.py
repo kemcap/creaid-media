@@ -52,9 +52,17 @@ def locale_release_paths(manifest, language_routes=None, *, enabled=False):
         return {}
     require(isinstance(language_routes,dict),'Missing authoritative language inventory.')
     expected={}
-    for pair in language_routes.values():
+    for key,pair in language_routes.items():
+        require(isinstance(pair,dict) and {'tr','en'}<=pair.keys(),'Invalid language inventory entry.')
+        if pair['tr'] is None and pair['en'] is None:
+            # Explicitly German-only entries cannot authorize any nested upload.
+            require(isinstance(key,str) and re.fullmatch(r'[a-z0-9-]+',key) and key+'.html' in pages,
+                    'Missing German-only manifest page.')
+            require(isinstance(pair.get('de'),str) and re.fullmatch(r'/(?:[a-z0-9-]+(?:/[a-z0-9-]+)*)?',pair['de']),
+                    'Invalid German-only canonical route.')
+            continue
         for lang in ('tr','en'):
-            href=pair.get(lang)
+            href=pair[lang]
             require(isinstance(href,str) and re.fullmatch(r'/(?:[a-z0-9-]+/)*',href),'Invalid canonical language route.')
             file=lang+href+'index.html'
             require(file not in expected,'Duplicate canonical language route.')

@@ -608,5 +608,10 @@
     "de": "/category/google-ads",
     "tr": "/kategori/google-ads/",
     "en": "/topics/google-ads/"
+  },
+  "webdesign-fotografen": {
+    "de": "/webdesign/webdesign-fuer-fotografen",
+    "tr": null,
+    "en": null
   }
 }

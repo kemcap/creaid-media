@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,lstatSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,previewPairs,seoCandidateKeys,publicUrl,localeAlternates} from './multilingual.mjs';
+import {pairs,previewPairs,seoCandidateKeys,germanOnlySeoCandidateKeys,publicUrl,localeAlternates} from './multilingual.mjs';
 export const multilingualRelease=process.env.CREAID_MULTILINGUAL_RELEASE==='1';
 export const releaseConfig=JSON.parse(readFileSync(new URL('../src/_data/languageRelease.json',import.meta.url),'utf8'));
 if(multilingualRelease&&process.env.CREAID_MULTILINGUAL_REHEARSAL!=='1'){
@@ -50,10 +50,11 @@ export function localeRewriteRules(map){
 }
 export function rehearsalSitemap(deIndexable){
  const eligible=new Set(seoCandidateKeys());
- assert.deepEqual([...deIndexable].sort(),[...eligible].map(k=>pairs[k].de).sort(),'DE index policy differs from locale inventory');
+ const germanOnly=germanOnlySeoCandidateKeys();
+ assert.deepEqual([...deIndexable].sort(),[...eligible,...germanOnly].map(k=>pairs[k].de).sort(),'DE index policy differs from locale inventory');
  const xml=readFileSync('docs/multilingual/sitemap-candidate.xml','utf8');
  const actual=[...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]).sort();
- assert.deepEqual(actual,[...eligible].flatMap(k=>['de','tr','en'].map(l=>publicUrl(k,l))).sort());
+ assert.deepEqual(actual,[...eligible].flatMap(k=>['de','tr','en'].map(l=>publicUrl(k,l))).concat(germanOnly.map(k=>publicUrl(k,'de'))).sort());
  return xml;
 }
 export function localeProductionHTML(html,key,lang){

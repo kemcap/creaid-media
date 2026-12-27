@@ -2093,5 +2093,20 @@
     "shareImageWidth": 1200,
     "shareImageAlt": "Eine Hand markiert einen Ausdruck mit Kampagnendiagrammen neben einer leeren Ablage.",
     "shareImageHeight": 800
+  },
+  "webdesign-fotografen": {
+    "title": "Webdesign für Fotografen & Hochzeitsfotografen | CreAid-Media",
+    "description": "Webdesign für Fotografen und Hochzeitsfotografen: individuelle Portfolios, schnelle Galerien, SEO, Blog und klare Anfragewege. Jetzt Projekt besprechen.",
+    "robots": "noindex,nofollow,noarchive",
+    "themeColor": "#121315",
+    "canonical": "https://creaid-media.de/webdesign/webdesign-fuer-fotografen",
+    "extraHead": "<link href=\"/assets/agency-pages.css\" rel=\"stylesheet\"/><link href=\"/assets/specialty-pages.css\" rel=\"stylesheet\"/><script defer=\"\" src=\"/assets/agency-pages.js\"></script><script defer=\"\" src=\"/assets/specialty-pages.js\"></script>",
+    "bodyAttrs": " class=\"agency-body sp-body\"",
+    "family": "agency",
+    "url": "webdesign-fotografen.html",
+    "isPost": false,
+    "shareImage": "https://creaid-media.de/assets/creaid-media-logo.webp",
+    "ogType": "website",
+    "structuredData": "{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Webdesign für Fotografen\",\"description\":\"Webdesign für Fotografen und Hochzeitsfotografen: individuelle Portfolios, schnelle Galerien, SEO, Blog und klare Anfragewege. Jetzt Projekt besprechen.\",\"url\":\"https://creaid-media.de/webdesign/webdesign-fuer-fotografen\",\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://creaid-media.de/#organization\",\"name\":\"CreAid-Media\",\"url\":\"https://creaid-media.de/\"},\"@id\":\"https://creaid-media.de/webdesign/webdesign-fuer-fotografen#service\"}"
   }
 }

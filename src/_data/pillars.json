@@ -27,7 +27,7 @@
       },
       {
         "title": "Branchen-Websites",
-        "copy": "Handwerksbetriebe, Arztpraxen und Immobilienmakler benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe.",
+        "copy": "Handwerk, Arztpraxen, Makler und Fotostudios brauchen eigene Inhalte und klare Wege zur Anfrage.",
         "links": [
           {
             "source": "webdesign",
@@ -58,6 +58,14 @@
             "target": "webdesign-immobilienmakler",
             "url": "/webdesign-fuer-immobilienmakler-moderne-immobilien-websites",
             "anchor": "Webdesign für Immobilienmakler",
+            "priority": "P1",
+            "placement": "Weiterführende Links"
+          },
+          {
+            "source": "webdesign",
+            "target": "webdesign-fotografen",
+            "url": "/webdesign/webdesign-fuer-fotografen",
+            "anchor": "Webdesign für Fotografen",
             "priority": "P1",
             "placement": "Weiterführende Links"
           }

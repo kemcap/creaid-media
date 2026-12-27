@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {existsSync,lstatSync,mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {join,dirname} from 'node:path';
-import {pairs,previewPairs,seoCandidateKeys,publicUrl,localeAlternates} from './multilingual.mjs';
+import {pairs,previewPairs,seoCandidateKeys,germanOnlySeoCandidateKeys,publicUrl,localeAlternates} from './multilingual.mjs';
 const root='dist-multilingual-preview',out='multilingual-release-review';
 const tag='name="robots" content="noindex,nofollow,noarchive"';
 const eligible=new Set(seoCandidateKeys());
@@ -42,7 +42,7 @@ const shared=Object.keys(pairs).map(key=>{
 });
 const xml=readRegular('docs/multilingual/sitemap-candidate.xml');
 const locs=[...xml.toString('utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
-assert.deepEqual(locs.slice().sort(),[...eligible].flatMap(key=>['de','tr','en'].map(l=>publicUrl(key,l))).sort());
+assert.deepEqual(locs.slice().sort(),[...eligible].flatMap(key=>['de','tr','en'].map(l=>publicUrl(key,l))).concat(germanOnlySeoCandidateKeys().map(key=>publicUrl(key,'de'))).sort());
 const protectedFiles=['/intern/','/angebot/','/api/','/.creaid-','/assets/demos/'];
 const manifest={schemaVersion:1,mode:'offline-review-only',deployable:false,indexingActivated:false,origin:'https://creaid-media.de',languageRoutes:rows,germanRouteReview:shared,protectedPrefixes:protectedFiles,futureSitemap:{urls:locs.length,sha256:hash(xml)},requiredBeforeActivation:['Legal approval and truthful consent policy for TR/EN','Visual and language review','Integrate nested allowlist in verified production artifact and uploader','Integrate normal/cache output, routing, host and sitemap verification','Explicit release approval']};
 mkdirSync(out);

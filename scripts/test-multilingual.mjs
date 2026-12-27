@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
 import {join} from 'node:path';
-import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,localeStructuredData,localizeRenderedPageLinks,omitLocalizedCalculator} from './multilingual.mjs';
+import {pairs,publicUrl,localeHref,localeLinkText,localeLanguage,localeOg,localeSwitchHref,localeSwitchLinks,localeCanonical,previewPairs,localeAlternates,seoCandidateKeys,germanOnlySeoCandidateKeys,localeStructuredData,localizeRenderedPageLinks,omitLocalizedCalculator} from './multilingual.mjs';
 const read=p=>readFileSync(p,'utf8');
 // Keep strict byte-for-byte checks while printing useful bounded context.
 function normalizeGlobalStyles(html) {
@@ -68,9 +68,14 @@ assert.equal(publicUrl('unmapped-test-key','en'),null);
 const seoKeys=seoCandidateKeys();
 assert.equal(seoKeys.length,118,'Unexpected release candidate route count');
 assert.equal(new Set(seoKeys).size,seoKeys.length);
+const germanOnly=germanOnlySeoCandidateKeys();
+assert.deepEqual(germanOnly,['webdesign-fotografen']);
+assert.deepEqual(localeAlternates('webdesign-fotografen'),[]);
+assert.equal(publicUrl('webdesign-fotografen','tr'),null);
+assert.equal(publicUrl('webdesign-fotografen','en'),null);
 const candidateXml=read('docs/multilingual/sitemap-candidate.xml');
 const xmlEscape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const expectedXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+seoKeys.flatMap(key=>['de','tr','en'].map(lang=>'  <url>\n    <loc>'+xmlEscape(publicUrl(key,lang))+'</loc>\n'+localeAlternates(key).map(a=>'    <xhtml:link rel="alternate" hreflang="'+a.lang+'" href="'+xmlEscape(a.href)+'"/>').join('\n')+'\n  </url>')).join('\n')+'\n</urlset>\n';
+const expectedXml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+seoKeys.flatMap(key=>['de','tr','en'].map(lang=>'  <url>\n    <loc>'+xmlEscape(publicUrl(key,lang))+'</loc>\n'+localeAlternates(key).map(a=>'    <xhtml:link rel="alternate" hreflang="'+a.lang+'" href="'+xmlEscape(a.href)+'"/>').join('\n')+'\n  </url>')).concat(germanOnly.map(key=>'  <url>\n    <loc>'+xmlEscape(publicUrl(key,'de'))+'</loc>\n  </url>')).join('\n')+'\n</urlset>\n';
 assert.equal(candidateXml,expectedXml,'Multilingual sitemap candidate differs from canonical route groups');
 for(const key of Object.keys(routes)){
   const alts=localeAlternates(key);

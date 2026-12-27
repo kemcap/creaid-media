@@ -40,15 +40,45 @@ jobs:
         env:
           BASELINE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          git diff --exit-code "$BASELINE_SHA" -- src/_data/routes.json src/_data/aliases.json docs/sitemap-kandidat-nach-freigabe.xml .github/scripts/prepare-production-indexing.mjs
+          git diff --exit-code "$BASELINE_SHA" -- src/_data/aliases.json .github/scripts/prepare-production-indexing.mjs
           python - <<'PY'
           import json
           from pathlib import Path
           import subprocess
+          import os
+          import xml.etree.ElementTree as ET
+          # This review still forbids any change to an existing URL or journal
+          # publication state. Only the explicitly reviewed new service is additive.
+          def baseline(path):
+              return subprocess.check_output(['git','show',os.environ['BASELINE_SHA']+':'+path],text=True)
+          base_routes=json.loads(baseline('src/_data/routes.json'))
+          candidate_routes=json.loads(Path('src/_data/routes.json').read_text())
+          assert all(candidate_routes.get(k)==v for k,v in base_routes.items()), 'Existing routes changed or removed'
+          additions={k:v for k,v in candidate_routes.items() if k not in base_routes}
+          allowed={'webdesign-fotografen':'/webdesign/webdesign-fuer-fotografen'}
+          assert all(allowed.get(k)==v for k,v in additions.items()), ('Unreviewed new route', additions)
+          assert len(set(candidate_routes.values()))==len(candidate_routes), 'Duplicate route'
+          sitemap_path='docs/sitemap-kandidat-nach-freigabe.xml'
+          def locations(xml):
+              return [el.text for el in ET.fromstring(xml).findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
+          before_locs=locations(baseline(sitemap_path))
+          after_locs=locations(Path(sitemap_path).read_text())
+          new_locs={'https://creaid-media.de'+v for v in additions.values()}
+          assert [x for x in after_locs if x not in new_locs]==before_locs, 'Existing sitemap entries changed'
+          assert set(after_locs)-set(before_locs)==new_locs, 'Unreviewed sitemap change'
+          assert len(after_locs)==len(set(after_locs)), 'Duplicate sitemap entry'
+          meta=json.loads(Path('src/_data/pages.json').read_text())
+          for k,v in additions.items():
+              assert meta[k]['isPost'] is False
+              assert meta[k]['canonical']=='https://creaid-media.de'+v
+              assert meta[k]['robots']=='noindex,nofollow,noarchive'
+              assert json.loads(meta[k]['structuredData'])['@type']=='Service'
           base_headings=json.loads(subprocess.check_output(['git','show',__import__('os').environ['BASELINE_SHA']+':src/_data/headingPlan.json'],text=True))
           candidate_headings=json.loads(Path('src/_data/headingPlan.json').read_text())
           heading_plan=json.loads(Path('docs/seo/phase-5/archive-heading-plan.json').read_text())
-          assert set(base_headings)==set(candidate_headings)
+          assert set(candidate_headings)==set(base_headings)|set(additions)
+          for k in additions:
+              assert candidate_headings[k]['mode']=='creative' and candidate_headings[k]['h1']=='Webdesign für Fotografen', k
           for k,old in base_headings.items():
               if k in heading_plan:
                   change=heading_plan[k]
