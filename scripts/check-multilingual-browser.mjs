@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import {mkdirSync,writeFileSync} from 'node:fs';
 import {chromium,firefox,webkit} from 'playwright';
-import {pairs,previewPairs} from './multilingual.mjs';
+import {pairs,previewPairs,localeSwitchLinks,germanOnlySeoCandidateKeys} from './multilingual.mjs';
 const base=process.env.CREAID_MULTILINGUAL_QA_URL||'http://127.0.0.1:8082';
 const out=process.env.CREAID_MULTILINGUAL_QA_OUTPUT||'qa-multilingual';
 mkdirSync(out,{recursive:true});
 const errors=[],results=[],routeResults=[];
 const href=(key,lang)=>lang==='de'?pairs[key].de:'/'+lang+pairs[key][lang];
-const all=Object.keys(pairs).flatMap(key=>['de','tr','en'].map(lang=>({key,lang,path:href(key,lang)})));
+const all=Object.keys(pairs).flatMap(key=>['de','tr','en'].filter(lang=>pairs[key][lang]).map(lang=>({key,lang,path:href(key,lang)})));
 const known=new Set(all.map(x=>x.path));
 const samples=['index','webdesign','branding','marketing','ki-automatisierung','onlineshops-ecommerce','seo-content-marketing','webdesign-handwerker','kontakt','referenzen','blog','google-ads-aber-keine-anfragen','archiv-seo','cookie-einstellungen'];
 // Verify the complete route inventory using real HTTP responses, including noindex headers.
@@ -48,16 +48,19 @@ async function inspect(page,key,lang,engine,size){
   assert.equal(await picker.count(),1,'Language picker missing');
   assert.equal(await picker.isVisible(),true,'Language picker must be visible outside menu');
   assert.equal(await picker.locator('[aria-current=true]').textContent(),lang.toUpperCase());
-  assert.equal(await picker.locator('a').count(),2);
+  const switches=localeSwitchLinks(key,lang);
+  assert.equal(await picker.locator('a').count(),switches.length);
+  for(const link of switches)assert.equal(await picker.locator('a[hreflang="'+link.lang+'"]').getAttribute('href'),link.href);
+  const dropdownItem=switches.length?picker.locator('a').first():picker.locator('.cm-language-active-row');
   const trigger=picker.locator('summary');
   assert.equal(await trigger.isVisible(),true);
-  assert.equal(await picker.locator('a').first().isVisible(),false,'Closed dropdown must be hidden');
+  assert.equal(await dropdownItem.isVisible(),false,'Closed dropdown must be hidden');
   await trigger.click();
-  assert.equal(await picker.locator('a').first().isVisible(),true,'Language dropdown did not open');
+  assert.equal(await dropdownItem.isVisible(),true,'Language dropdown did not open');
   const bounds=await picker.locator('.cm-language-dropdown').boundingBox();
   assert.ok(bounds && bounds.x>=0 && bounds.x+bounds.width<=size.width+1,'Dropdown outside viewport');
   await page.keyboard.press('Escape');
-  assert.equal(await picker.locator('a').first().isVisible(),false,'Escape did not close language dropdown');
+  assert.equal(await dropdownItem.isVisible(),false,'Escape did not close language dropdown');
   if(size.width===390){
    const toggle=page.locator('#cm-menu-toggle');
    if(await toggle.isVisible()){
@@ -148,7 +151,7 @@ for(const [engine,launcher] of [['chromium',chromium],['firefox',firefox],['webk
   await context.route('**/*',route=>route.request().url().startsWith(base+'/')?route.continue():route.abort());
   const page=await context.newPage();
   for(const size of [{width:390,height:844},{width:1440,height:900}]){
-   for(const lang of ['de','tr','en'])for(const key of (engine==='chromium'?samples:['index','webdesign','kontakt','blog','referenzen']))await inspect(page,key,lang,engine,size);
+   for(const lang of ['de','tr','en'])for(const key of [...(engine==='chromium'?samples:['index','webdesign','kontakt','blog','referenzen']),...(lang==='de'?germanOnlySeoCandidateKeys():[])])await inspect(page,key,lang,engine,size);
   }
   await context.close();
   if(engine==='chromium'){for(const lang of ['tr','en'])await features(browser,lang);await languagePreferences(browser);}
