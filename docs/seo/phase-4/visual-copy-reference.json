@@ -214,5 +214,12 @@
       "before": "Beschreiben Sie Ihre Ausgangslage, verwendete Systeme, Ziel, vorhandene Zugänge und gewünschte Unterstützung. Zugangsdaten bitte nicht im Kontaktformular übermitteln.",
       "after": "Nennen Sie Ziel, Zielgruppe, Einsatzort, gewünschte Dauer und vorhandene Markenrichtlinien. Beschreiben Sie benötigte Formate, verfügbare Bild- oder Videodateien und den geplanten Nutzungsumfang. Zugangsdaten bitte nicht im Kontaktformular übermitteln."
     }
+  ],
+  "/webdesign": [
+    {
+      "selector": "#im-ueberblick .audit-grid .audit-panel:nth-child(2) p",
+      "before": "Handwerksbetriebe, Arztpraxen und Immobilienmakler benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe.",
+      "after": "Handwerksbetriebe, Arztpraxen, Immobilienmakler und Fotostudios benötigen jeweils eigene Inhalte und Kontaktwege. Wir strukturieren den Auftritt passend zu den Fragen Ihrer Zielgruppe."
+    }
   ]
 }
