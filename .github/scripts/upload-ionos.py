@@ -22,6 +22,13 @@ FINGERPRINTS = {
 ASSET_SUFFIXES = {".css", ".js", ".webp", ".avif", ".jpg", ".jpeg", ".png", ".gif", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".otf", ".txt", ".mp4", ".webm", ".pdf"}
 # Only reviewed, non-indexable standalone design demos may be deployed as HTML under assets.
 PREVIEW_HTML_ASSETS = frozenset({"assets/demos/cookie-consent-v4.html", "assets/demos/creaid-style-guide.html"})
+GOOGLE_VERIFICATION = "googlebe886e4ffe949365.html"
+def google_verification_file(dist):
+    path = dist / GOOGLE_VERIFICATION
+    require(path.is_file() and not path.is_symlink(), "Missing or unsafe Google verification file.")
+    require(path.read_bytes() == b"google-site-verification: googlebe886e4ffe949365.html", "Invalid Google verification file bytes.")
+    return path
+
 def allowed_asset(relative):
     path = Path(relative)
     return path.suffix.lower() in ASSET_SUFFIXES or path.as_posix() in PREVIEW_HTML_ASSETS
@@ -58,7 +65,7 @@ def release_files(dist, manifest):
             continue
         require(path.is_file() and allowed_asset(path.relative_to(dist)), "Unexpected asset type: " + path.name)
         assets.append(path)
-    files = [dist / ".htaccess", dist / "robots.txt"] + ([dist / "sitemap.xml"] if os.environ.get("CREAID_IONOS_PRODUCTION") == "1" else []) + sorted(assets) + sorted(p for p in pages if p != dist / "index.html") + [dist / "index.html"]
+    files = [dist / ".htaccess", dist / "robots.txt"] + ([dist / "sitemap.xml", google_verification_file(dist)] if os.environ.get("CREAID_IONOS_PRODUCTION") == "1" else []) + sorted(assets) + sorted(p for p in pages if p != dist / "index.html") + [dist / "index.html"]
     for path in files:
         require(path.is_file() and not path.is_symlink() and path.is_relative_to(dist), "Missing or unsafe local file.")
     return files
