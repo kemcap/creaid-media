@@ -394,17 +394,17 @@ jobs:
           node scripts/check-production-seo.mjs
           node scripts/test-canonical-page-links.mjs
       - name: Verify candidate technical SEO and internal link graph
-        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes') || contains(needs.classify.outputs.flags, 'broad_change'))
         run: |
           python scripts/check-technical-seo.py --output seo-phase2-report/candidate.json
           python scripts/check-technical-seo.py --dist preview-cache-package/site --output seo-phase2-report/cache-candidate.json
       - name: Verify rendered OnPage SEO
-        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes') || contains(needs.classify.outputs.flags, 'broad_change'))
         run: |
           python scripts/check-onpage-seo.py --output seo-phase4-report/candidate.json
           python scripts/check-onpage-seo.py --dist preview-cache-package/site --output seo-phase4-report/cache-candidate.json
       - name: Verify actual production Apache host rules for Tier C
-        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes'))
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'C' || contains(needs.classify.outputs.flags, 'content_routes') || contains(needs.classify.outputs.flags, 'broad_change'))
         run: python scripts/test-production-hosts.py
       - name: Assemble and verify multilingual production artifact after German QA
         if: needs.classify.outputs.quick_assets != 'true'

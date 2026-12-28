@@ -62,7 +62,10 @@ jobs:
             sudo apt-get update
             sudo apt-get install -y apache2 openssl
           fi
+          python .github/scripts/test_preview_cache_activation.py
+          node scripts/performance/test-apache-http.mjs
           node .github/scripts/prepare-production-indexing.mjs
+          python scripts/test-production-hosts.py
           node scripts/build-multilingual-production.mjs
       - name: Live-Seite prüfen
         run: |
