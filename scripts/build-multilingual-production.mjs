@@ -21,6 +21,8 @@ try{
  mkdirSync(join(temp,'src'),{recursive:true});
  cpSync('src/_data',join(temp,'src/_data'),{recursive:true});
  mkdirSync(join(temp,'docs/multilingual'),{recursive:true});
+ mkdirSync(join(temp,'public'),{recursive:true});
+ cpSync('public/googlebe886e4ffe949365.html',join(temp,'public/googlebe886e4ffe949365.html'));
  for(const f of ['docs/CreAid-Media-Style-Guide.html','docs/sitemap-kandidat-nach-freigabe.xml','docs/multilingual/sitemap-candidate.xml'])cpSync(f,join(temp,f));
  execFileSync('python3',[resolve(repo,'scripts/optimize-preview-images.py')],{cwd:temp,stdio:'inherit'});
  run('.github/scripts/prepare-ionos.mjs');
