@@ -613,5 +613,25 @@
     "de": "/webdesign/webdesign-fuer-fotografen",
     "tr": null,
     "en": null
+  },
+  "fallstudie-bauart": {
+    "de": "/referenzen/bauart",
+    "tr": null,
+    "en": null
+  },
+  "fallstudie-gala-show": {
+    "de": "/referenzen/gala-show",
+    "tr": null,
+    "en": null
+  },
+  "fallstudie-harika-seyler": {
+    "de": "/referenzen/harika-seyler",
+    "tr": null,
+    "en": null
+  },
+  "fallstudie-pixeldreams": {
+    "de": "/referenzen/pixeldreams",
+    "tr": null,
+    "en": null
   }
 }

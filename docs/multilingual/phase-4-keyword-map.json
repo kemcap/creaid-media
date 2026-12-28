@@ -1404,6 +1404,26 @@
       "intent": "service",
       "tr": null,
       "en": null
+    },
+    "fallstudie-bauart": {
+      "intent": "navigation",
+      "tr": null,
+      "en": null
+    },
+    "fallstudie-gala-show": {
+      "intent": "navigation",
+      "tr": null,
+      "en": null
+    },
+    "fallstudie-harika-seyler": {
+      "intent": "navigation",
+      "tr": null,
+      "en": null
+    },
+    "fallstudie-pixeldreams": {
+      "intent": "navigation",
+      "tr": null,
+      "en": null
     }
   }
 }

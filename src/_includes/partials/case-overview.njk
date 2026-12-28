@@ -1,0 +1,7 @@
+<section class="cm-cases" id="fallstudien" aria-labelledby="fallstudien-title"><div class="cm-case-inner">
+<p class="cm-case-kicker">+ FALLSTUDIEN / UMGESETZTE WEBSITES</p>
+<h2 id="fallstudien-title">Websites, die <em>online sind.</em></h2>
+<p class="cm-case-sub">Drei Kundenprojekte und unser eigenes. Jede Fallstudie zeigt Ausgangslage, Umsetzung und Ergebnis und führt zur Website.</p>
+<div class="cm-case-list">
+{% set shotLoading = "lazy" %}{% set shotSizes = "56vw" %}{% for item in caseStudies %}<article class="cm-case-card"><a href="{{ item.url }}">{% include "partials/case-shot.njk" %}<div class="cm-case-text"><p class="cm-case-type">{{ item.type }}</p><h3>{{ item.name }}</h3><p>{{ item.teaser }}</p><p class="cm-case-services">{{ item.services }}</p><span class="cm-case-more">Fallstudie ansehen <span aria-hidden="true">↗</span></span></div></a></article>
+{% endfor %}</div></div></section>

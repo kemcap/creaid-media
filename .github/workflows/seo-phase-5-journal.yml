@@ -48,14 +48,15 @@ jobs:
           import os
           import xml.etree.ElementTree as ET
           # This review still forbids any change to an existing URL or journal
-          # publication state. Only the explicitly reviewed new service is additive.
+          # publication state. Only the explicitly reviewed new service and case studies are additive.
           def baseline(path):
               return subprocess.check_output(['git','show',os.environ['BASELINE_SHA']+':'+path],text=True)
           base_routes=json.loads(baseline('src/_data/routes.json'))
           candidate_routes=json.loads(Path('src/_data/routes.json').read_text())
           assert all(candidate_routes.get(k)==v for k,v in base_routes.items()), 'Existing routes changed or removed'
           additions={k:v for k,v in candidate_routes.items() if k not in base_routes}
-          allowed={'webdesign-fotografen':'/webdesign/webdesign-fuer-fotografen'}
+          case_studies={'fallstudie-'+k:'/referenzen/'+k for k in ('bauart','gala-show','harika-seyler','pixeldreams')}
+          allowed={'webdesign-fotografen':'/webdesign/webdesign-fuer-fotografen',**case_studies}
           assert all(allowed.get(k)==v for k,v in additions.items()), ('Unreviewed new route', additions)
           assert len(set(candidate_routes.values()))==len(candidate_routes), 'Duplicate route'
           sitemap_path='docs/sitemap-kandidat-nach-freigabe.xml'
@@ -72,18 +73,24 @@ jobs:
               assert meta[k]['isPost'] is False
               assert meta[k]['canonical']=='https://creaid-media.de'+v
               assert meta[k]['robots']=='noindex,nofollow,noarchive'
-              assert json.loads(meta[k]['structuredData'])['@type']=='Service'
+              assert json.loads(meta[k]['structuredData'])['@type']==('WebPage' if k in case_studies else 'Service')
           base_headings=json.loads(subprocess.check_output(['git','show',__import__('os').environ['BASELINE_SHA']+':src/_data/headingPlan.json'],text=True))
           candidate_headings=json.loads(Path('src/_data/headingPlan.json').read_text())
           heading_plan=json.loads(Path('docs/seo/phase-5/archive-heading-plan.json').read_text())
           assert set(candidate_headings)==set(base_headings)|set(additions)
           for k in additions:
+              if k in case_studies:
+                  assert candidate_headings[k]['mode']=='plain' and candidate_headings[k]['h1'], k
+                  continue
               assert candidate_headings[k]['mode']=='creative' and candidate_headings[k]['h1']=='Webdesign für Fotografen', k
           for k,old in base_headings.items():
               if k in heading_plan:
                   change=heading_plan[k]
                   assert old in (change['before'],change['after']) and old['mode']=='archive'
                   assert candidate_headings[k]==change['after'], k
+              elif k=='referenzen' and 'fallstudie-bauart' in additions:
+                  # Reviewed: one additional leading H2 for the case study cards.
+                  assert candidate_headings[k]=={**old,'h2':[None]+old['h2']}, k
               else:
                   assert candidate_headings[k]==old, k
           a,b=[json.loads(Path('seo-phase5-report/'+x+'.json').read_text()) for x in ('baseline','candidate')]

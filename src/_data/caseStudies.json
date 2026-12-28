@@ -1,0 +1,147 @@
+[
+  {
+    "id": "bauart",
+    "name": "BAUART Projekte GmbH",
+    "short": "BAUART",
+    "type": "Kundenprojekt",
+    "h1": "BAUART: Neue Website für einen Renovierungsbetrieb",
+    "teaser": "Neue Website für einen Renovierungsbetrieb in Gummersbach: zehn Leistungsseiten, übernommene Ratgeber und ein klarer Weg zur Anfrage.",
+    "lead": "Die BAUART Projekte GmbH renoviert und baut Innenräume in Gummersbach und im Oberbergischen Kreis aus. CreAid-Media hat die bisherige WordPress-Seite durch eine schlanke, neu gestaltete Website ersetzt.",
+    "industry": "Renovierung und Innenausbau",
+    "services": "Webdesign, technische Umsetzung, SEO-Grundlagen",
+    "period": "Dezember 2026",
+    "site": "https://www.bauart-nrw.de/",
+    "siteLabel": "bauart-nrw.de",
+    "startLabel": "Ausgangslage",
+    "start": "Die alte Seite enthielt Leistungsseiten und viele Ratgeberartikel. Diese Inhalte und ihre Adressen sollten beim Wechsel erhalten bleiben, damit bestehende Links weiter funktionieren.",
+    "steps": [
+      "Zehn Leistungen von der Kernsanierung bis zur Wasserschadensanierung haben je eine eigene Seite.",
+      "Für die Immobilienwirtschaft gibt es einen eigenen Bereich.",
+      "19 Ratgeberartikel wurden in das neue Design übernommen, zum Beispiel zu Kosten und Förderung.",
+      "91 Weiterleitungsregeln führen alte Adressen zur passenden neuen Seite.",
+      "Das Anfrageformular fragt Leistung, Objektort und Zeitraum ab und unterscheidet Privatkunden und Immobilienwirtschaft."
+    ],
+    "result": "Im internen Lighthouse-Test vom 19. Dezember 2026, vor dem Livegang, erreichten fünf geprüfte Seiten mobil 97 bis 100 von 100 Punkten bei der Leistung. Auf dem Desktop waren es jeweils 100 Punkte.",
+    "service": {
+      "href": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
+      "label": "Webdesign für Handwerker"
+    },
+    "alt": "Startseite von bauart-nrw.de mit der Überschrift „Aus Räumen wird Zuhause“",
+    "key": "fallstudie-bauart",
+    "url": "/referenzen/bauart",
+    "shot": "/assets/fallstudien/bauart"
+  },
+  {
+    "id": "gala-show",
+    "name": "Gala Show",
+    "short": "Gala Show",
+    "type": "Kundenprojekt",
+    "h1": "Gala Show: Website für Spezialeffekte",
+    "teaser": "Website für Spezialeffekte aus Chemnitz: Vermietung, Shows, Events und Verkauf klar geordnet, mit Showreel und Galerie.",
+    "lead": "Gala Show aus Chemnitz vermietet und verkauft Spezialeffekte für Hochzeiten, Stadtfeste, Konzerte und große Bühnen. Die Website von CreAid-Media zeigt das Angebot und führt zur Anfrage.",
+    "industry": "Spezialeffekte für Veranstaltungen",
+    "services": "Webdesign, Umsetzung in WordPress",
+    "period": "2026",
+    "site": "https://gala-show.de/",
+    "siteLabel": "gala-show.de",
+    "startLabel": "Aufgabe",
+    "start": "Vermietung, Shows, Events und Verkauf richten sich an unterschiedliche Kunden. Die Seite sollte alle vier Bereiche verständlich ordnen und die Effekte in Bildern zeigen.",
+    "steps": [
+      "Vier klar getrennte Leistungsbereiche: Vermietung, Shows, Events und Verkauf.",
+      "Eigene Abschnitte für Referenzen, Showreel und Galerie.",
+      "Ein Kontaktformular, das auch nach dem Veranstaltungsdatum fragt.",
+      "Eine Partnerseite mit Dienstleistern rund um Veranstaltungen.",
+      "Im klickbaren Entwurf standen zwei Galerievarianten zum direkten Vergleich."
+    ],
+    "result": "Interessenten finden Leistungen, Eindrücke und Kontakt auf einer Website und können ihr Datum gleich mitschicken.",
+    "links": [
+      {
+        "href": "https://gala-show.de/partner/",
+        "label": "Partnerseite"
+      }
+    ],
+    "service": {
+      "href": "/webdesign",
+      "label": "Webdesign und Entwicklung"
+    },
+    "alt": "Startseite von gala-show.de mit der Überschrift „Spezialeffekte für Ihre Veranstaltung aus Chemnitz“",
+    "key": "fallstudie-gala-show",
+    "url": "/referenzen/gala-show",
+    "shot": "/assets/fallstudien/gala-show"
+  },
+  {
+    "id": "harika-seyler",
+    "name": "Harika Şeyler Dükkanı",
+    "short": "Harika Şeyler",
+    "type": "Kundenprojekt",
+    "h1": "Harika Şeyler Dükkanı: Türkische Website für ein Ladengeschäft",
+    "teaser": "Türkischsprachige Website für ein Geschäft in Antalya: vier Produktwelten, ein Ratgeber-Blog und alle Angaben für den Besuch.",
+    "lead": "Harika Şeyler Dükkanı verkauft Schmuck, Schreibwaren, Spielzeug und Geschenke in Döşemealtı, Antalya. CreAid-Media hat für das Geschäft eine türkischsprachige Website gestaltet.",
+    "industry": "Einzelhandel in Antalya",
+    "services": "Webdesign, lokale SEO, Inhalte auf Türkisch",
+    "period": "2026",
+    "site": "https://harikaseylerdukkani.com/dosemealti/",
+    "siteLabel": "harikaseylerdukkani.com",
+    "startLabel": "Aufgabe",
+    "start": "Vier sehr verschiedene Sortimente sollten als ein Laden erkennbar sein. Zugleich sollten Menschen aus der Umgebung Adresse, Öffnungszeiten und Anfahrt schnell finden.",
+    "steps": [
+      "Vier Produktwelten unter dem Leitgedanken „Bir dükkân, dört dünya“ (Ein Laden, vier Welten).",
+      "Eigene Seiten für jede Kategorie, ausgerichtet auf Suchanfragen aus Döşemealtı und Antalya.",
+      "Der Blog „Harika Fikirler“ mit zehn Ratgebern, etwa zu Heftformaten und Geschenkverpackung.",
+      "Das „Ses Atölyesi“, eine Klangwerkstatt, in der Besucher eigene Melodien bauen und teilen.",
+      "Kopf- und Fußzeile werden an einer Stelle gepflegt und beim Veröffentlichen in Kategorie- und Blogseiten eingesetzt."
+    ],
+    "result": "Das Ladengeschäft hat einen eigenständigen Auftritt, der Sortiment, Ratgeber und Besuchsinformationen verbindet.",
+    "service": {
+      "href": "/seo-3",
+      "label": "SEO & Content-Marketing"
+    },
+    "alt": "Türkischsprachige Startseite von Harika Şeyler Dükkanı mit Geschenken, Teddybär und Schmuck",
+    "key": "fallstudie-harika-seyler",
+    "url": "/referenzen/harika-seyler",
+    "shot": "/assets/fallstudien/harika-seyler"
+  },
+  {
+    "id": "pixeldreams",
+    "name": "Pixeldreams",
+    "short": "Pixeldreams",
+    "type": "Eigenes Projekt",
+    "h1": "Pixeldreams: Unser eigenes Projekt für Hochzeitsfotografie",
+    "teaser": "Unser eigenes Projekt: die Website unserer Hochzeitsfotografie in Köln, von WordPress umgezogen und mit Preisrechner.",
+    "lead": "Pixeldreams ist die Hochzeitsfotografie von Kemal Çapacı, dem Inhaber von CreAid-Media. Hier setzen wir für das eigene Geschäft um, was wir auch Kunden empfehlen.",
+    "industry": "Hochzeitsfotografie in Köln",
+    "services": "Webdesign, Entwicklung, Umzug von WordPress",
+    "period": "Dezember 2026",
+    "site": "https://www.pixeldreams.de/",
+    "siteLabel": "pixeldreams.de",
+    "startLabel": "Ausgangslage",
+    "start": "Über Jahre waren in WordPress viele Artikel, Fotoalben und Preisangaben zusammengekommen. Die neue Website sollte diese Inhalte erhalten und leichter zu pflegen sein.",
+    "steps": [
+      "Umzug von WordPress auf eine statische Website mit 232 Weiterleitungen für alte Adressen.",
+      "Ein Preisrechner für Foto, Film und Fotobox, dessen Auswahl direkt in die Anfrage übernommen wird.",
+      "Alle eigenen Preise auf den Seiten stammen aus einer zentralen Datei.",
+      "Ein Hochzeitslexikon mit 555 Begriffen.",
+      "Start-, Preis-, Kontakt- und Henna-Seite gibt es auch auf Türkisch.",
+      "Ein passwortgeschützter Zugang führt Brautpaare zu ihren Galerien."
+    ],
+    "result": "Eine Preisänderung wird einmal eingetragen und erscheint dann auf allen Seiten. Besucher können ihren Preis vor der Anfrage selbst berechnen.",
+    "links": [
+      {
+        "href": "https://www.pixeldreams.de/preise/",
+        "label": "Preisrechner"
+      },
+      {
+        "href": "https://www.pixeldreams.de/hochzeitslexikon/",
+        "label": "Hochzeitslexikon"
+      }
+    ],
+    "service": {
+      "href": "/webdesign/webdesign-fuer-fotografen",
+      "label": "Webdesign für Fotografen"
+    },
+    "alt": "Startseite von pixeldreams.de mit einer Braut und der Überschrift „Hochzeitsfotograf Köln und NRW“",
+    "key": "fallstudie-pixeldreams",
+    "url": "/referenzen/pixeldreams",
+    "shot": "/assets/fallstudien/pixeldreams"
+  }
+]
