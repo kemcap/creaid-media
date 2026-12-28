@@ -47,6 +47,12 @@ class Tests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             m.locale_release_paths({**manifest,'localeRoutes':{**expected,'tr/sayfa-0/index.html':'/tr/wrong/'}},routes,enabled=True)
         self.assertEqual(m.locale_release_paths({'pages':['index.html','kontakt.html']}),{})
+    def test_google_verification_url(self):
+        name=m.GOOGLE_VERIFICATION
+        self.assertEqual(m.safe_path(name),name)
+        self.assertEqual(m.public_path(name,{}),'/'+name)
+        with patch.object(m,'get',return_value=(200,{} if m.PRODUCTION else {'X-Robots-Tag':'noindex'},b'google-site-verification: '+name.encode())):
+            self.assertTrue(m.public_matches(name,m.sha(b'google-site-verification: '+name.encode()),{}))
     def test_public_url(self):
         self.assertEqual(m.public_path('kontakt.html',{'kontakt.html':'/kontakt'}),'/kontakt')
         self.assertEqual(m.public_path('assets/a b.webp',{}),'/assets/a%20b.webp')

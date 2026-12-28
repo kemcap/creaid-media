@@ -19,6 +19,7 @@ from urllib.error import HTTPError
 from urllib.parse import quote
 
 STATE='.creaid-deploy-state.json'
+GOOGLE_VERIFICATION='googlebe886e4ffe949365.html'
 PRODUCTION=os.environ.get('CREAID_IONOS_PRODUCTION')=='1'
 ORIGIN='https://creaid-media.de' if PRODUCTION else 'https://vorschau.creaid-media.de'
 
@@ -237,7 +238,7 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None,
     api=sftp.listdir_attr('api')
     require(len(api)==1 and api[0].filename=='contact.php' and stat.S_ISREG(api[0].st_mode),'Unexpected API contents.')
     old_pages={n for n in root if re.fullmatch(r'[a-z0-9-]+\.html',n)}
-    require(not old_pages-set(manifest['pages']),'Obsolete HTML routes: explicit clean release required.')
+    require(not old_pages-set(manifest['pages'])-{GOOGLE_VERIFICATION},'Obsolete HTML routes: explicit clean release required.')
     listings = {}
     def list_directory(parent):
         if parent not in listings:
@@ -295,6 +296,7 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None,
     digests={rel:sha(p.read_bytes()) for rel,p in expected.items()}
     # Always verify security-critical files against actual bytes.
     critical={'.htaccess','kontakt.html','assets/agency-pages.js','datenschutz.html','index.html'}
+    if GOOGLE_VERIFICATION in expected:critical.add(GOOGLE_VERIFICATION)
     route_data=json.loads(Path('src/_data/routes.json').read_text())
     route_urls={k+'.html':v for k,v in route_data.items()}
     route_urls.update(locale_urls)

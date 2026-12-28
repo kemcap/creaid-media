@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+const verificationFile='googlebe886e4ffe949365.html';
+const verificationBytes=readFileSync(new URL('../../public/'+verificationFile,import.meta.url));
+assert.ok(verificationBytes.equals(Buffer.from('google-site-verification: '+verificationFile)),'Google verification file differs from original');
 const host='creaid-media.de';
 const origin='https://'+host;
 const routes=JSON.parse(readFileSync('src/_data/routes.json','utf8'));
@@ -30,6 +33,7 @@ for(const dir of ['dist','preview-cache-package/site']){
     const productionHTML=html.replace(previewNotice,'<span data-creaid-preview-notice hidden></span>');
     writeFileSync(file,indexable.has(path)?productionHTML.replace(tag,replacement):productionHTML);
   }
+  writeFileSync(join(dir,verificationFile),verificationBytes);
   const file=join(dir,'.htaccess');let rules=readFileSync(file,'utf8');
   assert.ok(rules.includes(oldHeader)&&!rules.includes('CREAID PRODUCTION INDEXING'));
   rules=rules.replaceAll(oldHeader,conditional).replaceAll("%{HTTP_HOST} == 'vorschau.creaid-media.de'","%{HTTP_HOST} == '"+host+"'");
