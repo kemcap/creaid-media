@@ -131,7 +131,8 @@ jobs:
           CREAID_IONOS_QUICK_COMPONENTS: ${{ inputs.quick_components && '1' || '0' }}
           CREAID_PREVIEW_CACHE_MODE: normal
           CREAID_ENABLE_IONOS_SSI: ${{ contains(inputs.commit_message, '[ionos-ssi-release]') && '1' || vars.CREAID_ENABLE_IONOS_SSI }}
-          CREAID_IONOS_PARALLEL_ASSETS: ${{ contains(inputs.commit_message, '[ionos-ssi-release]') && '1' || vars.CREAID_IONOS_PARALLEL_ASSETS }}
+          CREAID_IONOS_PARALLEL_ASSETS: '1'
+          CREAID_IONOS_FULL_VERIFY: ${{ contains(inputs.commit_message, '[full-check]') && '1' || '0' }}
           SFTP_HOST: ${{secrets.SFTP_HOST}}
           SFTP_PORT: ${{secrets.SFTP_PORT}}
           SFTP_USERNAME: ${{secrets.SFTP_USERNAME}}
@@ -150,8 +151,10 @@ jobs:
             node scripts/check-production-seo.mjs --live
           fi
       - name: Verify the live technical SEO graph
+        if: contains(inputs.commit_message, '[full-check]')
         run: python scripts/check-technical-seo.py --live --output seo-phase2-report/live.json
       - name: Verify live OnPage SEO metadata
+        if: contains(inputs.commit_message, '[full-check]')
         run: python scripts/check-onpage-seo.py --live --output seo-phase4-report/live.json
       - name: Update approved private contact core after static deployment
         if: contains(inputs.commit_message, '[ionos-preview-contact-core]')

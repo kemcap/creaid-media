@@ -1,0 +1,82 @@
+name: Wöchentliche Vollprüfung
+
+# Prüft Build, Browser und die Live-Seite. Lädt nichts hoch und ändert nichts.
+on:
+  schedule:
+    - cron: '37 3 * * 1'   # montags, 03:37 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: creaid-weekly-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements-ci.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: python -m pip install --disable-pip-version-check -r .github/requirements-ci.txt
+      - run: npm ci
+      - name: Build und Quelltext-Prüfungen
+        run: |
+          npm run build
+          python scripts/optimize-preview-images.py
+          npm run verify:built
+          node .github/scripts/prepare-ionos.mjs
+          node .github/scripts/prepare-preview-cache.mjs
+      - name: Browser installieren
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 pixelmatch@7.1.0 pngjs@7.0.0
+          npx playwright install --with-deps chromium firefox webkit msedge
+      - name: Routen, Browser und Kontaktformular prüfen
+        run: |
+          set -euo pipefail
+          node scripts/preview.mjs > "$RUNNER_TEMP/preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then break; fi
+            sleep 1
+          done
+          npm run test:routes -- http://127.0.0.1:8080
+          CREAID_QA_TIER=extended CREAID_QA_EDGE=1 node scripts/check-browser.mjs
+          node scripts/check-contact-browser.mjs
+      - name: Produktionsfassung zum Vergleich bauen
+        run: |
+          if ! test -f /usr/lib/apache2/modules/mod_ssl.so || ! test -f /usr/lib/apache2/modules/mod_brotli.so; then
+            sudo apt-get update
+            sudo apt-get install -y apache2 openssl
+          fi
+          node .github/scripts/prepare-production-indexing.mjs
+          node scripts/build-multilingual-production.mjs
+      - name: Live-Seite prüfen
+        run: |
+          node scripts/check-production-seo.mjs --live --multilingual
+          node scripts/check-multilingual-production.mjs --live
+          python scripts/check-technical-seo.py --live --output seo-phase2-report/live.json
+          python scripts/check-onpage-seo.py --live --output seo-phase4-report/live.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: weekly-full-check
+          path: |
+            qa-results/
+            seo-phase2-report/
+            seo-phase4-report/
+          if-no-files-found: ignore
+          retention-days: 14
