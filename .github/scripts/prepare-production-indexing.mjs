@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 const verificationFile='googlebe886e4ffe949365.html';
-const verificationBytes=readFileSync('public/'+verificationFile);
+const verificationBytes=readFileSync(new URL('../../public/'+verificationFile,import.meta.url));
 assert.ok(verificationBytes.equals(Buffer.from('google-site-verification: '+verificationFile)),'Google verification file differs from original');
 const host='creaid-media.de';
 const origin='https://'+host;
