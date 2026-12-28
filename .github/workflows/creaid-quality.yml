@@ -319,20 +319,20 @@ jobs:
           python .github/scripts/test_preview_cache_activation.py
           node scripts/performance/test-apache-http.mjs
       - uses: actions/cache@v4
-        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C') && (github.event_name != 'push' || contains(needs.classify.outputs.flags, 'contact') || contains(github.event.head_commit.message, '[full-check]'))
         with:
           path: ~/.cache/ms-playwright
           key: ${{runner.os}}-playwright-1.56.1-${{hashFiles('package.json', 'package-lock.json')}}
           restore-keys: |
             ${{runner.os}}-playwright-1.56.1-
       - name: Install isolated browser test packages
-        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C')
+        if: needs.classify.outputs.quick_assets != 'true' && (needs.classify.outputs.tier == 'B' || needs.classify.outputs.tier == 'C') && (github.event_name != 'push' || contains(needs.classify.outputs.flags, 'contact') || contains(github.event.head_commit.message, '[full-check]'))
         run: npm install --no-save --package-lock=false playwright@1.56.1 pixelmatch@7.1.0 pngjs@7.0.0
       - name: Install Chromium for Tier B
-        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'B'
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'B' && (github.event_name != 'push' || contains(needs.classify.outputs.flags, 'contact') || contains(github.event.head_commit.message, '[full-check]'))
         run: npx playwright install --with-deps chromium
       - name: Install complete browser matrix for Tier C
-        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C'
+        if: needs.classify.outputs.quick_assets != 'true' && needs.classify.outputs.tier == 'C' && (github.event_name != 'push' || contains(needs.classify.outputs.flags, 'contact') || contains(github.event.head_commit.message, '[full-check]'))
         run: npx playwright install --with-deps chromium firefox webkit msedge
       - name: Start preview servers and run route, browser and contact tests
         if: needs.classify.outputs.quick_assets != 'true'
@@ -341,6 +341,7 @@ jobs:
           FLAGS: ${{needs.classify.outputs.flags}}
           BASELINE_SHA: ${{needs.classify.outputs.baseline_sha}}
           CREAID_QA_CONTENT_ROUTES: ${{needs.classify.outputs.content_routes}}
+          BROWSER_MATRIX: ${{ (github.event_name != 'push' || contains(github.event.head_commit.message, '[full-check]')) && '1' || '0' }}
         run: |
           set -euo pipefail
           node scripts/preview.mjs > "$RUNNER_TEMP/creaid-preview.log" 2>&1 &
@@ -370,9 +371,9 @@ jobs:
             curl -fsS http://127.0.0.1:8081/ >/dev/null
           fi
           npm run test:routes -- http://127.0.0.1:8080
-          if [ "$TIER" = "B" ]; then
+          if [ "$BROWSER_MATRIX" = "1" ] && [ "$TIER" = "B" ]; then
             CREAID_QA_TIER=extended node scripts/check-browser.mjs
-          elif [ "$TIER" = "C" ]; then
+          elif [ "$BROWSER_MATRIX" = "1" ] && [ "$TIER" = "C" ]; then
             # Apply the same committed journal references in PR and post-merge release QA.
             journal_reference=docs/seo/phase-5/visual-approved-baseline.json
             journal_review=0

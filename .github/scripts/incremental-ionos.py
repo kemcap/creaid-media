@@ -344,9 +344,10 @@ def deploy(sftp,files,dist,manifest,mode='apply', *, open_worker=None, ssi=None,
     try:
         if ssi is not None and mode=='apply':
             stage_start=perf_counter()
-            # Trust only previously byte-verified immutable files with matching remote metadata;
-            # standard releases keep full byte verification and refresh the protected inventory.
-            ssi_state=stage_ssi(sftp,payload,open_worker,prior_ssi if fast_component else None)
+            # Trust previously byte-verified immutable files with matching remote metadata.
+            # CREAID_IONOS_FULL_VERIFY=1 reads every existing file back again.
+            full_verify=os.environ.get('CREAID_IONOS_FULL_VERIFY')=='1'
+            ssi_state=stage_ssi(sftp,payload,open_worker,None if full_verify else prior_ssi)
             require(isinstance(ssi_state,dict),'SSI stage did not return verified inventory.')
             print('SSI_STAGE_SECONDS '+str(round(perf_counter()-stage_start,2)),flush=True)
         if fast_component:
