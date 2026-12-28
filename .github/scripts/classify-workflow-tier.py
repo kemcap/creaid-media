@@ -21,6 +21,7 @@ SAFE_DATA = {
     "src/_data/wordpressPreviewArticles.json",
     "src/_data/portfolio.json",
 }
+FULL_CHECK_MARKER = "[full-check]"
 CRITICAL_DATA = {
     "src/_data/routes.json",
     "src/_data/aliases.json",
@@ -71,7 +72,7 @@ def _flags_for(paths):
             flags.add("media")
         if low.startswith("src/posts/") or "postsindex" in low or "wordpresspreview" in low or "journal" in low:
             flags.add("journal")
-        if "seo" in low or low in SAFE_DATA and low not in {"src/_data/pricing.json", "src/_data/pricingbindings.json"}:
+        if "seo" in low or path in SAFE_DATA and low not in {"src/_data/pricing.json", "src/_data/pricingbindings.json"}:
             flags.add("seo")
         if any(word in low for word in ("tracking", "consent", "analytics", "gtm")):
             flags.add("tracking")
@@ -160,7 +161,7 @@ def classify_paths(paths, line_changes=None, source_diffs=None):
             or low in {"package.json", "package-lock.json", "eleventy.config.js",
                        "docs/sitemap-kandidat-nach-freigabe.xml", "public/robots.txt",
                        ".htaccess"}
-            or low in CRITICAL_DATA
+            or path in CRITICAL_DATA
         ):
             assigned.append("C")
             continue
@@ -211,7 +212,7 @@ def classify_paths(paths, line_changes=None, source_diffs=None):
             assigned.append("C")
             continue
 
-        if low.startswith("src/posts/") or low in SAFE_DATA or low == "docs/creaid-media-style-guide.html":
+        if low.startswith("src/posts/") or path in SAFE_DATA or low == "docs/creaid-media-style-guide.html":
             assigned.append("A")
             continue
 
@@ -229,6 +230,13 @@ def classify_paths(paths, line_changes=None, source_diffs=None):
     else:
         reason = "Build, dependency, route, SEO architecture, workflow or unclassified change."
     return tier, flags, reason
+
+
+def cap_tier(tier, flags, event, message=""):
+    """The full audit (C) runs weekly or on request, never by default on PRs and pushes."""
+    if tier != "C" or event not in {"pull_request", "push"} or FULL_CHECK_MARKER in message:
+        return tier, flags
+    return "B", set(flags) | {"broad_change"}
 
 
 def _git(*args):
@@ -487,6 +495,15 @@ def classify_command():
         except (subprocess.CalledProcessError, UnicodeError, RuntimeError) as exc:
             tier, flags, reason = "C", {"unknown"}, f"Git diff unavailable ({exc}); fail safe."
 
+    try:
+        message = _git("log", "-1", "--format=%B", head).decode("utf-8", errors="replace")
+    except subprocess.CalledProcessError:
+        message = ""
+    uncapped = tier
+    tier, flags = cap_tier(tier, flags, os.environ.get("EVENT_NAME", ""), message)
+    if tier != uncapped:
+        reason += " Full audit runs weekly; standard checks here."
+
     output = os.environ.get("GITHUB_OUTPUT")
     if output:
         with open(output, "a", encoding="utf-8") as handle:
@@ -534,6 +551,21 @@ class ClassifierTests(unittest.TestCase):
         self.assertIn("pricing", flags)
         self.assertIn("journal", flags)
         self.assertIn("seo", flags)
+
+    def test_camel_case_article_data_is_fast(self):
+        for path in ("src/_data/wordpressPreviewDrafts.json", "src/_data/wordpressPreviewArticles.json",
+                     "src/_data/editorialLinks.json"):
+            tier, flags, _ = classify_paths([path, "src/posts/seo-handwerk.njk"], {path: 4})
+            self.assertEqual(tier, "A")
+            self.assertIn("seo", flags)
+        self.assertEqual(classify_paths(["src/_data/headingPlan.json"])[0], "C")
+
+    def test_full_audit_is_weekly_or_on_request(self):
+        for event in ("pull_request", "push"):
+            self.assertEqual(cap_tier("C", {"contact"}, event), ("B", {"contact", "broad_change"}))
+            self.assertEqual(cap_tier("C", set(), event, "Release [full-check]")[0], "C")
+            self.assertEqual(cap_tier("A", {"seo"}, event), ("A", {"seo"}))
+        self.assertEqual(cap_tier("C", set(), "workflow_dispatch")[0], "C")
 
     def test_quick_component_scope(self):
         footer = "src/_includes/partials/footer-global.njk"
