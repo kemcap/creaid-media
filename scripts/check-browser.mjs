@@ -193,7 +193,11 @@ async function inspect(page,route,viewport,engine,compare){
       const expected=await refPage.screenshot({animations:'disabled',caret:'hide',path:join(out,id+'-baseline.png')});
       const a=PNG.sync.read(actual),b=PNG.sync.read(expected);const diff=new PNG({width:a.width,height:a.height});
       const changed=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:.15});const fraction=changed/(a.width*a.height);
-      if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
+      // Approved by Kemal on 2026-12-29 (PR 77): case study cards at the top of /referenzen.
+      // Applies only while the baseline predates the case studies; later changes need a new review.
+      const approvedCaseStudyChange=route==='/referenzen'&&referenceRoutes&&!referenceRoutes.has('/referenzen/bauart');
+      if(approvedCaseStudyChange&&fraction>.005)console.log('Approved visual change: '+id+' '+fraction);
+      else if(fraction>.005){differences.push({id,changedFraction:fraction});writeFileSync(join(out,id+'-diff.png'),PNG.sync.write(diff));}
       else if(!approvedHash){rmSync(join(out,id+'-current.png'),{force:true});rmSync(join(out,id+'-baseline.png'),{force:true});}
      }finally{await refPage.close();}
     }
