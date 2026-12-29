@@ -1940,5 +1940,57 @@
     "publicationReview": "Neue Leistungsseite: Keyword-Fokus redaktionell festgelegt; historische Metrik-Stichprobe unverändert.",
     "phase": 4,
     "scope": "Webdesign für Fotografen und Hochzeitsfotografen; kommerzielle Suchabsicht. Keine Ranking- oder Preisgarantie."
+  },
+  {
+    "pageKey": "fallstudie-bauart",
+    "url": "/referenzen/bauart",
+    "role": "navigation",
+    "focusKeyword": "fallstudie bauart",
+    "focusMetrics": null,
+    "ownedKeywords": [],
+    "commercialParent": "/webdesign/webdesign-fuer-handwerker-mehr-anfragen-statt-nur-empfehlungen",
+    "intent": "Navigation/Marke",
+    "publicationReview": "Neue Fallstudie: Keyword-Fokus redaktionell festgelegt; keine Metrik erhoben.",
+    "phase": 4,
+    "scope": "Nachweis eines umgesetzten Projekts; keine anderen Leistungsseiten verdrängen."
+  },
+  {
+    "pageKey": "fallstudie-gala-show",
+    "url": "/referenzen/gala-show",
+    "role": "navigation",
+    "focusKeyword": "fallstudie gala show",
+    "focusMetrics": null,
+    "ownedKeywords": [],
+    "commercialParent": "/webdesign",
+    "intent": "Navigation/Marke",
+    "publicationReview": "Neue Fallstudie: Keyword-Fokus redaktionell festgelegt; keine Metrik erhoben.",
+    "phase": 4,
+    "scope": "Nachweis eines umgesetzten Projekts; keine anderen Leistungsseiten verdrängen."
+  },
+  {
+    "pageKey": "fallstudie-harika-seyler",
+    "url": "/referenzen/harika-seyler",
+    "role": "navigation",
+    "focusKeyword": "fallstudie harika şeyler",
+    "focusMetrics": null,
+    "ownedKeywords": [],
+    "commercialParent": "/seo-3",
+    "intent": "Navigation/Marke",
+    "publicationReview": "Neue Fallstudie: Keyword-Fokus redaktionell festgelegt; keine Metrik erhoben.",
+    "phase": 4,
+    "scope": "Nachweis eines umgesetzten Projekts; keine anderen Leistungsseiten verdrängen."
+  },
+  {
+    "pageKey": "fallstudie-pixeldreams",
+    "url": "/referenzen/pixeldreams",
+    "role": "navigation",
+    "focusKeyword": "fallstudie pixeldreams",
+    "focusMetrics": null,
+    "ownedKeywords": [],
+    "commercialParent": "/webdesign/webdesign-fuer-fotografen",
+    "intent": "Navigation/Marke",
+    "publicationReview": "Neue Fallstudie: Keyword-Fokus redaktionell festgelegt; keine Metrik erhoben.",
+    "phase": 4,
+    "scope": "Nachweis eines umgesetzten Projekts; keine anderen Leistungsseiten verdrängen."
   }
 ]

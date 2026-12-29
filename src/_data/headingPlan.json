@@ -233,6 +233,7 @@
     "h1": "Portfolio und Designstudien für Webdesign, Grafikdesign und Editorial",
     "h2": [
       null,
+      null,
       "Responsive Webdesign – Konzeptstudie",
       "Editorial Design – Konzeptstudie",
       "KI-Workflows – Konzeptstudie",
@@ -876,5 +877,29 @@
       null
     ],
     "mode": "creative"
+  },
+  "fallstudie-bauart": {
+    "mode": "plain",
+    "h1": "BAUART: Neue Website für einen Renovierungsbetrieb",
+    "h2": [],
+    "h3": []
+  },
+  "fallstudie-gala-show": {
+    "mode": "plain",
+    "h1": "Gala Show: Website für Spezialeffekte",
+    "h2": [],
+    "h3": []
+  },
+  "fallstudie-harika-seyler": {
+    "mode": "plain",
+    "h1": "Harika Şeyler Dükkanı: Türkische Website für ein Ladengeschäft",
+    "h2": [],
+    "h3": []
+  },
+  "fallstudie-pixeldreams": {
+    "mode": "plain",
+    "h1": "Pixeldreams: Unser eigenes Projekt für Hochzeitsfotografie",
+    "h2": [],
+    "h3": []
   }
 }

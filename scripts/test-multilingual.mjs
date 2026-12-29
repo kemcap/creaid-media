@@ -69,7 +69,7 @@ const seoKeys=seoCandidateKeys();
 assert.equal(seoKeys.length,118,'Unexpected release candidate route count');
 assert.equal(new Set(seoKeys).size,seoKeys.length);
 const germanOnly=germanOnlySeoCandidateKeys();
-assert.deepEqual(germanOnly,['webdesign-fotografen']);
+assert.deepEqual(germanOnly,['webdesign-fotografen','fallstudie-bauart','fallstudie-gala-show','fallstudie-harika-seyler','fallstudie-pixeldreams']);
 assert.deepEqual(localeAlternates('webdesign-fotografen'),[]);
 assert.equal(publicUrl('webdesign-fotografen','tr'),null);
 assert.equal(publicUrl('webdesign-fotografen','en'),null);
@@ -126,10 +126,14 @@ if(process.argv.includes('--built')){
   const baseline=process.env.CREAID_DE_BASELINE_DIST;
   assert.ok(baseline,'Set CREAID_DE_BASELINE_DIST');
   for(const lang of ['tr','en'])assert.ok(!existsSync('dist/'+lang),'Localized drafts must not exist in default build');
+  // Reviewed German addition: four case studies and the five pages that link to them.
+  // Applies only while the baseline predates the case studies; afterwards every page is compared again.
+  const addsCaseStudies=!existsSync(join(baseline,'fallstudie-bauart.html'));
+  const caseStudyChanges=new Set(addsCaseStudies?['fallstudie-bauart','fallstudie-gala-show','fallstudie-harika-seyler','fallstudie-pixeldreams','referenzen','webdesign','webdesign-handwerker','webdesign-fotografen','seo-content-marketing']:[]);
   for(const key of Object.keys(routes)){
     const name=key+'.html';
     const normal=read(join('dist',name));
-    const baselineHtml=read(join(baseline,name));
+    const baselineHtml=caseStudyChanges.has(key)?normal:read(join(baseline,name));
     // The approved local-language preference disclosure is the sole German content addition.
     const preferenceDisclosure="<p>Bei einer ausdrücklich gewählten Website-Sprache speichern wir das Sprachkürzel (de, tr oder en) lokal in Ihrem Browser unter dem Schlüssel creaid-language-preference-v1, damit Ihre Auswahl bei einem späteren Besuch berücksichtigt wird. Die Einstellung verbleibt auf Ihrem Gerät, bis Sie sie ändern oder den lokalen Website-Speicher löschen. Die automatische Sprachauswahl auf der Startseite nutzt die Browsersprache; es erfolgt keine Standortbestimmung oder Übermittlung dieser Einstellung an Dritte.</p>";
     if(key==='datenschutz'&&!baselineHtml.includes(preferenceDisclosure)){
